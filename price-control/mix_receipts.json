@@ -5,7 +5,7 @@
   "from": "2026-01-01",
   "scanStart": "2026-01-01",
   "lastSupplyIso": "2026-11-30",
-  "products": 72,
+  "products": 73,
   "suppliesScanned": 951,
   "invoicesScanned": 1080,
   "invoiceErrors": 0,
@@ -8125,6 +8125,14 @@
           "unit": "шт",
           "qty": 10,
           "sum": 1885.3
+        },
+        {
+          "line": 27,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1358.5
         }
       ]
     },
@@ -9013,6 +9021,14 @@
           "unit": "шт",
           "qty": 2,
           "sum": 1335.76
+        },
+        {
+          "line": 3,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1358.5
         }
       ]
     },
@@ -9885,6 +9901,14 @@
           "unit": "шт",
           "qty": 6,
           "sum": 829.32
+        },
+        {
+          "line": 24,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1434.58
         }
       ]
     },
@@ -10589,6 +10613,14 @@
           "unit": "шт",
           "qty": 6,
           "sum": 829.32
+        },
+        {
+          "line": 32,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1434.58
         }
       ]
     },
@@ -12941,6 +12973,14 @@
           "unit": "шт",
           "qty": 5,
           "sum": 1036.1
+        },
+        {
+          "line": 12,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1593.98
         }
       ]
     },
@@ -13677,6 +13717,14 @@
           "unit": "шт",
           "qty": 30,
           "sum": 468.6
+        },
+        {
+          "line": 20,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 3187.96
         }
       ]
     },
@@ -13933,6 +13981,14 @@
           "unit": "шт",
           "qty": 1,
           "sum": 223.16
+        },
+        {
+          "line": 4,
+          "productId": "mascarpone",
+          "name": "/Сыр Маскарпоне Galbani 500 г. 80%,шт (00-00001990)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 1593.98
         }
       ]
     },
@@ -16013,6 +16069,14 @@
           "unit": "ШТ",
           "qty": 8,
           "sum": 1032
+        },
+        {
+          "line": 11,
+          "productId": "mascarpone",
+          "name": "500Г СЫР МАСКАРПОНЕ 80% PRETTO БЗМЖ,ШТ (544452)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 1617
         }
       ]
     }

@@ -9,16 +9,16 @@ const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const CATALOG_REVISION=7; // Backfill Dorblu as display-only; keep all old index products unchanged.
+const CATALOG_REVISION=8; // Backfill mascarpone as display-only; keep all old index products unchanged.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
-const DORBLU_BACKFILL=old?.catalogRevision===6;
+const MASCARPONE_BACKFILL=old?.catalogRevision===7;
 const START=(old?.catalogRevision===CATALOG_REVISION&&old?.lastSupplyIso)?([MIN_DATE,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
-const PROTECTED_BEFORE=DORBLU_BACKFILL?'2026-11-28':START;
+const PROTECTED_BEFORE=MASCARPONE_BACKFILL?'2026-11-28':START;
 const AUDIT_FROM='2026-11-28';
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
@@ -165,20 +165,25 @@ function num(s){
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
+    const unitForBackfill=u=>norm(u).replace(/\./g,'');
     const docKey=d=>[norm(d.supplier),d.invoice,d.date].join('\0');
     let preserved=(old?.invoices||[]).filter(d=>iso(d.date)<PROTECTED_BEFORE);
     let incoming=fresh.filter(d=>iso(d.date)>=PROTECTED_BEFORE);
-    if(DORBLU_BACKFILL){
+    if(MASCARPONE_BACKFILL){
       const archive=new Map(preserved.map(d=>[docKey(d),d]));
       for(const d of fresh.filter(d=>iso(d.date)<PROTECTED_BEFORE)){
-        const blue=d.items.filter(i=>i.productId==='dorblu');
-        if(!blue.length)continue;
+        const newItems=d.items.filter(i=>i.productId==='mascarpone');
+        if(!newItems.length)continue;
         const k=docKey(d),prev=archive.get(k);
         if(prev){
-          if(prev.items.some(i=>i.productId==='dorblu'))throw Error('DORBLU_ALREADY_PRESENT '+d.invoice);
-          // Keep the original verified rows exactly; only add the new family.
-          archive.set(k,{...prev,items:prev.items.concat(blue)});
-        }else archive.set(k,{...d,items:blue});
+          const existing=prev.items.filter(i=>i.productId==='mascarpone');
+          if(existing.length){
+            // Preserve the verified seeded rows, only accept the source if all
+            // product lines, units, quantities and totals agree.
+            const sig=items=>JSON.stringify(items.map(i=>[i.name,unitForBackfill(i.unit),i.qty,round2(i.sum)]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
+            if(sig(existing)!==sig(newItems))throw Error('MASCARPONE_SOURCE_MISMATCH '+d.invoice);
+          }else archive.set(k,{...prev,items:prev.items.concat(newItems)});
+        }else archive.set(k,{...d,items:newItems});
       }
       preserved=[...archive.values()];
       const foundKeys=new Set(incoming.map(docKey));
@@ -205,7 +210,7 @@ function num(s){
       invoices
     };
     fs.writeFileSync(OUT,JSON.stringify(payload,null,2)+'\n');
-    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,dorbluBackfill:DORBLU_BACKFILL,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
+    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,mascarponeBackfill:MASCARPONE_BACKFILL,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
   }finally{
     await context.close();
     await browser.close();

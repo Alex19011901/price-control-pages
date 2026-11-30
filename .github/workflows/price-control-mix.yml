@@ -83,9 +83,9 @@ jobs:
           raw=json.loads(Path("price-control/mix_receipts.json").read_text())
           data=json.loads(Path("price-control/mix_data.json").read_text())
           assert raw["schemaVersion"]==1 and raw["invoiceErrors"]==0
-          assert len(data["products"])==72 and len(data["groups"])==8
-          assert len({p["id"] for p in data["products"]})==72
-          assert data["stats"]["selectedProducts"]==72
+          assert len(data["products"])==73 and len(data["groups"])==8
+          assert len({p["id"] for p in data["products"]})==73
+          assert data["stats"]["selectedProducts"]==73
           groups={g["id"] for g in data["groups"]}
           assert "olives_black" in groups and "olives_green" in groups
           assert next(p for p in data["products"] if p["id"]=="black_olives")["group"]=="olives_black"
@@ -158,17 +158,23 @@ jobs:
           blue=products["dorblu"]
           assert blue["indexUnit"] is None and blue["indexedDeliveries"]==0
           assert any(r["date"]=="29.11.2026" and r["invoice"]=="9610952160199" and r["fact"]==1799.0 for r in blue["deliveries"])
-          # The Dorblu backfill is display-only, and closed periods of all
+          mascarpone=products["mascarpone"]
+          assert mascarpone["indexUnit"] is None and mascarpone["indexedDeliveries"]==0
+          assert any(r["date"]=="29.11.2026" and r["invoice"]=="9610952160199" and r["fact"]==539.0 and r["qty"]==3 and r["sum"]==1617 for r in mascarpone["deliveries"])
+          # The mascarpone backfill is display-only, and closed periods of all
           # existing families must match the pre-import state.
           import subprocess
           oldraw=json.loads(subprocess.check_output(["git","show","HEAD:price-control/mix_receipts.json"]))
-          if oldraw["catalogRevision"]==6:
+          if oldraw["catalogRevision"]==7:
               olddata=json.loads(subprocess.check_output(["git","show","HEAD:price-control/mix_data.json"]))
               cutoff="2026-11-28"
               for p in olddata["products"]:
+                  if p["id"]=="mascarpone":
+                      assert all(r in products[p["id"]]["deliveries"] for r in p["deliveries"]), "Verified mascarpone seed disappeared"
+                      continue
                   assert [r for r in products[p["id"]]["deliveries"] if r["dateIso"]<cutoff]==[r for r in p["deliveries"] if r["dateIso"]<cutoff], ("Closed Mix history changed",p["id"])
               assert [p for p in points if p["dateIso"]<cutoff]==[p for p in olddata["index"]["points"] if p["dateIso"]<cutoff], "Closed Mix index changed"
-          print("MIX_REQUESTED_PRODUCTS_VERIFIED",json.dumps({k:[{"date":r["date"],"invoice":r["invoice"],"supplier":r["supplier"],"qty":r["qty"],"unit":r["unit"],"fact":r["fact"],"name":r["name"]} for r in products[k]["deliveries"][:12]] for k in ("dorblu","chicken_legs","vegetable_oil")},ensure_ascii=False))
+          print("MIX_REQUESTED_PRODUCTS_VERIFIED",json.dumps({k:[{"date":r["date"],"invoice":r["invoice"],"supplier":r["supplier"],"qty":r["qty"],"unit":r["unit"],"fact":r["fact"],"name":r["name"]} for r in products[k]["deliveries"][:12]] for k in ("mascarpone","dorblu","chicken_legs","vegetable_oil")},ensure_ascii=False))
           print("MIX_DATA_VERIFIED",data["stats"], "points",len(points))
           PY
 
