@@ -51,6 +51,9 @@ const PRODUCTS=[
 
   {id:'brie_camembert',label:'Сыр бри / камамбер',group:'dairy',re:/(?:сыр.{0,50}(?:бри|камамбер|камембер))|(?:камамбер|камембер).{0,50}сыр|(?:^|[^\p{L}])бри(?:[^\p{L}]|$)/u},
   {id:'gouda',label:'Сыр гауда',group:'dairy',re:/гауд[аы]/},
+  // New visible history family only: explicit Dorblu and generic blue-mould
+  // cheese as ordered, not other named varieties or cheese-containing dishes.
+  {id:'dorblu',label:'Сыр дорблю / голубая плесень',group:'dairy',displayOnly:true,re:/дор\s*[-–]?\s*бл[юу]|dor\s*[-–]?\s*blu(?:e)?|голуб(?:ая|ой|ою)\s+плесен/,require:/сыр|cheese/,exclude:/горгонзол|gorgonzol|рокфор|roquefort|стилтон|stilton|данабл[юу]|danablu|камамбер|камембер|camembert|(?:^|[^\p{L}])бри(?:$|[^\p{L}])|соус|пицц|салат|плавлен/u},
   {id:'feta',label:'Брынза / фета / Сиртаки',group:'dairy',re:/брынз|фет[аы]|сиртак|sirtaki|sirtaky|фетакс/,exclude:/фетучин/},
   {id:'mozzarella_125',label:'Сыр моцарелла 125 г',group:'dairy',re:/(?:моцар|моццар|моцц|mozz).{0,110}125\s*(?:г|гр|g|грамм)/},
   {id:'mozzarella_mini_150',label:'Сыр моцарелла мини 150 г',group:'dairy',re:/(?:моцар|моцц|mozz).{0,100}(?:мини|mini).{0,60}150\s*(?:г|гр|g)|(?:мини|mini).{0,55}(?:моцар|моцц|mozz).{0,100}150\s*(?:г|гр|g)/},
@@ -104,8 +107,8 @@ function unit(s){return norm(s).replace(/[.]/g,'');}
 module.exports={GROUPS,PRODUCTS,klassify:classify,classify,iso,round2,unit,norm};
 if(require.main===module){
   const assert=require('node:assert/strict');
-  assert.equal(PRODUCTS.length,71);
-  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,71);
+  assert.equal(PRODUCTS.length,72);
+  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,72);
   const yes=[
     ['Яйцо Мытое С1 (дезинфицированное),шт','chicken_egg'],
     ['Яйцо перепелиное 20 шт/уп,упак','quail_egg'],
@@ -117,6 +120,9 @@ if(require.main===module){
     ['Сыр Бри 125г,шт','brie_camembert'],
     ['Сыр Камамбер 150 г,шт','brie_camembert'],
     ['Сыр Гауда,кг','gouda'],
+    ['!/Сыр с голубой плесенью ДОРБЛЮ, 50%, 2,5кг, Россия,кг (00-00002125)','dorblu'],
+    ['Сыр с голубой плесенью Дор Блю по итальянски вес,кг (00-00003404)','dorblu'],
+    ['~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)','dorblu'],
     ['Брынза Фета,кг','feta'],
     ['Сиртаки для греческого салата 500 г,шт (48120)','feta'],
     ['200Г СЫР СИРТАКИ CLASSIC ДЛЯ ГРЕЧЕСКОГО САЛАТА,ШТ (20421)','feta'],
@@ -187,7 +193,7 @@ if(require.main===module){
     ["1,6КГ АРТИШОКИ METRO CHEF ЧЕТВЕРТИНКИ В МАСЛЕ,ШТ (110836)",'artichokes']
   ];
   for(const [name,id] of yes)assert.equal(classify(name)?.id,id,name);
-  for(const name of ['Коппа (шейка свиная сыровяленая),кг','Дыня Медовая Стандарт,кг','Соус медовый,шт','Щеки свиные замороженные,кг','Куриные щечки,кг','Макароны Петушиные Гребешки 450г,шт','Печень трески 120 г,шт','900Г ОЛИВКОВОЕ МАСЛО,шт','Масло сливочное 200г,шт','Авокадо Хаас,кг','Сметана 20%,шт','Тунец свежемороженный,кг','Сыр моцарелла 200 г,шт','900Г ПРОДУКТ МОЛОКОСОД 20% АЛЬПИЙСКАЯ КОРОВКА,ШТ (659926)','Ср-во моющ. дезинфицирующее 5л (подходит для яиц),шт','*Икра сельди Масаго Красная Тобико 500г,шт'])
+  for(const name of ['Сыр Горгонзола с голубой плесенью,кг','Соус с сыром дорблю,шт','Коппа (шейка свиная сыровяленая),кг','Дыня Медовая Стандарт,кг','Соус медовый,шт','Щеки свиные замороженные,кг','Куриные щечки,кг','Макароны Петушиные Гребешки 450г,шт','Печень трески 120 г,шт','900Г ОЛИВКОВОЕ МАСЛО,шт','Масло сливочное 200г,шт','Авокадо Хаас,кг','Сметана 20%,шт','Тунец свежемороженный,кг','Сыр моцарелла 200 г,шт','900Г ПРОДУКТ МОЛОКОСОД 20% АЛЬПИЙСКАЯ КОРОВКА,ШТ (659926)','Ср-во моющ. дезинфицирующее 5л (подходит для яиц),шт','*Икра сельди Масаго Красная Тобико 500г,шт'])
     assert.equal(classify(name),null,name);
   console.log('MIX_CATALOG_OK',PRODUCTS.length,yes.length);
 }

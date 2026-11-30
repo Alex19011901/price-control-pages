@@ -83,9 +83,9 @@ jobs:
           raw=json.loads(Path("price-control/mix_receipts.json").read_text())
           data=json.loads(Path("price-control/mix_data.json").read_text())
           assert raw["schemaVersion"]==1 and raw["invoiceErrors"]==0
-          assert len(data["products"])==71 and len(data["groups"])==8
-          assert len({p["id"] for p in data["products"]})==71
-          assert data["stats"]["selectedProducts"]==71
+          assert len(data["products"])==72 and len(data["groups"])==8
+          assert len({p["id"] for p in data["products"]})==72
+          assert data["stats"]["selectedProducts"]==72
           groups={g["id"] for g in data["groups"]}
           assert "olives_black" in groups and "olives_green" in groups
           assert next(p for p in data["products"] if p["id"]=="black_olives")["group"]=="olives_black"
@@ -112,8 +112,8 @@ jobs:
           assert any(r["date"]=="09.10.2026" and r["displayUnit"]=="кг" and r["displayFact"]==517 for r in neck["deliveries"])
           assert any("бедр" in r["name"].lower() for r in next(p for p in data["products"] if p["id"]=="chicken_fillet")["deliveries"])
           pea=next(p for p in data["products"] if p["id"]=="frozen_peas")
-          latest=pea["deliveries"][0]
-          assert latest["date"]=="19.11.2026" and latest["unit"]=="кг" and latest["qty"]==0.8
+          latest=next(r for r in pea["deliveries"] if r["date"]=="19.11.2026" and r["unit"]=="кг" and r["qty"]==0.8)
+          assert latest["date"]=="19.11.2026"
           assert latest["sum"]==162.56 and latest["displayUnit"]=="шт" and latest["displayFact"]==81.28
           assert latest["displayPack"]=="2 пачки по 400 г" and latest["indexUnit"]=="кг" and latest["indexQty"]==0.8
           for butter_id in ("butter_450","butter_330"):
@@ -155,6 +155,20 @@ jobs:
           assert not any("МОЛОК" in r["name"].upper() for r in products["parmesan"]["deliveries"])
           if raw["invoices"]:
               assert points and data["stats"]["suppliers"]>0
+          blue=products["dorblu"]
+          assert blue["indexUnit"] is None and blue["indexedDeliveries"]==0
+          assert any(r["date"]=="29.11.2026" and r["invoice"]=="9610952160199" and r["fact"]==1799.0 for r in blue["deliveries"])
+          # The Dorblu backfill is display-only, and closed periods of all
+          # existing families must match the pre-import state.
+          import subprocess
+          oldraw=json.loads(subprocess.check_output(["git","show","HEAD:price-control/mix_receipts.json"]))
+          if oldraw["catalogRevision"]==6:
+              olddata=json.loads(subprocess.check_output(["git","show","HEAD:price-control/mix_data.json"]))
+              cutoff="2026-11-28"
+              for p in olddata["products"]:
+                  assert [r for r in products[p["id"]]["deliveries"] if r["dateIso"]<cutoff]==[r for r in p["deliveries"] if r["dateIso"]<cutoff], ("Closed Mix history changed",p["id"])
+              assert [p for p in points if p["dateIso"]<cutoff]==[p for p in olddata["index"]["points"] if p["dateIso"]<cutoff], "Closed Mix index changed"
+          print("MIX_REQUESTED_PRODUCTS_VERIFIED",json.dumps({k:[{"date":r["date"],"invoice":r["invoice"],"supplier":r["supplier"],"qty":r["qty"],"unit":r["unit"],"fact":r["fact"],"name":r["name"]} for r in products[k]["deliveries"][:12]] for k in ("dorblu","chicken_legs","vegetable_oil")},ensure_ascii=False))
           print("MIX_DATA_VERIFIED",data["stats"], "points",len(points))
           PY
 

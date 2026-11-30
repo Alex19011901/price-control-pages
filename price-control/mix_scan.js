@@ -9,14 +9,17 @@ const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const CATALOG_REVISION=6; // Backfill honey, pork neck, chicken thigh and crystalline ARO across historical invoices.
+const CATALOG_REVISION=7; // Backfill Dorblu as display-only; keep all old index products unchanged.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
+const DORBLU_BACKFILL=old?.catalogRevision===6;
 const START=(old?.catalogRevision===CATALOG_REVISION&&old?.lastSupplyIso)?([MIN_DATE,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
+const PROTECTED_BEFORE=DORBLU_BACKFILL?'2026-11-28':START;
+const AUDIT_FROM='2026-11-28';
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
   const bv=Number.isFinite(b.version)?b.version:-1;
@@ -37,27 +40,37 @@ function num(s){
   try{
     const seed=await context.newPage();
     await seed.goto('https://dxbx.ru/fe/supplies?offset=0',{waitUntil:'domcontentloaded',timeout:60000});
-    const supplies=await seed.evaluate(async(startIso)=>{
+    const listing=await seed.evaluate(async({startIso,auditFrom})=>{
       const toIso=s=>{const m=String(s||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:'';};
-      const out=[];let offset=0;
+      const out=[],pageKeys=new Set(),recentDates={};
+      let offset=0,pages=0,shortPages=0,finished=false,olderBeforeRecent=0,oldSeen=false;
       for(let pageNo=0;pageNo<1000;pageNo++){
         const response=await fetch('/api/front/supplies?offset='+offset,{credentials:'include'});
         if(!response.ok)throw new Error('MIX_SUPPLIES_HTTP_'+response.status);
-        const json=await response.json(),rows=json.data||[];
-        if(!rows.length)break;
-        out.push(...rows);
-        const dates=rows.map(r=>toIso(r.date)).filter(Boolean);
-        if(dates.length&&dates.every(d=>d<startIso))break;
+        const json=await response.json(),rows=json.data;
+        if(!Array.isArray(rows))throw Error('MIX_SUPPLIES_INVALID_SHAPE');
+        if(!rows.length){finished=true;break;}
+        const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
+        if(pageKeys.has(sig))throw Error('MIX_SUPPLIES_REPEATED_PAGE offset='+offset);
+        pageKeys.add(sig);pages++;if(rows.length<10)shortPages++;
+        for(const row of rows){
+          const day=toIso(row.date);
+          if(!day)throw Error('MIX_SUPPLIES_INVALID_DATE');
+          if(day<auditFrom)oldSeen=true;
+          else{recentDates[day]=(recentDates[day]||0)+1;if(oldSeen)olderBeforeRecent++;}
+          if(day>=startIso)out.push(row);
+        }
+        // Do not infer the final page from its length or stop just because
+        // supply dates temporarily become older. Read until an empty page.
         offset+=rows.length;
-        if(rows.length<10)break;
-        if(pageNo===999)throw new Error('MIX_SUPPLIES_PAGINATION_LIMIT');
       }
-      return out.filter(s=>toIso(s.date)>=startIso)
-        .map(s=>({date:s.date,supplier:cleanName(s.supplier?.name||'')||'Не указан',
-          number:s.number||'',
-          invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))}));
-      function cleanName(s){return String(s).replace(/\s+/g,' ').trim();}
-    },START);
+      if(!finished)throw Error('MIX_SUPPLIES_PAGINATION_LIMIT');
+      return {supplies:out.map(s=>({date:s.date,supplier:String(s.supplier?.name||'').replace(/\s+/g,' ').trim()||'Не указан',
+        number:s.number||'',invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))})),
+        diagnostics:{pages,scannedSupplies:offset,shortPages,olderBeforeRecent,recentDates}};
+    },{startIso:START,auditFrom:AUDIT_FROM});
+    const supplies=listing.supplies;
+    console.log('MIX_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
     await seed.close();
     const tasks=[];
     for(const supply of supplies){
@@ -108,6 +121,10 @@ function num(s){
         if(!match)continue;
         items.push({...row,productId:match.id});
       }
+      const sourceDate=detail.title.match(/(?:^|\s)от\s+(\d{2}\.\d{2}\.\d{4})/i)?.[1]||null;
+      if(iso(supply.date)>=AUDIT_FROM||(sourceDate&&iso(sourceDate)>=AUDIT_FROM)){
+        console.log('MIX_RECEIPT_AUDIT '+JSON.stringify({date:supply.date,sourceDate,supplier:supply.supplier,invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,rows:detail.rows.length,selected:items.map(x=>({name:x.name,id:x.productId,qty:x.qty,unit:x.unit,sum:x.sum})),notSelected:detail.rows.length-items.length}));
+      }
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
@@ -148,8 +165,33 @@ function num(s){
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
-    const preserved=(old?.invoices||[]).filter(d=>iso(d.date)<START);
-    const invoices=preserved.concat(fresh).sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
+    const docKey=d=>[norm(d.supplier),d.invoice,d.date].join('\0');
+    let preserved=(old?.invoices||[]).filter(d=>iso(d.date)<PROTECTED_BEFORE);
+    let incoming=fresh.filter(d=>iso(d.date)>=PROTECTED_BEFORE);
+    if(DORBLU_BACKFILL){
+      const archive=new Map(preserved.map(d=>[docKey(d),d]));
+      for(const d of fresh.filter(d=>iso(d.date)<PROTECTED_BEFORE)){
+        const blue=d.items.filter(i=>i.productId==='dorblu');
+        if(!blue.length)continue;
+        const k=docKey(d),prev=archive.get(k);
+        if(prev){
+          if(prev.items.some(i=>i.productId==='dorblu'))throw Error('DORBLU_ALREADY_PRESENT '+d.invoice);
+          // Keep the original verified rows exactly; only add the new family.
+          archive.set(k,{...prev,items:prev.items.concat(blue)});
+        }else archive.set(k,{...d,items:blue});
+      }
+      preserved=[...archive.values()];
+      const foundKeys=new Set(incoming.map(docKey));
+      const canonical=d=>{
+        const n=norm(d.supplier).includes('айш гарден')?String(d.invoice).toLowerCase().replace(/^утаг0*/,''):String(d.invoice);
+        return [norm(d.supplier),d.date,n].join('\0');
+      };
+      const foundCanonical=new Set(incoming.map(canonical));
+      for(const d of old.invoices.filter(d=>iso(d.date)>=PROTECTED_BEFORE)){
+        if(!foundKeys.has(docKey(d))&&!foundCanonical.has(canonical(d)))throw Error('MIX_PREVIOUS_RECENT_RECEIPT_NOT_FOUND '+d.invoice);
+      }
+    }
+    const invoices=preserved.concat(incoming).sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('MIX_DUPLICATE_INVOICE');
     const lastSupplyIso=supplies.map(s=>iso(s.date)).filter(Boolean).sort().at(-1)||old?.lastSupplyIso||START;
@@ -163,7 +205,7 @@ function num(s){
       invoices
     };
     fs.writeFileSync(OUT,JSON.stringify(payload,null,2)+'\n');
-    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
+    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,dorbluBackfill:DORBLU_BACKFILL,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
   }finally{
     await context.close();
     await browser.close();
