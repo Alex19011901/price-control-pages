@@ -3,8 +3,10 @@
 
   const DATA_URL='./full.json';
   const HISTORY_URL='./purchase_history.json';
+  const PRODUCE_URL='./produce_receipts.json';
+  const MIX_URL='./mix_data.json';
   const MAX_PREVIOUS=5;
-  const state={data:null,history:null};
+  const state={data:null,history:null,produce:null,mix:null};
 
   function esc(v){
     return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,51 +24,121 @@
       .toLowerCase()
       .replace(/ё/g,'е')
       .replace(/\u00a0/g,' ')
-      .replace(/^\s*\d{4,}\s*[·|:\-]?\s*/,'')
+      .replace(/^\s*\d{4,}\s*[·|:]\s*/,'')
       .replace(/\s+/g,' ')
       .trim();
   }
   function normUnit(v){
-    return String(v==null?'':v).toLowerCase().replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+    const u=String(v??'').toLowerCase().replace(/\u00a0/g,' ').replace(/\./g,'').trim();
+    return ['штука','штуки'].includes(u)?'шт':u;
   }
   const HISTORY_CODE_ALIASES=new Map([
-    ['00-00000091','lollo-rossa'],
-    ['00-00009441','lollo-rossa'],
-    ['00-00000087','rukola-125'],
-    ['00-00009451','rukola-125'],
-    ['00-00000082','petrushka-kudryavaya'],
-    ['00-00009404','petrushka-kudryavaya'],
-    ['00-00000019','red-globe'],
-    ['00-00009316','red-globe'],
-    ['00-00000042','kiwi'],
-    ['00-00009357','kiwi'],
-    ['00-00000332','kiwi'],
-    // Authorized family aliases for purchase-price history only.
-    // Does not change strict supplier price matching or overpayment calculations.
-    ['00-00009304','avocado-haas'],
-    ['00-00000325','avocado-haas'],
-    ['00-00009388','cucumber-kurazh'],
-    ['00-00000074','cucumber-kurazh'],
-    ['00-00001354','cucumber-kurazh']
+    ['00-00000091','lollo-rossa'],['00-00009441','lollo-rossa'],
+    ['00-00000087','rukola-125'],['00-00009451','rukola-125'],
+    ['00-00000082','petrushka-kudryavaya'],['00-00009404','petrushka-kudryavaya'],
+    ['00-00000019','red-globe'],['00-00009316','red-globe'],
+    ['00-00000042','kiwi'],['00-00009357','kiwi'],['00-00000332','kiwi'],
+    ['00-00009304','avocado-haas'],['00-00000325','avocado-haas'],
+    ['00-00009388','cucumber-kurazh'],['00-00000074','cucumber-kurazh'],['00-00001354','cucumber-kurazh']
   ]);
   function productCode(v){
-    const m=String(v==null?'':v).match(/\((00-[^)]+)\)\s*$/i);
+    const m=String(v??'').match(/\(([а-яa-z]{0,3}-?\d[\d-]{4,})\)\s*$/i);
     return m?m[1].toLowerCase():'';
   }
-  function productKeyFromValues(name,unit){
-    const code=productCode(name);
-    const normalizedUnit=normUnit(unit);
-    const normalizedName=normName(name).replace(/^[!/*+\s]+/,'');
-    let alias=HISTORY_CODE_ALIASES.get(code);
-    // Name fallback only for these explicitly approved produce families:
-    // spelling "Хаас/Хасс/Хас" and two grades of cucumber "Кураж".
-    if(normalizedUnit==='кг'){
-      if(/^авокадо\s+х(?:аас|асс|ас)(?:\s|,|$)/.test(normalizedName))alias='avocado-haas';
-      else if(/^огурцы\s+кураж(?:\s|,|$)/.test(normalizedName))alias='cucumber-kurazh';
-    }
-    return (alias?'alias:'+alias:normName(name))+'\u0000'+normalizedUnit;
+  function coreName(name){
+    let n=normName(name).replace(/^[!/*+\s]+/,'');
+    if(productCode(n))n=n.replace(/\([^()]*\)\s*$/,'').trim();
+    n=n.replace(/,\s*(?:кг|шт|штука|штуки|уп|упак|упаковка|яч|г|гр|л|бут|кор|меш)\.?\s*$/i,'');
+    n=n.replace(/(?<=\d),(?=\d)/g,'.');
+    n=n.replace(/[<>(),]/g,' ').replace(/\.(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+    return n.replace(/(?<=\d)\s*(?:гр|г)(?=\s|\/|$)/g,' г');
   }
-  function productKey(row){return productKeyFromValues(row[0],row[4])}
+  // Verified exact names and selected grade-label variants for history ONLY.
+  // Never apply to supplier-price reconciliation or indices.
+  const KG_ALIASES=[
+    ['eggplant-import',/^баклажаны (?:импорт|импортные|имп)(?: стандарт| в пленке)?$/],
+    ['white-cabbage',/^капуста (?:белокочанная|б\/к)(?: стандарт)?$/],
+    ['mint',/^мята(?: свежая| стандарт)?$/],
+    ['sweet-red-pepper',/^перец (?:сладкий красный|болгарский красный|красный)(?: стандарт| 1-кат)?$/],
+    ['sweet-yellow-pepper',/^перец (?:сладкий желтый|болгарский желтый|желтый)(?: стандарт| 1-кат)?$/],
+    ['parsley-leaf',/^петрушка(?: листовая| стандарт)?$/],
+    ['petrushka-kudryavaya',/^петрушка кудрявая(?: стандарт| выс\/кат)?$/],
+    ['lollo-rossa',/^(?:салат )?лолло росс[ао](?: кг)?(?: стандарт)?$/],
+    ['romano',/^(?:салат )?романо(?: импорт| стандарт| упакованный)?$/],
+    ['pumpkin-seeds',/^(?:тыквенные семечки|семечки тыквы|семена тыквы) очищенные$/],
+    ['dill',/^укроп(?: свежий| стандарт)?$/],
+    ['potato',/^картофель(?: стандарт)?$/],
+    ['potato-mini',/^картофель мини(?: стандарт)?$/],
+    ['frozen-cauliflower',/^(?:овощи )?капуста цветная с\/м(?: вес)?$/],
+    ['orange-juice',/^апельсины (?:для сока|д\/с|сок)(?: стандарт)?$/],
+    ['grapefruit',/^грейпфрут[ы]?(?: стандарт)?$/],
+    ['green-basil',/^базилик зеленый(?: импорт| стандарт)?$/],
+    ['red-globe',/^виноград (?:красный ред глоб|ред глоб|розовый ред глоб с\/к)(?: стандарт| выс\/кат)?$/],
+    ['cilantro',/^кинза(?: стандарт| выс\/кат)?$/],
+    ['leek',/^лук[- ]порей(?: стандарт)?$/],
+    ['tomato-pink',/^(?:томаты|помидоры) розовые(?: стандарт)?$/],
+    ['tomato-branch',/^(?:томаты|помидоры) на ветке$/],
+    ['pumpkin-round',/^тыква круглая(?: стандарт)?$/],
+    ['spinach',/^шпинат(?: свежий| стандарт| выс\/кат)?$/],
+    ['oyster-mushrooms',/^(?:грибы )?вешенк[аи](?: стандарт)?$/],
+    ['fennel',/^фенхель(?: стандарт)?$/],
+    ['avocado-haas',/^авокадо х(?:аас|асс|ас)(?: кг| стандарт)?$/],
+    ['cucumber-kurazh',/^огурцы кураж(?:\s|$)/],
+    ['kiwi',/^киви(?: стандарт)?$/]
+  ];
+  function supplierKey(s){
+    const n=normName(s);
+    if(n.includes('айш гарден'))return 'aish';
+    if(n.includes('парадис экзотика'))return 'paradis';
+    if(n.includes('интерфуд'))return 'interfood';
+    if(n.includes('амд компани'))return 'amd';
+    if(n.includes('метро')&&(n.includes('кэш')||n==='метро'))return 'metro';
+    if(n.includes('глобал фудс'))return 'global';
+    return n;
+  }
+  function supplierLabel(s){
+    return ({aish:'Айш Гарден',paradis:'Парадис Экзотика',interfood:'Интерфуд',amd:'АМД Компани',metro:'МЕТРО',global:'Глобал Фудс'})[supplierKey(s)]||String(s||'');
+  }
+  function productIdentity(name,unit,supplier){
+    const code=productCode(name),u=normUnit(unit),n=coreName(name),sk=supplierKey(supplier);
+    let alias=null,compareUnit=u,factor=1;
+    if(sk==='paradis')alias=HISTORY_CODE_ALIASES.get(code)||null;
+    if(u==='кг'){
+      if(sk==='aish'&&code==='00000002421'&&n==='апельсины')alias='orange-juice';
+      if(sk==='aish'&&code==='00000002596'&&(n==='петрушка'||n==='петрушка кудрявая'))alias='petrushka-kudryavaya';
+      if(!alias){
+        const found=KG_ALIASES.find(([,pattern])=>pattern.test(n));
+        if(found)alias=found[0];
+      }
+    }
+    if(u==='шт'&&/^(?:салат )?руккола(?: фас)? 125 г(?: стандарт)?$/.test(n))alias='rukola-125';
+    if(u==='шт'&&/^(?:томаты|помидоры) черри красные (?:250 г(?:\/шт)?(?: стандарт)?|1\*0[,.]25 кг)$/.test(n))alias='red-cherry-250';
+    if(['яч','уп','упак','упаковка','шт'].includes(u)&&/^яйцо перепелиное 20\s*шт(?:\/уп(?:ак)?)?$/.test(n)){
+      alias='quail-eggs-20';compareUnit='уп. 20 шт';
+    }
+    // User-authorized frozen-pea history uses kg, including exact package
+    // weights. This does not add frozen products to the fresh-produce widget.
+    if(/горошек/.test(n)&&/зеленый/.test(n)&&/с\/м|замороженн/.test(n)&&!/консерв/.test(n)){
+      if(u==='кг'){alias='frozen-peas';compareUnit='кг'}
+      else if(['шт','уп','упак','упаковка'].includes(u)){
+        const weights=[...n.matchAll(/(\d+(?:[.,]\d+)?)\s*(кг|г)(?=$|[^а-яa-z])/g)];
+        if(weights.length===1){
+          const value=Number(weights[0][1].replace(',','.'))*(weights[0][2]==='кг'?1:.001);
+          if(value>0){alias='frozen-peas';compareUnit='кг';factor=value}
+        }
+      }
+    }
+    return {key:(alias?'alias:'+alias:'name:'+n)+'\u0000'+compareUnit,unit:compareUnit,factor};
+  }
+  function productKeyFromValues(name,unit,supplier){return productIdentity(name,unit,supplier).key;}
+  function productKey(row,supplier){return productKeyFromValues(row[0],row[4],supplier)}
+  function invoiceKey(invoice,supplier){
+    const n=normName(invoice).split(/\s*·\s*/)[0].replace(/\s*\(вер\.\s*\d+\)\s*$/,'').trim();
+    if(supplierKey(supplier)==='aish'){
+      const m=n.match(/^(?:утаг)?0*(\d+)$/);if(m)return 'утаг'+m[1];
+    }
+    return n;
+  }
   function dateKey(v){
     const m=String(v||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
     return m?m[3]+m[2]+m[1]:String(v||'');
@@ -89,12 +161,12 @@
   function isBefore(delivery,base){
     const d=dateKey(delivery.date),b=dateKey(base.date);
     if(d!==b)return d<b;
-    return compareInvoiceDesc(delivery.invoice,base.invoice)>0;
+    return supplierKey(delivery.supplier)===supplierKey(base.supplier)&&invoiceKey(delivery.invoice,delivery.supplier)!==invoiceKey(base.invoice,base.supplier)&&compareInvoiceDesc(delivery.invoice,base.invoice)>0;
   }
   function priceForRows(rows){
     let qty=0,total=0,fallback=null;
     for(const r of rows){
-      const q=Number(r[3]),p=Number(r[6]);
+      const q=Number(r[3]),p=r[6]==null?NaN:Number(r[6]);
       if(Number.isFinite(p))fallback=p;
       if(Number.isFinite(q)&&q>0&&Number.isFinite(p)){
         qty+=q;
@@ -124,6 +196,7 @@
       .purchase-history-current{font-size:11px;font-weight:800;color:var(--text)}
       .purchase-history-past{color:#c4cfdb}
       .purchase-history-past-date{font-size:8px;color:var(--muted);margin-right:5px}
+      .purchase-history-supplier{display:block;color:var(--muted);font-size:9px;overflow:hidden;text-overflow:ellipsis}
       .purchase-history-empty{padding:16px 14px;color:var(--muted);font-size:12px}
       .purchase-history-note{padding:9px 14px 11px;color:var(--muted);font-size:10px;line-height:1.35}
       @media(max-width:900px){
@@ -159,87 +232,76 @@
           <tbody id="purchaseHistoryBody"></tbody>
         </table>
       </div>
-      <div class="purchase-history-note">История фактических цен из DocsInBox с 01.01.2026, включая новые поставки из дашборда. База — выбранная накладная; при «Все накладные» — последняя накладная периода. Для истории объединены варианты «Авокадо Хаас / Хасс / Хас» и «Огурцы Кураж» (Стандарт / высшая категория); у огурцов цены разных категорий могут отличаться. На расчёт переплат это не влияет.</div>
+      <div class="purchase-history-note">Фактические цены из сохранённых накладных DocsInBox, «Растительности», «Микса» и поставок дашборда. Для истории объединены подтверждённые варианты наименований; сорта, фасовки и свежие/замороженные продукты сохраняются отдельно. Горошек с/м — в ₽/кг по подтверждённому весу; яйца в одинаковой упаковке 20 шт. — за упаковку. Поставщик указан под каждой предыдущей ценой. Прочерк — нет подтверждённой сопоставимой закупки. На расчёт переплат и индексы это не влияет.</div>
     `;
     anchor.insertAdjacentElement('afterend',section);
     return true;
   }
 
-  function collapseDeliveries(rows){
+  function collapseDeliveries(rows,supplier){
     const groups=new Map();
     for(const row of rows){
-      const key=productKey(row)+'\u0000'+String(row[1]||'')+'\u0000'+String(row[2]||'');
+      const identity=productIdentity(row[0],row[4],supplier);
+      const key=[identity.key,coreName(row[0]),productCode(row[0]),row[1],row[2]].join('\u0000');
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(row);
     }
     const deliveries=[];
     for(const group of groups.values()){
-      const r=group[0];
+      const r=group[0],identity=productIdentity(r[0],r[4],supplier);
       const price=priceForRows(group);
-      if(!Number.isFinite(Number(price)))continue;
-      deliveries.push({
-        key:productKey(r),
-        name:String(r[0]||''),
-        unit:String(r[4]||''),
-        date:String(r[1]||''),
-        invoice:String(r[2]||''),
-        price:Number(price)
-      });
+      if(price==null||!Number.isFinite(price))continue;
+      deliveries.push({key:identity.key,name:String(r[0]||''),unit:identity.unit,date:String(r[1]||''),invoice:String(r[2]||''),supplier:supplierLabel(supplier),price:price/identity.factor});
     }
     return deliveries;
   }
-
   function collapseHistoryDeliveries(history){
-    const groups=new Map();
-    for(const inv of (history&&history.invoices)||[]){
-      const date=String(inv.date||'');
-      const invoice=String(inv.invoice||'');
-      if(!date||!invoice)continue;
-      for(const item of (inv.items||[])){
-        const name=String(item.name||'');
-        const unit=String(item.unit||'');
-        if(!name||!unit)continue;
-        const key=productKeyFromValues(name,unit)+'\u0000'+date+'\u0000'+invoice;
-        if(!groups.has(key))groups.set(key,{name,unit,date,invoice,qty:0,sum:0,fallback:null});
-        const g=groups.get(key);
-        const qty=Number(item.qty),sum=Number(item.sum),fact=Number(item.fact);
-        if(Number.isFinite(fact))g.fallback=fact;
-        if(Number.isFinite(qty)&&qty>0&&Number.isFinite(sum)){
-          g.qty+=qty;
-          g.sum+=sum;
-        }
-      }
-    }
     const out=[];
-    for(const g of groups.values()){
-      const price=g.qty>0?g.sum/g.qty:g.fallback;
-      if(!Number.isFinite(Number(price)))continue;
-      out.push({
-        key:productKeyFromValues(g.name,g.unit),
-        name:g.name,
-        unit:g.unit,
-        date:g.date,
-        invoice:g.invoice,
-        price:Number(price)
-      });
+    const docs=new Map();
+    for(const inv of history?.invoices||[]){
+      const supplier=inv.supplier||history.supplier;
+      const key=[dateKey(inv.date),supplierKey(supplier),invoiceKey(inv.invoice,supplier)].join('\u0000');
+      const old=docs.get(key),v=Number(inv.version??-1),ov=Number(old?.version??-1);
+      if(!old||v>ov||(v===ov&&(inv.items||[]).length>(old.items||[]).length))docs.set(key,{...inv,supplier});
+    }
+    for(const inv of docs.values()){
+      const date=String(inv.date||''),invoice=String(inv.invoice||''),supplier=inv.supplier;
+      if(!date||!invoice)continue;
+      const groups=new Map();
+      for(const item of inv.items||[]){
+        const name=String(item.name||''),unit=String(item.unit||'');
+        if(!name||!unit)continue;
+        const identity=productIdentity(name,unit,supplier);
+        const key=[identity.key,coreName(name),productCode(name)].join('\u0000');
+        if(!groups.has(key))groups.set(key,{name,unit:identity.unit,key:identity.key,qty:0,sum:0,fallback:null});
+        const g=groups.get(key),qty=Number(item.qty),sum=item.sum==null?NaN:Number(item.sum),fact=item.fact==null?NaN:Number(item.fact);
+        if(Number.isFinite(fact))g.fallback=fact/identity.factor;
+        if(Number.isFinite(qty)&&qty>0&&Number.isFinite(sum)){g.qty+=qty*identity.factor;g.sum+=sum}
+      }
+      for(const g of groups.values()){
+        const price=g.qty>0?g.sum/g.qty:g.fallback;
+        if(price==null||!Number.isFinite(price))continue;
+        out.push({key:g.key,name:g.name,unit:g.unit,date,invoice,supplier:supplierLabel(supplier),price});
+      }
     }
     return out;
   }
-
-  function combinedHistoryDeliveries(data,history){
-    const scanned=collapseHistoryDeliveries(history);
-    // purchase_history.json can lag behind the latest verified DocsInBox
-    // receipts in full.json. Append newer receipts, never duplicate history.
-    const latestScanned=scanned.reduce(
-      (latest,d)=>dateKey(d.date)>latest?dateKey(d.date):latest,''
-    );
-    const newerRows=(data.periods||[]).flatMap(p=>p.rowsData||[])
-      .filter(r=>dateKey(r[1])>latestScanned);
-    const newer=collapseDeliveries(newerRows);
+  function combinedHistoryDeliveries(data,history,produce,mix){
     const combined=new Map();
-    for(const d of scanned.concat(newer)){
-      const key=d.key+'\u0000'+dateKey(d.date)+'\u0000'+d.invoice;
-      combined.set(key,d);
+    const add=(d,priority)=>{
+      if(!d.invoice||!d.date||!d.key||d.price==null||!Number.isFinite(d.price))return;
+      const k=[d.key,dateKey(d.date),supplierKey(d.supplier),invoiceKey(d.invoice,d.supplier),productCode(d.name)||coreName(d.name)].join('\u0000');
+      const old=combined.get(k);
+      if(!old||priority>old.priority)combined.set(k,{...d,priority});
+    };
+    for(const p of data.periods||[])for(const d of collapseDeliveries(p.rowsData||[],p.supplier))add(d,1);
+    for(const d of collapseHistoryDeliveries(history))add(d,3);
+    for(const d of collapseHistoryDeliveries(produce))add(d,4);
+    for(const product of mix?.products||[])for(const r of product.deliveries||[]){
+      const i=productIdentity(r.name,r.unit,r.supplier);
+      const qty=Number(r.qty),sum=r.sum==null?NaN:Number(r.sum);
+      const price=qty>0&&Number.isFinite(sum)?sum/(qty*i.factor):r.fact==null?NaN:Number(r.fact)/i.factor;
+      add({key:i.key,name:r.name,unit:i.unit,date:r.date,invoice:r.invoice,supplier:supplierLabel(r.supplier),price},2);
     }
     return [...combined.values()];
   }
@@ -271,7 +333,7 @@
 
   function baseDeliveries(period,invoice){
     if(!period||!invoice)return [];
-    return collapseDeliveries((period.rowsData||[]).filter(r=>String(r[2]||'')===invoice));
+    return collapseDeliveries((period.rowsData||[]).filter(r=>String(r[2]||'')===invoice),period.supplier);
   }
 
   function previousForProduct(allDeliveries,base){
@@ -293,7 +355,7 @@
     const period=selectedPeriod(data);
     const invoice=baseInvoice(period);
     const base=baseDeliveries(period,invoice);
-    const deliveries=combinedHistoryDeliveries(data,state.history);
+    const deliveries=combinedHistoryDeliveries(data,state.history,state.produce,state.mix);
 
     if(!invoice||!base.length){
       dateEl.textContent='Нет данных';
@@ -314,7 +376,7 @@
       for(let i=0;i<MAX_PREVIOUS;i++){
         const d=previous[i];
         cells.push(d
-          ?'<td class="purchase-history-past" title="'+esc(d.invoice+' · '+d.name)+'"><span class="purchase-history-past-date">'+esc(String(d.date).slice(0,5))+'</span>'+money(d.price,d.unit)+'</td>'
+          ?'<td class="purchase-history-past" title="'+esc((d.supplier?d.supplier+' · ':'')+d.invoice+' · '+d.name)+'"><span class="purchase-history-past-date">'+esc(String(d.date).slice(0,5))+'</span>'+money(d.price,d.unit)+'<span class="purchase-history-supplier">'+esc(d.supplier)+'</span></td>'
           :'<td class="purchase-history-past">—</td>');
       }
       return '<tr>'+cells.join('')+'</tr>';
@@ -336,11 +398,14 @@
 
   async function load(){
     try{
-      const [data,history]=await Promise.all([fetchJson(DATA_URL),fetchJson(HISTORY_URL)]);
+      const [data,history,produce,mix]=await Promise.all([fetchJson(DATA_URL),fetchJson(HISTORY_URL),fetchJson(PRODUCE_URL),fetchJson(MIX_URL)]);
       if(!data||!Array.isArray(data.periods))throw new Error('Некорректные данные даша');
       if(!history||!Array.isArray(history.invoices))throw new Error('Некорректная история DocsInBox');
       state.data=data;
+      if(!Array.isArray(produce?.invoices)||!Array.isArray(mix?.products))throw Error('Неполная история закупок');
       state.history=history;
+      state.produce=produce;
+      state.mix=mix;
       render(data);
     }catch(e){
       showError();
@@ -374,6 +439,7 @@
     }
   }
 
+  if(typeof module==='object'&&module.exports){module.exports={productIdentity,collapseDeliveries,combinedHistoryDeliveries,previousForProduct,baseDeliveries};return;}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();

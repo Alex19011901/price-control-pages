@@ -90,6 +90,10 @@ function boxWeightKg(row){
  return Number.isFinite(weight)&&weight>0?weight:null;
 }
 function visiblePrice(row){
+ // Display all frozen-pea purchases per kg using the already verified index
+ // weight; preserve the source receipt, confirmed packaging and index.
+ if(row.productId==='frozen_peas'&&row.indexUnit==='кг'&&Number(row.indexQty)>0&&row.sum!=null&&Number.isFinite(Number(row.sum)))
+   return {fact:Number(row.sum)/Number(row.indexQty),unit:'кг',boxKg:null};
  const weight=boxWeightKg(row),sum=Number(row.sum),qty=Number(row.qty);
  if(weight&&Number.isFinite(sum)&&qty>0)
    return {fact:sum/(qty*weight),unit:'кг',boxKg:weight};
@@ -255,5 +259,6 @@ function init(){
   if(id('mixUpdated'))id('mixUpdated').textContent='Ожидается обновление';
  });
 }
+if(typeof module==='object'&&module.exports){module.exports={visiblePrice};return;}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

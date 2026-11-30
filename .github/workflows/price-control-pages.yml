@@ -162,6 +162,7 @@ jobs:
           cp price-control/produce-widget.js public-site/produce-widget.js
           cp price-control/produce_receipts.json public-site/produce_receipts.json
           node price-control/produce_test.js
+          node price-control/purchase_history_test.js
           cp price-control/mix_data.json public-site/mix_data.json
           cp price-control/trigger.html public-site/price-control-trigger.html
           python - <<'PY'
@@ -389,3 +390,4 @@ jobs:
             npx playwright install chromium
           fi
           node price-control/produce_live_test.js
+          node price-control/purchase_history_live_test.js
