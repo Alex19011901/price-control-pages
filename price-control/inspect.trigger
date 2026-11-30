@@ -1,5 +1,5 @@
-2026-11-27 audit all 26–27 November deliveries; read only
+2026-11-30 audit all 28–30 November deliveries; read only
 supplier=all
-targetIso=2026-11-27
-startIso=2026-11-26
-endIso=2026-11-27
+targetIso=2026-11-30
+startIso=2026-11-28
+endIso=2026-11-30
