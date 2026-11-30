@@ -1,0 +1,45 @@
+name: Price Control Import 28-30 November
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-import-20261128-30.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate audited source and archived price
+        run: |
+          python -m py_compile price-control/import_20261128_30.py
+          node --check price-control/import_20261128_30.js
+          python price-control/verify_price_20261124.py
+      - name: Append verified invoices and compare Aish price
+        run: |
+          python price-control/import_20261128_30.py price-control/import_20261128_30_source.json
+          node price-control/import_20261128_30.js price-control/import_20261128_30_source.json
+          node --check price-control/refresh_dxbx.js
+          node --check price-control/produce-core.js
+          node price-control/produce_test.js
+          python price-control/verify_price_20261124.py
+          python price-control/test_fresh_produce_scope.py
+      - name: Commit only validated receipt history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json price-control/current.json price-control/full.json price-control/invoice_price_slices.json price-control/aish_price_aliases.json price-control/build_full_history.py price-control/refresh_dxbx.js price-control/fresh_produce_scope.py price-control/produce-core.js price-control/produce_test.js
+          git diff --cached --stat
+          git commit -m "Import audited November 28-30 deliveries and compare Aish November 29"
+          git push origin HEAD:main

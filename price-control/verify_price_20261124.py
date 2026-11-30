@@ -45,10 +45,11 @@ for rule in rules.values():
     if "packageWeightKg" in rule:
         assert unit == "шт" and rule["priceUnit"] == "кг" and Decimal(str(rule["packageWeightKg"])) > 0
     elif "unitsPerReceipt" in rule:
-        assert unit == "уп" and rule["priceUnit"] == "шт" and rule["unitsPerReceipt"] == 1
+        assert rule["priceUnit"] == "шт" and rule["unitsPerReceipt"] == 1
+        assert unit == "уп" or (unit == "яч" and rule["receiptName"] == "Яйцо перепелиное (20 шт.)" and rule["priceName"] == "Яйцо перепелиное (20шт)")
     else:
         assert unit == rule["priceUnit"]
-for current_slice in [s for s in slices if (s["invoice"], s["supplyDate"]) in {("3432", "26.11.2026"), ("УТАГ0003443", "27.11.2026")}]:
+for current_slice in [s for s in slices if (s["invoice"], s["supplyDate"]) in {("3432", "26.11.2026"), ("УТАГ0003443", "27.11.2026"), ("3468", "29.11.2026")}]:
     assert current_slice["source"] == "24.11.xlsx"
     for r in current_slice["rows"]:
         rule = rules.get((r["name"], r["unit"].rstrip(".")))

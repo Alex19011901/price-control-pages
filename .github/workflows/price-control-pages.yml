@@ -14,6 +14,7 @@ on:
       - Price Control Purchase History
       - Price Control Mix
       - Price Control Produce
+      - Price Control Import 28-30 November
     types:
       - completed
   workflow_dispatch:
