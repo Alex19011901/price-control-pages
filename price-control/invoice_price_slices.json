@@ -4960,6 +4960,156 @@
           "formula": "762 ₽/кг × 0.3 кг"
         }
       ]
+    },
+    {
+      "invoice": "3468",
+      "supplyDate": "29.11.2026",
+      "source": "24.11.xlsx",
+      "sourceValidDate": "24.11.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 317.5,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Капуста белокочанная",
+          "unit": "кг.",
+          "price": 38.1,
+          "priceSourceName": "Капуста белокочанная",
+          "sourceRow": 22,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Кукуруза консервированная 400 гр.",
+          "unit": "шт",
+          "unmatched": true,
+          "reason": "В приходе 400 г без марки; в прайсе обычная банка 420 г и Bonduelle 400 г. Не подбирать по цене."
+        },
+        {
+          "name": "Мята свежая",
+          "unit": "кг.",
+          "price": 1257.3,
+          "priceSourceName": "Мята",
+          "sourceRow": 90,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Огурцы соленые",
+          "unit": "кг.",
+          "price": 228.6,
+          "priceSourceName": "Огурцы соленые",
+          "sourceRow": 78,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 228.6,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 43,
+          "sourceUnit": "кг",
+          "matchMethod": "previously documented exact alias"
+        },
+        {
+          "name": "Перец сладкий (желтый)",
+          "unit": "кг.",
+          "price": 228.6,
+          "priceSourceName": "Перец желтый",
+          "sourceRow": 41,
+          "sourceUnit": "кг",
+          "matchMethod": "previously documented exact alias"
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 355.6,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 762.0,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 68,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 914.4,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 71,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Тыквенные семечки очищенные",
+          "unit": "кг.",
+          "price": 571.5,
+          "priceSourceName": "Семечки тыквы очищенные",
+          "sourceRow": 600,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 355.6,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "matchMethod": "previously documented exact alias"
+        },
+        {
+          "name": "Яйцо перепелиное (20 шт.)",
+          "unit": "яч.",
+          "price": 177.8,
+          "priceSourceName": "Яйцо перепелиное (20шт)",
+          "sourceRow": 482,
+          "sourceUnit": "шт",
+          "matchMethod": "user-confirmed identical package",
+          "unitsPerReceipt": 1
+        },
+        {
+          "name": "Картофель",
+          "unit": "кг.",
+          "price": 41.91,
+          "priceSourceName": "Картофель",
+          "sourceRow": 26,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Горошек зеленый с/м",
+          "unit": "кг.",
+          "price": 203.2,
+          "priceSourceName": "Горошек зеленый с/м (вес)",
+          "sourceRow": 511,
+          "sourceUnit": "кг",
+          "matchMethod": "previously documented exact alias"
+        },
+        {
+          "name": "Капуста цветная с/м",
+          "unit": "кг.",
+          "price": 203.2,
+          "priceSourceName": "Капуста цветная с/м (вес)",
+          "sourceRow": 514,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        }
+      ]
     }
   ]
 }

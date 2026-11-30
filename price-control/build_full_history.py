@@ -410,7 +410,7 @@ def slice_period_date(src, *, date_ru, key, label, start, end, price_date):
 # October periods use confirmed invoice slices only.
 # Preserve every closed period and its calculations instead of rebuilding them.
 _candidate = load_json(PC / "current.json")
-if _candidate["week"]["key"] in {"2026-10-04", "2026-10-08", "2026-10-14", "2026-10-16", "2026-10-19", "2026-10-22", "2026-10-23", "2026-10-27", "2026-10-30", "2026-10-31", "2026-11-05", "2026-11-10", "2026-11-13", "2026-11-14", "2026-11-16", "2026-11-18", "2026-11-19", "2026-11-25", "2026-11-26", "2026-11-27"}:
+if _candidate["week"]["key"] in {"2026-10-04", "2026-10-08", "2026-10-14", "2026-10-16", "2026-10-19", "2026-10-22", "2026-10-23", "2026-10-27", "2026-10-30", "2026-10-31", "2026-11-05", "2026-11-10", "2026-11-13", "2026-11-14", "2026-11-16", "2026-11-18", "2026-11-19", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-29"}:
     _current = _candidate["week"]
     validate_period(_current)
     _full = load_json(PC / "full.json")
@@ -435,6 +435,7 @@ if _candidate["week"]["key"] in {"2026-10-04", "2026-10-08", "2026-10-14", "2026
         "2026-11-25": "2026-11-19",
         "2026-11-26": "2026-11-25",
         "2026-11-27": "2026-11-26",
+        "2026-11-29": "2026-11-27",
     }[_current["key"]]
     _allowed_current_keys = {_previous_key, _current["key"]}
     if _current["key"] == "2026-10-23":
@@ -552,7 +553,7 @@ if _candidate["week"]["key"] in {"2026-10-04", "2026-10-08", "2026-10-14", "2026
         aish_index["prevChange"] = round((factor - 1) * 100, 1) if factor is not None else None
         aish_index["periodChange"] = round(value - 100, 1) if value is not None else None
         _full["indexGroups"]["aish_garden"] = aish_index
-    elif _current["key"] in {"2026-11-25", "2026-11-26", "2026-11-27"}:
+    elif _current["key"] in {"2026-11-25", "2026-11-26", "2026-11-27", "2026-11-29"}:
         # Aish only: retain the closed 18 and 19 November points verbatim.
         # 19 November has no comparable prices; continue from the last
         # numeric baseline, as the combined produce index already does.

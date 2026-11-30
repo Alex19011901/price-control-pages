@@ -96,6 +96,56 @@
       "priceName": "Горошек консерв. (чист. вес 200 г) 400 г",
       "priceUnit": "шт",
       "confirmation": "user-confirmed 27.11.2026; generic 400 g can, not Bonduelle"
+    },
+    {
+      "receiptName": "Баклажаны (импорт)",
+      "receiptUnit": "кг.",
+      "priceName": "Баклажаны",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Мята свежая",
+      "receiptUnit": "кг.",
+      "priceName": "Мята",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Салат Лолло Россо кг.",
+      "receiptUnit": "кг.",
+      "priceName": "Салат Лолло Росса",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Салат Романо (импорт)",
+      "receiptUnit": "кг.",
+      "priceName": "Салат романо",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Тыквенные семечки очищенные",
+      "receiptUnit": "кг.",
+      "priceName": "Семечки тыквы очищенные",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Капуста цветная с/м",
+      "receiptUnit": "кг.",
+      "priceName": "Капуста цветная с/м (вес)",
+      "priceUnit": "кг",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026"
+    },
+    {
+      "receiptName": "Яйцо перепелиное (20 шт.)",
+      "receiptUnit": "яч.",
+      "priceName": "Яйцо перепелиное (20шт)",
+      "priceUnit": "шт",
+      "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026",
+      "unitsPerReceipt": 1
     }
   ]
 }

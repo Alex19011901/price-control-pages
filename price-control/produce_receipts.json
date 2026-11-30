@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-11-29T18:45:52.745Z",
+  "generatedAt": "2026-11-30T12:24:57.825Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-13",
-  "lastSupplyIso": "2026-11-27",
+  "scanStart": "2026-11-28",
+  "lastSupplyIso": "2026-11-30",
   "products": 96,
-  "suppliesScanned": 110,
-  "invoicesScanned": 137,
+  "suppliesScanned": 8,
+  "invoicesScanned": 8,
   "invoiceErrors": 0,
   "nonItemDocuments": 3,
   "nonItemSuppliers": [
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 320,
+  "matchedInvoices": 321,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -37661,6 +37661,94 @@
           "unit": "кг.",
           "qty": 0.34,
           "sum": 306
+        }
+      ]
+    },
+    {
+      "date": "29.11.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3468",
+      "version": 2,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 1174.75
+        },
+        {
+          "line": 2,
+          "productId": "veg:капуста белокочанная",
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "unit": "кг.",
+          "qty": 3.48,
+          "sum": 132.59
+        },
+        {
+          "line": 4,
+          "productId": "green:мята",
+          "name": "Мята свежая,кг. (00000002563)",
+          "unit": "кг.",
+          "qty": 0.2,
+          "sum": 251.46
+        },
+        {
+          "line": 6,
+          "productId": "veg:перец сладкий красный",
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 982.98
+        },
+        {
+          "line": 7,
+          "productId": "veg:перец сладкий желтый",
+          "name": "Перец сладкий (желтый),кг. (00000002585)",
+          "unit": "кг.",
+          "qty": 4.5,
+          "sum": 1028.7
+        },
+        {
+          "line": 8,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.43,
+          "sum": 152.91
+        },
+        {
+          "line": 9,
+          "productId": "salad:лолло росса",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1.3,
+          "sum": 990.6
+        },
+        {
+          "line": 10,
+          "productId": "salad:романо",
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 3200.4
+        },
+        {
+          "line": 12,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 0.7,
+          "sum": 248.92
+        },
+        {
+          "line": 14,
+          "productId": "veg:картофель",
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 34.9,
+          "sum": 1462.66
         }
       ]
     }

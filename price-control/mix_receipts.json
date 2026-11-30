@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 6,
-  "generatedAt": "2026-11-29T18:44:00.800Z",
+  "generatedAt": "2026-11-30T12:24:57.825Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-13",
-  "lastSupplyIso": "2026-11-27",
+  "scanStart": "2026-11-28",
+  "lastSupplyIso": "2026-11-30",
   "products": 71,
-  "suppliesScanned": 110,
-  "invoicesScanned": 137,
+  "suppliesScanned": 8,
+  "invoicesScanned": 8,
   "invoiceErrors": 0,
   "nonItemDocuments": 3,
   "nonItemSuppliers": [
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 528,
+  "matchedInvoices": 530,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -15837,6 +15837,46 @@
           "unit": "шт",
           "qty": 5,
           "sum": 539.75
+        }
+      ]
+    },
+    {
+      "date": "29.11.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3468",
+      "version": 2,
+      "items": [
+        {
+          "line": 13,
+          "productId": "quail_egg",
+          "name": "Яйцо перепелиное (20 шт.),яч. (00000000862)",
+          "unit": "яч.",
+          "qty": 1,
+          "sum": 177.8
+        },
+        {
+          "line": 15,
+          "productId": "frozen_peas",
+          "name": "Горошек зеленый с/м,кг. (00000003057)",
+          "unit": "кг.",
+          "qty": 3.1,
+          "sum": 629.92
+        }
+      ]
+    },
+    {
+      "date": "29.11.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610952160199",
+      "version": 1,
+      "items": [
+        {
+          "line": 5,
+          "productId": "buckwheat",
+          "name": "900Г КРУПА METRO CHEF ГРЕЧНЕВАЯ,ШТ (124999)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 1032
         }
       ]
     }

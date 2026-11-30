@@ -121,7 +121,7 @@
  }
  function classify(name){
   let n=cleanName(name).replace(/^(?:овощи|фрукты|ягода|ягоды|зелень)\s+(?=[а-я])/,'');
-  if(!n||blocked.test(n))return null;
+  if(!n||blocked.test(n)||/^тыквенные семечки/.test(n))return null;
   let group,label;
   const t=tomato(n);
   if(t){group='veg';label=t}

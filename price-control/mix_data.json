@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T18:44:00.800Z",
+  "generatedAt": "2026-11-30T12:24:57.825Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -13721,6 +13721,23 @@
       "deliveries": [
         {
           "productId": "quail_egg",
+          "date": "29.11.2026",
+          "dateIso": "2026-11-29",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "3468",
+          "qty": 1,
+          "sum": 177.8,
+          "unit": "яч",
+          "fact": 177.8,
+          "name": "Яйцо перепелиное (20 шт.),яч. (00000000862)",
+          "displayFact": 8.89,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 20
+        },
+        {
+          "productId": "quail_egg",
           "date": "23.11.2026",
           "dateIso": "2026-11-23",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -14621,8 +14638,8 @@
           "indexQty": 20
         }
       ],
-      "count": 53,
-      "indexedDeliveries": 53
+      "count": 54,
+      "indexedDeliveries": 54
     },
     {
       "id": "vegetable_oil",
@@ -18863,6 +18880,23 @@
       "deliveries": [
         {
           "productId": "frozen_peas",
+          "date": "29.11.2026",
+          "dateIso": "2026-11-29",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "3468",
+          "qty": 3.1,
+          "sum": 629.92,
+          "unit": "кг",
+          "fact": 203.2,
+          "name": "Горошек зеленый с/м,кг. (00000003057)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3.1
+        },
+        {
+          "productId": "frozen_peas",
           "date": "19.11.2026",
           "dateIso": "2026-11-19",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -19236,8 +19270,8 @@
           "indexQty": 2
         }
       ],
-      "count": 22,
-      "indexedDeliveries": 22
+      "count": 23,
+      "indexedDeliveries": 23
     },
     {
       "id": "semola",
@@ -21874,6 +21908,23 @@
       "deliveries": [
         {
           "productId": "buckwheat",
+          "date": "29.11.2026",
+          "dateIso": "2026-11-29",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610952160199",
+          "qty": 8,
+          "sum": 1032,
+          "unit": "шт",
+          "fact": 129,
+          "name": "900Г КРУПА METRO CHEF ГРЕЧНЕВАЯ,ШТ (124999)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 7.2
+        },
+        {
+          "productId": "buckwheat",
           "date": "12.11.2026",
           "dateIso": "2026-11-12",
           "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
@@ -22230,8 +22281,8 @@
           "indexQty": 4.5
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "walnut",
@@ -22939,12 +22990,12 @@
     "productsWithData": 70,
     "indexedProducts": 66,
     "suppliers": 15,
-    "matchedDeliveries": 1304,
-    "matchedInvoices": 483,
-    "rawMatchedInvoices": 528,
+    "matchedDeliveries": 1307,
+    "matchedInvoices": 485,
+    "rawMatchedInvoices": 530,
     "duplicateDocumentsRemoved": 45,
-    "lastSupplyIso": "2026-11-27",
-    "scanStart": "2026-10-13"
+    "lastSupplyIso": "2026-11-30",
+    "scanStart": "2026-11-28"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -25525,6 +25576,17 @@
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
+        "newProducts": 0,
+        "newSkus": 1,
+        "totalProducts": 67
+      },
+      {
+        "date": "29.11.2026",
+        "dateIso": "2026-11-29",
+        "value": 109.25,
+        "coverage": 66,
+        "compared": 2,
+        "comparedProducts": 2,
         "newProducts": 0,
         "newSkus": 1,
         "totalProducts": 67

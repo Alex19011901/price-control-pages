@@ -1,7 +1,217 @@
 {
-  "generatedAt": "2026-11-27T10:56:25.0381749Z",
-  "currentKey": "2026-11-27",
+  "generatedAt": "2026-11-30T12:24:57.825Z",
+  "currentKey": "2026-11-29",
   "periods": [
+    {
+      "key": "2026-11-29",
+      "label": "Поставка 29.11",
+      "supplier": "Айш Гарден",
+      "start": "29.11.2026",
+      "end": "29.11.2026",
+      "docs": 1,
+      "rows": 16,
+      "above": 0,
+      "below": 0,
+      "equal": 15,
+      "unmatched": 1,
+      "overpay": 0.01,
+      "priceDocumentDate": "24.11.2026",
+      "indexGroup": "aish_garden",
+      "rowsData": [
+        [
+          "Баклажаны (импорт),кг. (00000002428)",
+          "29.11.2026",
+          "3468",
+          3.7,
+          "кг.",
+          317.5,
+          317.5,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Капуста белокочанная,кг. (00000002478)",
+          "29.11.2026",
+          "3468",
+          3.48,
+          "кг.",
+          38.1,
+          38.1,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Кукуруза консервированная 400 гр.,шт (00000000120)",
+          "29.11.2026",
+          "3468",
+          3,
+          "шт",
+          null,
+          88.9,
+          null,
+          0.0,
+          "UNMATCHED"
+        ],
+        [
+          "Мята свежая,кг. (00000002563)",
+          "29.11.2026",
+          "3468",
+          0.2,
+          "кг.",
+          1257.3,
+          1257.3,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Огурцы соленые,кг. (00000002392)",
+          "29.11.2026",
+          "3468",
+          3,
+          "кг.",
+          228.6,
+          228.6,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Перец сладкий (красный),кг. (00000002587)",
+          "29.11.2026",
+          "3468",
+          4.3,
+          "кг.",
+          228.6,
+          228.6,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Перец сладкий (желтый),кг. (00000002585)",
+          "29.11.2026",
+          "3468",
+          4.5,
+          "кг.",
+          228.6,
+          228.6,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Петрушка листовая,кг. (00000002597)",
+          "29.11.2026",
+          "3468",
+          0.43,
+          "кг.",
+          355.6,
+          355.6,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Салат Лолло Россо кг.,кг. (00000002644)",
+          "29.11.2026",
+          "3468",
+          1.3,
+          "кг.",
+          762.0,
+          762.0,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Салат Романо (импорт),кг. (00000002648)",
+          "29.11.2026",
+          "3468",
+          3.5,
+          "кг.",
+          914.4,
+          914.4,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Тыквенные семечки очищенные,кг. (00000003817)",
+          "29.11.2026",
+          "3468",
+          0.38,
+          "кг.",
+          571.5,
+          571.5,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Укроп свежий,кг. (00000002698)",
+          "29.11.2026",
+          "3468",
+          0.7,
+          "кг.",
+          355.6,
+          355.6,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Яйцо перепелиное (20 шт.),яч. (00000000862)",
+          "29.11.2026",
+          "3468",
+          1,
+          "яч.",
+          177.8,
+          177.8,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Картофель,кг. (00000002489)",
+          "29.11.2026",
+          "3468",
+          34.9,
+          "кг.",
+          41.91,
+          41.91,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Горошек зеленый с/м,кг. (00000003057)",
+          "29.11.2026",
+          "3468",
+          3.1,
+          "кг.",
+          203.2,
+          203.2,
+          0.0,
+          0.0,
+          "EQUAL"
+        ],
+        [
+          "Капуста цветная с/м,кг. (00000003082)",
+          "29.11.2026",
+          "3468",
+          4,
+          "кг.",
+          203.2,
+          203.2,
+          0.0,
+          0.0,
+          "EQUAL"
+        ]
+      ]
+    },
     {
       "key": "2026-11-27",
       "label": "Поставка 27.11",
@@ -25622,7 +25832,7 @@
         {
           "key": "2026-05-20",
           "label": "20.05–26.05",
-          "value": 100,
+          "value": 100.0,
           "includedProducts": 47
         },
         {
@@ -25642,14 +25852,14 @@
         {
           "key": "2026-07-30",
           "label": "30.07",
-          "value": 111,
+          "value": 111.0,
           "commonProducts": 37,
           "includedProducts": 55
         },
         {
           "key": "2026-08-26",
           "label": "26.08",
-          "value": 120,
+          "value": 120.0,
           "commonProducts": 38,
           "includedProducts": 63
         },
@@ -25712,7 +25922,7 @@
         {
           "key": "2026-10-04",
           "label": "04.10",
-          "value": 124,
+          "value": 124.0,
           "commonProducts": 14,
           "includedProducts": 32
         },
@@ -25761,7 +25971,7 @@
         {
           "key": "2026-10-30",
           "label": "30.10",
-          "value": 129,
+          "value": 129.0,
           "commonProducts": 6,
           "includedProducts": 12
         },
@@ -25789,7 +25999,7 @@
         {
           "key": "2026-11-13",
           "label": "13.11",
-          "value": 131,
+          "value": 131.0,
           "commonProducts": 4,
           "includedProducts": 15
         },
@@ -25825,7 +26035,7 @@
         {
           "key": "2026-05-20",
           "label": "20.05–26.05",
-          "value": 100,
+          "value": 100.0,
           "includedProducts": 47
         },
         {
@@ -25845,14 +26055,14 @@
         {
           "key": "2026-07-30",
           "label": "30.07",
-          "value": 111,
+          "value": 111.0,
           "commonProducts": 37,
           "includedProducts": 55
         },
         {
           "key": "2026-08-26",
           "label": "26.08",
-          "value": 120,
+          "value": 120.0,
           "commonProducts": 38,
           "includedProducts": 63
         },
@@ -25915,7 +26125,7 @@
         {
           "key": "2026-10-04",
           "label": "04.10",
-          "value": 124,
+          "value": 124.0,
           "commonProducts": 14,
           "includedProducts": 32
         },
@@ -25964,7 +26174,7 @@
         {
           "key": "2026-10-30",
           "label": "30.10",
-          "value": 129,
+          "value": 129.0,
           "commonProducts": 6,
           "includedProducts": 12
         },
@@ -25992,7 +26202,7 @@
         {
           "key": "2026-11-13",
           "label": "13.11",
-          "value": 131,
+          "value": 131.0,
           "commonProducts": 4,
           "includedProducts": 15
         },
@@ -26062,13 +26272,21 @@
           "commonProducts": 3,
           "includedProducts": 16,
           "comparisonBaseKey": "2026-11-25"
+        },
+        {
+          "key": "2026-11-29",
+          "label": "29.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 10,
+          "noComparableProducts": true
         }
       ],
-      "current": 101.3,
-      "prevChange": 0,
-      "periodChange": 1.3,
-      "commonProducts": 3,
-      "previousCommonProducts": 4
+      "current": null,
+      "prevChange": null,
+      "periodChange": null,
+      "commonProducts": 0,
+      "previousCommonProducts": 3
     },
     "unified_produce": {
       "supplier": "Интерфуд / Парадис Экзотика / Айш Гарден",
@@ -26080,7 +26298,7 @@
         {
           "key": "2026-05-20",
           "label": "20.05–26.05",
-          "value": 100,
+          "value": 100.0,
           "includedProducts": 47
         },
         {
@@ -26100,14 +26318,14 @@
         {
           "key": "2026-07-30",
           "label": "30.07",
-          "value": 111,
+          "value": 111.0,
           "commonProducts": 37,
           "includedProducts": 55
         },
         {
           "key": "2026-08-26",
           "label": "26.08",
-          "value": 120,
+          "value": 120.0,
           "commonProducts": 38,
           "includedProducts": 63
         },
@@ -26170,7 +26388,7 @@
         {
           "key": "2026-10-04",
           "label": "04.10",
-          "value": 124,
+          "value": 124.0,
           "commonProducts": 14,
           "includedProducts": 32
         },
@@ -26219,7 +26437,7 @@
         {
           "key": "2026-10-30",
           "label": "30.10",
-          "value": 129,
+          "value": 129.0,
           "commonProducts": 6,
           "includedProducts": 12
         },
@@ -26247,7 +26465,7 @@
         {
           "key": "2026-11-13",
           "label": "13.11",
-          "value": 131,
+          "value": 131.0,
           "commonProducts": 4,
           "includedProducts": 15
         },
@@ -26306,13 +26524,21 @@
           "commonProducts": 3,
           "includedProducts": 16,
           "comparisonBaseKey": "2026-11-25"
+        },
+        {
+          "key": "2026-11-29",
+          "label": "29.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 10,
+          "noComparableProducts": true
         }
       ],
-      "current": 123.5,
-      "prevChange": 0,
-      "periodChange": 23.5,
-      "commonProducts": 3,
-      "previousCommonProducts": 4,
+      "current": null,
+      "prevChange": null,
+      "periodChange": null,
+      "commonProducts": 0,
+      "previousCommonProducts": 3,
       "transition": {
         "key": "2026-11-18",
         "previousKey": "2026-11-16",
@@ -26331,7 +26557,7 @@
             "oldDate": "2026-11-16",
             "oldPeriodKey": "2026-11-16",
             "newName": "базилик зеленый",
-            "newPrice": 2286,
+            "newPrice": 2286.0,
             "newDate": "2026-11-18",
             "qty": 0.3
           },
@@ -26343,7 +26569,7 @@
             "oldDate": "2026-11-07",
             "oldPeriodKey": "2026-11-05",
             "newName": "лайм",
-            "newPrice": 889,
+            "newPrice": 889.0,
             "newDate": "2026-11-18",
             "qty": 0.4
           },
@@ -26357,7 +26583,7 @@
             "newName": "лук репчатый",
             "newPrice": 46.99,
             "newDate": "2026-11-18",
-            "qty": 33
+            "qty": 33.0
           },
           {
             "name": "редис красный",
@@ -26379,13 +26605,13 @@
             "oldDate": "2026-11-06",
             "oldPeriodKey": "2026-11-05",
             "newName": "розмарин",
-            "newPrice": 1397,
+            "newPrice": 1397.0,
             "newDate": "2026-11-18",
             "qty": 0.26
           }
         ]
       },
-      "sinceSupplierChange": -10.1
+      "sinceSupplierChange": null
     }
   }
 }
