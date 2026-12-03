@@ -56,6 +56,9 @@
   // Verified exact names and selected grade-label variants for history ONLY.
   // Never apply to supplier-price reconciliation or indices.
   const KG_ALIASES=[
+    ['pear-conference',/^груш[аи] конференц(?: стандарт)?$/],
+    ['ginger-root',/^имбирь(?: корень)?(?: стандарт)?$/],
+    ['thyme-fresh',/^тимьян(?: свежий| стандарт)?$/],
     ['eggplant-import',/^баклажаны (?:импорт|импортные|имп)(?: стандарт| в пленке)?$/],
     ['white-cabbage',/^капуста (?:белокочанная|б\/к)(?: стандарт)?$/],
     ['mint',/^мята(?: свежая| стандарт)?$/],
