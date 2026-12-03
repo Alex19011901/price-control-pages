@@ -36,6 +36,13 @@ jobs:
           DOCSINBOX_STORAGE_STATE: /tmp/price-control-mix-audit-auth.json
           MIX_CHROME_EXECUTABLE: ${{ env.MIX_CHROME_EXECUTABLE }}
         run: node price-control/mix_audit.js
+      - name: Upload encrypted comparison input only
+        uses: actions/upload-artifact@v4
+        with:
+          name: aish-december-verified-encrypted
+          path: /tmp/price-control-receipts.encrypted.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Remove authentication state
         if: always()
-        run: rm -f /tmp/price-control-mix-audit-auth.json /tmp/price-control-mix-audit-auth.json.*.tmp
+        run: rm -f /tmp/price-control-mix-audit-auth.json /tmp/price-control-mix-audit-auth.json.*.tmp /tmp/price-control-receipts.encrypted.json

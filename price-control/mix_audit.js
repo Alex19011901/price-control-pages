@@ -2,6 +2,8 @@
 // Check completeness of the two published-range receipt records. Log counts only.
 const {chromium}=require('playwright');
 const fs=require('node:fs');
+const crypto=require('node:crypto');
+const publicKey="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAkg7sI/cHFxVUM8az9bMk\nA/lmWr+mKMKuuv/jDJulHMuNCyN/o+oIIl3KOs0rQdJVcib/u6BtTV6seSBYGuho\nkMjvSw6dNptzClC9QOGT6xenLqFrWPG5T8jK8Ymyym2p8FUxFU/C6zpA4ba1dh/1\nEbJh/doq4RAUgs+bRSe9+OgbT9ZgX9fIZ63MIIpuZmIlygSZp1Zk4tX8Ouv33XeW\ncAetgbJCSwx7sCceB9n8nUiyaPxL8KXyKMLbfoYTUAF8UvyYeeDnkBWniljlfsqj\n3EBB1aDPMVNhvAP9m/FkV1eIpBO7vbZ3WXISJaRI9qFpCbZr6PpLS2MbxjSoouNt\njGQtHDtE+F1wzkImnVORO8Z29vDTzFu1c0YAZ+sIhQiEcFFQx8yF3IJmpIdoQx03\nJ5wGdSFCTc9UkOxy4x9FUMuT1qhjDx1nI3FvjRSyCOKB9aNkgCnzqj5BzX1jjXsQ\npStCxeuHzKyQ0yceLDWFvKg5y08Mb0UgWTUd4w8feBUXAgMBAAE=\n-----END PUBLIC KEY-----";
 const state=process.env.DOCSINBOX_STORAGE_STATE;
 if(!state||!fs.existsSync(state))throw Error('AUDIT_AUTH_MISSING');
 (async()=>{
@@ -65,12 +67,21 @@ if(!state||!fs.existsSync(state))throw Error('AUDIT_AUTH_MISSING');
     if(!t)throw Error('AUDIT_TABLE_MISSING');
     const rows=[...t.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll(':scope > td')]).filter(c=>c.length>=5&&/^\d+$/.test(clean(c[0].textContent))&&clean(c[4].textContent));
     const version=Number((clean(document.querySelector('h1,h2')?.textContent).match(/\(вер\.(\d+)\)/i)||[])[1])||null;
-    return {rows:rows.length,version};
+    const num=x=>Number(clean(x).replace(/\u00a0|\s/g,'').replace(',','.'));
+    const items=rows.map(c=>({line:num(c[0].textContent),sum:num(c[1].textContent),qty:num(c[2].textContent),unit:clean(c[3].textContent),name:clean(c[4].textContent)}));
+    if(items.some(r=>!Number.isFinite(r.sum)||!Number.isFinite(r.qty)||r.qty<=0||!r.unit))throw Error('AUDIT_INVALID_LINE');
+    return {rows:rows.length,version,items};
   });
   if(!summary.rows)throw Error('AUDIT_EMPTY_INVOICE');
   const label=String(inv.number||supply.number);
-  results.push({date:supply.date,match:label==='УТАГ0003506'?'dec2':label==='УТАГ0003524'?'dec3':'other',rows:summary.rows,version:summary.version});
+  results.push({date:supply.date,invoice:label,supplier:supply.supplier,version:summary.version,items:summary.items});
  }
- console.log('AISH_ACTUAL_COVERAGE '+JSON.stringify({results,supplies:current.length}));
+ const key=crypto.randomBytes(32), iv=crypto.randomBytes(12);
+ const cipher=crypto.createCipheriv('aes-256-gcm',key,iv);
+ const selection={from:'2026-12-01',to:'2026-12-03',supplier:'Aish Garden',documents:results};
+ const data=Buffer.concat([cipher.update(JSON.stringify(selection),'utf8'),cipher.final()]);
+ const blob={key:crypto.publicEncrypt({key:publicKey,oaepHash:'sha256',padding:crypto.constants.RSA_PKCS1_OAEP_PADDING},key).toString('base64'),iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),data:data.toString('base64')};
+ fs.writeFileSync('/tmp/price-control-receipts.encrypted.json',JSON.stringify(blob),{mode:0o600});
+ console.log('AISH_ENCRYPTED_EXPORT_READY documents='+results.length);
  }finally{await browser.close();}
 })().catch(e=>{console.error(/^AUDIT_[A-Z0-9_]+$/.test(e?.message||'')?e.message:'AUDIT_FAILED');process.exitCode=1;});
