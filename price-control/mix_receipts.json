@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 8,
-  "generatedAt": "2026-12-03T09:19:10.730Z",
+  "generatedAt": "2026-12-03T12:38:18.970Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-16",
+  "scanStart": "2026-10-19",
   "lastSupplyIso": "2026-12-03",
   "products": 73,
-  "suppliesScanned": 118,
-  "invoicesScanned": 146,
+  "suppliesScanned": 111,
+  "invoicesScanned": 139,
   "invoiceErrors": 0,
   "nonItemDocuments": 3,
   "nonItemSuppliers": [
