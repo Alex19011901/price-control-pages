@@ -1,6 +1,6 @@
 'use strict';
 // Read-only, all-supplier fresh-produce scan; never changes Mix data or its index.
-// Incremental updates re-read 45 days and retain earlier verified matches.
+// Preserve audited November history; refresh later receipts and append verified overlaps.
 const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -9,6 +9,8 @@ const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'produce_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
+const AUDIT_START='2026-11-30';
+const ARCHIVE_THROUGH='2026-11-30';
 const CATALOG_REVISION=1; // Separate fresh-produce catalog.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
@@ -16,7 +18,7 @@ const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
-const START=(old?.catalogRevision===CATALOG_REVISION&&old?.completeHistory!==false&&old?.lastSupplyIso)?([MIN_DATE,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
+const START=(old?.catalogRevision===CATALOG_REVISION&&old?.completeHistory!==false&&old?.lastSupplyIso)?([AUDIT_START,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
   const bv=Number.isFinite(b.version)?b.version:-1;
@@ -37,27 +39,49 @@ function num(s){
   try{
     const seed=await context.newPage();
     await seed.goto('https://dxbx.ru/fe/supplies?offset=0',{waitUntil:'domcontentloaded',timeout:60000});
-    const supplies=await seed.evaluate(async(startIso)=>{
+    const listing=await seed.evaluate(async({startIso,auditFrom})=>{
       const toIso=s=>{const m=String(s||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:'';};
-      const out=[];let offset=0;
+      const out=[],pageKeys=new Set(),recentDates={};
+      let offset=0,pages=0,shortPages=0,finished=false,olderBeforeRecent=0,oldSeen=false;
+      let lastSignature=null,maxPageSize=0,tailProbes=0,uniqueSupplies=0;
       for(let pageNo=0;pageNo<1000;pageNo++){
         const response=await fetch('/api/front/supplies?offset='+offset,{credentials:'include'});
         if(!response.ok)throw new Error('PRODUCE_SUPPLIES_HTTP_'+response.status);
-        const json=await response.json(),rows=json.data||[];
-        if(!rows.length)break;
-        out.push(...rows);
-        const dates=rows.map(r=>toIso(r.date)).filter(Boolean);
-        if(dates.length&&dates.every(d=>d<startIso))break;
+        const json=await response.json(),rows=json.data;
+        if(!Array.isArray(rows))throw Error('PRODUCE_SUPPLIES_INVALID_SHAPE');
+        if(!rows.length){finished=true;break;}
+        const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
+        if(pageKeys.has(sig)){
+          // DocsInBox can repeat the last short page for several offsets.
+          // Probe only an identical adjacent tail whose dates are all outside
+          // this refresh. Require an actual empty page before publishing.
+          const archivedTail=rows.every(r=>{const day=toIso(r.date);return day && day<startIso;});
+          if(sig!==lastSignature || rows.length>=maxPageSize || !archivedTail || tailProbes>=64){
+            throw Error('PRODUCE_SUPPLIES_REPEATED_PAGE offset='+offset);
+          }
+          tailProbes++;offset++;continue;
+        }
+        if(tailProbes)throw Error('PRODUCE_SUPPLIES_DATA_AFTER_REPEATED_TAIL offset='+offset);
+        pageKeys.add(sig);lastSignature=sig;maxPageSize=Math.max(maxPageSize,rows.length);
+        uniqueSupplies+=rows.length;pages++;if(rows.length<10)shortPages++;
+        for(const row of rows){
+          const day=toIso(row.date);
+          if(!day)throw Error('PRODUCE_SUPPLIES_INVALID_DATE');
+          if(day<auditFrom)oldSeen=true;
+          else{recentDates[day]=(recentDates[day]||0)+1;if(oldSeen)olderBeforeRecent++;}
+          if(day>=startIso)out.push(row);
+        }
+        // Do not infer the final page from its length or stop just because
+        // supply dates temporarily become older. Read until an empty page.
         offset+=rows.length;
-        if(rows.length<10)break;
-        if(pageNo===999)throw new Error('PRODUCE_SUPPLIES_PAGINATION_LIMIT');
       }
-      return out.filter(s=>toIso(s.date)>=startIso)
-        .map(s=>({date:s.date,supplier:cleanName(s.supplier?.name||'')||'Не указан',
-          number:s.number||'',
-          invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))}));
-      function cleanName(s){return String(s).replace(/\s+/g,' ').trim();}
-    },START);
+      if(!finished)throw Error('PRODUCE_SUPPLIES_PAGINATION_LIMIT');
+      return {supplies:out.map(s=>({date:s.date,supplier:String(s.supplier?.name||'').replace(/\s+/g,' ').trim()||'Не указан',
+        number:s.number||'',invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))})),
+        diagnostics:{pages,scannedSupplies:uniqueSupplies,shortPages,olderBeforeRecent,recentDates,tailProbes}};
+    },{startIso:START,auditFrom:AUDIT_START});
+    const supplies=listing.supplies;
+    console.log('PRODUCE_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
     await seed.close();
     const tasks=[];
     for(const supply of supplies){
@@ -148,11 +172,18 @@ function num(s){
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
-    const preserved=(old?.invoices||[]).filter(d=>iso(d.date)<START);
-    const invoices=preserved.concat(fresh).sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
+    const receiptKey=d=>norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
+    const merged=new Map((old?.invoices||[]).map(d=>[receiptKey(d),d]));
+    if(merged.size!==(old?.invoices||[]).length)throw Error('PRODUCE_DUPLICATE_ARCHIVED_INVOICE');
+    for(const d of fresh){
+      const key=receiptKey(d), previous=merged.get(key), day=iso(d.date);
+      if(!day)throw Error('PRODUCE_INVALID_INVOICE_DATE');
+      if(!previous || (day>ARCHIVE_THROUGH && versionOrder(d,previous)>=0))merged.set(key,d);
+    }
+    const invoices=[...merged.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('PRODUCE_DUPLICATE_INVOICE');
-    const lastSupplyIso=supplies.map(s=>iso(s.date)).filter(Boolean).sort().at(-1)||old?.lastSupplyIso||START;
+    const lastSupplyIso=[...supplies.map(s=>iso(s.date)).filter(Boolean),old?.lastSupplyIso,START].filter(Boolean).sort().at(-1);
     const payload={
       schemaVersion:1,catalogRevision:CATALOG_REVISION,generatedAt:new Date().toISOString(),from:MIN_DATE,
       scanStart:START,lastSupplyIso,
