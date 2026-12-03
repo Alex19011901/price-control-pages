@@ -5110,6 +5110,394 @@
           "matchMethod": "confirmed exact alias"
         }
       ]
+    },
+    {
+      "invoice": "3505",
+      "supplyDate": "02.12.2026",
+      "source": "Прайс-лист на 01 декабря 2026 г.",
+      "sourceValidDate": "01.12.2026",
+      "rows": [
+        {
+          "name": "Шпажки <Узелок 9 см> 100 шт.",
+          "unit": "шт.",
+          "price": 260,
+          "priceSourceName": "Пики Узелок 9см (100шт)",
+          "sourceRow": 799,
+          "sourceUnit": "шт",
+          "matchMethod": "confirmed exact alias"
+        }
+      ]
+    },
+    {
+      "invoice": "УТАГ0003506",
+      "supplyDate": "02.12.2026",
+      "source": "Прайс-лист на 01 декабря 2026 г.",
+      "sourceValidDate": "01.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 325,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 390,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 120,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 364,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Имбирь (корень)",
+          "unit": "кг.",
+          "price": 429,
+          "priceSourceName": "Имбирь",
+          "sourceRow": 20,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 429,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Картофель мини",
+          "unit": "кг.",
+          "price": 104,
+          "priceSourceName": "Картофель мини",
+          "sourceRow": 27,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 715,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Лимоны",
+          "unit": "кг.",
+          "price": 221,
+          "priceSourceName": "Лимоны",
+          "sourceRow": 109,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Лук красный",
+          "unit": "кг.",
+          "price": 58.5,
+          "priceSourceName": "Лук красный",
+          "sourceRow": 31,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Лук репчатый",
+          "unit": "кг.",
+          "price": 58.5,
+          "priceSourceName": "Лук репчатый",
+          "sourceRow": 33,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Мандарины",
+          "unit": "кг.",
+          "price": 260,
+          "priceSourceName": "Мандарин",
+          "sourceRow": 111,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 429,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 41,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 234,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 44,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Перец сладкий (желтый)",
+          "unit": "кг.",
+          "price": 299,
+          "priceSourceName": "Перец желтый",
+          "sourceRow": 42,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 364,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Розмарин",
+          "unit": "кг.",
+          "price": 1430,
+          "priceSourceName": "Розмарин",
+          "sourceRow": 92,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Руккола 125 гр.",
+          "unit": "шт.",
+          "price": 211.25,
+          "priceSourceName": "Салат руккола  125 гр",
+          "sourceRow": 73,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact package weight",
+          "sourcePrice": 1690,
+          "formula": "1690 ₽/кг × 0.125 кг"
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 210,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 69,
+          "sourceUnit": "шт",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 780,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 72,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Тимьян свежий",
+          "unit": "кг.",
+          "price": 1430,
+          "priceSourceName": "Тимьян",
+          "sourceRow": 96,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 390,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 48,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Тыква круглая",
+          "unit": "кг.",
+          "price": 71.5,
+          "priceSourceName": "Тыква (круглая)",
+          "sourceRow": 7,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 364,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Чеснок",
+          "unit": "кг.",
+          "price": 312,
+          "priceSourceName": "Чеснок",
+          "sourceRow": 61,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Шампиньоны",
+          "unit": "кг.",
+          "price": 286,
+          "priceSourceName": "Грибы шампиньоны",
+          "sourceRow": 10,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 624,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 75,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Киви",
+          "unit": "кг.",
+          "price": 234,
+          "priceSourceName": "Киви",
+          "sourceRow": 107,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Батон <Нарезной> нарезанный 400 гр.",
+          "unit": "шт.",
+          "unmatched": true,
+          "reason": "Нет однозначной позиции с тем же товаром и единицей в прайсе; не подбирали по цене."
+        },
+        {
+          "name": "Йогурт питьевой <Активия> 870 гр.",
+          "unit": "шт.",
+          "unmatched": true,
+          "reason": "Нет однозначной позиции с тем же товаром и единицей в прайсе; не подбирали по цене."
+        }
+      ]
+    },
+    {
+      "invoice": "УТАГ0003524",
+      "supplyDate": "03.12.2026",
+      "source": "Прайс-лист на 01 декабря 2026 г.",
+      "sourceValidDate": "01.12.2026",
+      "rows": [
+        {
+          "name": "Базилик зеленый",
+          "unit": "кг.",
+          "price": 2405,
+          "priceSourceName": "Базилик зеленый",
+          "sourceRow": 86,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Брокколи свежие",
+          "unit": "кг.",
+          "price": 364,
+          "priceSourceName": "Капуста брокколи",
+          "sourceRow": 23,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Капуста белокочанная",
+          "unit": "кг.",
+          "price": 41.6,
+          "priceSourceName": "Капуста белокочанная",
+          "sourceRow": 22,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Капуста цветная",
+          "unit": "кг.",
+          "price": 234,
+          "priceSourceName": "Капуста цветная",
+          "sourceRow": 25,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Мята свежая",
+          "unit": "кг.",
+          "price": 1625,
+          "priceSourceName": "Мята",
+          "sourceRow": 91,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 715,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 68,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Салат Радичио",
+          "unit": "кг.",
+          "price": 585,
+          "priceSourceName": "Салат радичио",
+          "sourceRow": 71,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Томаты средние",
+          "unit": "кг.",
+          "unmatched": true,
+          "reason": "Нет однозначной позиции с тем же товаром и единицей в прайсе; не подбирали по цене."
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 143,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 52,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact package weight",
+          "sourcePrice": 572,
+          "formula": "572 ₽/кг × 0.25 кг"
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 624,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 75,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Мука <Темпурная> 1 кг",
+          "unit": "шт.",
+          "price": 221,
+          "priceSourceName": "Мука темпурная 1 кг",
+          "sourceRow": 493,
+          "sourceUnit": "шт",
+          "matchMethod": "confirmed exact alias"
+        }
+      ]
     }
   ]
 }
