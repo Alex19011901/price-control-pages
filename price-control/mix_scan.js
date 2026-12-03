@@ -44,6 +44,7 @@ function num(s){
       const toIso=s=>{const m=String(s||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:'';};
       const out=[],pageKeys=new Set(),recentDates={};
       let offset=0,pages=0,shortPages=0,finished=false,olderBeforeRecent=0,oldSeen=false;
+      let lastSignature=null,maxPageSize=0,tailProbes=0,uniqueSupplies=0;
       for(let pageNo=0;pageNo<1000;pageNo++){
         const response=await fetch('/api/front/supplies?offset='+offset,{credentials:'include'});
         if(!response.ok)throw new Error('MIX_SUPPLIES_HTTP_'+response.status);
@@ -51,8 +52,19 @@ function num(s){
         if(!Array.isArray(rows))throw Error('MIX_SUPPLIES_INVALID_SHAPE');
         if(!rows.length){finished=true;break;}
         const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
-        if(pageKeys.has(sig))throw Error('MIX_SUPPLIES_REPEATED_PAGE offset='+offset);
-        pageKeys.add(sig);pages++;if(rows.length<10)shortPages++;
+        if(pageKeys.has(sig)){
+          // DocsInBox can repeat the last short page for several offsets.
+          // Probe only an identical adjacent tail whose dates are all outside
+          // this refresh. Require an actual empty page before publishing.
+          const archivedTail=rows.every(r=>{const day=toIso(r.date);return day && day<startIso;});
+          if(sig!==lastSignature || rows.length>=maxPageSize || !archivedTail || tailProbes>=64){
+            throw Error('MIX_SUPPLIES_REPEATED_PAGE offset='+offset);
+          }
+          tailProbes++;offset++;continue;
+        }
+        if(tailProbes)throw Error('MIX_SUPPLIES_DATA_AFTER_REPEATED_TAIL offset='+offset);
+        pageKeys.add(sig);lastSignature=sig;maxPageSize=Math.max(maxPageSize,rows.length);
+        uniqueSupplies+=rows.length;pages++;if(rows.length<10)shortPages++;
         for(const row of rows){
           const day=toIso(row.date);
           if(!day)throw Error('MIX_SUPPLIES_INVALID_DATE');
@@ -67,7 +79,7 @@ function num(s){
       if(!finished)throw Error('MIX_SUPPLIES_PAGINATION_LIMIT');
       return {supplies:out.map(s=>({date:s.date,supplier:String(s.supplier?.name||'').replace(/\s+/g,' ').trim()||'Не указан',
         number:s.number||'',invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))})),
-        diagnostics:{pages,scannedSupplies:offset,shortPages,olderBeforeRecent,recentDates}};
+        diagnostics:{pages,scannedSupplies:uniqueSupplies,shortPages,olderBeforeRecent,recentDates,tailProbes}};
     },{startIso:START,auditFrom:AUDIT_FROM});
     const supplies=listing.supplies;
     console.log('MIX_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
