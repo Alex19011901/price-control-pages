@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T23:26:05.329Z",
+  "generatedAt": "2026-12-03T09:19:10.730Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -747,6 +747,23 @@
       "deliveries": [
         {
           "productId": "chicken_fillet",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 28.26,
+          "sum": 15340.94,
+          "unit": "кг",
+          "fact": 542.85,
+          "name": "Куриное филе грудки б/кожи ~14кг/кор Халяль Мираторг Россия (1010019912) (КОР) (КОД 63259) (-18°С),кг (63259)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 28.26
+        },
+        {
+          "productId": "chicken_fillet",
           "date": "24.11.2026",
           "dateIso": "2026-11-24",
           "supplier": "ООО \"Арктика\"",
@@ -1426,8 +1443,8 @@
           "indexQty": 20
         }
       ],
-      "count": 40,
-      "indexedDeliveries": 39
+      "count": 41,
+      "indexedDeliveries": 40
     },
     {
       "id": "chicken_thigh",
@@ -2130,6 +2147,23 @@
       "deliveries": [
         {
           "productId": "beef_topside",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 24.57,
+          "sum": 21309.44,
+          "unit": "кг",
+          "fact": 867.3,
+          "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Pul™ Бразилия (ПУ) (КОР) (КОД 75959) (-18°С),кг (75959)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 24.57
+        },
+        {
+          "productId": "beef_topside",
           "date": "24.11.2026",
           "dateIso": "2026-11-24",
           "supplier": "ООО \"Арктика\"",
@@ -2690,8 +2724,8 @@
           "indexQty": 13.3
         }
       ],
-      "count": 33,
-      "indexedDeliveries": 33
+      "count": 34,
+      "indexedDeliveries": 34
     },
     {
       "id": "beef_eye",
@@ -2699,6 +2733,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "beef_eye",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 21.86,
+          "sum": 20236.04,
+          "unit": "кг",
+          "fact": 925.58,
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 21.863
+        },
         {
           "productId": "beef_eye",
           "date": "12.11.2026",
@@ -3074,8 +3125,8 @@
           "indexQty": 15.975
         }
       ],
-      "count": 22,
-      "indexedDeliveries": 22
+      "count": 23,
+      "indexedDeliveries": 23
     },
     {
       "id": "beef_tongue",
@@ -3246,6 +3297,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "beef_tenderloin",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 20.99,
+          "sum": 48193.11,
+          "unit": "кг",
+          "fact": 2296,
+          "name": "Говядина вырезка зачищ 4/5 1,8-2,3кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39614) (-18°С),кг (39614)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20.99
+        },
         {
           "productId": "beef_tenderloin",
           "date": "28.10.2026",
@@ -3604,8 +3672,8 @@
           "indexQty": 17.602
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "veal_cheeks",
@@ -4605,6 +4673,23 @@
       "deliveries": [
         {
           "productId": "parma_ham",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 20.38,
+          "sum": 40431.6,
+          "unit": "кг",
+          "fact": 1984.08,
+          "name": "Окорок Прошутто Крудо Доброско формов свиной б/к с/в ~5,5-8кг в/у Dobrosco® Россия (ПУ)(КОД 84917) (0°С),кг (84917)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20.378
+        },
+        {
+          "productId": "parma_ham",
           "date": "26.10.2026",
           "dateIso": "2026-10-26",
           "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
@@ -4893,8 +4978,8 @@
           "indexQty": 2.34
         }
       ],
-      "count": 17,
-      "indexedDeliveries": 17
+      "count": 18,
+      "indexedDeliveries": 18
     },
     {
       "id": "beef_shoulder",
@@ -4902,6 +4987,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "beef_shoulder",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 25.63,
+          "sum": 22555.28,
+          "unit": "кг",
+          "fact": 880,
+          "name": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК (КОД 73699) (-18°С),кг (73699)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 25.631
+        },
         {
           "productId": "beef_shoulder",
           "date": "18.08.2026",
@@ -5005,8 +5107,8 @@
           "indexQty": 18.35
         }
       ],
-      "count": 6,
-      "indexedDeliveries": 6
+      "count": 7,
+      "indexedDeliveries": 7
     },
     {
       "id": "pizza_sausages",
@@ -6490,6 +6592,23 @@
       "deliveries": [
         {
           "productId": "flounder",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 1,
+          "sum": 4865.42,
+          "unit": "кор",
+          "fact": 4865.42,
+          "name": "Камбала потр б/г с/м 300-500гр 12кг/кор 5%гл 1сорт ГОСТ Альфа-М Россия (КОР) (КОД 16037) (-18°С),кор (16037)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": null,
+          "indexQty": null
+        },
+        {
+          "productId": "flounder",
           "date": "24.11.2026",
           "dateIso": "2026-11-24",
           "supplier": "ООО \"Арктика\"",
@@ -6557,7 +6676,7 @@
           "indexQty": 20
         }
       ],
-      "count": 4,
+      "count": 5,
       "indexedDeliveries": 3
     },
     {
@@ -12185,6 +12304,23 @@
       "deliveries": [
         {
           "productId": "parmesan",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0212/0544",
+          "qty": 7.1,
+          "sum": 10370.38,
+          "unit": "кг",
+          "fact": 1461.65,
+          "name": "Сыр Пармезан 45% 11мес ~7,3кг/круг БЗМЖ La Paulina Аргентина (2533) (КОД 79213) (0°С),кг (79213)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 7.095
+        },
+        {
+          "productId": "parmesan",
           "date": "12.10.2026",
           "dateIso": "2026-10-12",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -12337,8 +12473,8 @@
           "indexQty": 3.26
         }
       ],
-      "count": 9,
-      "indexedDeliveries": 9
+      "count": 10,
+      "indexedDeliveries": 10
     },
     {
       "id": "suluguni",
@@ -12346,6 +12482,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "suluguni",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610964110199",
+          "qty": 1.8,
+          "sum": 2253.2,
+          "unit": "кг",
+          "fact": 1249,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.804
+        },
         {
           "productId": "suluguni",
           "date": "18.11.2026",
@@ -12517,8 +12670,8 @@
           "indexQty": 2.386
         }
       ],
-      "count": 10,
-      "indexedDeliveries": 10
+      "count": 11,
+      "indexedDeliveries": 11
     },
     {
       "id": "cremette",
@@ -13440,6 +13593,23 @@
       "group": "eggs",
       "indexUnit": "шт",
       "deliveries": [
+        {
+          "productId": "chicken_egg",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610964110199",
+          "qty": 2,
+          "sum": 3798,
+          "unit": "шт",
+          "fact": 1899,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "displayFact": 10.55,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 360
+        },
         {
           "productId": "chicken_egg",
           "date": "23.11.2026",
@@ -14444,8 +14614,8 @@
           "indexQty": 180
         }
       ],
-      "count": 59,
-      "indexedDeliveries": 59
+      "count": 60,
+      "indexedDeliveries": 60
     },
     {
       "id": "quail_egg",
@@ -14453,6 +14623,23 @@
       "group": "eggs",
       "indexUnit": "шт",
       "deliveries": [
+        {
+          "productId": "quail_egg",
+          "date": "03.12.2026",
+          "dateIso": "2026-12-03",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610967820199",
+          "qty": 5,
+          "sum": 645,
+          "unit": "шт",
+          "fact": 129,
+          "name": "20ШТ ЯЙЦО ПЕРЕПЕЛИНОЕ METRO CHEF,ШТ (113013)",
+          "displayFact": 6.45,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 100
+        },
         {
           "productId": "quail_egg",
           "date": "29.11.2026",
@@ -15372,8 +15559,8 @@
           "indexQty": 20
         }
       ],
-      "count": 54,
-      "indexedDeliveries": 54
+      "count": 55,
+      "indexedDeliveries": 55
     },
     {
       "id": "vegetable_oil",
@@ -16209,6 +16396,23 @@
       "deliveries": [
         {
           "productId": "frying_oil",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610964110199",
+          "qty": 2,
+          "sum": 3038,
+          "unit": "шт",
+          "fact": 1519,
+          "name": "10Л МАСЛО ПОДСОЛНЕЧ PECHAGIN PROFESSIONAL Д/ФРИТЮРА,ШТ (132233)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 20
+        },
+        {
+          "productId": "frying_oil",
           "date": "21.11.2026",
           "dateIso": "2026-11-21",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -17024,8 +17228,8 @@
           "indexQty": 20
         }
       ],
-      "count": 48,
-      "indexedDeliveries": 48
+      "count": 49,
+      "indexedDeliveries": 49
     },
     {
       "id": "sesame_oil",
@@ -17247,6 +17451,23 @@
       "group": "oils",
       "indexUnit": "л",
       "deliveries": [
+        {
+          "productId": "mayonnaise",
+          "date": "02.12.2026",
+          "dateIso": "2026-12-02",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610964110199",
+          "qty": 2,
+          "sum": 3877.98,
+          "unit": "шт",
+          "fact": 1938.99,
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 20
+        },
         {
           "productId": "mayonnaise",
           "date": "21.11.2026",
@@ -17707,8 +17928,8 @@
           "indexQty": 20
         }
       ],
-      "count": 27,
-      "indexedDeliveries": 25
+      "count": 28,
+      "indexedDeliveries": 26
     },
     {
       "id": "soy_sauce",
@@ -23724,17 +23945,17 @@
     "productsWithData": 72,
     "indexedProducts": 66,
     "suppliers": 15,
-    "matchedDeliveries": 1349,
-    "matchedInvoices": 488,
-    "rawMatchedInvoices": 533,
-    "duplicateDocumentsRemoved": 45,
-    "lastSupplyIso": "2026-11-30",
+    "matchedDeliveries": 1362,
+    "matchedInvoices": 491,
+    "rawMatchedInvoices": 537,
+    "duplicateDocumentsRemoved": 46,
+    "lastSupplyIso": "2026-12-03",
     "scanStart": "2026-10-16"
   },
   "index": {
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 109.25,
+    "current": 109.32,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -26321,6 +26542,28 @@
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
+        "newProducts": 0,
+        "newSkus": 1,
+        "totalProducts": 67
+      },
+      {
+        "date": "02.12.2026",
+        "dateIso": "2026-12-02",
+        "value": 109.32,
+        "coverage": 66,
+        "compared": 8,
+        "comparedProducts": 8,
+        "newProducts": 0,
+        "newSkus": 3,
+        "totalProducts": 67
+      },
+      {
+        "date": "03.12.2026",
+        "dateIso": "2026-12-03",
+        "value": 109.32,
+        "coverage": 66,
+        "compared": 0,
+        "comparedProducts": 0,
         "newProducts": 0,
         "newSkus": 1,
         "totalProducts": 67
