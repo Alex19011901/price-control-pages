@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 8,
-  "generatedAt": "2026-12-04T19:05:37.490Z",
+  "generatedAt": "2026-12-05T18:49:03.841Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-19",
-  "lastSupplyIso": "2026-12-04",
+  "scanStart": "2026-10-20",
+  "lastSupplyIso": "2026-12-05",
   "products": 73,
-  "suppliesScanned": 121,
-  "invoicesScanned": 150,
+  "suppliesScanned": 122,
+  "invoicesScanned": 152,
   "invoiceErrors": 0,
   "nonItemDocuments": 3,
   "nonItemSuppliers": [
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 542,
+  "matchedInvoices": 546,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -16531,6 +16531,30 @@
     {
       "date": "04.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3535",
+      "version": 1,
+      "items": [
+        {
+          "line": 8,
+          "productId": "black_olives",
+          "name": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт (00000000144)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 208
+        },
+        {
+          "line": 9,
+          "productId": "green_olives",
+          "name": "Оливки целые, без косточки, ж/б, 300 мл. / 280 гр.,шт (00000000178)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 221
+        }
+      ]
+    },
+    {
+      "date": "04.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003535",
       "version": 1,
       "items": [
@@ -16556,7 +16580,7 @@
       "date": "04.12.2026",
       "supplier": "ООО \"ПТК ЭКОР\"",
       "invoice": "ЭКУТ-066963",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 1,
@@ -16581,14 +16605,126 @@
           "unit": "кг",
           "qty": 4.8,
           "sum": 5251.92
+        }
+      ]
+    },
+    {
+      "date": "05.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003543",
+      "version": 1,
+      "items": [
+        {
+          "line": 12,
+          "productId": "puff_pastry",
+          "name": "Тесто слоеное бездрожжевое <Звездное> 1 кг,шт (00000000621)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 780
+        }
+      ]
+    },
+    {
+      "date": "05.12.2026",
+      "supplier": "ООО \"Парадис Экзотика\"",
+      "invoice": "ПЭ-43004",
+      "version": 1,
+      "items": [
+        {
+          "line": 11,
+          "productId": "red_caviar",
+          "name": "!/Икра Лососевая ИМИТИРОВАННАЯ 220г,шт (00-00006407)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 377.79
+        },
+        {
+          "line": 13,
+          "productId": "puff_pastry",
+          "name": "Тесто слоеное бездрожжевое Звездный (Хлебный дом) 500г,шт (00-00000472)",
+          "unit": "шт",
+          "qty": 6,
+          "sum": 879.54
+        }
+      ]
+    },
+    {
+      "date": "05.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610974720199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "wheat_flour",
+          "name": "10КГ МУКА METRO CHEF ПШЕНИЧНАЯ ХЛЕБОПЕКАРНАЯ В/С,ШТ (119027)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 519
+        },
+        {
+          "line": 2,
+          "productId": "mayonnaise",
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 3997.98
         },
         {
           "line": 5,
-          "productId": "salmon_fillet",
-          "name": "Филе Семги (Лосось Атлантический) 1,4-1,8кг ТРИМ Б Охлажденное (10-11кг) Мурманск,кг (УТ-00012139)",
-          "unit": "кг",
-          "qty": 19.16,
-          "sum": 40542.56
+          "productId": "black_olives",
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 990
+        },
+        {
+          "line": 10,
+          "productId": "green_olives",
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 890
+        },
+        {
+          "line": 11,
+          "productId": "aro_crystal_sugar",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 2195
+        },
+        {
+          "line": 17,
+          "productId": "gouda",
+          "name": "~1КГ СЫР ГАУДА 45% METRO CHEF БРУСОК БЗМЖ,КГ (621723)",
+          "unit": "КГ",
+          "qty": 1.005,
+          "sum": 772.85
+        },
+        {
+          "line": 18,
+          "productId": "gouda",
+          "name": "~1КГ СЫР ГАУДА 45% METRO CHEF БРУСОК БЗМЖ,КГ (621723)",
+          "unit": "КГ",
+          "qty": 1.008,
+          "sum": 775.15
+        },
+        {
+          "line": 19,
+          "productId": "cream_10",
+          "name": "500Г СЛИВКИ У/ПАСТ 10% БРЯНСКИЙ МК БЗМЖ,ШТ (667353)",
+          "unit": "ШТ",
+          "qty": 24,
+          "sum": 2712
+        },
+        {
+          "line": 20,
+          "productId": "milk",
+          "name": "1Л МОЛОКО У/ПАСТ 3,2% БРЯНСКИЙ МК ГОСТ БЗМЖ,ШТ (668806)",
+          "unit": "ШТ",
+          "qty": 60,
+          "sum": 6240.6
         }
       ]
     }
