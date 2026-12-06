@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 8,
-  "generatedAt": "2026-12-05T18:49:03.841Z",
+  "generatedAt": "2026-12-06T18:45:44.160Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-20",
-  "lastSupplyIso": "2026-12-05",
+  "scanStart": "2026-10-21",
+  "lastSupplyIso": "2026-12-06",
   "products": 73,
   "suppliesScanned": 122,
   "invoicesScanned": 152,
@@ -14,7 +14,7 @@
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 546,
+  "matchedInvoices": 547,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -16725,6 +16725,22 @@
           "unit": "ШТ",
           "qty": 60,
           "sum": 6240.6
+        }
+      ]
+    },
+    {
+      "date": "06.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003543",
+      "version": 2,
+      "items": [
+        {
+          "line": 12,
+          "productId": "gouda",
+          "name": "Сыр <Гауда> 45% (BIBERTALER),кг. (УТ000000523)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 1482
         }
       ]
     }
