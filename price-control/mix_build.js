@@ -147,6 +147,24 @@ function confirmedFrozenPeaPacks(x,name){
     round2(x.qty)!==0.8||round2(x.sum)!==162.56)return null;
   return {pieces:2,gramsPerPack:400};
 }
+// Four user-selected categories: display actual RUB/kg without changing invoice facts or index.
+const DISPLAY_KG_IDS=new Set(['ciabatta_frozen','cranberry_frozen','cherry_frozen_pitted','french_fries']);
+function displayKgQuantity(x,name,n){
+ if(!DISPLAY_KG_IDS.has(x.productId))return null;
+ if(n?.u==='кг'&&Number.isFinite(n.qty)&&n.qty>0)return n.qty;
+ const s=norm(name);
+ // An explicitly described carton of N pieces of declared weight is one invoice unit.
+ if(['шт','штука','штуки','упак','упаковка','кор','короб','коробка'].includes(x.unit)&&/короб/.test(s)){
+   const m=s.match(/^\s*(\d+)\s*[xх×*]\s*(\d+(?:[.,]\d+)?)\s*(кг|гр|г)(?=$|[^а-яa-z])/);
+   if(m){const q=Number(m[1])*Number(m[2].replace(',','.'))*(m[3]==='кг'?1:0.001)*x.qty;
+     if(Number.isFinite(q)&&q>0)return q;}
+ }
+ if(['кор','короб','коробка','коробки','ящик'].includes(x.unit)){
+   const m=[...s.matchAll(/(\d+(?:[.,]\d+)?)\s*кг\s*\/\s*(?:кор(?:обк[ауеи])?|ящик)(?=$|[^а-яa-z])/g)];
+   if(m.length===1){const q=Number(m[0][1].replace(',','.'))*x.qty;if(Number.isFinite(q)&&q>0)return q;}
+ }
+ return null;
+}
 const entries=[...grouped.values()].map(x=>{
  const name=[...x.names].sort((a,b)=>a.localeCompare(b,'ru'))[0];
  const n=normalizeIndexQty({name,qty:x.qty,unit:x.unit},x.productId);
@@ -157,13 +175,14 @@ const entries=[...grouped.values()].map(x=>{
  const mozzaPieces=x.productId==='mozzarella_125'&&['шт','штука','штуки'].includes(x.unit)?mozzarella125Pieces(name):null;
  const mozzaTotalPieces=mozzaPieces&&x.qty>0?x.qty*mozzaPieces:null;
  const peaPacks=confirmedFrozenPeaPacks(x,name);
+ const displayKg=displayKgQuantity(x,name,n);
  return{
    productId:x.productId,date:x.date,dateIso:x.dateIso,supplier:x.supplier,
    invoice:x.invoice,qty:round2(x.qty),sum:round2(x.sum),unit:x.unit,
    fact:round2(x.sum/x.qty),name,
    // Actual price per egg; shrimp as before; flour/sugar per confirmed kg.
-   displayFact:peaPacks?round2(x.sum/peaPacks.pieces):mozzaTotalPieces?round2(x.sum/mozzaTotalPieces):normalizedDisplay?round2(x.sum/n.qty):null,
-   displayUnit:peaPacks?'шт':mozzaTotalPieces?'шт':normalizedDisplay?n.u:null,
+   displayFact:displayKg!==null?round2(x.sum/displayKg):peaPacks?round2(x.sum/peaPacks.pieces):mozzaTotalPieces?round2(x.sum/mozzaTotalPieces):normalizedDisplay?round2(x.sum/n.qty):null,
+   displayUnit:displayKg!==null?'кг':peaPacks?'шт':mozzaTotalPieces?'шт':normalizedDisplay?n.u:null,
    displayPack:peaPacks?'2 пачки по 400 г':null,
    indexUnit:n?.u||null,indexQty:n?Number(n.qty.toFixed(6)):null
  };

@@ -99,12 +99,12 @@ const PRODUCTS=[
   {id:'squid_fillet',label:'Кальмар — филе',group:'seafood',displayOnly:true,re:/филе\s+кальмар|кальмар.{0,50}филе/,exclude:/салат|копч|сушен|консерв/},
   {id:'kamchatka_crab_meat',label:'Краб камчатский — мясо',group:'seafood',displayOnly:true,re:/краб.{0,40}мясо|мясо.{0,40}краб/,require:/камчатск/,exclude:/имит|палоч|заменител/},
   {id:'sour_cream_30_900',label:'Сметана 30% — 900 г',group:'dairy',displayOnly:true,re:/сметан.{0,40}30\s*%|30\s*%.{0,30}сметан/,require:/900\s*(?:гр|г)(?=$|[^а-яa-z])/},
-  {id:'activia_drink_yogurt_870',label:'Йогурт питьевой Активия — 870 г',group:'dairy',displayOnly:true,re:/йогурт.{0,60}питьев/,require:/активия.{0,35}870\s*(?:гр|г)/},
+  {id:'activia_drink_yogurt_870',label:'Йогурт питьевой Активия / Актибио — 870 г',group:'dairy',displayOnly:true,re:/йогурт.{0,60}питьев/,require:/(?:активия|актибио).{0,40}870\s*(?:гр|г)/},
   {id:'egg_white_500',label:'Белок яичный пастеризованный — 500 г',group:'eggs',displayOnly:true,re:/белок\s+яичн|яичн[а-я]*\s+белок/,require:/(?=.*500\s*(?:гр|г)(?=$|[^а-яa-z]))(?=.*пастериз)/},
   {id:'egg_yolk_500',label:'Желток яичный пастеризованный — 500 г',group:'eggs',displayOnly:true,re:/желток\s+яичн|яичн[а-я]*\s+желток/,require:/(?=.*500\s*(?:гр|г)(?=$|[^а-яa-z]))(?=.*пастериз)/},
-  {id:'ciabatta_frozen',label:'Чиабатта замороженная',group:'grocery',displayOnly:true,re:/чиабатт/,require:/заморо[жз]|с\/м/},
+  {id:'ciabatta_frozen',label:'Чиабатта',group:'grocery',displayOnly:true,re:/чиабатт/,require:/заморо[жз]|с\/м|европейский хлеб.{0,50}\(00-00004148\)$/},
   {id:'cranberry_frozen',label:'Клюква замороженная',group:'grocery',displayOnly:true,re:/клюкв/,require:/заморо[жз]|с\/м/,exclude:/сок|пюре|соус|морс/},
-  {id:'cherry_frozen_pitted',label:'Вишня замороженная без косточки',group:'grocery',displayOnly:true,re:/вишн/,require:/без\s+косточк.{0,40}заморо[жз]|заморо[жз].{0,40}без\s+косточк/,exclude:/пюре|сок|соус/},
+  {id:'cherry_frozen_pitted',label:'Вишня замороженная без косточки',group:'grocery',displayOnly:true,re:/вишн/,require:/(?:без\s+косточк|б\/к).{0,40}(?:заморо[жз]|с\/м)|(?:заморо[жз]|с\/м).{0,40}(?:без\s+косточк|б\/к)/,exclude:/пюре|сок|соус/},
   {id:'sliced_loaf_400',label:'Батон нарезной — 400 г',group:'grocery',displayOnly:true,re:/батон.{0,40}нарезн/,require:/400\s*(?:гр|г)(?=$|[^а-яa-z])/},
   {id:'corn_globus_425',label:'Кукуруза Globus — 425 мл',group:'grocery',displayOnly:true,re:/кукуруз.{0,40}(?:globus|глобус)/,require:/425\s*мл/},
   {id:'french_fries',label:'Картофель фри',group:'grocery',displayOnly:true,re:/картофел[ья]\s+фри/,exclude:/готовое\s+блюдо|пюре/},
@@ -129,6 +129,9 @@ if(require.main===module){
   assert.equal(PRODUCTS.length,88);
   assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,88);
   const yes=[
+    ["*Чиабатта 265гр Европейский хлеб (16 шт/кор),шт (00-00004148)","ciabatta_frozen"],
+    ["*Ягода Вишня б/к с/м вес,кг (00-00000322)","cherry_frozen_pitted"],
+    ["!/Йогурт питьевой Актибио натуральный 1,8% 870г,шт (00-00007630)","activia_drink_yogurt_870"],
     ["Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)","sliced_loaf_400"],
     ["30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)","ciabatta_frozen"],
     ["10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)","cranberry_frozen"],
