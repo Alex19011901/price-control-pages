@@ -17449,7 +17449,7 @@
       "date": "04.12.2026",
       "supplier": "ООО \"ПТК ЭКОР\"",
       "invoice": "ЭКУТ-066963",
-      "version": 2,
+      "version": 1,
       "items": [
         {
           "line": 1,
@@ -17485,13 +17485,23 @@
         },
         {
           "line": 5,
+          "productId": "salmon_fillet",
+          "name": "Филе Семги (Лосось Атлантический) 1,4-1,8кг ТРИМ Б Охлажденное (10-11кг) Мурманск,кг (УТ-00012139)",
+          "unit": "кг",
+          "qty": 19.16,
+          "sum": 40542.56
+        },
+        {
+          "line": 6,
           "productId": "squid_fillet",
           "name": "Филе Кальмара 1кг ТУ 1/21кг Росрыбфлот,кг (УТ-00011220)",
           "unit": "кг",
           "qty": 5,
           "sum": 4464.05
         }
-      ]
+      ],
+      "latestSourceVersion": 2,
+      "receiptConfirmation": "accepted_v1_user_confirmed_2026-12-07"
     },
     {
       "date": "05.12.2026",

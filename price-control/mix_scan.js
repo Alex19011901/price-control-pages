@@ -26,6 +26,23 @@ function versionOrder(a,b){
   const bv=Number.isFinite(b.version)?b.version:-1;
   return av-bv || String(a.publicId||'').localeCompare(String(b.publicId||''));
 }
+// User-confirmed receipt: the accepted salmon row exists in v1 but is absent
+// from v2. Retain the complete audited v1 ONLY for this exact invoice,
+// with v2 recorded as the newer source. No merging of arbitrary old versions.
+function selectConfirmedEcorReceipt(latest,docs,oldInvoices){
+  const isTarget=d=>d.date==='04.12.2026'&&d.invoice==='ЭКУТ-066963'&&norm(d.supplier).includes('птк экор');
+  if(!isTarget(latest))return latest;
+  const isSalmon=x=>x.productId==='salmon_fillet'&&norm(x.name).endsWith('(ут-00012139)')&&norm(x.unit).replace(/\./g,'')==='кг'&&x.qty===19.16&&round2(x.sum)===40542.56;
+  if(latest.items.some(isSalmon))return latest;
+  if(latest.version!==2)throw Error('MIX_CONFIRMED_ECOR_REVIEW_REQUIRED: unexpected version');
+  const signature=x=>JSON.stringify([x.productId,norm(x.name),norm(x.unit).replace(/\./g,''),x.qty,round2(x.sum)]);
+  const other=latest.items.map(signature).sort();
+  const candidates=[...docs,...oldInvoices].filter(d=>isTarget(d)&&d.version===1&&d.items.filter(isSalmon).length===1);
+  const source=candidates.find(d=>d.items.length===6&&latest.items.length===5&&JSON.stringify(d.items.filter(x=>!isSalmon(x)).map(signature).sort())===JSON.stringify(other));
+  if(!source)throw Error('MIX_CONFIRMED_ECOR_REVIEW_REQUIRED: accepted version no longer matches');
+  return {...source,supplier:latest.supplier,latestSourceVersion:2,receiptConfirmation:'accepted_v1_user_confirmed_2026-12-07'};
+}
+
 function clean(s){return String(s??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();}
 function num(s){
   const t=clean(s).replace(/\s/g,'').replace(',','.').replace(/[^\d.-]/g,'');
@@ -157,8 +174,9 @@ function num(s){
       const prev=newest.get(key);
       if(!prev||versionOrder(d,prev)>0)newest.set(key,d);
     }
-    const fresh=[...newest.values()].filter(x=>x.items.length).map(d=>({
+    const fresh=[...newest.values()].map(d=>selectConfirmedEcorReceipt(d,docs,old?.invoices||[])).filter(x=>x.items.length).map(d=>({
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
+      ...(d.latestSourceVersion?{latestSourceVersion:d.latestSourceVersion,receiptConfirmation:d.receiptConfirmation}:{}),
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
     const unitForBackfill=u=>norm(u).replace(/\./g,'');

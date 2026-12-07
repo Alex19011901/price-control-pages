@@ -6823,6 +6823,23 @@
       "deliveries": [
         {
           "productId": "salmon_fillet",
+          "date": "04.12.2026",
+          "dateIso": "2026-12-04",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-066963",
+          "qty": 19.16,
+          "sum": 40542.56,
+          "unit": "кг",
+          "fact": 2116,
+          "name": "Филе Семги (Лосось Атлантический) 1,4-1,8кг ТРИМ Б Охлажденное (10-11кг) Мурманск,кг (УТ-00012139)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 19.16
+        },
+        {
+          "productId": "salmon_fillet",
           "date": "05.10.2026",
           "dateIso": "2026-10-05",
           "supplier": "ООО \"Арктика\"",
@@ -6924,8 +6941,8 @@
           "indexQty": 26.372
         }
       ],
-      "count": 6,
-      "indexedDeliveries": 6
+      "count": 7,
+      "indexedDeliveries": 7
     },
     {
       "id": "dorado",
@@ -25984,7 +26001,7 @@
     "productsWithData": 87,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1473,
+    "matchedDeliveries": 1474,
     "matchedInvoices": 515,
     "rawMatchedInvoices": 562,
     "duplicateDocumentsRemoved": 47,
@@ -28615,7 +28632,7 @@
         "compared": 0,
         "comparedProducts": 0,
         "newProducts": 0,
-        "newSkus": 9,
+        "newSkus": 10,
         "totalProducts": 67
       },
       {
