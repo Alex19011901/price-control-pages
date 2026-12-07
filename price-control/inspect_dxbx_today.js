@@ -35,7 +35,14 @@ function ruToIso(s) {
       if (!Array.isArray(rows)) throw Error('INVALID_SUPPLIES_PAGE');
       if (!rows.length) { finished=true; break; }
       const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
-      if(pageKeys.has(sig))throw Error('REPEATED_SUPPLIES_PAGE:'+offset);
+      if(pageKeys.has(sig)){
+        // Some DocsInBox listing responses repeat the final old page rather
+        // than returning an empty page. Never accept a repeated recent page.
+        if(rows.every(r=>ruToIso(r.date)&&ruToIso(r.date)<startIso)&&all.some(r=>ruToIso(r.date)<startIso)){
+          finished=true;break;
+        }
+        throw Error('REPEATED_SUPPLIES_PAGE:'+offset);
+      }
       pageKeys.add(sig);pages++;
       if(rows.some(r=>!ruToIso(r.date)))throw Error('INVALID_SUPPLY_DATE');
       all.push(...rows);
