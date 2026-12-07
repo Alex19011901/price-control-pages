@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add price-control/full.json price-control/current.json price-control/invoice_price_slices.json price-control/mix_data.json price-control/mix_receipts.json price-control/produce_receipts.json price-control/import_20261204_07_accepted.json price-control/mix_catalog.js price-control/mix_scan.js price-control/produce_scan.js price-control/aish_price_aliases.json .github/workflows/price-control-mix.yml
+          git add price-control/full.json price-control/current.json price-control/invoice_price_slices.json price-control/mix_data.json price-control/mix_receipts.json price-control/produce_receipts.json price-control/import_20261204_07_accepted.json price-control/mix_catalog.js price-control/mix_scan.js price-control/produce_scan.js price-control/aish_price_aliases.json
           git diff --cached --stat
           git commit -m "Exclude rejected items and reconcile actual accepted December quantities"
           git push origin HEAD:main
