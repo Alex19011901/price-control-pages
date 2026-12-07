@@ -46,6 +46,10 @@ jobs:
         env:
           DOCSINBOX_STORAGE_STATE: /tmp/price-control-dxbx-state.json
         run: |
+          if grep -qx "mode=purchase-prices" price-control/inspect.trigger; then
+            node price-control/inspect_purchase_prices.js
+            exit $?
+          fi
           TARGET_ISO="$(sed -n 's/^targetIso=//p' price-control/inspect.trigger)" DXBX_SUPPLIER="$(sed -n 's/^supplier=//p' price-control/inspect.trigger)" DXBX_START_ISO="$(sed -n 's/^startIso=//p' price-control/inspect.trigger)" DXBX_END_ISO="$(sed -n 's/^endIso=//p' price-control/inspect.trigger)" node price-control/inspect_dxbx_today.js
 
       - name: Cleanup
