@@ -16,6 +16,7 @@ on:
       - Price Control Produce
       - Price Control Import 28-30 November
       - Price Control Import December 4-7
+      - Price Control Correct Acceptance December
     types:
       - completed
   workflow_dispatch:

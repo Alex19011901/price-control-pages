@@ -20,7 +20,7 @@ function ruToIso(s) {
   const page = await context.newPage();
   await page.goto('https://dxbx.ru/fe/supplies?offset=0', { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-  const selected = await page.evaluate(async ({supplierNeedle, startIso, endIso}) => {
+  const selected = await page.evaluate(async ({supplierNeedle, startIso, endIso, historyAish}) => {
     const ruToIso = s => {
       const m = String(s || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
       return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
@@ -50,15 +50,17 @@ function ruToIso(s) {
     }
     if(!finished)throw Error('SUPPLIES_PAGINATION_INCOMPLETE');
     return {pages,scanned:all.length,supplies:all.filter(s =>
-      ruToIso(s.date) >= startIso && ruToIso(s.date) <= endIso &&
-      String(s.supplier?.name || '').toLowerCase().includes(supplierNeedle)
+      ruToIso(s.date) <= endIso && (
+        (ruToIso(s.date) >= startIso && String(s.supplier?.name || '').toLowerCase().includes(supplierNeedle)) ||
+        (historyAish && ruToIso(s.date)>='2026-01-01' && ruToIso(s.date)<startIso && String(s.supplier?.name || '').toLowerCase().includes('айш гарден'))
+      )
     ).map(s => ({
       date: s.date,
       number: s.number,
       supplier: String(s.supplier?.name || ''),
       invoices: (s.invoices || []).map(i => ({ number: i.number, publicId: i.publicId, link: i.link }))
     }))};
-  }, { supplierNeedle: SUPPLIER, startIso: START_ISO, endIso: END_ISO });
+  }, { supplierNeedle: SUPPLIER, startIso: START_ISO, endIso: END_ISO, historyAish:process.env.DXBX_HISTORY_AISH==='1' });
   console.log('DXBX_PAGINATION_VERIFIED '+JSON.stringify({pages:selected.pages,scanned:selected.scanned,selected:selected.supplies.length}));
 
   const docs = [], errors = [];
@@ -115,7 +117,7 @@ function ruToIso(s) {
       const vm = detail.title.match(/\(вер\.(\d+)\)/i);
       const doc={date:supply.date,supplier:supply.supplier,number:inv.number||supply.number,version:vm?Number(vm[1]):null,title:detail.title,items:detail.items,headers:detail.headers,allHeaders:detail.allHeaders,fullRows:detail.fullRows,statusText:detail.statusText};
       docs.push(doc);
-      console.log('ACCEPTANCE_AUDIT_B64='+Buffer.from(JSON.stringify(doc)).toString('base64'));
+      if(!process.env.DXBX_ACCEPTANCE_OUTPUT)console.log('ACCEPTANCE_AUDIT_B64='+Buffer.from(JSON.stringify(doc)).toString('base64'));
       } catch (err) {
         errors.push({supplier:supply.supplier,number:inv.number||supply.number});
         console.log('DXBX_TODAY_UNREADABLE supplier=' + supply.supplier + ' number=' + (inv.number || supply.number) + ' reason=' + String(err?.message || err).split('\n')[0].slice(0,100));
@@ -125,6 +127,7 @@ function ruToIso(s) {
   await browser.close();
   if(errors.length)throw Error('ACCEPTANCE_AUDIT_UNREADABLE:'+errors.length);
   console.log('ACCEPTANCE_AUDIT_COMPLETE '+docs.length);
+  if(process.env.DXBX_ACCEPTANCE_OUTPUT)fs.writeFileSync(process.env.DXBX_ACCEPTANCE_OUTPUT,JSON.stringify({generatedAt:new Date().toISOString(),pagesScanned:selected.pages,allSuppliesScanned:selected.scanned,selectedSupplies:selected.supplies.length,docs}));
   return;
 
   const latest = new Map();
