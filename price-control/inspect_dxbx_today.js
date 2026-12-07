@@ -25,21 +25,24 @@ function ruToIso(s) {
       const m = String(s || '').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
       return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
     };
-    const all = [];
-    let offset = 0;
-    for (let pageNo = 0; pageNo < 50; pageNo++) {
+    const all = [], pageKeys = new Set();
+    let offset = 0, finished = false, pages = 0;
+    for (let pageNo = 0; pageNo < 1000; pageNo++) {
       const r = await fetch('/api/front/supplies?offset=' + offset, { credentials: 'include' });
       if (!r.ok) throw new Error('supplies HTTP ' + r.status);
       const j = await r.json();
-      const rows = j.data || [];
+      const rows = j.data;
+      if (!Array.isArray(rows)) throw Error('INVALID_SUPPLIES_PAGE');
+      if (!rows.length) { finished=true; break; }
+      const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
+      if(pageKeys.has(sig))throw Error('REPEATED_SUPPLIES_PAGE:'+offset);
+      pageKeys.add(sig);pages++;
+      if(rows.some(r=>!ruToIso(r.date)))throw Error('INVALID_SUPPLY_DATE');
       all.push(...rows);
-      if (!rows.length) break;
-      const isos = rows.map(x => ruToIso(x.date)).filter(Boolean);
-      if (isos.length && isos.every(x => x < startIso)) break;
       offset += rows.length;
-      if (rows.length < 10) break;
     }
-    return all.filter(s =>
+    if(!finished)throw Error('SUPPLIES_PAGINATION_INCOMPLETE');
+    return {pages,scanned:all.length,supplies:all.filter(s =>
       ruToIso(s.date) >= startIso && ruToIso(s.date) <= endIso &&
       String(s.supplier?.name || '').toLowerCase().includes(supplierNeedle)
     ).map(s => ({
@@ -47,15 +50,18 @@ function ruToIso(s) {
       number: s.number,
       supplier: String(s.supplier?.name || ''),
       invoices: (s.invoices || []).map(i => ({ number: i.number, publicId: i.publicId, link: i.link }))
-    }));
+    }))};
   }, { supplierNeedle: SUPPLIER, startIso: START_ISO, endIso: END_ISO });
+  console.log('DXBX_PAGINATION_VERIFIED '+JSON.stringify({pages:selected.pages,scanned:selected.scanned,selected:selected.supplies.length}));
 
   const docs = [], errors = [];
-  for (const supply of selected) {
+  for (const supply of selected.supplies) {
     for (const inv of (supply.invoices || [])) {
       try {
       if (!inv.link) throw new Error('INVOICE_LINK_MISSING');
-      await page.goto(inv.link, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      const url=new URL(inv.link,'https://dxbx.ru');
+      if(url.origin!=='https://dxbx.ru')throw Error('UNTRUSTED_INVOICE_LINK');
+      await page.goto(url.href, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForFunction(() => {
         const clean = v => String(v ?? '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
         const heading = [...document.querySelectorAll('h1,h2,h3,h4')].find(x => /Накладная №/i.test(clean(x.textContent)));
@@ -106,7 +112,7 @@ function ruToIso(s) {
 
   const latest = new Map();
   for (const d of docs) {
-    const key = d.supplier + '|' + d.number;
+    const key = d.date + '|' + d.supplier.trim() + '|' + d.number;
     const prev = latest.get(key);
     if (!prev || (d.version !== null && (prev.version === null || d.version > prev.version))) latest.set(key, d);
   }
@@ -124,18 +130,18 @@ function ruToIso(s) {
     totalAmount = Math.round((totalAmount + amount) * 100) / 100;
     console.log('DXBX_DAY_INVOICE supplier=' + supplier + ' number=' + invoice.number + ' rows=' + invoice.items.length + ' amount=' + amount.toFixed(2));
   }
-  console.log('DXBX_DAY_TOTAL date=' + TARGET_ISO + ' selectedSupplies=' + selected.length + ' readableInvoices=' + invoices.length + ' amount=' + totalAmount.toFixed(2));
+  console.log('DXBX_DAY_TOTAL date=' + TARGET_ISO + ' selectedSupplies=' + selected.supplies.length + ' readableInvoices=' + invoices.length + ' amount=' + totalAmount.toFixed(2));
   for (const [supplier, data] of bySupplier) {
     console.log('DXBX_DAY_SUPPLIER supplier=' + supplier + ' invoices=' + data.invoices + ' rows=' + data.rows + ' amount=' + data.amount.toFixed(2));
   }
-  const result = { targetIso: TARGET_ISO, startIso: START_ISO, endIso: END_ISO, supplier: SUPPLIER || 'ALL', selectedSupplies: selected.length, invoices, generatedAt:new Date().toISOString(), unreadable:errors.length };
+  const result = { targetIso: TARGET_ISO, startIso: START_ISO, endIso: END_ISO, supplier: SUPPLIER || 'ALL', selectedSupplies: selected.supplies.length, pagesScanned:selected.pages, allSuppliesScanned:selected.scanned, invoices, generatedAt:new Date().toISOString(), unreadable:errors.length };
   if(process.env.DXBX_AUDIT_OUTPUT){
     if(errors.length)throw Error('INCOMPLETE_RECEIPT_AUDIT:'+errors.length);
     fs.writeFileSync(process.env.DXBX_AUDIT_OUTPUT, JSON.stringify(result));
     console.log('DXBX_AUDIT_OUTPUT_OK invoices='+invoices.length);
     return;
   }
-  console.log('DXBX_AUDIT_RANGE start=' + START_ISO + ' end=' + END_ISO + ' supplier=' + (SUPPLIER || 'ALL') + ' selected=' + selected.length + ' invoices=' + invoices.length);
+  console.log('DXBX_AUDIT_RANGE start=' + START_ISO + ' end=' + END_ISO + ' supplier=' + (SUPPLIER || 'ALL') + ' selected=' + selected.supplies.length + ' invoices=' + invoices.length);
   for (const item of invoices) console.log('DXBX_AUDIT_INVOICE date=' + item.date + ' number=' + item.number + ' rows=' + item.items.length + ' supplier=' + item.supplier);
   console.log('DXBX_AUDIT_B64=' + Buffer.from(JSON.stringify(result)).toString('base64'));
   console.log('DXBX_TODAY_JSON=' + JSON.stringify(result));

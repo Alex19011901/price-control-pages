@@ -1,4 +1,4 @@
-2026-12-07 audit all December 4–7 deliveries; read only
+2026-12-07 complete read-only audit December 4–7, all pages, latest version separately by supply date
 supplier=all
 targetIso=2026-12-07
 startIso=2026-12-04
