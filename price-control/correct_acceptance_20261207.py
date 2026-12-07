@@ -73,6 +73,8 @@ for d in docs:
     rows=[];sr=[];overpay=Decimal(0)
     for i in d["items"]:
         name=core_name(i["name"],i["unit"]);sku=code(i["name"])
+        # Explicit user exclusions from the price comparison only.
+        if sku in {"00000001289","00000003255"}: continue
         q,total=dec(i["count"]),dec(i["sum"])
         assert q>0 and total>=0
         fact=r2(total/q)
@@ -101,7 +103,10 @@ for d in docs:
     new_periods.append(p)
     new_slices.append({"invoice":d["number"],"supplyDate":d["date"],"source":price["source"],"sourceValidDate":price["sourceValidDate"],"rows":sr})
     summary.append({"date":d["date"],"rows":p["rows"],"matched":p["rows"]-p["unmatched"],"above":p["above"],"below":p["below"],"equal":p["equal"],"unmatched":p["unmatched"],"overpay":p["overpay"],"unmatchedRows":[r[0] for r in rows if r[9]=="UNMATCHED"],"aboveRows":[r for r in rows if r[9]=="ABOVE"]})
-assert [p["rows"] for p in new_periods]==[len(d["items"]) for d in docs]
+assert [p["rows"] for p in new_periods]==[sum(code(i["name"]) not in {"00000001289","00000003255"} for i in d["items"]) for d in docs]
+assert all(p["unmatched"]==0 and p["overpay"]==0 for p in new_periods)
+assert any("Маслины" in r[0] and r[5]==104 and r[9]=="EQUAL" for r in new_periods[0]["rowsData"])
+assert any("Яблоки голден" in r[0] and r[5]==234 and r[9]=="EQUAL" for r in new_periods[0]["rowsData"])
 assert not any("BIBERTALER" in r[0] or "Матиас" in r[0] for p in new_periods for r in p["rowsData"] if r[1]=="06.12.2026")
 assert not any("Тесто слоеное" in r[0] for r in new_periods[1]["rowsData"])
 assert new_periods[1]["overpay"]==0

@@ -29,35 +29,7 @@ jobs:
           node --check price-control/mix_scan.js
           node --check price-control/produce_scan.js
           node --check price-control/inspect_acceptance.js
-      - name: Install Playwright
-        run: |
-          npm init -y >/dev/null 2>&1
-          npm install playwright@1.55.0 >/dev/null 2>&1
-          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
-          if [ -n "$CHROME_BIN" ]; then
-            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
-          else
-            npx playwright install --with-deps chromium
-          fi
-      - name: Restore DocsInBox session
-        env:
-          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
-          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
-          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
-        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-dxbx-state.json
-      - name: Audit accepted quantities and exact Tropolini history
-        env:
-          DOCSINBOX_STORAGE_STATE: /tmp/price-control-dxbx-state.json
-          DXBX_ACCEPTANCE_OUTPUT: /tmp/price-control-accepted-audit.json
-          DXBX_SUPPLIER: all
-          DXBX_START_ISO: "2026-12-04"
-          DXBX_END_ISO: "2026-12-07"
-          TARGET_ISO: "2026-12-07"
-          DXBX_HISTORY_AISH: "1"
-        run: |
-          node price-control/inspect_acceptance.js
-          node price-control/normalize_acceptance_20261207.js /tmp/price-control-accepted-audit.json
-      - name: Reconcile only accepted December receipts
+      - name: Reconcile previously verified receipt acceptance and confirmed matches
         run: |
           python price-control/correct_acceptance_20261207.py
           node price-control/correct_acceptance_20261207.js
@@ -72,6 +44,3 @@ jobs:
           git diff --cached --stat
           git commit -m "Exclude rejected items and reconcile actual accepted December quantities"
           git push origin HEAD:main
-      - name: Cleanup private session and raw audit
-        if: always()
-        run: rm -f /tmp/price-control-dxbx-state.json /tmp/price-control-dxbx-state.json.*.tmp /tmp/price-control-accepted-audit.json
