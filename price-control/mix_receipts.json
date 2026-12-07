@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 8,
-  "generatedAt": "2026-12-07T10:39:11.086Z",
+  "catalogRevision": 9,
+  "generatedAt": "2026-12-07T11:06:33.092Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-07",
-  "products": 73,
+  "products": 74,
   "suppliesScanned": 12,
   "invoicesScanned": 13,
   "invoiceErrors": 0,
@@ -14,7 +14,7 @@
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 546,
+  "matchedInvoices": 544,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -16549,6 +16549,14 @@
           "unit": "шт",
           "qty": 2,
           "sum": 221
+        },
+        {
+          "line": 18,
+          "productId": "mozzarella_tropolini_2kg",
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 1350
         }
       ]
     },
@@ -16589,38 +16597,6 @@
           "unit": "кг",
           "qty": 4.8,
           "sum": 5251.92
-        }
-      ]
-    },
-    {
-      "date": "05.12.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "invoice": "УТАГ0003543",
-      "version": 1,
-      "items": [
-        {
-          "line": 12,
-          "productId": "puff_pastry",
-          "name": "Тесто слоеное бездрожжевое <Звездное> 1 кг,шт (00000000621)",
-          "unit": "шт",
-          "qty": 3,
-          "sum": 780
-        }
-      ]
-    },
-    {
-      "date": "05.12.2026",
-      "supplier": "ООО \"Парадис Экзотика\"",
-      "invoice": "ПЭ-43004",
-      "version": 1,
-      "items": [
-        {
-          "line": 13,
-          "productId": "puff_pastry",
-          "name": "Тесто слоеное бездрожжевое Звездный (Хлебный дом) 500г,шт (00-00000472)",
-          "unit": "шт",
-          "qty": 6,
-          "sum": 879.54
         }
       ]
     },
@@ -16715,16 +16691,16 @@
     {
       "date": "06.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "invoice": "УТАГ0003543",
-      "version": 2,
+      "invoice": "3543",
+      "version": 1,
       "items": [
         {
-          "line": 12,
-          "productId": "gouda",
-          "name": "Сыр <Гауда> 45% (BIBERTALER),кг. (УТ000000523)",
+          "line": 8,
+          "productId": "mozzarella_tropolini_2kg",
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
           "unit": "кг.",
-          "qty": 1.2,
-          "sum": 1482
+          "qty": 2,
+          "sum": 1350
         }
       ]
     }

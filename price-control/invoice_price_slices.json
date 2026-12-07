@@ -5571,8 +5571,11 @@
         {
           "name": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.",
           "unit": "шт",
-          "unmatched": true,
-          "reason": "Маслины 280 г без марки в накладной; требуется подтверждение соответствия Слер 280 г."
+          "price": 104.0,
+          "priceSourceName": "Маслины Слер б/к 280г (ж/б)",
+          "sourceRow": 159,
+          "sourceUnit": "шт",
+          "matchMethod": "user-confirmed exact alias"
         },
         {
           "name": "Оливки целые, без косточки, ж/б, 300 мл. / 280 гр.",
@@ -5653,14 +5656,11 @@
         {
           "name": "Яблоки голден, сорт 1",
           "unit": "кг.",
-          "unmatched": true,
-          "reason": "Яблоки голден, сорт 1; в прайсе сорт не указан, требуется подтверждение."
-        },
-        {
-          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг",
-          "unit": "кг.",
-          "unmatched": true,
-          "reason": "Моцарелла Трополини Экстра 2 кг: в прайсе другие марки или фасовка."
+          "price": 234.0,
+          "priceSourceName": "Яблоки голден",
+          "sourceRow": 113,
+          "sourceUnit": "кг",
+          "matchMethod": "user-confirmed exact alias"
         }
       ]
     },
@@ -5772,15 +5772,6 @@
           "sourceRow": 106,
           "sourceUnit": "кг",
           "matchMethod": "verified exact product and unit"
-        },
-        {
-          "name": "Тесто слоеное бездрожжевое <Звездное> 1 кг",
-          "unit": "шт",
-          "price": 254.0,
-          "priceSourceName": "Тесто слоеное бездр. \"Звездное\" 1 кг",
-          "sourceRow": 460,
-          "sourceUnit": "шт",
-          "matchMethod": "verified exact product and unit"
         }
       ]
     },
@@ -5845,21 +5836,6 @@
           "matchMethod": "verified exact product and unit"
         },
         {
-          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка)",
-          "unit": "шт.",
-          "price": 390.0,
-          "priceSourceName": "Филе Сельди Матиас 400г",
-          "sourceRow": 585,
-          "sourceUnit": "шт",
-          "matchMethod": "verified exact product and unit"
-        },
-        {
-          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг",
-          "unit": "кг.",
-          "unmatched": true,
-          "reason": "Моцарелла Трополини Экстра 2 кг: в прайсе другие марки или фасовка."
-        },
-        {
           "name": "Томаты черри (красные) 250 гр.",
           "unit": "шт.",
           "price": 143.0,
@@ -5878,18 +5854,6 @@
           "sourceRow": 10,
           "sourceUnit": "кг",
           "matchMethod": "verified exact product and unit"
-        },
-        {
-          "name": "Батон <Нарезной> нарезанный 400 гр.",
-          "unit": "шт.",
-          "unmatched": true,
-          "reason": "Батон Нарезной 400 г нарезанный: в прайсе белый батон 400 г без указания нарезки."
-        },
-        {
-          "name": "Сыр <Гауда> 45% (BIBERTALER)",
-          "unit": "кг.",
-          "unmatched": true,
-          "reason": "Гауда BIBERTALER 45%: в прайсе Гауда 48%; разные характеристики."
         }
       ]
     }

@@ -5,20 +5,21 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./mix_catalog');
+const {readAccepted}=require('./accepted_invoice_rows');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const CATALOG_REVISION=8; // Backfill mascarpone as display-only; keep all old index products unchanged.
+const CATALOG_REVISION=9; // Accepted receipt quantity; new display-only Tropolini cheese.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
-const MASCARPONE_BACKFILL=old?.catalogRevision===7;
-const START=(old?.catalogRevision===CATALOG_REVISION&&old?.lastSupplyIso)?([MIN_DATE,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
-const PROTECTED_BEFORE=MASCARPONE_BACKFILL?'2026-11-28':START;
+if(old?.catalogRevision!==CATALOG_REVISION)throw Error('MIX_ARCHIVE_MIGRATION_REQUIRED');
+const START='2026-12-04';
+const PROTECTED_BEFORE=START;
 const AUDIT_FROM='2026-11-28';
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
@@ -107,25 +108,8 @@ function num(s){
         });
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
-      const detail=await page.evaluate(()=>{
-        const c=s=>String(s??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
-        const n=s=>{const v=c(s).replace(/\s/g,'').replace(',','.').replace(/[^\d.-]/g,'');return v&&Number.isFinite(Number(v))?Number(v):null;};
-        const title=c([...document.querySelectorAll('h1,h2,h3,h4')].find(x=>/Накладная №/i.test(c(x.textContent)))?.textContent);
-        const table=[...document.querySelectorAll('table')].find(t=>{
-          const h=[...t.querySelectorAll('th')].map(x=>c(x.textContent));
-          return h.includes('Сумма')&&h.includes('Кол.')&&h.some(x=>/Номенклатура/i.test(x));
-        });
-        const rows=[];
-        for(const tr of table.querySelectorAll('tr')){
-          const td=[...tr.querySelectorAll(':scope > td')];
-          if(td.length<5)continue;
-          const line=n(td[0].textContent),sum=n(td[1].textContent),qty=n(td[2].textContent),unit=c(td[3].textContent),name=c(td[4].textContent);
-          if(line==null||sum==null||qty==null||!unit||!name)continue;
-          rows.push({line,name,unit,qty,sum});
-        }
-        return{title,rows};
-      });
-      if(!detail.rows.length)throw new Error('MIX_NO_INVOICE_ROWS');
+      const detail=await readAccepted(page);
+      if(!detail.originalCount)throw new Error('MIX_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
       const items=[];
       for(const row of detail.rows){
@@ -181,33 +165,6 @@ function num(s){
     const docKey=d=>[norm(d.supplier),d.invoice,d.date].join('\0');
     let preserved=(old?.invoices||[]).filter(d=>iso(d.date)<PROTECTED_BEFORE);
     let incoming=fresh.filter(d=>iso(d.date)>=PROTECTED_BEFORE);
-    if(MASCARPONE_BACKFILL){
-      const archive=new Map(preserved.map(d=>[docKey(d),d]));
-      for(const d of fresh.filter(d=>iso(d.date)<PROTECTED_BEFORE)){
-        const newItems=d.items.filter(i=>i.productId==='mascarpone');
-        if(!newItems.length)continue;
-        const k=docKey(d),prev=archive.get(k);
-        if(prev){
-          const existing=prev.items.filter(i=>i.productId==='mascarpone');
-          if(existing.length){
-            // Preserve the verified seeded rows, only accept the source if all
-            // product lines, units, quantities and totals agree.
-            const sig=items=>JSON.stringify(items.map(i=>[i.name,unitForBackfill(i.unit),i.qty,round2(i.sum)]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));
-            if(sig(existing)!==sig(newItems))throw Error('MASCARPONE_SOURCE_MISMATCH '+d.invoice);
-          }else archive.set(k,{...prev,items:prev.items.concat(newItems)});
-        }else archive.set(k,{...d,items:newItems});
-      }
-      preserved=[...archive.values()];
-      const foundKeys=new Set(incoming.map(docKey));
-      const canonical=d=>{
-        const n=norm(d.supplier).includes('айш гарден')?String(d.invoice).toLowerCase().replace(/^утаг0*/,''):String(d.invoice);
-        return [norm(d.supplier),d.date,n].join('\0');
-      };
-      const foundCanonical=new Set(incoming.map(canonical));
-      for(const d of old.invoices.filter(d=>iso(d.date)>=PROTECTED_BEFORE)){
-        if(!foundKeys.has(docKey(d))&&!foundCanonical.has(canonical(d)))throw Error('MIX_PREVIOUS_RECENT_RECEIPT_NOT_FOUND '+d.invoice);
-      }
-    }
     const invoices=preserved.concat(incoming).sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('MIX_DUPLICATE_INVOICE');
@@ -222,7 +179,7 @@ function num(s){
       invoices
     };
     fs.writeFileSync(OUT,JSON.stringify(payload,null,2)+'\n');
-    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,mascarponeBackfill:MASCARPONE_BACKFILL,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
+    console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,acceptanceVerified:true,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
   }finally{
     await context.close();
     await browser.close();

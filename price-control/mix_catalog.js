@@ -55,6 +55,7 @@ const PRODUCTS=[
   // cheese as ordered, not other named varieties or cheese-containing dishes.
   {id:'dorblu',label:'Сыр дорблю / голубая плесень',group:'dairy',displayOnly:true,re:/дор\s*[-–]?\s*бл[юу]|dor\s*[-–]?\s*blu(?:e)?|голуб(?:ая|ой|ою)\s+плесен/,require:/сыр|cheese/,exclude:/горгонзол|gorgonzol|рокфор|roquefort|стилтон|stilton|данабл[юу]|danablu|камамбер|камембер|camembert|(?:^|[^\p{L}])бри(?:$|[^\p{L}])|соус|пицц|салат|плавлен/u},
   {id:'feta',label:'Брынза / фета / Сиртаки',group:'dairy',re:/брынз|фет[аы]|сиртак|sirtaki|sirtaky|фетакс/,exclude:/фетучин/},
+  {id:'mozzarella_tropolini_2kg',label:'Сыр моцарелла Трополини Экстра 2 кг',group:'dairy',displayOnly:true,re:/(?:моцар|моцц|mozz).{0,70}(?:трополин|tropolin).{0,70}экстра.{0,30}2\s*кг/,exclude:/мини|mini/},
   {id:'mozzarella_125',label:'Сыр моцарелла 125 г',group:'dairy',re:/(?:моцар|моццар|моцц|mozz).{0,110}125\s*(?:г|гр|g|грамм)/},
   {id:'mozzarella_mini_150',label:'Сыр моцарелла мини 150 г',group:'dairy',re:/(?:моцар|моцц|mozz).{0,100}(?:мини|mini).{0,60}150\s*(?:г|гр|g)|(?:мини|mini).{0,55}(?:моцар|моцц|mozz).{0,100}150\s*(?:г|гр|g)|^150\s*(?:г|гр|g)\s+сыр.{0,80}(?:моцар|моцц|mozz).{0,80}(?:мини|mini)/},
   {id:'cream_33',label:'Сливки 33%',group:'dairy',re:/сливк.{0,90}33\s*%/},
@@ -108,8 +109,8 @@ function unit(s){return norm(s).replace(/[.]/g,'');}
 module.exports={GROUPS,PRODUCTS,klassify:classify,classify,iso,round2,unit,norm};
 if(require.main===module){
   const assert=require('node:assert/strict');
-  assert.equal(PRODUCTS.length,73);
-  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,73);
+  assert.equal(PRODUCTS.length,74);
+  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,74);
   const yes=[
     ['Яйцо Мытое С1 (дезинфицированное),шт','chicken_egg'],
     ['Яйцо перепелиное 20 шт/уп,упак','quail_egg'],
@@ -134,6 +135,7 @@ if(require.main===module){
     ['150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)','mozzarella_mini_150'],
     ['Филе грудки утки б/к с кожей Халяль 1/10кг Китай,кг (УТ-0014915)','duck_fillet_china'],
     ['Моцарелла 125 г,шт','mozzarella_125'],
+    ['Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)','mozzarella_tropolini_2kg'],
     ['Сливки 33% 1л,шт','cream_33'],
     ['Масло сливочное 450 гр,шт','butter_450'],
     ['450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF,ШТ (347030)','butter_450'],

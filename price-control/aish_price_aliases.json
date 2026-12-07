@@ -146,6 +146,20 @@
       "priceUnit": "шт",
       "confirmation": "Exact product name/type and unit or identical explicitly stated 20-piece package in archived 24.11 price; verified 30.11.2026",
       "unitsPerReceipt": 1
+    },
+    {
+      "receiptName": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.",
+      "receiptUnit": "шт",
+      "priceName": "Маслины Слер б/к 280г (ж/б)",
+      "priceUnit": "шт",
+      "confirmation": "user-confirmed 07.12.2026"
+    },
+    {
+      "receiptName": "Яблоки голден, сорт 1",
+      "receiptUnit": "кг.",
+      "priceName": "Яблоки голден",
+      "priceUnit": "кг",
+      "confirmation": "user-confirmed 07.12.2026"
     }
   ]
 }

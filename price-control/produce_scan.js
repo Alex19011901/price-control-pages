@@ -5,12 +5,13 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./produce-core');
+const {readAccepted}=require('./accepted_invoice_rows');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'produce_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const AUDIT_START='2026-11-30';
-const ARCHIVE_THROUGH='2026-11-30';
+const AUDIT_START='2026-12-04';
+const ARCHIVE_THROUGH='2026-12-03';
 const CATALOG_REVISION=1; // Separate fresh-produce catalog.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
@@ -18,7 +19,8 @@ const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
 function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
-const START=(old?.catalogRevision===CATALOG_REVISION&&old?.completeHistory!==false&&old?.lastSupplyIso)?([AUDIT_START,pastDays(old.lastSupplyIso,RECHECK_DAYS)].sort().at(-1)):MIN_DATE;
+if(!old||old.catalogRevision!==CATALOG_REVISION)throw Error('PRODUCE_ARCHIVE_MIGRATION_REQUIRED');
+const START=AUDIT_START;
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
   const bv=Number.isFinite(b.version)?b.version:-1;
@@ -106,25 +108,8 @@ function num(s){
         });
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
-      const detail=await page.evaluate(()=>{
-        const c=s=>String(s??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
-        const n=s=>{const v=c(s).replace(/\s/g,'').replace(',','.').replace(/[^\d.-]/g,'');return v&&Number.isFinite(Number(v))?Number(v):null;};
-        const title=c([...document.querySelectorAll('h1,h2,h3,h4')].find(x=>/Накладная №/i.test(c(x.textContent)))?.textContent);
-        const table=[...document.querySelectorAll('table')].find(t=>{
-          const h=[...t.querySelectorAll('th')].map(x=>c(x.textContent));
-          return h.includes('Сумма')&&h.includes('Кол.')&&h.some(x=>/Номенклатура/i.test(x));
-        });
-        const rows=[];
-        for(const tr of table.querySelectorAll('tr')){
-          const td=[...tr.querySelectorAll(':scope > td')];
-          if(td.length<5)continue;
-          const line=n(td[0].textContent),sum=n(td[1].textContent),qty=n(td[2].textContent),unit=c(td[3].textContent),name=c(td[4].textContent);
-          if(line==null||sum==null||qty==null||!unit||!name)continue;
-          rows.push({line,name,unit,qty,sum});
-        }
-        return{title,rows};
-      });
-      if(!detail.rows.length)throw new Error('PRODUCE_NO_INVOICE_ROWS');
+      const detail=await readAccepted(page);
+      if(!detail.originalCount)throw new Error('PRODUCE_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
       const items=[];
       for(const row of detail.rows){
@@ -173,8 +158,9 @@ function num(s){
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
     const receiptKey=d=>norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
-    const merged=new Map((old?.invoices||[]).map(d=>[receiptKey(d),d]));
-    if(merged.size!==(old?.invoices||[]).length)throw Error('PRODUCE_DUPLICATE_ARCHIVED_INVOICE');
+    const protectedDocs=old.invoices.filter(d=>iso(d.date)<=ARCHIVE_THROUGH);
+    const merged=new Map(protectedDocs.map(d=>[receiptKey(d),d]));
+    if(merged.size!==protectedDocs.length)throw Error('PRODUCE_DUPLICATE_ARCHIVED_INVOICE');
     for(const d of fresh){
       const key=receiptKey(d), previous=merged.get(key), day=iso(d.date);
       if(!day)throw Error('PRODUCE_INVALID_INVOICE_DATE');

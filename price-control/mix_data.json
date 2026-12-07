@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:39:11.086Z",
+  "generatedAt": "2026-12-07T11:06:33.092Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -7835,23 +7835,6 @@
       "deliveries": [
         {
           "productId": "gouda",
-          "date": "06.12.2026",
-          "dateIso": "2026-12-06",
-          "supplier": "ООО \"АЙШ ГАРДЕН\"",
-          "invoice": "УТАГ0003543",
-          "qty": 1.2,
-          "sum": 1482,
-          "unit": "кг",
-          "fact": 1235,
-          "name": "Сыр <Гауда> 45% (BIBERTALER),кг. (УТ000000523)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 1.2
-        },
-        {
-          "productId": "gouda",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -8089,8 +8072,8 @@
           "indexQty": 3.208
         }
       ],
-      "count": 15,
-      "indexedDeliveries": 15
+      "count": 14,
+      "indexedDeliveries": 14
     },
     {
       "id": "dorblu",
@@ -8621,6 +8604,50 @@
       ],
       "count": 16,
       "indexedDeliveries": 16
+    },
+    {
+      "id": "mozzarella_tropolini_2kg",
+      "label": "Сыр моцарелла Трополини Экстра 2 кг",
+      "group": "dairy",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "mozzarella_tropolini_2kg",
+          "date": "06.12.2026",
+          "dateIso": "2026-12-06",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "3543",
+          "qty": 2,
+          "sum": 1350,
+          "unit": "кг",
+          "fact": 675,
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        },
+        {
+          "productId": "mozzarella_tropolini_2kg",
+          "date": "04.12.2026",
+          "dateIso": "2026-12-04",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003535",
+          "qty": 2,
+          "sum": 1350,
+          "unit": "кг",
+          "fact": 675,
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        }
+      ],
+      "count": 2,
+      "indexedDeliveries": 0
     },
     {
       "id": "mozzarella_125",
@@ -19638,40 +19665,6 @@
       "deliveries": [
         {
           "productId": "puff_pastry",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ООО \"Парадис Экзотика\"",
-          "invoice": "ПЭ-43004",
-          "qty": 6,
-          "sum": 879.54,
-          "unit": "шт",
-          "fact": 146.59,
-          "name": "Тесто слоеное бездрожжевое Звездный (Хлебный дом) 500г,шт (00-00000472)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 3
-        },
-        {
-          "productId": "puff_pastry",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ООО \"АЙШ ГАРДЕН\"",
-          "invoice": "УТАГ0003543",
-          "qty": 3,
-          "sum": 780,
-          "unit": "шт",
-          "fact": 260,
-          "name": "Тесто слоеное бездрожжевое <Звездное> 1 кг,шт (00000000621)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 3
-        },
-        {
-          "productId": "puff_pastry",
           "date": "21.11.2026",
           "dateIso": "2026-11-21",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -20164,8 +20157,8 @@
           "indexQty": 3
         }
       ],
-      "count": 31,
-      "indexedDeliveries": 31
+      "count": 29,
+      "indexedDeliveries": 29
     },
     {
       "id": "frozen_peas",
@@ -24368,13 +24361,13 @@
     "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\""
   ],
   "stats": {
-    "selectedProducts": 73,
-    "productsWithData": 72,
+    "selectedProducts": 74,
+    "productsWithData": 73,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1387,
-    "matchedInvoices": 500,
-    "rawMatchedInvoices": 546,
+    "matchedDeliveries": 1386,
+    "matchedInvoices": 498,
+    "rawMatchedInvoices": 544,
     "duplicateDocumentsRemoved": 46,
     "lastSupplyIso": "2026-12-07",
     "scanStart": "2026-12-04"
@@ -27014,18 +27007,7 @@
         "compared": 3,
         "comparedProducts": 3,
         "newProducts": 0,
-        "newSkus": 7,
-        "totalProducts": 67
-      },
-      {
-        "date": "06.12.2026",
-        "dateIso": "2026-12-06",
-        "value": 109.37,
-        "coverage": 66,
-        "compared": 0,
-        "comparedProducts": 0,
-        "newProducts": 0,
-        "newSkus": 1,
+        "newSkus": 5,
         "totalProducts": 67
       }
     ]
