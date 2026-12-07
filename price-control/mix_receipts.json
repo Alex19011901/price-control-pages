@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-07T12:35:51.163Z",
+  "generatedAt": "2026-12-07T23:51:06.878Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-06",
   "products": 89,
   "suppliesScanned": 12,
-  "invoicesScanned": 14,
+  "invoicesScanned": 15,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 562,
+  "matchedInvoices": 564,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17505,6 +17505,38 @@
     },
     {
       "date": "05.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003543",
+      "version": 1,
+      "items": [
+        {
+          "line": 12,
+          "productId": "puff_pastry",
+          "name": "Тесто слоеное бездрожжевое <Звездное> 1 кг,шт (00000000621)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 780
+        }
+      ]
+    },
+    {
+      "date": "05.12.2026",
+      "supplier": "ООО \"Парадис Экзотика\"",
+      "invoice": "ПЭ-43004",
+      "version": 2,
+      "items": [
+        {
+          "line": 13,
+          "productId": "puff_pastry",
+          "name": "Тесто слоеное бездрожжевое Звездный (Хлебный дом) 500г,шт (00-00000472)",
+          "unit": "шт",
+          "qty": 6,
+          "sum": 879.54
+        }
+      ]
+    },
+    {
+      "date": "05.12.2026",
       "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
       "invoice": "9610974720199",
       "version": 1,
@@ -17540,6 +17572,22 @@
           "unit": "ШТ",
           "qty": 2,
           "sum": 6998
+        },
+        {
+          "line": 5,
+          "productId": "black_olives",
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 990
+        },
+        {
+          "line": 10,
+          "productId": "green_olives",
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 890
         },
         {
           "line": 11,
@@ -17588,6 +17636,22 @@
           "unit": "КГ",
           "qty": 1.008,
           "sum": 775.15
+        },
+        {
+          "line": 19,
+          "productId": "cream_10",
+          "name": "500Г СЛИВКИ У/ПАСТ 10% БРЯНСКИЙ МК БЗМЖ,ШТ (667353)",
+          "unit": "ШТ",
+          "qty": 24,
+          "sum": 2712
+        },
+        {
+          "line": 20,
+          "productId": "milk",
+          "name": "1Л МОЛОКО У/ПАСТ 3,2% БРЯНСКИЙ МК ГОСТ БЗМЖ,ШТ (668806)",
+          "unit": "ШТ",
+          "qty": 60,
+          "sum": 6240.6
         }
       ]
     },
@@ -17612,6 +17676,14 @@
           "unit": "шт.",
           "qty": 5,
           "sum": 337.5
+        },
+        {
+          "line": 12,
+          "productId": "gouda",
+          "name": "Сыр <Гауда> 45% (BIBERTALER),кг. (УТ000000523)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 1482
         }
       ]
     }
