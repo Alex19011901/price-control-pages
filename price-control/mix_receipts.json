@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 10,
-  "generatedAt": "2026-12-07T12:30:57.650Z",
+  "generatedAt": "2026-12-07T12:35:51.163Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-06",
@@ -17450,6 +17450,8 @@
       "supplier": "ООО \"ПТК ЭКОР\"",
       "invoice": "ЭКУТ-066963",
       "version": 1,
+      "latestSourceVersion": 2,
+      "receiptConfirmation": "accepted_v1_user_confirmed_2026-12-07",
       "items": [
         {
           "line": 1,
@@ -17499,9 +17501,7 @@
           "qty": 5,
           "sum": 4464.05
         }
-      ],
-      "latestSourceVersion": 2,
-      "receiptConfirmation": "accepted_v1_user_confirmed_2026-12-07"
+      ]
     },
     {
       "date": "05.12.2026",
