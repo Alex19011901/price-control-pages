@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 8,
-  "generatedAt": "2026-12-06T18:45:44.160Z",
+  "generatedAt": "2026-12-07T10:39:11.086Z",
   "from": "2026-01-01",
-  "scanStart": "2026-10-21",
-  "lastSupplyIso": "2026-12-06",
+  "scanStart": "2026-12-04",
+  "lastSupplyIso": "2026-12-07",
   "products": 73,
-  "suppliesScanned": 122,
-  "invoicesScanned": 152,
+  "suppliesScanned": 12,
+  "invoicesScanned": 13,
   "invoiceErrors": 0,
   "nonItemDocuments": 3,
   "nonItemSuppliers": [
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 547,
+  "matchedInvoices": 546,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -16531,30 +16531,6 @@
     {
       "date": "04.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "invoice": "3535",
-      "version": 1,
-      "items": [
-        {
-          "line": 8,
-          "productId": "black_olives",
-          "name": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт (00000000144)",
-          "unit": "шт",
-          "qty": 2,
-          "sum": 208
-        },
-        {
-          "line": 9,
-          "productId": "green_olives",
-          "name": "Оливки целые, без косточки, ж/б, 300 мл. / 280 гр.,шт (00000000178)",
-          "unit": "шт",
-          "qty": 2,
-          "sum": 221
-        }
-      ]
-    },
-    {
-      "date": "04.12.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003535",
       "version": 1,
       "items": [
@@ -16589,6 +16565,14 @@
           "unit": "кг",
           "qty": 12.684,
           "sum": 6786.32
+        },
+        {
+          "line": 2,
+          "productId": "duck_fillet_china",
+          "name": "Филе грудки утки б/к с кожей Халяль 1/10кг Китай,кг (УТ-0014915)",
+          "unit": "кг",
+          "qty": 20,
+          "sum": 11158.6
         },
         {
           "line": 3,
@@ -16630,14 +16614,6 @@
       "invoice": "ПЭ-43004",
       "version": 1,
       "items": [
-        {
-          "line": 11,
-          "productId": "red_caviar",
-          "name": "!/Икра Лососевая ИМИТИРОВАННАЯ 220г,шт (00-00006407)",
-          "unit": "шт",
-          "qty": 3,
-          "sum": 377.79
-        },
         {
           "line": 13,
           "productId": "puff_pastry",
@@ -16693,6 +16669,14 @@
           "unit": "ШТ",
           "qty": 5,
           "sum": 2195
+        },
+        {
+          "line": 14,
+          "productId": "mozzarella_mini_150",
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "unit": "ШТ",
+          "qty": 9,
+          "sum": 1701
         },
         {
           "line": 17,
