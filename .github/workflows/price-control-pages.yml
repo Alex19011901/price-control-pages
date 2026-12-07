@@ -15,6 +15,7 @@ on:
       - Price Control Mix
       - Price Control Produce
       - Price Control Import 28-30 November
+      - Price Control Import December 4-7
     types:
       - completed
   workflow_dispatch:

@@ -1,0 +1,234 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "Прайс-лист на 01 декабря 2026 г.",
+  "sourceValidDate": "01.12.2026",
+  "originalFile": "content__com.android.providers.media.documents_document_document%3A1000147508.xlsx",
+  "originalSha256": "930e2d4c2fb736044a1092c00e245ac68e2bd80f20517d5d2eb3aba22f44e1e9",
+  "sheet": "Лист_1",
+  "sourcePriceRows": 764,
+  "scope": "Verified source rows needed for December 4–6 reconciliation; not the entire price list.",
+  "rows": [
+    {
+      "sourceRow": 10,
+      "name": "Грибы шампиньоны",
+      "unit": "кг",
+      "price": 286
+    },
+    {
+      "sourceRow": 15,
+      "name": "Петрушка листовая",
+      "unit": "кг",
+      "price": 364
+    },
+    {
+      "sourceRow": 17,
+      "name": "Укроп",
+      "unit": "кг",
+      "price": 364
+    },
+    {
+      "sourceRow": 19,
+      "name": "Баклажаны",
+      "unit": "кг",
+      "price": 325
+    },
+    {
+      "sourceRow": 20,
+      "name": "Имбирь",
+      "unit": "кг",
+      "price": 429
+    },
+    {
+      "sourceRow": 26,
+      "name": "Картофель ",
+      "unit": "кг",
+      "price": 42.9
+    },
+    {
+      "sourceRow": 27,
+      "name": "Картофель мини",
+      "unit": "кг",
+      "price": 104
+    },
+    {
+      "sourceRow": 29,
+      "name": "Картофель сладкий Батат",
+      "unit": "кг",
+      "price": 338
+    },
+    {
+      "sourceRow": 36,
+      "name": "Морковь",
+      "unit": "кг",
+      "price": 52
+    },
+    {
+      "sourceRow": 41,
+      "name": "Огурцы Миринда",
+      "unit": "кг",
+      "price": 429
+    },
+    {
+      "sourceRow": 52,
+      "name": "Помидоры Черри красные 250 гр",
+      "unit": "кг",
+      "price": 572
+    },
+    {
+      "sourceRow": 53,
+      "name": "Редис Дайкон",
+      "unit": "кг",
+      "price": 117
+    },
+    {
+      "sourceRow": 54,
+      "name": "Редис красный",
+      "unit": "кг",
+      "price": 182
+    },
+    {
+      "sourceRow": 57,
+      "name": "Свекла",
+      "unit": "кг",
+      "price": 41.6
+    },
+    {
+      "sourceRow": 64,
+      "name": "Салат Айсберг",
+      "unit": "кг",
+      "price": 325
+    },
+    {
+      "sourceRow": 68,
+      "name": "Салат Лолло Росса",
+      "unit": "кг",
+      "price": 715
+    },
+    {
+      "sourceRow": 71,
+      "name": "Салат радичио",
+      "unit": "кг",
+      "price": 585
+    },
+    {
+      "sourceRow": 73,
+      "name": "Салат руккола  125 гр",
+      "unit": "кг",
+      "price": 1690
+    },
+    {
+      "sourceRow": 86,
+      "name": "Базилик зеленый",
+      "unit": "кг",
+      "price": 2405
+    },
+    {
+      "sourceRow": 92,
+      "name": "Розмарин",
+      "unit": "кг",
+      "price": 1430
+    },
+    {
+      "sourceRow": 101,
+      "name": "Ананас голд",
+      "unit": "кг",
+      "price": 312
+    },
+    {
+      "sourceRow": 102,
+      "name": "Апельсины для сока",
+      "unit": "кг",
+      "price": 169
+    },
+    {
+      "sourceRow": 106,
+      "name": "Груша конференц",
+      "unit": "кг",
+      "price": 364
+    },
+    {
+      "sourceRow": 109,
+      "name": "Лимоны",
+      "unit": "кг",
+      "price": 221
+    },
+    {
+      "sourceRow": 111,
+      "name": "Мандарин",
+      "unit": "кг",
+      "price": 260
+    },
+    {
+      "sourceRow": 113,
+      "name": "Яблоки голден",
+      "unit": "кг",
+      "price": 234
+    },
+    {
+      "sourceRow": 120,
+      "name": "Виноград Ред Глоб",
+      "unit": "кг",
+      "price": 390
+    },
+    {
+      "sourceRow": 121,
+      "name": "Голубика ",
+      "unit": "кг",
+      "price": 2340
+    },
+    {
+      "sourceRow": 122,
+      "name": "Клубника",
+      "unit": "кг",
+      "price": 2860
+    },
+    {
+      "sourceRow": 159,
+      "name": "Маслины Слер б/к 280г (ж/б)",
+      "unit": "шт",
+      "price": 104
+    },
+    {
+      "sourceRow": 165,
+      "name": "Оливки Слер б/к 280гр ",
+      "unit": "шт",
+      "price": 110.5
+    },
+    {
+      "sourceRow": 329,
+      "name": "Хлеб белый батон 400 г",
+      "unit": "шт",
+      "price": 39
+    },
+    {
+      "sourceRow": 460,
+      "name": "Тесто слоеное бездр. \"Звездное\" 1 кг",
+      "unit": "шт",
+      "price": 254
+    },
+    {
+      "sourceRow": 585,
+      "name": "Филе Сельди Матиас 400г",
+      "unit": "шт",
+      "price": 390
+    },
+    {
+      "sourceRow": 662,
+      "name": "Сыр Гауда 48 %",
+      "unit": "кг",
+      "price": 585
+    },
+    {
+      "sourceRow": 671,
+      "name": "Сыр Моцарелла Бонфесто 1кг",
+      "unit": "шт",
+      "price": 1040
+    },
+    {
+      "sourceRow": 672,
+      "name": "Сыр Моцарелла Паулина  42%",
+      "unit": "кг",
+      "price": 975
+    }
+  ]
+}
