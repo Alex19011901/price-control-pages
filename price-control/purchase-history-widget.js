@@ -39,7 +39,8 @@
     ['00-00000019','red-globe'],['00-00009316','red-globe'],
     ['00-00000042','kiwi'],['00-00009357','kiwi'],['00-00000332','kiwi'],
     ['00-00009304','avocado-haas'],['00-00000325','avocado-haas'],
-    ['00-00009388','cucumber-kurazh'],['00-00000074','cucumber-kurazh'],['00-00001354','cucumber-kurazh']
+    ['00-00009388','cucumber-kurazh'],['00-00000074','cucumber-kurazh'],['00-00001354','cucumber-kurazh'],
+    ['00-00009422','red-radish']
   ]);
   function productCode(v){
     const m=String(v??'').match(/\(([а-яa-z]{0,3}-?\d[\d-]{4,})\)\s*$/i);
@@ -87,7 +88,25 @@
     ['fennel',/^фенхель(?: стандарт)?$/],
     ['avocado-haas',/^авокадо х(?:аас|асс|ас)(?: кг| стандарт)?$/],
     ['cucumber-kurazh',/^огурцы кураж(?:\s|$)/],
-    ['kiwi',/^киви(?: стандарт)?$/]
+    ['kiwi',/^киви(?: стандарт)?$/],
+    // December 4–6 archive: explicit fresh product names. Not used for
+    // price-list matching or any index. Keep frozen berries, other apple
+    // varieties, different olive sizes and mini mandarins separate.
+    ['pineapple-gold',/^ананас (?:сорт )?голд(?: стандарт)?$/],
+    ['blueberry-fresh',/^голубика(?: свежая)?(?: кг| стандарт| 125 г\/шт)?$/],
+    ['strawberry-fresh',/^клубника(?: свежая| стандарт| 250 г\/шт)?$/],
+    ['sweet-potato',/^(?:картофель (?:сладкий )?)?батат(?: стандарт| 10 % ндс)?$/],
+    ['daikon',/^(?:редис )?дайкон(?: стандарт)?$/],
+    ['carrot-raw',/^морковь(?: отеч| отечественная| мытая| немытая)?(?: стандарт)?$/],
+    ['golden-apple',/^яблоки гол[ь]?ден(?: бушель)?(?: стандарт| сорт 1| 1 сорт)?$/],
+    ['rosemary',/^розмарин(?: стандарт)?$/],
+    ['radicchio',/^(?:салат )?радич(?:ио|чо|чио)(?: стандарт)?$/],
+    ['champignon',/^(?:грибы )?шампиньоны(?: средние)?(?: стандарт| 1-кат)?$/],
+    ['lemon',/^лимон[ы]?(?: стандарт)?$/],
+    ['iceberg',/^(?:салат )?айсберг(?: стандарт| упакованный| иран)?$/],
+    ['beet',/^свекла(?: стандарт)?$/],
+    ['mandarin-regular',/^мандарины(?: б\/к)?(?: стандарт)?$/],
+    ['red-radish',/^редис красный(?: стандарт| рф| вес)?$/]
   ];
   function supplierKey(s){
     const n=normName(s);
@@ -112,6 +131,17 @@
       if(!alias){
         const found=KG_ALIASES.find(([,pattern])=>pattern.test(n));
         if(found)alias=found[0];
+      }
+    }
+    // Same user-approved small-can group: 280–300 g / 300 ml. Match only
+    // pitted olives, and never mix black with green or with large cans.
+    if(u==='шт'){
+      const small=/(?:^|[^\d])(?:280|300)\s*(?:г(?:р)?|мл)(?=$|[^а-яa-z])/.test(n);
+      const pitted=/без косточки|без косточек|б\/к/.test(n);
+      const big=/(?:^|[^\d])(?:820|850|900|950|1750|3000|3100)\s*(?:г(?:р)?|мл)|(?:^|[^\d])(?:[1-9](?:[.,]\d+)?)\s*кг/.test(n);
+      if(small&&pitted&&!big){
+        if(/маслины|оливки черные|оливки черн/.test(n))alias='black-olives-small-pitted';
+        else if(/оливки/.test(n))alias='green-olives-small-pitted';
       }
     }
     if(u==='шт'&&/^(?:салат )?руккола(?: фас)? 125 г(?: стандарт)?$/.test(n))alias='rukola-125';
@@ -170,7 +200,7 @@
     let qty=0,total=0,fallback=null;
     for(const r of rows){
       const q=Number(r[3]),p=r[6]==null?NaN:Number(r[6]);
-      if(Number.isFinite(p))fallback=p;
+      if(Number.isFinite(p)&&q>0)fallback=p;
       if(Number.isFinite(q)&&q>0&&Number.isFinite(p)){
         qty+=q;
         total+=q*p;
@@ -278,7 +308,7 @@
         const key=[identity.key,coreName(name),productCode(name)].join('\u0000');
         if(!groups.has(key))groups.set(key,{name,unit:identity.unit,key:identity.key,qty:0,sum:0,fallback:null});
         const g=groups.get(key),qty=Number(item.qty),sum=item.sum==null?NaN:Number(item.sum),fact=item.fact==null?NaN:Number(item.fact);
-        if(Number.isFinite(fact))g.fallback=fact/identity.factor;
+        if(Number.isFinite(fact)&&qty>0)g.fallback=fact/identity.factor;
         if(Number.isFinite(qty)&&qty>0&&Number.isFinite(sum)){g.qty+=qty*identity.factor;g.sum+=sum}
       }
       for(const g of groups.values()){
@@ -303,7 +333,8 @@
     for(const product of mix?.products||[])for(const r of product.deliveries||[]){
       const i=productIdentity(r.name,r.unit,r.supplier);
       const qty=Number(r.qty),sum=r.sum==null?NaN:Number(r.sum);
-      const price=qty>0&&Number.isFinite(sum)?sum/(qty*i.factor):r.fact==null?NaN:Number(r.fact)/i.factor;
+      if(!(qty>0))continue;
+      const price=Number.isFinite(sum)?sum/(qty*i.factor):r.fact==null?NaN:Number(r.fact)/i.factor;
       add({key:i.key,name:r.name,unit:i.unit,date:r.date,invoice:r.invoice,supplier:supplierLabel(r.supplier),price},2);
     }
     return [...combined.values()];

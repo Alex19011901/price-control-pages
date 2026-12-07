@@ -14,7 +14,8 @@ const OLIVE_GROUP_IDS=new Set(['olives_black','olives_green']);
 const OLIVE_VIEW_GROUPS=[
  {id:'olives_850',label:'Оливки 850 г'},
  {id:'black_olives_820',label:'Маслины 820 г'},
- {id:'olives_300',label:'Оливки 300 г'}
+ {id:'olives_300',label:'Оливки 300 г'},
+ {id:'black_olives_300',label:'Маслины 300 г'}
 ];
 function exactOliveSize(name,grams){
  const s=String(name||'').toLowerCase().replace(/ё/g,'е');
@@ -27,12 +28,19 @@ function oliveTableProducts(all){
  const cans=(productId,grams)=>all.filter(p=>p.id===productId).flatMap(p=>p.deliveries)
    .filter(r=>exactOliveSize(r.name,grams))
    .map(r=>({...r,displayFact:r.fact,displayUnit:'банка'})).sort(byDate);
- const small=receipts.filter(r=>exactOliveSize(r.name,300)&&/оливк/i.test(r.name))
+ const smallCans=id=>all.filter(p=>p.id===id).flatMap(p=>p.deliveries)
+   .filter(r=>{
+     const n=String(r.name||'').toLowerCase();
+     const small=exactOliveSize(n,300)||exactOliveSize(n,280)||/(?:^|[^\d])300\s*мл(?=$|[^а-яa-z])/.test(n);
+     const big=/(?:^|[^\d])(?:820|850|900|950|1750|3000|3100)\s*(?:г(?:р)?|мл)|(?:^|[^\d])(?:[1-9](?:[.,]\d+)?)\s*кг/.test(n);
+     return small&&!big;
+   })
    .map(r=>({...r,displayFact:r.fact,displayUnit:'шт'})).sort(byDate);
  return [
   {id:'olive_850_view',label:'Оливки 850 г',group:'olives_850',deliveries:cans('green_olives',850)},
   {id:'black_olive_820_view',label:'Маслины 820 г',group:'black_olives_820',deliveries:cans('black_olives',820)},
-  {id:'olive_300_view',label:'Оливки 300 г',group:'olives_300',deliveries:small}
+  {id:'olive_300_view',label:'Оливки 300 г',group:'olives_300',deliveries:smallCans('green_olives')},
+  {id:'black_olive_300_view',label:'Маслины 300 г',group:'black_olives_300',deliveries:smallCans('black_olives')}
  ];
 }
 function duckSkinOther(row){

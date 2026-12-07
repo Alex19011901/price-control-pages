@@ -38,3 +38,48 @@ for(const r of peas){
  assert.equal(P.classify(r.name),null,'Frozen peas must remain outside fresh produce');
 }
 console.log('FROZEN_PEAS_KG_VERIFIED '+JSON.stringify({count:peas.length,latest:peas.slice(0,5).map(r=>({date:r.date,price:Number((M.visiblePrice(r).fact+1e-9).toFixed(2)),unit:'кг',name:r.name}))}));
+
+// December: check every visible receipt line, not just a single November invoice.
+const id=(n,u,s)=>H.productIdentity(n,u,s).key;
+for(const [a,b,u] of [
+ ['Голубика свежая, кг,кг. (00000002448)','Голубика Стандарт,кг (00-00009318)','кг'],
+ ['Яблоки голден, сорт 1,кг. (00000002733)','Яблоки Гольден (Бушель) стандарт,кг (00-00009895)','кг'],
+ ['Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт (00000000144)','300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (367495)','шт'],
+ ['Оливки целые, без косточки, ж/б, 300 мл. / 280 гр.,шт (00000000178)','300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (367496)','шт'],
+ ['Картофель сладкий (Батат),кг. (00000002496)','Картофель Батат Стандарт,кг (00-00009352)','кг'],
+ ['Редис Дайкон,кг. (00000002604)','Дайкон Стандарт,кг (00-00009333)','кг'],
+ ['Клубника свежая,кг. (00000002502)','Клубника Стандарт,кг (00-00009359)','кг'],
+ ['Ананас, сорт <Голд>,кг. (00000002418)','Ананас Голд Стандарт,кг (00-00009305)','кг'],
+ ['Морковь,кг. (00000002551)','Морковь мытая Стандарт,кг (00-00013434)','кг'],
+ ['Шампиньоны,кг. (00000002726)','Грибы Шампиньоны средние Стандарт,кг (00-00009328)','кг']
+])assert.equal(id(a,u,'Айш Гарден'),id(b,u,'Парадис Экзотика'),a);
+for(const [a,b,u] of [
+ ['Голубика свежая, кг,кг. (00000002448)','Голубика с/м,кг','кг'],
+ ['Клубника свежая,кг','Клубника с/м,кг','кг'],
+ ['Яблоки голден, сорт 1,кг','Яблоки Гренни Смит,кг','кг'],
+ ['Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт','300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ','шт'],
+ ['Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт','300Г ОЛИВКИ ЧЕРНЫЕ ARO С КОСТОЧКОЙ,ШТ','шт'],
+ ['Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт','Маслины б/к 820г,шт','шт'],
+ ['Мандарины,кг','Мандарины мини,кг','кг'],
+ ['Огурцы миринда,кг','Огурцы Кураж,кг','кг'],
+ ['Морковь,кг','Морковь очищенная в/у 1 кг,кг','кг']
+])assert.notEqual(id(a,u,'Айш Гарден'),id(b,u,'Парадис Экзотика'),b);
+const decRows=[];
+for(const day of ['2026-12-04','2026-12-05','2026-12-06']){
+ const p=full.periods.find(p=>p.key===day);if(!p)continue;
+ const rows=[...new Set(p.rowsData.map(r=>r[2]))].flatMap(inv=>H.baseDeliveries(p,inv)).map(b=>{
+  const previous=H.previousForProduct(all,b);
+  assert.ok(previous.length>0,'Missing known December history: '+b.name);
+  assert.ok(previous.every(x=>x.key===b.key&&x.unit===b.unit&&Number.isFinite(x.price)),b.name);
+  return {name:b.name,count:previous.length,prior:previous.map(x=>({date:x.date,invoice:x.invoice,supplier:x.supplier,price:Number(x.price.toFixed(2)),name:x.name}))};
+ });
+ if(day==='2026-12-04'){
+   assert.equal(rows.length,17);
+   for(const re of [/Голубика/i,/Маслины целые/i,/Яблоки голден/i])assert.ok(rows.find(r=>re.test(r.name))?.count>=3,'Missing requested history '+re);
+   assert.ok(rows.every(r=>r.count===5),'Incomplete 04.12 archive '+JSON.stringify(rows.filter(r=>r.count<5)));
+ }
+ if(day==='2026-12-05')assert.equal(rows.length,11);
+ if(day==='2026-12-06')assert.equal(rows.length,8);
+ decRows.push({day,rows:rows.length,filled:rows.reduce((n,r)=>n+r.count,0),missing:rows.filter(r=>r.count<5).map(r=>({name:r.name,count:r.count})),examples:rows.filter(r=>/голубика|маслины целые|яблоки голден/i.test(r.name))});
+}
+console.log('DECEMBER_ALL_HISTORY_VERIFIED '+JSON.stringify(decRows));
