@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T12:03:10.943Z",
+  "generatedAt": "2026-12-07T12:30:57.650Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -10455,23 +10455,6 @@
       "deliveries": [
         {
           "productId": "cream_10",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
-          "invoice": "9610974720199",
-          "qty": 24,
-          "sum": 2712,
-          "unit": "шт",
-          "fact": 113,
-          "name": "500Г СЛИВКИ У/ПАСТ 10% БРЯНСКИЙ МК БЗМЖ,ШТ (667353)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 12
-        },
-        {
-          "productId": "cream_10",
           "date": "11.11.2026",
           "dateIso": "2026-11-11",
           "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
@@ -10743,8 +10726,8 @@
           "indexQty": 6
         }
       ],
-      "count": 17,
-      "indexedDeliveries": 17
+      "count": 16,
+      "indexedDeliveries": 16
     },
     {
       "id": "milk",
@@ -10752,23 +10735,6 @@
       "group": "dairy",
       "indexUnit": "л",
       "deliveries": [
-        {
-          "productId": "milk",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
-          "invoice": "9610974720199",
-          "qty": 60,
-          "sum": 6240.6,
-          "unit": "шт",
-          "fact": 104.01,
-          "name": "1Л МОЛОКО У/ПАСТ 3,2% БРЯНСКИЙ МК ГОСТ БЗМЖ,ШТ (668806)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "л",
-          "indexQty": 60
-        },
         {
           "productId": "milk",
           "date": "03.12.2026",
@@ -12011,8 +11977,8 @@
           "indexQty": 24
         }
       ],
-      "count": 74,
-      "indexedDeliveries": 63
+      "count": 73,
+      "indexedDeliveries": 62
     },
     {
       "id": "butter_450",
@@ -22139,23 +22105,6 @@
       "deliveries": [
         {
           "productId": "black_olives",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
-          "invoice": "9610974720199",
-          "qty": 10,
-          "sum": 990,
-          "unit": "шт",
-          "fact": 99,
-          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 3
-        },
-        {
-          "productId": "black_olives",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -22733,8 +22682,8 @@
           "indexQty": 3
         }
       ],
-      "count": 35,
-      "indexedDeliveries": 20
+      "count": 34,
+      "indexedDeliveries": 19
     },
     {
       "id": "green_olives",
@@ -22742,23 +22691,6 @@
       "group": "olives_green",
       "indexUnit": "кг",
       "deliveries": [
-        {
-          "productId": "green_olives",
-          "date": "05.12.2026",
-          "dateIso": "2026-12-05",
-          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
-          "invoice": "9610974720199",
-          "qty": 10,
-          "sum": 890,
-          "unit": "шт",
-          "fact": 89,
-          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
-          "displayFact": null,
-          "displayUnit": null,
-          "displayPack": null,
-          "indexUnit": "кг",
-          "indexQty": 3
-        },
         {
           "productId": "green_olives",
           "date": "04.12.2026",
@@ -23304,8 +23236,8 @@
           "indexQty": 1.9
         }
       ],
-      "count": 33,
-      "indexedDeliveries": 22
+      "count": 32,
+      "indexedDeliveries": 21
     },
     {
       "id": "buckwheat",
@@ -26052,11 +25984,11 @@
     "productsWithData": 87,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1477,
+    "matchedDeliveries": 1473,
     "matchedInvoices": 515,
-    "rawMatchedInvoices": 561,
-    "duplicateDocumentsRemoved": 46,
-    "lastSupplyIso": "2026-12-07",
+    "rawMatchedInvoices": 562,
+    "duplicateDocumentsRemoved": 47,
+    "lastSupplyIso": "2026-12-06",
     "scanStart": "2026-12-04"
   },
   "index": {
@@ -28694,7 +28626,7 @@
         "compared": 4,
         "comparedProducts": 4,
         "newProducts": 0,
-        "newSkus": 4,
+        "newSkus": 0,
         "totalProducts": 67
       }
     ]

@@ -1,20 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 10,
-  "generatedAt": "2026-12-07T12:03:10.943Z",
+  "generatedAt": "2026-12-07T12:30:57.650Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
-  "lastSupplyIso": "2026-12-07",
+  "lastSupplyIso": "2026-12-06",
   "products": 88,
   "suppliesScanned": 12,
-  "invoicesScanned": 13,
+  "invoicesScanned": 14,
   "invoiceErrors": 0,
-  "nonItemDocuments": 3,
-  "nonItemSuppliers": [
-    "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
-    "ООО \"УК Система\""
-  ],
-  "matchedInvoices": 561,
+  "nonItemDocuments": 0,
+  "nonItemSuppliers": [],
+  "matchedInvoices": 562,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17387,6 +17384,38 @@
     {
       "date": "04.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3535",
+      "version": 1,
+      "items": [
+        {
+          "line": 8,
+          "productId": "black_olives",
+          "name": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.,шт (00000000144)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 208
+        },
+        {
+          "line": 9,
+          "productId": "green_olives",
+          "name": "Оливки целые, без косточки, ж/б, 300 мл. / 280 гр.,шт (00000000178)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 221
+        },
+        {
+          "line": 17,
+          "productId": "mozzarella_tropolini_2kg",
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 1350
+        }
+      ]
+    },
+    {
+      "date": "04.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003535",
       "version": 1,
       "items": [
@@ -17503,22 +17532,6 @@
           "sum": 6998
         },
         {
-          "line": 5,
-          "productId": "black_olives",
-          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
-          "unit": "ШТ",
-          "qty": 10,
-          "sum": 990
-        },
-        {
-          "line": 10,
-          "productId": "green_olives",
-          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
-          "unit": "ШТ",
-          "qty": 10,
-          "sum": 890
-        },
-        {
           "line": 11,
           "productId": "aro_crystal_sugar",
           "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
@@ -17565,22 +17578,6 @@
           "unit": "КГ",
           "qty": 1.008,
           "sum": 775.15
-        },
-        {
-          "line": 19,
-          "productId": "cream_10",
-          "name": "500Г СЛИВКИ У/ПАСТ 10% БРЯНСКИЙ МК БЗМЖ,ШТ (667353)",
-          "unit": "ШТ",
-          "qty": 24,
-          "sum": 2712
-        },
-        {
-          "line": 20,
-          "productId": "milk",
-          "name": "1Л МОЛОКО У/ПАСТ 3,2% БРЯНСКИЙ МК ГОСТ БЗМЖ,ШТ (668806)",
-          "unit": "ШТ",
-          "qty": 60,
-          "sum": 6240.6
         }
       ]
     },
