@@ -10,7 +10,7 @@ const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const CATALOG_REVISION=9; // Accepted receipt quantity; new display-only Tropolini cheese.
+const CATALOG_REVISION=10; // Verified December display-only additions; preserve closed history.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;

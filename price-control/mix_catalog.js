@@ -93,6 +93,23 @@ const PRODUCTS=[
   {id:'buckwheat',label:'Крупа гречневая',group:'grocery',re:/гречк|гречнев/,exclude:/греческ|сиртак|мед|гречишн|пшенич/},
   {id:'walnut',label:'Орех грецкий',group:'grocery',re:/грецк.{0,30}орех|орех.{0,30}грецк/},
   {id:'artichokes',label:'Артишоки',group:'grocery',re:/артишок|artichok|artichoke/},
+
+  // Approved 1–7 December purchases: independent visible history only.
+  // Never add these product families to the established Mix price index.
+  {id:'squid_fillet',label:'Кальмар — филе',group:'seafood',displayOnly:true,re:/филе\s+кальмар|кальмар.{0,50}филе/,exclude:/салат|копч|сушен|консерв/},
+  {id:'kamchatka_crab_meat',label:'Краб камчатский — мясо',group:'seafood',displayOnly:true,re:/краб.{0,40}мясо|мясо.{0,40}краб/,require:/камчатск/,exclude:/имит|палоч|заменител/},
+  {id:'sour_cream_30_900',label:'Сметана 30% — 900 г',group:'dairy',displayOnly:true,re:/сметан.{0,40}30\s*%|30\s*%.{0,30}сметан/,require:/900\s*(?:гр|г)(?=$|[^а-яa-z])/},
+  {id:'activia_drink_yogurt_870',label:'Йогурт питьевой Активия — 870 г',group:'dairy',displayOnly:true,re:/йогурт.{0,60}питьев/,require:/активия.{0,35}870\s*(?:гр|г)/},
+  {id:'egg_white_500',label:'Белок яичный пастеризованный — 500 г',group:'eggs',displayOnly:true,re:/белок\s+яичн|яичн[а-я]*\s+белок/,require:/(?=.*500\s*(?:гр|г)(?=$|[^а-яa-z]))(?=.*пастериз)/},
+  {id:'egg_yolk_500',label:'Желток яичный пастеризованный — 500 г',group:'eggs',displayOnly:true,re:/желток\s+яичн|яичн[а-я]*\s+желток/,require:/(?=.*500\s*(?:гр|г)(?=$|[^а-яa-z]))(?=.*пастериз)/},
+  {id:'ciabatta_frozen',label:'Чиабатта замороженная',group:'grocery',displayOnly:true,re:/чиабатт/,require:/заморо[жз]|с\/м/},
+  {id:'cranberry_frozen',label:'Клюква замороженная',group:'grocery',displayOnly:true,re:/клюкв/,require:/заморо[жз]|с\/м/,exclude:/сок|пюре|соус|морс/},
+  {id:'cherry_frozen_pitted',label:'Вишня замороженная без косточки',group:'grocery',displayOnly:true,re:/вишн/,require:/без\s+косточк.{0,40}заморо[жз]|заморо[жз].{0,40}без\s+косточк/,exclude:/пюре|сок|соус/},
+  {id:'sliced_loaf_400',label:'Батон нарезной — 400 г',group:'grocery',displayOnly:true,re:/батон.{0,40}нарезн/,require:/400\s*(?:гр|г)(?=$|[^а-яa-z])/},
+  {id:'corn_globus_425',label:'Кукуруза Globus — 425 мл',group:'grocery',displayOnly:true,re:/кукуруз.{0,40}(?:globus|глобус)/,require:/425\s*мл/},
+  {id:'french_fries',label:'Картофель фри',group:'grocery',displayOnly:true,re:/картофел[ья]\s+фри/,exclude:/готовое\s+блюдо|пюре/},
+  {id:'dry_yeast',label:'Дрожжи сухие',group:'grocery',displayOnly:true,re:/дрожж.{0,30}сухи|сухи.{0,30}дрожж/},
+  {id:'tempura_flour',label:'Мука темпурная',group:'grocery',displayOnly:true,re:/мук.{0,40}темпур|темпур.{0,40}мук/},
 ];
 function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();}
 function classify(name){
@@ -109,9 +126,28 @@ function unit(s){return norm(s).replace(/[.]/g,'');}
 module.exports={GROUPS,PRODUCTS,klassify:classify,classify,iso,round2,unit,norm};
 if(require.main===module){
   const assert=require('node:assert/strict');
-  assert.equal(PRODUCTS.length,74);
-  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,74);
+  assert.equal(PRODUCTS.length,88);
+  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,88);
   const yes=[
+    ["Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)","sliced_loaf_400"],
+    ["30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)","ciabatta_frozen"],
+    ["10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)","cranberry_frozen"],
+    ["900Г СМЕТАНА 30% METRO CHEF БЗМЖ,ШТ (211845)","sour_cream_30_900"],
+    ["1КГ ВИШНЯ METRO CHEF БЕЗ КОСТОЧКИ ЗАМОРОЖЕННАЯ,ШТ (276122)","cherry_frozen_pitted"],
+    ["Филе Кальмара 1кг ТУ 1/21кг Росрыбфлот,кг (УТ-00011220)","squid_fillet"],
+    ["Мука <Темпурная> 1 кг,шт. (00000003536)","tempura_flour"],
+    ["150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)","mozzarella_mini_150"],
+    ["500Г ДРОЖЖИ СУХИЕ SAF-INSTANT КРАСНЫЕ,ШТ (634557)","dry_yeast"],
+    ["Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)","sliced_loaf_400"],
+    ["Йогурт питьевой <Активия> 870 гр.,шт. (00000001009)","activia_drink_yogurt_870"],
+    ["Краб салатное мясо Камчатский в/м 500гр в/у 7%гл Новая Аляска Волхов Россия (КОД 57492) (-18°С),шт (57492)","kamchatka_crab_meat"],
+    ["30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)","ciabatta_frozen"],
+    ["500Г БЕЛОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗ ОХЛ,ШТ (208685)","egg_white_500"],
+    ["900Г СМЕТАНА 30% METRO CHEF БЗМЖ,ШТ (211845)","sour_cream_30_900"],
+    ["500Г ЖЕЛТОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗОВАННЫЙ БУТ ОХЛ,ШТ (253395)","egg_yolk_500"],
+    ["150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)","mozzarella_mini_150"],
+    ["425МЛ КУКУРУЗА GLOBUS,шт (296717)","corn_globus_425"],
+    ["2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)","french_fries"],
     ['Яйцо Мытое С1 (дезинфицированное),шт','chicken_egg'],
     ['Яйцо перепелиное 20 шт/уп,упак','quail_egg'],
     ['Окорочка куриные замороженные,кг','chicken_legs'],

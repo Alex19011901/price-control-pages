@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 9,
-  "generatedAt": "2026-12-07T11:06:33.092Z",
+  "catalogRevision": 10,
+  "generatedAt": "2026-12-07T12:03:10.943Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-07",
-  "products": 74,
+  "products": 88,
   "suppliesScanned": 12,
   "invoicesScanned": 13,
   "invoiceErrors": 0,
@@ -14,7 +14,7 @@
     "АКЦИОНЕРНОЕ ОБЩЕСТВО \"МОСВОДОКАНАЛ\"",
     "ООО \"УК Система\""
   ],
-  "matchedInvoices": 544,
+  "matchedInvoices": 546,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -16250,6 +16250,30 @@
     },
     {
       "date": "02.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003506",
+      "version": 1,
+      "items": [
+        {
+          "line": 28,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 15,
+          "sum": 1012.5
+        },
+        {
+          "line": 29,
+          "productId": "activia_drink_yogurt_870",
+          "name": "Йогурт питьевой <Активия> 870 гр.,шт. (00000001009)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 1575
+        }
+      ]
+    },
+    {
+      "date": "02.12.2026",
       "supplier": "ООО \"ТД \"ГЛОБАЛ ФУДС\"",
       "invoice": "ТД0212/0544",
       "version": 1,
@@ -16359,6 +16383,14 @@
           "sum": 10370.38
         },
         {
+          "line": 5,
+          "productId": "kamchatka_crab_meat",
+          "name": "Краб салатное мясо Камчатский в/м 500гр в/у 7%гл Новая Аляска Волхов Россия (КОД 57492) (-18°С),шт (57492)",
+          "unit": "шт",
+          "qty": 10,
+          "sum": 22390.42
+        },
+        {
           "line": 6,
           "productId": "beef_topside",
           "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Pul™ Бразилия (ПУ) (КОР) (КОД 75959) (-18°С),кг (75959)",
@@ -16423,12 +16455,84 @@
           "sum": 3798
         },
         {
+          "line": 4,
+          "productId": "ciabatta_frozen",
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1199
+        },
+        {
+          "line": 5,
+          "productId": "egg_white_500",
+          "name": "500Г БЕЛОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗ ОХЛ,ШТ (208685)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 546
+        },
+        {
+          "line": 6,
+          "productId": "sour_cream_30_900",
+          "name": "900Г СМЕТАНА 30% METRO CHEF БЗМЖ,ШТ (211845)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 1317
+        },
+        {
+          "line": 7,
+          "productId": "egg_yolk_500",
+          "name": "500Г ЖЕЛТОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗОВАННЫЙ БУТ ОХЛ,ШТ (253395)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 249
+        },
+        {
+          "line": 8,
+          "productId": "mozzarella_mini_150",
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1134
+        },
+        {
+          "line": 9,
+          "productId": "corn_globus_425",
+          "name": "425МЛ КУКУРУЗА GLOBUS,шт (296717)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 679.2
+        },
+        {
+          "line": 10,
+          "productId": "french_fries",
+          "name": "2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1038
+        },
+        {
           "line": 11,
           "productId": "suluguni",
           "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
           "unit": "КГ",
           "qty": 1.804,
           "sum": 2253.2
+        }
+      ]
+    },
+    {
+      "date": "03.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3524",
+      "version": 1,
+      "items": [
+        {
+          "line": 11,
+          "productId": "tempura_flour",
+          "name": "Мука <Темпурная> 1 кг,шт. (00000003536)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 663
         }
       ]
     },
@@ -16477,6 +16581,22 @@
           "unit": "ШТ",
           "qty": 5,
           "sum": 645
+        },
+        {
+          "line": 3,
+          "productId": "mozzarella_mini_150",
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 567
+        },
+        {
+          "line": 4,
+          "productId": "dry_yeast",
+          "name": "500Г ДРОЖЖИ СУХИЕ SAF-INSTANT КРАСНЫЕ,ШТ (634557)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 319.01
         }
       ]
     },
@@ -16597,6 +16717,14 @@
           "unit": "кг",
           "qty": 4.8,
           "sum": 5251.92
+        },
+        {
+          "line": 5,
+          "productId": "squid_fillet",
+          "name": "Филе Кальмара 1кг ТУ 1/21кг Росрыбфлот,кг (УТ-00011220)",
+          "unit": "кг",
+          "qty": 5,
+          "sum": 4464.05
         }
       ]
     },
@@ -16623,6 +16751,22 @@
           "sum": 3997.98
         },
         {
+          "line": 3,
+          "productId": "ciabatta_frozen",
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1199
+        },
+        {
+          "line": 4,
+          "productId": "cranberry_frozen",
+          "name": "10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 6998
+        },
+        {
           "line": 5,
           "productId": "black_olives",
           "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
@@ -16645,6 +16789,22 @@
           "unit": "ШТ",
           "qty": 5,
           "sum": 2195
+        },
+        {
+          "line": 12,
+          "productId": "sour_cream_30_900",
+          "name": "900Г СМЕТАНА 30% METRO CHEF БЗМЖ,ШТ (211845)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 2634
+        },
+        {
+          "line": 13,
+          "productId": "cherry_frozen_pitted",
+          "name": "1КГ ВИШНЯ METRO CHEF БЕЗ КОСТОЧКИ ЗАМОРОЖЕННАЯ,ШТ (276122)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 748.99
         },
         {
           "line": 14,
@@ -16701,6 +16861,14 @@
           "unit": "кг.",
           "qty": 2,
           "sum": 1350
+        },
+        {
+          "line": 11,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 337.5
         }
       ]
     }
