@@ -50,6 +50,7 @@ const PRODUCTS=[
   {id:'scallops',label:'Гребешки морские',group:'seafood',re:/гребешк|гребешок|scallop/,exclude:/макарон|петуш|макфа|паста|издели/},
 
   {id:'brie_camembert',label:'Сыр бри / камамбер',group:'dairy',re:/(?:сыр.{0,50}(?:бри|камамбер|камембер))|(?:камамбер|камембер).{0,50}сыр|(?:^|[^\p{L}])бри(?:[^\p{L}]|$)/u},
+  {id:'cheese_knyaz_igor',label:'Сыр Князь Игорь',group:'dairy',displayOnly:true,re:/сыр.{0,30}князь\s+игорь/,exclude:/соус|салат|пицц|сырн(?:ый|ая)\s+продукт/},
   {id:'gouda',label:'Сыр гауда',group:'dairy',re:/гауд[аы]/},
   // New visible history family only: explicit Dorblu and generic blue-mould
   // cheese as ordered, not other named varieties or cheese-containing dishes.
@@ -60,7 +61,7 @@ const PRODUCTS=[
   {id:'mozzarella_mini_150',label:'Сыр моцарелла мини 150 г',group:'dairy',re:/(?:моцар|моцц|mozz).{0,100}(?:мини|mini).{0,60}150\s*(?:г|гр|g)|(?:мини|mini).{0,55}(?:моцар|моцц|mozz).{0,100}150\s*(?:г|гр|g)|^150\s*(?:г|гр|g)\s+сыр.{0,80}(?:моцар|моцц|mozz).{0,80}(?:мини|mini)/},
   {id:'cream_33',label:'Сливки 33%',group:'dairy',re:/сливк.{0,90}33\s*%/},
   {id:'cream_10',label:'Сливки 10%',group:'dairy',re:/сливк.{0,90}10\s*%/},
-  {id:'milk',label:'Молоко',group:'dairy',re:/молок[оа]/,exclude:/молокосод|молоко.?содержащ|сухое|сгущ|кокос|миндал|соев|овсян|шоколад|безлактозн|козь[е]|смес[ьи]/},
+  {id:'milk',label:'Молоко',group:'dairy',re:/молок[оа]/,exclude:/молокосод|молоко.?содержащ|сухое|сгущ|кокос|миндал|соев|овсян|шоколад|безлактозн|козь[е]|смес[ьи]|сыр.{0,30}князь\s+игорь/},
   {id:'butter_450',label:'Масло сливочное 450 г',group:'dairy',re:/(?:450\s*(?:грамм|гр|г|g)(?=\s|[,;)]|$).{0,100}масл[оа].{0,35}сливочн|масл[оа].{0,35}сливочн.{0,110}450\s*(?:грамм|гр|г|g)(?=\s|[,;)]|$))/},
   {id:'butter_330',label:'Масло сливочное 330 г',group:'dairy',re:/(?:330\s*(?:грамм|гр|г|g)(?=\s|[,;)]|$).{0,100}масл[оа].{0,35}сливочн|масл[оа].{0,35}сливочн.{0,110}330\s*(?:грамм|гр|г|g)(?=\s|[,;)]|$))/},
   {id:'parmesan',label:'Сыр пармезан',group:'dairy',re:/пармезан|parmesan|parmigian/},
@@ -126,9 +127,10 @@ function unit(s){return norm(s).replace(/[.]/g,'');}
 module.exports={GROUPS,PRODUCTS,klassify:classify,classify,iso,round2,unit,norm};
 if(require.main===module){
   const assert=require('node:assert/strict');
-  assert.equal(PRODUCTS.length,88);
-  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,88);
+  assert.equal(PRODUCTS.length,89);
+  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,89);
   const yes=[
+    ["Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",'cheese_knyaz_igor'],
     ["*Чиабатта 265гр Европейский хлеб (16 шт/кор),шт (00-00004148)","ciabatta_frozen"],
     ["*Ягода Вишня б/к с/м вес,кг (00-00000322)","cherry_frozen_pitted"],
     ["!/Йогурт питьевой Актибио натуральный 1,8% 870г,шт (00-00007630)","activia_drink_yogurt_870"],

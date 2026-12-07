@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 10,
+  "catalogRevision": 11,
   "generatedAt": "2026-12-07T12:35:51.163Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-06",
-  "products": 88,
+  "products": 89,
   "suppliesScanned": 12,
   "invoicesScanned": 14,
   "invoiceErrors": 0,
@@ -17248,8 +17248,8 @@
           "productId": "suluguni",
           "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
           "unit": "КГ",
-          "qty": 1.804,
-          "sum": 2253.2
+          "qty": 1.803333333,
+          "sum": 2252.37
         }
       ]
     },
@@ -17277,7 +17277,7 @@
       "items": [
         {
           "line": 1,
-          "productId": "milk",
+          "productId": "cheese_knyaz_igor",
           "name": "Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",
           "unit": "кг",
           "qty": 16.074,
