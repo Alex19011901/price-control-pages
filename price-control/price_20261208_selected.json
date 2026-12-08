@@ -146,6 +146,16 @@
       "factor": 1
     },
     {
+      "sourceRow": 39,
+      "name": "Огурцы длинноплодные",
+      "unit": "кг",
+      "price": 486,
+      "line": 15,
+      "sku": "00000002569",
+      "receiptName": "Огурцы длинноплодные",
+      "factor": 1
+    },
+    {
       "sourceRow": 44,
       "name": "Перец красный",
       "unit": "кг",
@@ -287,6 +297,5 @@
       "factor": 1
     }
   ],
-  "unmatched": [],
-  "validatedImportRunId": 48020765884
+  "unmatched": []
 }

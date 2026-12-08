@@ -3,13 +3,16 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=__dirname,read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8')),write=(n,d)=>fs.writeFileSync(path.join(root,n),JSON.stringify(d,null,2)+'\n');
 const M=require('./mix_catalog'),P=require('./produce-core'),{convertAudit}=require('./accepted_invoice_rows');
 const target='2026-12-08',raw=read('import_20261208_audit.json');
-assert.equal(raw.docs.length,2);assert.equal(raw.pagesScanned,80);assert.equal(raw.selectedSupplies,2);
+assert.equal(raw.docs.length,3);assert.equal(raw.pagesScanned,80);assert.equal(raw.selectedSupplies,3);
 assert.ok(raw.docs.every(d=>M.iso(d.date)===target));
 const invoices=raw.docs.map(convertAudit);
-assert.equal(invoices.reduce((n,d)=>n+d.items.length,0),30);
-assert.equal(invoices.reduce((n,d)=>n+d.excluded.length,0),1);
-assert.ok(invoices.some(d=>d.number==='УТАГ0003570'&&d.items.length===28&&d.excluded[0].line===15));
+assert.equal(invoices.reduce((n,d)=>n+d.items.length,0),47);
+assert.equal(invoices.reduce((n,d)=>n+d.excluded.length,0),15);
+assert.ok(invoices.some(d=>d.number==='УТАГ0003570'&&d.items.length===29&&d.excluded.length===0&&d.items.some(i=>i.line===15&&i.count===7.6&&i.sum===3693.6)));
 assert.ok(invoices.some(d=>d.number==='ОСУТ-024120'&&d.items.length===2));
+assert.ok(invoices.some(d=>d.number==='9610984480199'&&d.items.length===16&&d.excluded.length===15));
+const earlier=read('import_20261208_accepted.json');
+for(const old of earlier.invoices){const cur=invoices.find(d=>d.number===old.number&&d.supplier===old.supplier);assert.ok(cur);for(const item of old.items)assert.deepEqual(cur.items.find(i=>i.line===item.line),item,'Previously accepted row changed unexpectedly');}
 write('import_20261208_accepted.json',{generatedAt:raw.generatedAt,auditRunId:raw.auditRunId,invoices});
 const priorMix=read('mix_data.json');
 function merge(filename,C,kind){
