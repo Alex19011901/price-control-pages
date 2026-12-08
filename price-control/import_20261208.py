@@ -17,7 +17,7 @@ assert audit["auditRunId"]==48019190099 and price["sourceValidDate"]==date
 assert price["originalSha256"]=="f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0"
 docs=[d for d in audit["invoices"] if "айш гарден" in d["supplier"].lower()]
 assert len(docs)==1 and docs[0]["number"]=="УТАГ0003570" and len(docs[0]["items"])==28
-rules={r["line"]:r for r in price["rows"]}; assert len(rules)==27
+rules={r["line"]:r for r in price["rows"]}; assert len(rules)==28
 full=read("full.json"); slices=read("invoice_price_slices.json")
 assert full["currentKey"] in ("2026-12-06",day)
 closed=deepcopy([p for p in full["periods"] if p["key"]<day])
@@ -40,6 +40,7 @@ for i in d["items"]:
         overpay+=max(Decimal(0),impact)
         status="ABOVE" if delta>0 else "BELOW" if delta<0 else "EQUAL"
         row={"name":name,"unit":i["unit"],"price":value,"priceSourceName":p["name"],"sourceRow":p["sourceRow"],"sourceUnit":p["unit"],"matchMethod":"verified exact product and unit"}
+        if p.get("confirmation"):row["matchMethod"]=p["confirmation"]
         if factor!=1:row.update(sourcePrice=p["price"],formula=f'{p["price"]} ₽/кг × {factor} кг',matchMethod="confirmed exact package weight")
     else:
         p=price["unmatched"][0];assert (p["line"],p["sku"],p["name"])==(i["line"],sku,name)
@@ -47,7 +48,7 @@ for i in d["items"]:
         row={"name":name,"unit":i["unit"],"unmatched":True,"reason":p["reason"]}
     rows.append([i["name"],date,d["number"],i["count"],i["unit"],value,fact,delta,r2(impact),status]);sr.append(row)
 period={"key":day,"label":"Поставка 08.12","supplier":"Айш Гарден","start":date,"end":date,"docs":1,"rows":len(rows),"above":sum(r[9]=="ABOVE" for r in rows),"below":sum(r[9]=="BELOW" for r in rows),"equal":sum(r[9]=="EQUAL" for r in rows),"unmatched":sum(r[9]=="UNMATCHED" for r in rows),"overpay":r2(overpay),"priceDocumentDate":date,"indexGroup":"aish_garden","rowsData":rows}
-assert period["rows"]==28 and period["unmatched"]==1
+assert period["rows"]==28 and period["unmatched"]==0
 tree=ast.parse((PC/"build_full_history.py").read_text(encoding="utf-8"))
 names={"_norm","_core_name","_period_price_qty_map","_fresh_produce_price_qty_map","_weighted_index_change"}
 funcs=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names]

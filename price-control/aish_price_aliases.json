@@ -160,6 +160,13 @@
       "priceName": "Яблоки голден",
       "priceUnit": "кг",
       "confirmation": "user-confirmed 07.12.2026"
+    },
+    {
+      "receiptName": "Томаты средние",
+      "receiptUnit": "кг.",
+      "priceName": "Помидоры",
+      "priceUnit": "кг",
+      "confirmation": "user-confirmed 08.12.2026"
     }
   ]
 }

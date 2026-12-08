@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate and import December 8 accepted invoices and supplied price
+      - name: Validate December 8 accepted invoices and confirmed tomato match
         run: |
           node price-control/accepted_invoice_rows.js
           node price-control/import_20261208.js --normalize
