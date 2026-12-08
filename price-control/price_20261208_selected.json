@@ -152,8 +152,9 @@
       "price": 486,
       "line": 15,
       "sku": "00000002569",
-      "receiptName": "Огурцы длинноплодные",
-      "factor": 1
+      "receiptName": "Огурцы длиноплодные",
+      "factor": 1,
+      "confirmation": "Exact supplier SKU and orthographic variant, verified 08.12.2026"
     },
     {
       "sourceRow": 44,
