@@ -12,8 +12,8 @@
       "rows": 28,
       "above": 1,
       "below": 1,
-      "equal": 25,
-      "unmatched": 1,
+      "equal": 26,
+      "unmatched": 0,
       "overpay": 0.01,
       "priceDocumentDate": "08.12.2026",
       "indexGroup": "aish_garden",
@@ -276,11 +276,11 @@
           "УТАГ0003570",
           5.5,
           "кг.",
-          null,
           216.0,
-          null,
+          216.0,
           0.0,
-          "UNMATCHED"
+          0.0,
+          "EQUAL"
         ],
         [
           "Томаты черри (красные) 250 гр.,шт. (00000002689)",
@@ -27694,7 +27694,7 @@
           "label": "08.12",
           "value": 98.9,
           "commonProducts": 1,
-          "includedProducts": 23,
+          "includedProducts": 24,
           "comparisonBaseKey": "2026-12-06"
         }
       ],
@@ -27994,7 +27994,7 @@
           "label": "08.12",
           "value": 120.7,
           "commonProducts": 1,
-          "includedProducts": 23,
+          "includedProducts": 24,
           "comparisonBaseKey": "2026-12-06"
         }
       ],
