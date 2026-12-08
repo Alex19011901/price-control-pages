@@ -1,4 +1,4 @@
-2026-12-08 afternoon acceptance recheck: all suppliers, read only; verify arugula and newly arrived invoices
+2026-12-08 15:58 MSK acceptance recheck: all suppliers and late deliveries, read only
 mode=acceptance
 targetIso=2026-12-08
 startIso=2026-12-08
