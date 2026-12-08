@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-08T08:25:20.594Z",
+  "generatedAt": "2026-12-08T13:00:42.717Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-08",
   "lastSupplyIso": "2026-12-08",
   "products": 89,
-  "suppliesScanned": 2,
-  "invoicesScanned": 2,
+  "suppliesScanned": 3,
+  "invoicesScanned": 3,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 565,
+  "matchedInvoices": 566,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17700,6 +17700,86 @@
           "unit": "кг.",
           "qty": 1,
           "sum": 945
+        }
+      ]
+    },
+    {
+      "date": "08.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610984480199",
+      "version": 1,
+      "items": [
+        {
+          "line": 6,
+          "productId": "mayonnaise",
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1998.99
+        },
+        {
+          "line": 9,
+          "productId": "frying_oil",
+          "name": "10Л МАСЛО ПОДСОЛНЕЧ PECHAGIN PROFESSIONAL Д/ФРИТЮРА,ШТ (132233)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1529
+        },
+        {
+          "line": 12,
+          "productId": "cranberry_frozen",
+          "name": "10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 3499
+        },
+        {
+          "line": 13,
+          "productId": "vegetable_oil",
+          "name": "1Л МАСЛО ПОДСОЛНЕЧНОЕ ОЛЕЙНА,ШТ (146992)",
+          "unit": "ШТ",
+          "qty": 30,
+          "sum": 4497
+        },
+        {
+          "line": 19,
+          "productId": "pizza_sausages",
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "unit": "КГ",
+          "qty": 3.87,
+          "sum": 1931.13
+        },
+        {
+          "line": 20,
+          "productId": "cherry_frozen_pitted",
+          "name": "1КГ ВИШНЯ METRO CHEF БЕЗ КОСТОЧКИ ЗАМОРОЖЕННАЯ,ШТ (276122)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1497.98
+        },
+        {
+          "line": 25,
+          "productId": "butter_450",
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 4690
+        },
+        {
+          "line": 26,
+          "productId": "cream_33",
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "unit": "ШТ",
+          "qty": 24,
+          "sum": 10536
+        },
+        {
+          "line": 30,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 1.2,
+          "sum": 1498.8
         }
       ]
     }

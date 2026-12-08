@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-08T08:25:20.594Z",
+  "generatedAt": "2026-12-08T13:00:42.717Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-08",
   "lastSupplyIso": "2026-12-08",
   "products": 96,
-  "suppliesScanned": 2,
-  "invoicesScanned": 2,
+  "suppliesScanned": 3,
+  "invoicesScanned": 3,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
@@ -39058,6 +39058,14 @@
           "unit": "кг.",
           "qty": 0.23,
           "sum": 388.13
+        },
+        {
+          "line": 15,
+          "productId": "veg:огурцы длинноплодные",
+          "name": "Огурцы длиноплодные,кг. (00000002569)",
+          "unit": "кг.",
+          "qty": 7.6,
+          "sum": 3693.6
         },
         {
           "line": 16,

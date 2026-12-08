@@ -5990,6 +5990,15 @@
           "matchMethod": "verified exact product and unit"
         },
         {
+          "name": "Огурцы длиноплодные",
+          "unit": "кг.",
+          "price": 486.0,
+          "priceSourceName": "Огурцы длинноплодные",
+          "sourceRow": 39,
+          "sourceUnit": "кг",
+          "matchMethod": "Exact supplier SKU and orthographic variant, verified 08.12.2026"
+        },
+        {
           "name": "Перец сладкий (красный)",
           "unit": "кг.",
           "price": 270.0,
