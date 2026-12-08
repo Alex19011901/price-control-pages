@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-07T23:51:06.878Z",
+  "generatedAt": "2026-12-08T08:25:20.594Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-04",
-  "lastSupplyIso": "2026-12-06",
+  "scanStart": "2026-12-08",
+  "lastSupplyIso": "2026-12-08",
   "products": 89,
-  "suppliesScanned": 12,
-  "invoicesScanned": 15,
+  "suppliesScanned": 2,
+  "invoicesScanned": 2,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 564,
+  "matchedInvoices": 565,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17684,6 +17684,22 @@
           "unit": "кг.",
           "qty": 1.2,
           "sum": 1482
+        }
+      ]
+    },
+    {
+      "date": "08.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003570",
+      "version": 1,
+      "items": [
+        {
+          "line": 6,
+          "productId": "walnut",
+          "name": "Грецкий орех очищенный в/с (половинки),кг. (00000003651)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 945
         }
       ]
     }

@@ -5856,6 +5856,265 @@
           "matchMethod": "verified exact product and unit"
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003570",
+      "supplyDate": "08.12.2026",
+      "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+      "sourceValidDate": "08.12.2026",
+      "rows": [
+        {
+          "name": "Апельсины",
+          "unit": "кг.",
+          "price": 182.25,
+          "priceSourceName": "Апельсины для сока",
+          "sourceRow": 102,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Базилик зеленый",
+          "unit": "кг.",
+          "price": 2497.5,
+          "priceSourceName": "Базилик зеленый",
+          "sourceRow": 86,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 405.0,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Вешенки",
+          "unit": "кг.",
+          "price": 750.0,
+          "priceSourceName": "Грибы вешенки",
+          "sourceRow": 11,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 405.0,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 120,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Грецкий орех очищенный в/с (половинки)",
+          "unit": "кг.",
+          "price": 945.0,
+          "priceSourceName": "Грецкие орехи половинки",
+          "sourceRow": 594,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 378.0,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 472.5,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Картофель сладкий (Батат)",
+          "unit": "кг.",
+          "price": 337.5,
+          "priceSourceName": "Картофель сладкий Батат",
+          "sourceRow": 29,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 742.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2160.0,
+          "priceSourceName": "Клубника",
+          "sourceRow": 122,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Лук красный",
+          "unit": "кг.",
+          "price": 60.75,
+          "priceSourceName": "Лук красный",
+          "sourceRow": 31,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Мандарины",
+          "unit": "кг.",
+          "price": 310.5,
+          "priceSourceName": "Мандарин",
+          "sourceRow": 111,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Мята свежая",
+          "unit": "кг.",
+          "price": 1687.5,
+          "priceSourceName": "Мята",
+          "sourceRow": 91,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 270.0,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 44,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Перец сладкий (желтый)",
+          "unit": "кг.",
+          "price": 378.0,
+          "priceSourceName": "Перец желтый",
+          "sourceRow": 42,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 378.0,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Редис Дайкон",
+          "unit": "кг.",
+          "price": 121.5,
+          "priceSourceName": "Редис Дайкон",
+          "sourceRow": 53,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Салат Радичио",
+          "unit": "кг.",
+          "price": 810.0,
+          "priceSourceName": "Салат радичио",
+          "sourceRow": 71,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 1336.5,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 72,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Сельдерей стебель",
+          "unit": "кг.",
+          "price": 297.0,
+          "priceSourceName": "Сельдерей стебель",
+          "sourceRow": 95,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Томаты средние",
+          "unit": "кг.",
+          "unmatched": true,
+          "reason": "Нет однозначной позиции с тем же товаром и единицей в прайсе; сохраняется прежнее правило, без сравнения по цене."
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 135.0,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 52,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact package weight",
+          "sourcePrice": 540,
+          "formula": "540 ₽/кг × 0.25 кг"
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 378.0,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Шампиньоны",
+          "unit": "кг.",
+          "price": 310.5,
+          "priceSourceName": "Грибы шампиньоны",
+          "sourceRow": 10,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 810.0,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 75,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Петрушка кудрявая",
+          "unit": "кг.",
+          "price": 900.0,
+          "priceSourceName": "Петрушка",
+          "sourceRow": 16,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Фенхель",
+          "unit": "кг.",
+          "price": 742.5,
+          "priceSourceName": "Фенхель",
+          "sourceRow": 59,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        }
+      ]
     }
   ]
 }
