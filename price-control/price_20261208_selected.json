@@ -1,0 +1,287 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+  "sourceValidDate": "08.12.2026",
+  "originalSha256": "f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0",
+  "workbookRows": 763,
+  "rows": [
+    {
+      "sourceRow": 102,
+      "name": "Апельсины для сока",
+      "unit": "кг",
+      "price": 182.25,
+      "line": 1,
+      "sku": "00000002421",
+      "receiptName": "Апельсины",
+      "factor": 1
+    },
+    {
+      "sourceRow": 86,
+      "name": "Базилик зеленый",
+      "unit": "кг",
+      "price": 2497.5,
+      "line": 2,
+      "sku": "00000002426",
+      "receiptName": "Базилик зеленый",
+      "factor": 1
+    },
+    {
+      "sourceRow": 19,
+      "name": "Баклажаны",
+      "unit": "кг",
+      "price": 405,
+      "line": 3,
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 11,
+      "name": "Грибы вешенки",
+      "unit": "кг",
+      "price": 750,
+      "line": 4,
+      "sku": "00000002437",
+      "receiptName": "Вешенки",
+      "factor": 1
+    },
+    {
+      "sourceRow": 120,
+      "name": "Виноград Ред Глоб",
+      "unit": "кг",
+      "price": 405,
+      "line": 5,
+      "sku": "00000002443",
+      "receiptName": "Виноград красный <Ред Глоб>",
+      "factor": 1
+    },
+    {
+      "sourceRow": 594,
+      "name": "Грецкие орехи половинки",
+      "unit": "кг",
+      "price": 945,
+      "line": 6,
+      "sku": "00000003651",
+      "receiptName": "Грецкий орех очищенный в/с (половинки)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 106,
+      "name": "Груша конференц",
+      "unit": "кг",
+      "price": 378,
+      "line": 7,
+      "sku": "00000002464",
+      "receiptName": "Груши <Конференц>",
+      "factor": 1
+    },
+    {
+      "sourceRow": 21,
+      "name": "Кабачки",
+      "unit": "кг",
+      "price": 472.5,
+      "line": 8,
+      "sku": "00000002477",
+      "receiptName": "Кабачки",
+      "factor": 1
+    },
+    {
+      "sourceRow": 29,
+      "name": "Картофель сладкий Батат",
+      "unit": "кг",
+      "price": 337.5,
+      "line": 9,
+      "sku": "00000002496",
+      "receiptName": "Картофель сладкий (Батат)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 13,
+      "name": "Кинза",
+      "unit": "кг",
+      "price": 742.5,
+      "line": 10,
+      "sku": "00000002500",
+      "receiptName": "Кинза",
+      "factor": 1
+    },
+    {
+      "sourceRow": 122,
+      "name": "Клубника",
+      "unit": "кг",
+      "price": 2160,
+      "line": 11,
+      "sku": "00000002502",
+      "receiptName": "Клубника свежая",
+      "factor": 1
+    },
+    {
+      "sourceRow": 31,
+      "name": "Лук красный",
+      "unit": "кг",
+      "price": 60.75,
+      "line": 12,
+      "sku": "00000002526",
+      "receiptName": "Лук красный",
+      "factor": 1
+    },
+    {
+      "sourceRow": 111,
+      "name": "Мандарин",
+      "unit": "кг",
+      "price": 310.5,
+      "line": 13,
+      "sku": "00000002545",
+      "receiptName": "Мандарины",
+      "factor": 1
+    },
+    {
+      "sourceRow": 91,
+      "name": "Мята",
+      "unit": "кг",
+      "price": 1687.5,
+      "line": 14,
+      "sku": "00000002563",
+      "receiptName": "Мята свежая",
+      "factor": 1
+    },
+    {
+      "sourceRow": 44,
+      "name": "Перец красный",
+      "unit": "кг",
+      "price": 270,
+      "line": 16,
+      "sku": "00000002587",
+      "receiptName": "Перец сладкий (красный)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 42,
+      "name": "Перец желтый",
+      "unit": "кг",
+      "price": 378,
+      "line": 17,
+      "sku": "00000002585",
+      "receiptName": "Перец сладкий (желтый)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 15,
+      "name": "Петрушка листовая",
+      "unit": "кг",
+      "price": 378,
+      "line": 18,
+      "sku": "00000002597",
+      "receiptName": "Петрушка листовая",
+      "factor": 1
+    },
+    {
+      "sourceRow": 53,
+      "name": "Редис Дайкон",
+      "unit": "кг",
+      "price": 121.5,
+      "line": 19,
+      "sku": "00000002604",
+      "receiptName": "Редис Дайкон",
+      "factor": 1
+    },
+    {
+      "sourceRow": 71,
+      "name": "Салат радичио",
+      "unit": "кг",
+      "price": 810,
+      "line": 20,
+      "sku": "00000002647",
+      "receiptName": "Салат Радичио",
+      "factor": 1
+    },
+    {
+      "sourceRow": 72,
+      "name": "Салат романо",
+      "unit": "кг",
+      "price": 1336.5,
+      "line": 21,
+      "sku": "00000002648",
+      "receiptName": "Салат Романо (импорт)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 95,
+      "name": "Сельдерей стебель",
+      "unit": "кг",
+      "price": 297,
+      "line": 22,
+      "sku": "00000002665",
+      "receiptName": "Сельдерей стебель",
+      "factor": 1
+    },
+    {
+      "sourceRow": 52,
+      "name": "Помидоры Черри красные 250 гр",
+      "unit": "кг",
+      "price": 540,
+      "line": 24,
+      "sku": "00000002689",
+      "receiptName": "Томаты черри (красные) 250 гр.",
+      "factor": 0.25
+    },
+    {
+      "sourceRow": 17,
+      "name": "Укроп",
+      "unit": "кг",
+      "price": 378,
+      "line": 25,
+      "sku": "00000002698",
+      "receiptName": "Укроп свежий",
+      "factor": 1
+    },
+    {
+      "sourceRow": 10,
+      "name": "Грибы шампиньоны",
+      "unit": "кг",
+      "price": 310.5,
+      "line": 26,
+      "sku": "00000002726",
+      "receiptName": "Шампиньоны",
+      "factor": 1
+    },
+    {
+      "sourceRow": 75,
+      "name": "Шпинат",
+      "unit": "кг",
+      "price": 810,
+      "line": 27,
+      "sku": "00000002730",
+      "receiptName": "Шпинат свежий",
+      "factor": 1
+    },
+    {
+      "sourceRow": 16,
+      "name": "Петрушка",
+      "unit": "кг",
+      "price": 900,
+      "line": 28,
+      "sku": "00000002596",
+      "receiptName": "Петрушка кудрявая",
+      "factor": 1
+    },
+    {
+      "sourceRow": 59,
+      "name": "Фенхель",
+      "unit": "кг",
+      "price": 742.5,
+      "line": 29,
+      "sku": "00000002704",
+      "receiptName": "Фенхель",
+      "factor": 1
+    }
+  ],
+  "unmatched": [
+    {
+      "line": 23,
+      "sku": "00000002686",
+      "name": "Томаты средние",
+      "reason": "Нет однозначной позиции с тем же товаром и единицей в прайсе; сохраняется прежнее правило, без сравнения по цене."
+    }
+  ]
+}
