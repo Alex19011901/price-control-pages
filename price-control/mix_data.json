@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T13:00:42.717Z",
+  "generatedAt": "2026-12-08T21:58:02.985Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -18452,6 +18452,23 @@
       "deliveries": [
         {
           "productId": "soy_sauce",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 6,
+          "sum": 653.94,
+          "unit": "шт",
+          "fact": 108.99,
+          "name": "1Л СОЕВЫЙ СОУС ARO КЛАССИЧЕСКИЙ,ШТ (124589)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 6
+        },
+        {
+          "productId": "soy_sauce",
           "date": "02.11.2026",
           "dateIso": "2026-11-02",
           "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
@@ -18791,8 +18808,8 @@
           "indexQty": 4
         }
       ],
-      "count": 20,
-      "indexedDeliveries": 20
+      "count": 21,
+      "indexedDeliveries": 21
     },
     {
       "id": "teriyaki",
@@ -20399,6 +20416,23 @@
       "deliveries": [
         {
           "productId": "frozen_peas",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 3,
+          "sum": 736.5,
+          "unit": "шт",
+          "fact": 245.5,
+          "name": "1КГ ГОРОШЕК ARO ЗЕЛЕНЫЙ ЗАМОРОЖЕННЫЙ,ШТ (115671)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3
+        },
+        {
+          "productId": "frozen_peas",
           "date": "29.11.2026",
           "dateIso": "2026-11-29",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -20789,8 +20823,8 @@
           "indexQty": 2
         }
       ],
-      "count": 23,
-      "indexedDeliveries": 23
+      "count": 24,
+      "indexedDeliveries": 24
     },
     {
       "id": "semola",
@@ -21046,6 +21080,23 @@
       "group": "grocery",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "wheat_flour",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 1,
+          "sum": 590,
+          "unit": "шт",
+          "fact": 590,
+          "name": "10КГ МУКА MAMMA MIA PIZZA ДЛЯ ПИЦЦЫ В/С,ШТ (646913)",
+          "displayFact": 59,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
         {
           "productId": "wheat_flour",
           "date": "05.12.2026",
@@ -21523,8 +21574,8 @@
           "indexQty": 60
         }
       ],
-      "count": 28,
-      "indexedDeliveries": 28
+      "count": 29,
+      "indexedDeliveries": 29
     },
     {
       "id": "almond_flakes",
@@ -23898,6 +23949,23 @@
           "productId": "walnut",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 1,
+          "sum": 949,
+          "unit": "шт",
+          "fact": 949,
+          "name": "1КГ ГРЕЦКИЙ ОРЕХ METRO CHEF ОЧИЩЕННЫЙ,ШТ (325479)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1
+        },
+        {
+          "productId": "walnut",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
           "invoice": "УТАГ0003570",
           "qty": 1,
@@ -24439,8 +24507,8 @@
           "indexQty": 1.06
         }
       ],
-      "count": 32,
-      "indexedDeliveries": 32
+      "count": 33,
+      "indexedDeliveries": 33
     },
     {
       "id": "artichokes",
@@ -26300,12 +26368,12 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1491,
+    "matchedDeliveries": 1495,
     "matchedInvoices": 519,
     "rawMatchedInvoices": 566,
     "duplicateDocumentsRemoved": 47,
-    "lastSupplyIso": "2026-12-08",
-    "scanStart": "2026-12-08"
+    "lastSupplyIso": "2026-12-09",
+    "scanStart": "2026-12-04"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -28964,7 +29032,7 @@
         "compared": 8,
         "comparedProducts": 8,
         "newProducts": 0,
-        "newSkus": 0,
+        "newSkus": 4,
         "totalProducts": 67
       }
     ]

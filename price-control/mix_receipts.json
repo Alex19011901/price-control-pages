@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-08T13:00:42.717Z",
+  "generatedAt": "2026-12-08T21:58:02.985Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-08",
-  "lastSupplyIso": "2026-12-08",
+  "scanStart": "2026-12-04",
+  "lastSupplyIso": "2026-12-09",
   "products": 89,
-  "suppliesScanned": 3,
-  "invoicesScanned": 3,
+  "suppliesScanned": 19,
+  "invoicesScanned": 22,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
@@ -17710,12 +17710,28 @@
       "version": 1,
       "items": [
         {
+          "line": 3,
+          "productId": "frozen_peas",
+          "name": "1КГ ГОРОШЕК ARO ЗЕЛЕНЫЙ ЗАМОРОЖЕННЫЙ,ШТ (115671)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 736.5
+        },
+        {
           "line": 6,
           "productId": "mayonnaise",
           "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
           "unit": "ШТ",
           "qty": 1,
           "sum": 1998.99
+        },
+        {
+          "line": 8,
+          "productId": "soy_sauce",
+          "name": "1Л СОЕВЫЙ СОУС ARO КЛАССИЧЕСКИЙ,ШТ (124589)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 653.94
         },
         {
           "line": 9,
@@ -17758,6 +17774,14 @@
           "sum": 1497.98
         },
         {
+          "line": 23,
+          "productId": "walnut",
+          "name": "1КГ ГРЕЦКИЙ ОРЕХ METRO CHEF ОЧИЩЕННЫЙ,ШТ (325479)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 949
+        },
+        {
           "line": 25,
           "productId": "butter_450",
           "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
@@ -17772,6 +17796,14 @@
           "unit": "ШТ",
           "qty": 24,
           "sum": 10536
+        },
+        {
+          "line": 29,
+          "productId": "wheat_flour",
+          "name": "10КГ МУКА MAMMA MIA PIZZA ДЛЯ ПИЦЦЫ В/С,ШТ (646913)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 590
         },
         {
           "line": 30,
