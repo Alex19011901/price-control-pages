@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Validate every accepted December 9 product and preserve price reconciliation
+      - name: Validate complete December 9 beta plus original-registry accepted receipts and preserve price reconciliation
         run: |
           node price-control/accepted_invoice_rows.js
           node price-control/import_20261209_evening.js
@@ -35,5 +35,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json price-control/import_20261209_accepted.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Import all accepted evening December 9 receipts"
+          git commit -m "Import verified December 9 receipts including missing Iceberg invoice"
           git push origin HEAD:main
