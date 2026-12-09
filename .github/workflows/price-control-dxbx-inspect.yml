@@ -46,6 +46,16 @@ jobs:
         env:
           DOCSINBOX_STORAGE_STATE: /tmp/price-control-dxbx-state.json
         run: |
+          if grep -qx "mode=registry-full-test" price-control/inspect.trigger; then
+            node price-control/invoice_registry.test.js
+            cp price-control/mix_receipts.json /tmp/registry-test-mix.json
+            cp price-control/produce_receipts.json /tmp/registry-test-produce.json
+            node price-control/mix_scan.js /tmp/registry-test-mix.json
+            node price-control/produce_scan.js /tmp/registry-test-produce.json
+            node price-control/mix_build.js /tmp/registry-test-mix.json /tmp/registry-test-mix-data.json
+            node -e 'const a=require("node:assert/strict");const m=require("/tmp/registry-test-mix.json");const p=require("/tmp/registry-test-produce.json");const d=require("/tmp/registry-test-mix-data.json");const r=m.invoices.find(x=>x.date==="09.12.2026"&&x.invoice==="0000-012528");a.deepEqual(r.items.map(x=>[x.productId,x.qty,x.sum]),[["dorado",10,9160],["scallops",5,11750],["chicken_fillet",10.115,5522.79]]);for(const [id,price] of [["dorado",916],["scallops",2350],["chicken_fillet",546]])a.ok(d.products.find(x=>x.id===id).deliveries.some(x=>x.dateIso==="2026-12-09"&&x.invoice==="0000-012528"&&x.fact===price));a.ok(m.registryVerification&&p.registryVerification);console.log("FULL_REGISTRY_REFRESH_VERIFIED")'
+            exit $?
+          fi
           if grep -qx "mode=registry-live-test" price-control/inspect.trigger; then
             node price-control/invoice_registry.test.js
             node price-control/registry_live_test.js

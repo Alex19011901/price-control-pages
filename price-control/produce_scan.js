@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./produce-core');
 const {readAccepted}=require('./accepted_invoice_rows');
+const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'produce_receipts.json');
 const MIN_DATE='2026-01-01';
@@ -20,7 +21,7 @@ function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
 if(!old||old.catalogRevision!==CATALOG_REVISION)throw Error('PRODUCE_ARCHIVE_MIGRATION_REQUIRED');
-const START=AUDIT_START;
+const START=activeStart(AUDIT_START,RECHECK_DAYS);
 function versionOrder(a,b){
   const av=Number.isFinite(a.version)?a.version:-1;
   const bv=Number.isFinite(b.version)?b.version:-1;
@@ -83,6 +84,8 @@ function num(s){
         diagnostics:{pages,scannedSupplies:uniqueSupplies,shortPages,olderBeforeRecent,recentDates,tailProbes}};
     },{startIso:START,auditFrom:AUDIT_START});
     const supplies=listing.supplies;
+    const registry=await readRegistry(context,START);
+    const reconciliation=new Reconciliation(registry.rows,START);
     console.log('PRODUCE_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
     await seed.close();
     const tasks=[];
@@ -98,8 +101,11 @@ function num(s){
     async function parse(page,task){
       const {supply,invoice}=task;
       const link=String(invoice.link||'');
-      if(!/^https:\/\/dxbx\.ru\//i.test(link)&&!link.startsWith('/'))throw new Error('PRODUCE_UNTRUSTED_INVOICE_LINK');
-      await page.goto(link.startsWith('/')?'https://dxbx.ru'+link:link,{waitUntil:'domcontentloaded',timeout:60000});
+      if(task.registryId){await openRegistryReceipt(page,task);}
+      else{
+      const url=new URL(link,'https://dxbx.ru');
+      if(url.origin!=='https://dxbx.ru')throw new Error('PRODUCE_UNTRUSTED_INVOICE_LINK');
+      await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
       await page.waitForFunction(()=>{
         const c=s=>String(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
         const table=[...document.querySelectorAll('table')].find(t=>{
@@ -108,6 +114,7 @@ function num(s){
         });
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
+      }
       const detail=await readAccepted(page);
       if(!detail.originalCount)throw new Error('PRODUCE_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
@@ -117,6 +124,9 @@ function num(s){
         if(!match)continue;
         items.push({...row,productId:match.id});
       }
+      const identity=await readIdentity(page);
+      if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
+      else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
@@ -146,7 +156,18 @@ function num(s){
       await page.close();
     }
     await Promise.all(Array.from({length:Math.min(WORKERS,Math.max(1,tasks.length))},(_,i)=>worker(i+1)));
+    if(errors.length)throw Error('PRODUCE_BETA_SCAN_ERRORS:'+errors.length+':'+JSON.stringify(errors.slice(0,3)));
+    const supplements=reconciliation.missingTasks();
+    console.log('PRODUCE_REGISTRY_SUPPLEMENTS '+JSON.stringify(supplements.map(t=>({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number}))));
+    const betaCount=tasks.length;
+    if(supplements.length){
+      tasks.push(...supplements);
+      next=betaCount;
+      await Promise.all(Array.from({length:Math.min(WORKERS,supplements.length)},(_,i)=>worker(i+1)));
+    }
     if(errors.length)throw new Error('PRODUCE_INVOICE_SCAN_ERRORS:'+errors.length+':'+JSON.stringify(errors.slice(0,3)));
+    const registryVerification=reconciliation.verify();
+    verifyPriorCoverage(old,docs,START);
     const newest=new Map();
     for(const d of docs){
       const key=norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
@@ -158,22 +179,23 @@ function num(s){
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
     const receiptKey=d=>norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
-    const protectedDocs=old.invoices.filter(d=>iso(d.date)<=ARCHIVE_THROUGH);
+    const protectedDocs=old.invoices.filter(d=>iso(d.date)<START);
     const merged=new Map(protectedDocs.map(d=>[receiptKey(d),d]));
     if(merged.size!==protectedDocs.length)throw Error('PRODUCE_DUPLICATE_ARCHIVED_INVOICE');
     for(const d of fresh){
       const key=receiptKey(d), previous=merged.get(key), day=iso(d.date);
       if(!day)throw Error('PRODUCE_INVALID_INVOICE_DATE');
-      if(!previous || (day>ARCHIVE_THROUGH && versionOrder(d,previous)>=0))merged.set(key,d);
+      if(!previous || (day>=START && versionOrder(d,previous)>=0))merged.set(key,d);
     }
     const invoices=[...merged.values()].sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('PRODUCE_DUPLICATE_INVOICE');
-    const lastSupplyIso=[...supplies.map(s=>iso(s.date)).filter(Boolean),old?.lastSupplyIso,START].filter(Boolean).sort().at(-1);
+    const lastSupplyIso=[...supplies.map(s=>iso(s.date)),...supplements.map(t=>iso(t.supply.date)),old?.lastSupplyIso,START].filter(Boolean).sort().at(-1);
     const payload={
       schemaVersion:1,catalogRevision:CATALOG_REVISION,generatedAt:new Date().toISOString(),from:MIN_DATE,
       scanStart:START,lastSupplyIso,
       products:PRODUCTS.length,suppliesScanned:supplies.length,invoicesScanned:scanned,
+      registryVerification:{...registryVerification,...registry.diagnostics,supplementInvoices:supplements.length},
       invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,

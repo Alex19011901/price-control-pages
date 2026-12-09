@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./mix_catalog');
 const {readAccepted}=require('./accepted_invoice_rows');
+const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
@@ -18,7 +19,7 @@ function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
 if(old?.catalogRevision!==CATALOG_REVISION)throw Error('MIX_ARCHIVE_MIGRATION_REQUIRED');
-const START='2026-12-04';
+const START=activeStart('2026-12-04',RECHECK_DAYS);
 const PROTECTED_BEFORE=START;
 const AUDIT_FROM='2026-11-28';
 function versionOrder(a,b){
@@ -100,6 +101,8 @@ function num(s){
         diagnostics:{pages,scannedSupplies:uniqueSupplies,shortPages,olderBeforeRecent,recentDates,tailProbes}};
     },{startIso:START,auditFrom:AUDIT_FROM});
     const supplies=listing.supplies;
+    const registry=await readRegistry(context,START);
+    const reconciliation=new Reconciliation(registry.rows,START);
     console.log('MIX_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
     await seed.close();
     const tasks=[];
@@ -115,8 +118,11 @@ function num(s){
     async function parse(page,task){
       const {supply,invoice}=task;
       const link=String(invoice.link||'');
-      if(!/^https:\/\/dxbx\.ru\//i.test(link)&&!link.startsWith('/'))throw new Error('MIX_UNTRUSTED_INVOICE_LINK');
-      await page.goto(link.startsWith('/')?'https://dxbx.ru'+link:link,{waitUntil:'domcontentloaded',timeout:60000});
+      if(task.registryId){await openRegistryReceipt(page,task);}
+      else{
+      const url=new URL(link,'https://dxbx.ru');
+      if(url.origin!=='https://dxbx.ru')throw new Error('MIX_UNTRUSTED_INVOICE_LINK');
+      await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
       await page.waitForFunction(()=>{
         const c=s=>String(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
         const table=[...document.querySelectorAll('table')].find(t=>{
@@ -125,6 +131,7 @@ function num(s){
         });
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
+      }
       const detail=await readAccepted(page);
       if(!detail.originalCount)throw new Error('MIX_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
@@ -138,6 +145,9 @@ function num(s){
       if(iso(supply.date)>=AUDIT_FROM||(sourceDate&&iso(sourceDate)>=AUDIT_FROM)){
         console.log('MIX_RECEIPT_AUDIT '+JSON.stringify({date:supply.date,sourceDate,supplier:supply.supplier,invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,rows:detail.rows.length,selected:items.map(x=>({name:x.name,id:x.productId,qty:x.qty,unit:x.unit,sum:x.sum})),notSelected:detail.rows.length-items.length}));
       }
+      const identity=await readIdentity(page);
+      if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
+      else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
@@ -167,7 +177,18 @@ function num(s){
       await page.close();
     }
     await Promise.all(Array.from({length:Math.min(WORKERS,Math.max(1,tasks.length))},(_,i)=>worker(i+1)));
+    if(errors.length)throw Error('MIX_BETA_SCAN_ERRORS:'+errors.length+':'+JSON.stringify(errors.slice(0,3)));
+    const supplements=reconciliation.missingTasks();
+    console.log('MIX_REGISTRY_SUPPLEMENTS '+JSON.stringify(supplements.map(t=>({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number}))));
+    const betaCount=tasks.length;
+    if(supplements.length){
+      tasks.push(...supplements);
+      next=betaCount;
+      await Promise.all(Array.from({length:Math.min(WORKERS,supplements.length)},(_,i)=>worker(i+1)));
+    }
     if(errors.length)throw new Error('MIX_INVOICE_SCAN_ERRORS:'+errors.length+':'+JSON.stringify(errors.slice(0,3)));
+    const registryVerification=reconciliation.verify();
+    verifyPriorCoverage(old,docs,START);
     const newest=new Map();
     for(const d of docs){
       const key=norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
@@ -186,11 +207,12 @@ function num(s){
     const invoices=preserved.concat(incoming).sort((a,b)=>iso(a.date).localeCompare(iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('MIX_DUPLICATE_INVOICE');
-    const lastSupplyIso=supplies.map(s=>iso(s.date)).filter(Boolean).sort().at(-1)||old?.lastSupplyIso||START;
+    const lastSupplyIso=[...supplies.map(s=>iso(s.date)),...supplements.map(t=>iso(t.supply.date)),old?.lastSupplyIso,START].filter(Boolean).sort().at(-1);
     const payload={
       schemaVersion:1,catalogRevision:CATALOG_REVISION,generatedAt:new Date().toISOString(),from:MIN_DATE,
       scanStart:START,lastSupplyIso,
       products:PRODUCTS.length,suppliesScanned:supplies.length,invoicesScanned:scanned,
+      registryVerification:{...registryVerification,...registry.diagnostics,supplementInvoices:supplements.length},
       invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,

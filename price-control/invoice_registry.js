@@ -103,6 +103,21 @@ async function readIdentity(page){
  const text=await page.locator('body').innerText({timeout:10000});
  return invoiceIdentity(page.url(),text);
 }
+// A direct hash change may leave the previous invoice table visible. Force a
+// new document navigation and wait for the intended heading before reading.
+async function openRegistryReceipt(page,task){
+ const url=new URL(task.invoice.link,ORIGIN);
+ assert.equal(url.origin,ORIGIN,'REGISTRY_UNTRUSTED_ORIGIN');
+ assert.equal(url.hash,'#app/edit/invoice/'+task.registryId,'REGISTRY_UNTRUSTED_SUPPLEMENT_LINK');
+ await page.goto('about:blank');
+ await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
+ await page.waitForFunction(number=>{
+  const c=s=>String(s??'').replace(/\s+/g,' ').trim();
+  const heading=[...document.querySelectorAll('h1,h2,h3,h4')].find(e=>/Накладная №/i.test(c(e.textContent))&&c(e.textContent).includes(number));
+  const table=[...document.querySelectorAll('table')].find(t=>{const h=[...t.querySelectorAll('th')].map(e=>c(e.textContent));return h.includes('Номер')&&h.includes('Сумма')&&h.includes('Кол.')&&h.includes('Номенклатура');});
+  return !!heading&&!!table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
+ },task.invoice.number,{timeout:30000});
+}
 const invoiceVersion=detail=>Number(String(detail.title||'').match(/\(вер\.\s*(\d+)\)/i)?.[1]??-1);
 const docKey=(s,i)=>[ru(s.date),norm(supplierName(s.supplier)),clean(i.number||s.number)].join('\0');
 class Reconciliation{
@@ -163,4 +178,4 @@ function verifyPriorCoverage(old,docs,startIso){
  const missing=(old?.invoices||[]).filter(d=>day(d.date)>=startIso&&!current.has(docKey({date:d.date,supplier:d.supplier},{number:d.invoice})));
  assert.equal(missing.length,0,'REGISTRY_PREVIOUS_RECEIPT_MISSING:'+missing.map(d=>d.date+' '+d.invoice).join(','));
 }
-module.exports={paginationBody,validateRows,normalizeRow,readRegistry,readIdentity,invoiceIdentity,Reconciliation,verifyPriorCoverage,activeStart,day,supplierName};
+module.exports={paginationBody,validateRows,normalizeRow,readRegistry,readIdentity,openRegistryReceipt,invoiceIdentity,Reconciliation,verifyPriorCoverage,activeStart,day,supplierName};

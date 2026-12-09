@@ -1,11 +1,6 @@
 name: Price Control Produce
 on:
-  push:
-    paths:
-      - ".github/workflows/price-control-produce.yml"
-      - "price-control/produce-core.js"
-      - "price-control/produce_scan.js"
-      - "price-control/produce_test.js"
+  # Shared code changes run Mix first; this job starts only after Mix succeeds.
   workflow_run:
     workflows:
       - Price Control Mix
@@ -33,6 +28,7 @@ jobs:
           node --check price-control/produce_scan.js
           node --check price-control/produce-widget.js
           node price-control/produce_test.js
+          node price-control/invoice_registry.test.js
       - name: Install Playwright
         run: |
           npm init -y >/dev/null 2>&1
@@ -55,7 +51,20 @@ jobs:
           MIX_CHROME_EXECUTABLE: ${{ env.MIX_CHROME_EXECUTABLE }}
         run: node price-control/produce_scan.js price-control/produce_receipts.json
       - name: Validate produce history
-        run: node price-control/produce_test.js
+        run: |
+          node price-control/produce_test.js
+          python - <<'PY'
+          import json,subprocess
+          from datetime import datetime
+          from pathlib import Path
+          raw=json.loads(Path("price-control/produce_receipts.json").read_text())
+          old=json.loads(subprocess.check_output(["git","show","HEAD:price-control/produce_receipts.json"]))
+          assert raw["invoiceErrors"]==0
+          assert raw["registryVerification"]["registryRead"]>=raw["registryVerification"]["activeRegistry"], "Original registry coverage incomplete"
+          cutoff=raw["scanStart"]
+          iso=lambda d: datetime.strptime(d["date"],"%d.%m.%Y").date().isoformat()
+          assert [d for d in raw["invoices"] if iso(d)<cutoff]==[d for d in old["invoices"] if iso(d)<cutoff], "Closed produce receipt history changed"
+          PY
       - name: Save only produce receipts
         run: |
           git config user.name "github-actions[bot]"

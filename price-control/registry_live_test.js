@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
-const {readRegistry,Reconciliation,readIdentity}=require('./invoice_registry');
+const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt}=require('./invoice_registry');
 const {readAccepted}=require('./accepted_invoice_rows');
 const ORIGIN='https://dxbx.ru';
 (async()=>{
@@ -27,8 +27,7 @@ const ORIGIN='https://dxbx.ru';
   console.log('REGISTRY_TODAY_SUPPLEMENTS '+JSON.stringify(missing.map(t=>({supplier:t.supply.supplier,number:t.invoice.number}))));
   assert.ok(missing.some(t=>t.invoice.number==='0000-012528'),'ICEBERG_REGRESSION_MISSING');
   for(const task of missing){
-   await seed.goto(task.invoice.link,{waitUntil:'domcontentloaded',timeout:60000});
-   await seed.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>{const h=[...t.querySelectorAll('th')].map(e=>e.textContent.trim());return h.includes('Номер')&&h.includes('Сумма')&&h.includes('Кол.')&&h.includes('Номенклатура');}),undefined,{timeout:30000});
+   await openRegistryReceipt(seed,task);
    const detail=await readAccepted(seed);
    r.noteLegacy(task,detail,await readIdentity(seed));
    if(task.invoice.number==='0000-012528')assert.deepEqual(detail.rows.map(x=>[x.qty,x.sum]),[[10,9160],[5,11750],[10.115,5522.79]]);
