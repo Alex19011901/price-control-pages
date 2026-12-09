@@ -272,8 +272,8 @@ def _aish_transition_price_map(periods, start, end):
 
 def build_unified_produce_index(periods, historic):
     """Build the same continuous product-based index for all periods."""
-    from unified_product_index import rebuild_unified_index
-    return rebuild_unified_index(periods)
+    from weekly_produce_index import read, build
+    return build(read("weekly_produce_index_receipts.json"))
 
 
 def validate_period(p):

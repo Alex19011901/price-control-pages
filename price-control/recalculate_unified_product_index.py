@@ -1,26 +1,28 @@
-from pathlib import Path
 from copy import deepcopy
+from weekly_produce_index import read,write,freeze,build,METHOD,ROOT
 import json
-from unified_product_index import rebuild_unified_index, METHOD
-
-root=Path(__file__).resolve().parent
-path=root/"full.json"
-data=json.loads(path.read_text(encoding="utf-8"))
-before=deepcopy(data)
-backup=json.loads((root/"index_backup_20261209_before_recalc.json").read_text(encoding="utf-8"))
-if data["indexGroups"]["unified_produce"].get("method") != METHOD:
-    assert data["indexGroups"] == backup["indexGroups"]
-    assert data["currentKey"] == backup["currentKey"]
-    assert len(data["periods"]) == backup["periodCount"]
-new=rebuild_unified_index(data["periods"])
-data["indexGroups"]["unified_produce"]=new
-assert data["periods"]==before["periods"]
-for k in data["indexGroups"]:
-    if k!="unified_produce":assert data["indexGroups"][k]==before["indexGroups"][k]
-for k in data:
-    if k!="indexGroups":assert data[k]==before[k]
-assert len(new["points"])==len(data["periods"])
-assert new["points"][0]["value"]==100 and new["points"][0]["key"]=="2026-05-20"
-assert new["current"] is not None and new["commonProducts"]>=5
-path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-print("FULL_INDEX_RECALCULATED "+json.dumps({"method":new["method"],"points":len(new["points"]),"current":new["current"],"prevChange":new["prevChange"],"periodChange":new["periodChange"],"commonProducts":new["commonProducts"],"missing":sum(p["value"] is None for p in new["points"]),"series":[[p["key"],p["value"],p["commonProducts"]] for p in new["points"]]},ensure_ascii=False))
+full=read("full.json")
+before=deepcopy(full)
+source=read("produce_receipts.json")
+name="weekly_produce_index_receipts.json"
+old=read(name) if (ROOT/name).exists() else None
+snapshot=freeze(source,old)
+assert snapshot is not None
+if old is not None and snapshot==old:
+    assert full["indexGroups"]["unified_produce"]==build(old)
+    print("WEEKLY_INDEX_UNCHANGED "+old["through"])
+else:
+    if old is None:
+        backup=read("index_backup_20261209_before_weekly.json")
+        assert full["indexGroups"]["unified_produce"]==backup["index"]
+    index=build(snapshot)
+    if old is not None:
+        assert index["points"][:len(before["indexGroups"]["unified_produce"]["points"])]==before["indexGroups"]["unified_produce"]["points"]
+    full["indexGroups"]["unified_produce"]=index
+    assert full["periods"]==before["periods"]
+    assert all(full["indexGroups"][k]==before["indexGroups"][k] for k in before["indexGroups"] if k!="unified_produce")
+    assert all(full[k]==before[k] for k in full if k!="indexGroups")
+    write(name,snapshot)
+    write("full.json",full)
+    print("WEEKLY_INDEX_RECALCULATED "+json.dumps({k:v for k,v in index.items() if k not in ("points","excludedProducts")},ensure_ascii=False))
+    print("WEEKLY_SERIES "+json.dumps([[p["label"],p["value"],p["commonProducts"],p["includedProducts"],p["previousWeekProducts"]] for p in index["points"]],ensure_ascii=False))

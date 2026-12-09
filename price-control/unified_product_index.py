@@ -239,6 +239,9 @@ def rebuild_unified_index(periods):
             "previousCommonProducts":prior["commonProducts"] if prior else None,"points":points}
 
 def update_unified_index(index, periods, current):
+    if index.get("method") == "weekly_docs_actual_v1":
+        # Daily price-list imports must never change the closed weekly index.
+        return index["points"][-1]
     key=current["key"]
     assert key>=START
     assert not any(p["key"]>key for p in index["points"]), "Cannot modify an earlier point"

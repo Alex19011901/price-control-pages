@@ -59,6 +59,7 @@ jobs:
           python -m unittest discover -s price-control -p test_sync_manifest.py
           python price-control/test_fresh_produce_scope.py
           python -m unittest discover -s price-control -p test_unified_product_index.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
           python price-control/verify_price_20261124.py
           python - <<'PY'
           import json
@@ -86,18 +87,20 @@ jobs:
 
           import sys
           sys.path.insert(0, "price-control")
-          from unified_product_index import rebuild_unified_index, METHOD
+          from weekly_produce_index import build, METHOD
           index = original["indexGroups"]["unified_produce"]
           assert index["method"] == METHOD
-          assert index == rebuild_unified_index(old_periods), "Unified index differs from deterministic full-history calculation"
+          frozen = json.loads(Path("price-control/weekly_produce_index_receipts.json").read_text(encoding="utf-8"))
+          assert index == build(frozen), "Weekly actual index differs from frozen receipt history"
           assert index["baseKey"] == "2026-05-20"
           assert index["methodFrom"] == "2026-05-20"
           assert index["scope"] == "fresh_produce"
           keys = [p["key"] for p in index["points"]]
-          assert keys == sorted(p["key"] for p in old_periods)
+          assert keys == sorted(set(keys))
           assert index["points"][0]["value"] == 100
           assert all(p["includedProducts"] >= p["commonProducts"] for p in index["points"])
           assert index["current"] == index["points"][-1]["value"]
+          assert index["through"] == frozen["through"]
           assert "transition" not in index
           backup = json.loads(Path("price-control/index_backup_20261209_before_recalc.json").read_text(encoding="utf-8"))
           assert backup["sourceCommit"] == "694f0498d6827fb22cad4e11aa915134f83640ae"
