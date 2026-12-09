@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T21:58:02.985Z",
+  "generatedAt": "2026-12-09T10:26:24.106Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -2198,6 +2198,23 @@
       "deliveries": [
         {
           "productId": "beef_topside",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0912/0496",
+          "qty": 12,
+          "sum": 10407.54,
+          "unit": "кг",
+          "fact": 867.3,
+          "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Pul™ Бразилия (ПУ) (КОР) (КОД 75959) (-18°С),кг (75959)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 12
+        },
+        {
+          "productId": "beef_topside",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -2775,8 +2792,8 @@
           "indexQty": 13.3
         }
       ],
-      "count": 34,
-      "indexedDeliveries": 34
+      "count": 35,
+      "indexedDeliveries": 35
     },
     {
       "id": "beef_eye",
@@ -2784,6 +2801,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "beef_eye",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0912/0496",
+          "qty": 15.59,
+          "sum": 14429.86,
+          "unit": "кг",
+          "fact": 925.58,
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 15.59
+        },
         {
           "productId": "beef_eye",
           "date": "02.12.2026",
@@ -3176,8 +3210,8 @@
           "indexQty": 15.975
         }
       ],
-      "count": 23,
-      "indexedDeliveries": 23
+      "count": 24,
+      "indexedDeliveries": 24
     },
     {
       "id": "beef_tongue",
@@ -3348,6 +3382,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "beef_tenderloin",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0912/0496",
+          "qty": 9.82,
+          "sum": 22546.76,
+          "unit": "кг",
+          "fact": 2296,
+          "name": "Говядина вырезка зачищ 4/5 1,8-2,3кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39614) (-18°С),кг (39614)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 9.82
+        },
         {
           "productId": "beef_tenderloin",
           "date": "02.12.2026",
@@ -3723,8 +3774,8 @@
           "indexQty": 17.602
         }
       ],
-      "count": 22,
-      "indexedDeliveries": 22
+      "count": 23,
+      "indexedDeliveries": 23
     },
     {
       "id": "veal_cheeks",
@@ -6745,6 +6796,23 @@
       "deliveries": [
         {
           "productId": "flounder",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0912/0496",
+          "qty": 1,
+          "sum": 4865.42,
+          "unit": "кор",
+          "fact": 4865.42,
+          "name": "Камбала потр б/г с/м 300-500гр 12кг/кор 5%гл 1сорт ГОСТ Альфа-М Россия (КОР) (КОД 16037) (-18°С),кор (16037)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": null,
+          "indexQty": null
+        },
+        {
+          "productId": "flounder",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -6829,7 +6897,7 @@
           "indexQty": 20
         }
       ],
-      "count": 5,
+      "count": 6,
       "indexedDeliveries": 3
     },
     {
@@ -12732,6 +12800,23 @@
       "deliveries": [
         {
           "productId": "parmesan",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД0912/0496",
+          "qty": 14.09,
+          "sum": 20594.61,
+          "unit": "кг",
+          "fact": 1461.65,
+          "name": "Сыр Пармезан 45% 11мес ~7,3кг/круг БЗМЖ La Paulina Аргентина (2533) (КОД 79213) (0°С),кг (79213)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 14.09
+        },
+        {
+          "productId": "parmesan",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -12901,8 +12986,8 @@
           "indexQty": 3.26
         }
       ],
-      "count": 10,
-      "indexedDeliveries": 10
+      "count": 11,
+      "indexedDeliveries": 11
     },
     {
       "id": "suluguni",
@@ -12910,6 +12995,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "suluguni",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
+          "qty": 2.41,
+          "sum": 3007.6,
+          "unit": "кг",
+          "fact": 1249,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.408
+        },
         {
           "productId": "suluguni",
           "date": "08.12.2026",
@@ -13115,8 +13217,8 @@
           "indexQty": 2.386
         }
       ],
-      "count": 12,
-      "indexedDeliveries": 12
+      "count": 13,
+      "indexedDeliveries": 13
     },
     {
       "id": "cremette",
@@ -14038,6 +14140,23 @@
       "group": "eggs",
       "indexUnit": "шт",
       "deliveries": [
+        {
+          "productId": "chicken_egg",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
+          "qty": 1,
+          "sum": 1899,
+          "unit": "шт",
+          "fact": 1899,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "displayFact": 10.55,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 180
+        },
         {
           "productId": "chicken_egg",
           "date": "02.12.2026",
@@ -15059,8 +15178,8 @@
           "indexQty": 180
         }
       ],
-      "count": 60,
-      "indexedDeliveries": 60
+      "count": 61,
+      "indexedDeliveries": 61
     },
     {
       "id": "quail_egg",
@@ -21082,6 +21201,23 @@
       "deliveries": [
         {
           "productId": "wheat_flour",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
+          "qty": 2,
+          "sum": 1038,
+          "unit": "шт",
+          "fact": 519,
+          "name": "10КГ МУКА METRO CHEF ПШЕНИЧНАЯ ХЛЕБОПЕКАРНАЯ В/С,ШТ (119027)",
+          "displayFact": 51.9,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20
+        },
+        {
+          "productId": "wheat_flour",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -21574,8 +21710,8 @@
           "indexQty": 60
         }
       ],
-      "count": 29,
-      "indexedDeliveries": 29
+      "count": 30,
+      "indexedDeliveries": 30
     },
     {
       "id": "almond_flakes",
@@ -26368,12 +26504,12 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1495,
-    "matchedInvoices": 519,
-    "rawMatchedInvoices": 566,
+    "matchedDeliveries": 1503,
+    "matchedInvoices": 521,
+    "rawMatchedInvoices": 568,
     "duplicateDocumentsRemoved": 47,
     "lastSupplyIso": "2026-12-09",
-    "scanStart": "2026-12-04"
+    "scanStart": "2026-12-09"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -29033,6 +29169,17 @@
         "comparedProducts": 8,
         "newProducts": 0,
         "newSkus": 4,
+        "totalProducts": 67
+      },
+      {
+        "date": "09.12.2026",
+        "dateIso": "2026-12-09",
+        "value": 109.59,
+        "coverage": 66,
+        "compared": 7,
+        "comparedProducts": 7,
+        "newProducts": 0,
+        "newSkus": 0,
         "totalProducts": 67
       }
     ]

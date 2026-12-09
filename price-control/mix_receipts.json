@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-08T21:58:02.985Z",
+  "generatedAt": "2026-12-09T10:26:24.106Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-04",
+  "scanStart": "2026-12-09",
   "lastSupplyIso": "2026-12-09",
   "products": 89,
-  "suppliesScanned": 19,
-  "invoicesScanned": 22,
+  "suppliesScanned": 11,
+  "invoicesScanned": 11,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 566,
+  "matchedInvoices": 568,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17812,6 +17812,86 @@
           "unit": "КГ",
           "qty": 1.2,
           "sum": 1498.8
+        }
+      ]
+    },
+    {
+      "date": "09.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД0912/0496",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "beef_eye",
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+          "unit": "кг",
+          "qty": 15.59,
+          "sum": 14429.86
+        },
+        {
+          "line": 2,
+          "productId": "beef_topside",
+          "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Pul™ Бразилия (ПУ) (КОР) (КОД 75959) (-18°С),кг (75959)",
+          "unit": "кг",
+          "qty": 12,
+          "sum": 10407.54
+        },
+        {
+          "line": 3,
+          "productId": "flounder",
+          "name": "Камбала потр б/г с/м 300-500гр 12кг/кор 5%гл 1сорт ГОСТ Альфа-М Россия (КОР) (КОД 16037) (-18°С),кор (16037)",
+          "unit": "кор",
+          "qty": 1,
+          "sum": 4865.42
+        },
+        {
+          "line": 4,
+          "productId": "beef_tenderloin",
+          "name": "Говядина вырезка зачищ 4/5 1,8-2,3кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39614) (-18°С),кг (39614)",
+          "unit": "кг",
+          "qty": 9.82,
+          "sum": 22546.76
+        },
+        {
+          "line": 5,
+          "productId": "parmesan",
+          "name": "Сыр Пармезан 45% 11мес ~7,3кг/круг БЗМЖ La Paulina Аргентина (2533) (КОД 79213) (0°С),кг (79213)",
+          "unit": "кг",
+          "qty": 14.09,
+          "sum": 20594.61
+        }
+      ]
+    },
+    {
+      "date": "09.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610987590199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "wheat_flour",
+          "name": "10КГ МУКА METRO CHEF ПШЕНИЧНАЯ ХЛЕБОПЕКАРНАЯ В/С,ШТ (119027)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1038
+        },
+        {
+          "line": 2,
+          "productId": "chicken_egg",
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1899
+        },
+        {
+          "line": 5,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 2.408,
+          "sum": 3007.6
         }
       ]
     }

@@ -6127,6 +6127,78 @@
           "matchMethod": "verified exact product and unit"
         }
       ]
+    },
+    {
+      "invoice": "ПЭ-43378",
+      "supplyDate": "09.12.2026",
+      "supplier": "Парадис Экзотика",
+      "source": "Светлый 08,12 (1).xlsx",
+      "sourceValidDate": "08.12.2026",
+      "rows": [
+        {
+          "name": "Ананас Дель Монте спелые (5-6)",
+          "unit": "кг",
+          "price": 452.73,
+          "priceSourceName": "Ананас Дель Монте спелые (5-6)",
+          "sourceRow": 477,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Картофель мини элитный",
+          "unit": "кг",
+          "price": 116.42,
+          "priceSourceName": "Картофель мини элитный",
+          "sourceRow": 258,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Огурцы Кураж выс/кат",
+          "unit": "кг",
+          "price": 601.81,
+          "priceSourceName": "Огурцы Кураж выс/кат",
+          "sourceRow": 361,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Груша Конференц 1-кат",
+          "unit": "кг",
+          "price": 411.08,
+          "priceSourceName": "Груша Конференц 1-кат",
+          "sourceRow": 217,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Лолло росса",
+          "unit": "кг",
+          "price": 1164.19,
+          "priceSourceName": "Лолло Росса",
+          "sourceRow": 387,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Томаты Розовые Дагестан",
+          "unit": "кг",
+          "price": 543.49,
+          "priceSourceName": "Томаты Розовые Дагестан",
+          "sourceRow": 450,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Редис красный",
+          "unit": "кг",
+          "price": 234.31,
+          "priceSourceName": "Редис красный",
+          "sourceRow": 375,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        }
+      ]
     }
   ]
 }
