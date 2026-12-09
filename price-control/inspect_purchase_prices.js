@@ -40,6 +40,26 @@ const safeUrl=v=>{try{const u=new URL(v,origin);return u.origin===origin?u.pathn
      excerpt:c(document.body.innerText).slice(0,1500)};
   });
   const first=await detail();console.log('PURCHASE_PRICES_UI '+JSON.stringify(first));
+  // These two visible controls select all restaurants and all suppliers in the report only.
+  const selects=page.getByText(/^Выбрать всех$/i,{exact:true});
+  for(let i=0;i<await selects.count();i++){const el=selects.nth(i);if(await el.isVisible()){await el.click();await page.waitForTimeout(600);}}
+  await page.waitForLoadState('networkidle',{timeout:20000}).catch(()=>{});
+  await page.waitForTimeout(3000);
+  console.log('PURCHASE_PRICES_SELECTED '+JSON.stringify(await detail()));
+  // If the summary offers expandable commodity rows, read their visible detailed invoice rows.
+  const targetRows=page.locator('table tr').filter({hasText:/гребеш|дорадо|сибас/i});
+  for(let i=0;i<Math.min(await targetRows.count(),20);i++){const row=targetRows.nth(i);if(!await row.isVisible())continue;const links=row.locator('a,button,[role=button]');if(await links.count()===1&&await links.first().isVisible()){await links.first().click().catch(()=>{});await page.waitForTimeout(700);console.log('PURCHASE_PRICES_DETAIL '+JSON.stringify(await detail()));}}
+  // Compare the original invoice registry, reached through its observed navigation link.
+  const legacy=await context.newPage();
+  const apiInfo=[];
+  legacy.on('response',async res=>{try{const u=new URL(res.url());if(u.origin!==origin||!/(invoice|supply|document|list)/i.test(u.pathname)||!res.headers()['content-type']?.includes('json'))return;const j=await res.json();const arr=Array.isArray(j)?j:[j.data,j.rows,j.items,j.result].find(Array.isArray);if(!arr)return;apiInfo.push({path:u.pathname,status:res.status(),keys:Object.keys(j),count:arr.length,rowKeys:Object.keys(arr[0]||{}),sample:arr.slice(0,30).map(x=>Object.fromEntries(Object.entries(x).filter(([k,v])=>/date|number|supplier|status|restaurant|buyer/i.test(k)&&['string','number'].includes(typeof v))))});}catch{}});
+  await legacy.goto(origin+'/index#app/list/invoice',{waitUntil:'domcontentloaded',timeout:45000});
+  await legacy.waitForLoadState('networkidle',{timeout:20000}).catch(()=>{});
+  await legacy.waitForTimeout(3500);
+  const old=await legacy.evaluate(()=>{const c=v=>String(v??'').replace(/\s+/g,' ').trim();const vis=e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height;return {path:location.pathname+location.hash,headings:[...document.querySelectorAll('h1,h2,h3,h4')].filter(vis).map(e=>c(e.innerText)),controls:[...document.querySelectorAll('input,select,button,[role=combobox]')].filter(vis).map(e=>({tag:e.tagName,type:e.getAttribute('type'),placeholder:e.getAttribute('placeholder'),label:c(e.innerText||e.getAttribute('aria-label')||e.title).slice(0,100),value:e.tagName==='INPUT'&&e.type!=='password'?String(e.value).slice(0,100):undefined})).slice(0,65),tables:[...document.querySelectorAll('table')].filter(vis).map(t=>({heads:[...t.querySelectorAll('th')].map(e=>c(e.innerText)),rows:[...t.querySelectorAll('tbody tr')].filter(vis).slice(0,50).map(e=>({text:c(e.innerText).slice(0,450),links:[...e.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>h&&/invoice/i.test(h)).slice(0,3)}))})),excerpt:c(document.body.innerText).slice(0,1600)}});
+  console.log('LEGACY_INVOICE_LIST '+JSON.stringify(old));
+  console.log('LEGACY_INVOICE_API '+JSON.stringify(apiInfo));
+  await legacy.close();
   // Search via the visible report's own product field, never an invented API.
   const inputs=page.locator('input:visible');
   const candidates=[];
