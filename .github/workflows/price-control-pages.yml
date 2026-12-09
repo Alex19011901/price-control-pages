@@ -17,6 +17,8 @@ on:
       - Price Control Import 28-30 November
       - Price Control Import December 4-7
       - Price Control Correct Acceptance December
+      - Price Control Unified Product Index
+      - Price Control Import December 9
     types:
       - completed
   workflow_dispatch:
@@ -56,6 +58,7 @@ jobs:
           python -m py_compile price-control/build_sync_manifest.py price-control/fresh_produce_scope.py
           python -m unittest discover -s price-control -p test_sync_manifest.py
           python price-control/test_fresh_produce_scope.py
+          python -m unittest discover -s price-control -p test_unified_product_index.py
           python price-control/verify_price_20261124.py
           python - <<'PY'
           import json
