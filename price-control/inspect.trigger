@@ -1,4 +1,4 @@
-2026-12-09 missing seafood: diagnose workspace and purchase prices report read only
+2026-12-09 cross-check original invoice registry and all purchase report selections
 mode=purchase-prices
 targetIso=2026-12-09
 startIso=2026-12-09
