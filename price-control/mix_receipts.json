@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-09T10:26:24.106Z",
+  "generatedAt": "2026-12-09T18:13:59.759Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-09",
   "lastSupplyIso": "2026-12-09",
   "products": 89,
-  "suppliesScanned": 11,
-  "invoicesScanned": 11,
+  "suppliesScanned": 12,
+  "invoicesScanned": 12,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
@@ -17886,12 +17886,28 @@
           "sum": 1899
         },
         {
+          "line": 4,
+          "productId": "puff_pastry",
+          "name": "500Г ТЕСТО СЛОЁНОЕ ХЛЕБНЫЙ ДОМ ЗВЁЗДНОЕ БЕЗДРОЖЖЕВОЕ ЗАМ,УП (361517)",
+          "unit": "УП",
+          "qty": 4,
+          "sum": 1021.6
+        },
+        {
           "line": 5,
           "productId": "suluguni",
           "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
           "unit": "КГ",
           "qty": 2.408,
           "sum": 3007.6
+        },
+        {
+          "line": 6,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ METRO CHEF КОПЧЕН БЗМЖ,КГ (653647)",
+          "unit": "КГ",
+          "qty": 2.25,
+          "sum": 2697.75
         }
       ]
     }

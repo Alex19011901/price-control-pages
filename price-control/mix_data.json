@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T10:26:24.106Z",
+  "generatedAt": "2026-12-09T18:13:59.759Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -13001,6 +13001,23 @@
           "dateIso": "2026-12-09",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
           "invoice": "9610987590199",
+          "qty": 2.25,
+          "sum": 2697.75,
+          "unit": "кг",
+          "fact": 1199,
+          "name": "~600Г СЫР СУЛУГУНИ METRO CHEF КОПЧЕН БЗМЖ,КГ (653647)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.25
+        },
+        {
+          "productId": "suluguni",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
           "qty": 2.41,
           "sum": 3007.6,
           "unit": "кг",
@@ -13217,8 +13234,8 @@
           "indexQty": 2.386
         }
       ],
-      "count": 13,
-      "indexedDeliveries": 13
+      "count": 14,
+      "indexedDeliveries": 14
     },
     {
       "id": "cremette",
@@ -19998,6 +20015,23 @@
       "deliveries": [
         {
           "productId": "puff_pastry",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
+          "qty": 4,
+          "sum": 1021.6,
+          "unit": "уп",
+          "fact": 255.4,
+          "name": "500Г ТЕСТО СЛОЁНОЕ ХЛЕБНЫЙ ДОМ ЗВЁЗДНОЕ БЕЗДРОЖЖЕВОЕ ЗАМ,УП (361517)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        },
+        {
+          "productId": "puff_pastry",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ООО \"Парадис Экзотика\"",
@@ -20524,8 +20558,8 @@
           "indexQty": 3
         }
       ],
-      "count": 31,
-      "indexedDeliveries": 31
+      "count": 32,
+      "indexedDeliveries": 32
     },
     {
       "id": "frozen_peas",
@@ -26504,7 +26538,7 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1503,
+    "matchedDeliveries": 1505,
     "matchedInvoices": 521,
     "rawMatchedInvoices": 568,
     "duplicateDocumentsRemoved": 47,
@@ -29179,7 +29213,7 @@
         "compared": 7,
         "comparedProducts": 7,
         "newProducts": 0,
-        "newSkus": 0,
+        "newSkus": 2,
         "totalProducts": 67
       }
     ]
