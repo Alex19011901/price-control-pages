@@ -46,6 +46,11 @@ jobs:
         env:
           DOCSINBOX_STORAGE_STATE: /tmp/price-control-dxbx-state.json
         run: |
+          if grep -qx "mode=registry-live-test" price-control/inspect.trigger; then
+            node price-control/invoice_registry.test.js
+            node price-control/registry_live_test.js
+            exit $?
+          fi
           if grep -qx "mode=purchase-prices" price-control/inspect.trigger; then
             node price-control/inspect_purchase_prices.js
             exit $?
