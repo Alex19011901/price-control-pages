@@ -28138,16 +28138,189 @@
         {
           "key": "2026-12-09",
           "label": "09.12",
-          "value": null,
-          "commonProducts": 0,
+          "value": 142.9,
+          "commonProducts": 5,
           "includedProducts": 7,
-          "noComparableProducts": true
+          "comparisonMethod": "latest_product_price_v1",
+          "comparisonBaseKey": "2026-12-08",
+          "matches": [
+            {
+              "name": "ананас дель монте спелые 5-6",
+              "unit": "кг",
+              "oldDate": "2026-11-05",
+              "oldPrice": 429.09,
+              "newPrice": 452.73,
+              "qty": 13.45,
+              "previousSources": [
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-39706",
+                  "date": "05.11.2026",
+                  "price": 429.09,
+                  "qty": 6.1
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 452.73,
+                  "qty": 9.8
+                },
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 452.73,
+                  "qty": 3.65
+                }
+              ]
+            },
+            {
+              "name": "груша конференц",
+              "unit": "кг",
+              "oldDate": "2026-12-08",
+              "oldPrice": 378.0,
+              "newPrice": 411.08,
+              "qty": 12.4,
+              "previousSources": [
+                {
+                  "name": "Груши <Конференц>,кг. (00000002464)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003570",
+                  "date": "08.12.2026",
+                  "price": 378.0,
+                  "qty": 9.6
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Груша Конференц 1-кат ,кг (00-00000005)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 411.08,
+                  "qty": 12.4
+                }
+              ]
+            },
+            {
+              "name": "огурцы кураж",
+              "unit": "кг",
+              "oldDate": "2026-11-16",
+              "oldPrice": 458.32,
+              "newPrice": 601.81,
+              "qty": 5.0,
+              "previousSources": [
+                {
+                  "name": "Огурцы Кураж выс/кат ,кг (00-00000074)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-40833",
+                  "date": "16.11.2026",
+                  "price": 458.32,
+                  "qty": 4.1
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Огурцы Кураж выс/кат ,кг (00-00000074)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 601.81,
+                  "qty": 5.0
+                }
+              ]
+            },
+            {
+              "name": "редис красный",
+              "unit": "кг",
+              "oldDate": "2026-12-05",
+              "oldPrice": 182.0,
+              "newPrice": 234.31,
+              "qty": 31.0,
+              "previousSources": [
+                {
+                  "name": "Редис красный,кг. (00000002605)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003543",
+                  "date": "05.12.2026",
+                  "price": 182.0,
+                  "qty": 2.8
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Редис красный ,кг (00-00002776)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 234.31,
+                  "qty": 4.2
+                },
+                {
+                  "name": "Редис красный ,кг (00-00002776)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 234.31,
+                  "qty": 26.8
+                }
+              ]
+            },
+            {
+              "name": "салат лолло росса",
+              "unit": "кг",
+              "oldDate": "2026-12-04",
+              "oldPrice": 715.0,
+              "newPrice": 1164.19,
+              "qty": 1.0,
+              "previousSources": [
+                {
+                  "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003535",
+                  "date": "04.12.2026",
+                  "price": 715.0,
+                  "qty": 1.2
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Лолло росса ,кг (00-00000091)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 1164.19,
+                  "qty": 1.0
+                }
+              ]
+            }
+          ],
+          "unmatchedProducts": [
+            {
+              "name": "картофель мини элитный",
+              "unit": "кг",
+              "price": 116.42,
+              "qty": 21.0
+            },
+            {
+              "name": "томаты розовые дагестан",
+              "unit": "кг",
+              "price": 543.49,
+              "qty": 22.0
+            }
+          ]
         }
       ],
-      "current": null,
-      "prevChange": null,
-      "periodChange": null,
-      "commonProducts": 0,
+      "current": 142.9,
+      "prevChange": 18.4,
+      "periodChange": 42.9,
+      "commonProducts": 5,
       "previousCommonProducts": 1,
       "transition": {
         "key": "2026-11-18",
@@ -28221,7 +28394,9 @@
           }
         ]
       },
-      "sinceSupplierChange": null
+      "sinceSupplierChange": 4.0,
+      "method": "latest_product_price_v1",
+      "methodFrom": "2026-12-09"
     }
   }
 }
