@@ -19,6 +19,7 @@ on:
       - Price Control Correct Acceptance December
       - Price Control Unified Product Index
       - Price Control Import December 9
+      - Price Control Import December 9 Evening
     types:
       - completed
   workflow_dispatch:
