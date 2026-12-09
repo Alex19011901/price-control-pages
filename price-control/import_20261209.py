@@ -41,24 +41,10 @@ for i in d["items"]:
     rows.append([i["name"],date,d["number"],i["count"],i["unit"],value,fact,delta,r2(impact),status])
 period={"key":day,"label":"Поставка 09.12","supplier":"Парадис Экзотика","start":date,"end":date,"docs":1,"rows":len(rows),"above":sum(r[9]=="ABOVE" for r in rows),"below":sum(r[9]=="BELOW" for r in rows),"equal":sum(r[9]=="EQUAL" for r in rows),"unmatched":0,"overpay":r2(overpay),"priceDocumentDate":"08.12.2026","indexGroup":"paradis_return","rowsData":rows}
 assert period["rows"]==9 and len(sr)==7
-# Keep the historical supplier series exactly intact. Extend only the unified
-# chronological series using the existing exact-name/unit weighted calculation.
-# No grade, package or supplier alias is introduced for the index.
-tree=ast.parse((PC/"build_full_history.py").read_text(encoding="utf-8"))
-names={"_norm","_core_name","_period_price_qty_map","_fresh_produce_price_qty_map","_weighted_index_change"}
-funcs=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names]
-assert len(funcs)==len(names)
-exec(compile(ast.Module(body=funcs,type_ignores=[]),str(PC/"build_full_history.py"),"exec"),globals())
-all_periods={p["key"]:p for p in closed+[period]}
-index=full["indexGroups"]["unified_produce"];old=deepcopy([p for p in index["points"] if p["key"]<day]);assert old
-baseline=next(p for p in reversed(old) if p["value"] is not None)
-factor,common=_weighted_index_change(all_periods[baseline["key"]],period)
-value=round(baseline["value"]*factor,1) if factor is not None else None
-point={"key":day,"label":"09.12","value":value,"commonProducts":common,"includedProducts":len(_fresh_produce_price_qty_map(period)),**({"noComparableProducts":True} if factor is None else {"comparisonBaseKey":baseline["key"]})}
-index["points"]=old+[point]
-index.update(current=value,prevChange=round((value/baseline["value"]-1)*100,1) if value is not None else None,periodChange=round(value-100,1) if value is not None else None,commonProducts=common,previousCommonProducts=baseline.get("commonProducts"))
-index["sinceSupplierChange"]=round((value/index["transition"]["before"]-1)*100,1) if value is not None else None
-assert index["points"][:-1]==old
+# The unified index uses the latest verified comparable product prices,
+# independent of supplier and without a lookback-day limit.
+from unified_product_index import update_unified_index
+point=update_unified_index(full["indexGroups"]["unified_produce"],closed+[period],period)
 full["currentKey"]=day;full["generatedAt"]=audit["generatedAt"];full["periods"]=[period]+closed
 slices["slices"]=old_slices+[{"invoice":d["number"],"supplyDate":date,"supplier":price["supplier"],"source":price["source"],"sourceValidDate":price["sourceValidDate"],"rows":sr}]
 assert full["periods"][1:]==closed and slices["slices"][:-1]==old_slices

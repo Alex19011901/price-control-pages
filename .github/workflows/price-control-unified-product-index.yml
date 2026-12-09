@@ -1,0 +1,34 @@
+name: Price Control Unified Product Index
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-unified-product-index.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate supplier-independent product index and recalculate only the current point
+        run: |
+          python -m unittest discover -s price-control -p test_unified_product_index.py
+          python -m py_compile price-control/import_20261209.py
+          python price-control/recalculate_unified_product_index.py
+          python price-control/verify_price_20261124.py
+      - name: Commit only validated index data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/full.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Recalculate December 9 index using last comparable product prices across all suppliers"
+          git push origin HEAD:main
