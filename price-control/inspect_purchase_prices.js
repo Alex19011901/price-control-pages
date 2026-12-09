@@ -7,6 +7,23 @@ const safeUrl=v=>{try{const u=new URL(v,origin);return u.origin===origin?u.pathn
  const browser=await chromium.launch({headless:true,...(process.env.MIX_CHROME_EXECUTABLE?{executablePath:process.env.MIX_CHROME_EXECUTABLE}:{})});
  const context=await browser.newContext({storageState:auth});const page=await context.newPage();
  try{
+  if(fs.readFileSync(require('node:path').join(__dirname,'inspect.trigger'),'utf8').includes('registry-reconcile=yes')){
+   await page.goto(origin+'/fe/supplies?offset=0',{waitUntil:'domcontentloaded',timeout:45000});
+   const beta=await page.evaluate(async()=>{const r=await fetch('/api/front/supplies?offset=0',{credentials:'include'});const j=await r.json();return j.data.filter(x=>x.date==='09.12.2026').map(s=>({date:s.date,supplier:s.supplier?.name,number:s.number,invoices:s.invoices.map(i=>({number:i.number,publicId:i.publicId,link:i.link}))}));});
+   console.log('REGISTRY_BETA_ID_B64='+Buffer.from(JSON.stringify(beta)).toString('base64'));
+   const reg=await context.newPage();
+   const response=reg.waitForResponse(r=>new URL(r.url()).origin===origin&&new URL(r.url()).pathname==='/app/invoice/search'&&r.ok(),{timeout:30000});
+   await reg.goto(origin+'/index#app/list/invoice',{waitUntil:'domcontentloaded',timeout:45000});
+   const res=await response,j=await res.json();
+   const meta={method:res.request().method(),queryKeys:[...new URL(res.url()).searchParams.keys()],postKeys:[],recordsFiltered:j.recordsFiltered,count:j.data?.length};
+   try{const b=res.request().postDataJSON();meta.postKeys=Object.keys(b||{});}catch{}
+   const selected=j.data.filter(x=>String(x.date).startsWith('09.12.2026')).map(x=>({date:x.date,number:x.number,innerNumber:x.innerNumber,supplier:x.supplier,version:x.invoiceVersion,status:x.status,sum:x.sum,rowId:x.DT_RowId}));
+   console.log('REGISTRY_META '+JSON.stringify(meta));
+   console.log('REGISTRY_LEGACY_ID_B64='+Buffer.from(JSON.stringify(selected)).toString('base64'));
+   await reg.waitForTimeout(1000);
+   console.log('REGISTRY_PAGINATION '+JSON.stringify(await reg.evaluate(()=>[...document.querySelectorAll('a,button')].filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height&&/next|paginate/i.test(String(e.className)+' '+String(e.id))).map(e=>({label:e.innerText,className:e.className,id:e.id})).slice(0,40))));
+   await reg.close();return;
+  }
   if(fs.readFileSync(require('node:path').join(__dirname,'inspect.trigger'),'utf8').includes('legacy-only=yes')){
    const assert=require('node:assert/strict');
    const {readAcceptanceTable,convertAudit}=require('./accepted_invoice_rows');
