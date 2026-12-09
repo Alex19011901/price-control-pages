@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-09T18:13:59.759Z",
+  "generatedAt": "2026-12-09T18:50:18.109Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-09",
   "lastSupplyIso": "2026-12-09",
   "products": 89,
-  "suppliesScanned": 12,
-  "invoicesScanned": 12,
+  "suppliesScanned": 13,
+  "invoicesScanned": 13,
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 568,
+  "matchedInvoices": 569,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17812,6 +17812,38 @@
           "unit": "КГ",
           "qty": 1.2,
           "sum": 1498.8
+        }
+      ]
+    },
+    {
+      "date": "09.12.2026",
+      "supplier": "ООО \"Айсберг\"",
+      "invoice": "0000-012528",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "dorado",
+          "name": "Дорадо 400-600 н/р 1/5 Турция,кг (00-00000180)",
+          "unit": "кг",
+          "qty": 10,
+          "sum": 9160
+        },
+        {
+          "line": 2,
+          "productId": "scallops",
+          "name": "Филе морского гребешка (Курилы) \"Креветка\" 40/60 фас. 8% 1кг 1/10,кг (00-00000777)",
+          "unit": "кг",
+          "qty": 5,
+          "sum": 11750
+        },
+        {
+          "line": 3,
+          "productId": "chicken_fillet",
+          "name": "Филе грудки куриное монолит вес Свеженка Россия,кг (00-00002236)",
+          "unit": "кг",
+          "qty": 10.115,
+          "sum": 5522.79
         }
       ]
     },

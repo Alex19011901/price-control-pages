@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T18:13:59.759Z",
+  "generatedAt": "2026-12-09T18:50:18.109Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -764,6 +764,23 @@
       "deliveries": [
         {
           "productId": "chicken_fillet",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-012528",
+          "qty": 10.12,
+          "sum": 5522.79,
+          "unit": "кг",
+          "fact": 546,
+          "name": "Филе грудки куриное монолит вес Свеженка Россия,кг (00-00002236)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10.115
+        },
+        {
+          "productId": "chicken_fillet",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"Айсберг\"",
@@ -1477,8 +1494,8 @@
           "indexQty": 20
         }
       ],
-      "count": 42,
-      "indexedDeliveries": 41
+      "count": 43,
+      "indexedDeliveries": 42
     },
     {
       "id": "chicken_thigh",
@@ -7037,6 +7054,23 @@
       "deliveries": [
         {
           "productId": "dorado",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-012528",
+          "qty": 10,
+          "sum": 9160,
+          "unit": "кг",
+          "fact": 916,
+          "name": "Дорадо 400-600 н/р 1/5 Турция,кг (00-00000180)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
+        {
+          "productId": "dorado",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"Айсберг\"",
@@ -7240,8 +7274,8 @@
           "indexQty": 12
         }
       ],
-      "count": 12,
-      "indexedDeliveries": 7
+      "count": 13,
+      "indexedDeliveries": 8
     },
     {
       "id": "anchovies",
@@ -7475,6 +7509,23 @@
       "deliveries": [
         {
           "productId": "scallops",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-012528",
+          "qty": 5,
+          "sum": 11750,
+          "unit": "кг",
+          "fact": 2350,
+          "name": "Филе морского гребешка (Курилы) \"Креветка\" 40/60 фас. 8% 1кг 1/10,кг (00-00000777)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5
+        },
+        {
+          "productId": "scallops",
           "date": "02.09.2026",
           "dateIso": "2026-09-02",
           "supplier": "ИП Носова Юлия Евгеньевна",
@@ -7593,8 +7644,8 @@
           "indexQty": 5
         }
       ],
-      "count": 7,
-      "indexedDeliveries": 7
+      "count": 8,
+      "indexedDeliveries": 8
     },
     {
       "id": "brie_camembert",
@@ -26538,9 +26589,9 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1505,
-    "matchedInvoices": 521,
-    "rawMatchedInvoices": 568,
+    "matchedDeliveries": 1508,
+    "matchedInvoices": 522,
+    "rawMatchedInvoices": 569,
     "duplicateDocumentsRemoved": 47,
     "lastSupplyIso": "2026-12-09",
     "scanStart": "2026-12-09"
@@ -26548,7 +26599,7 @@
   "index": {
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 109.59,
+    "current": 109.57,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -29208,12 +29259,12 @@
       {
         "date": "09.12.2026",
         "dateIso": "2026-12-09",
-        "value": 109.59,
+        "value": 109.57,
         "coverage": 66,
-        "compared": 7,
-        "comparedProducts": 7,
+        "compared": 8,
+        "comparedProducts": 8,
         "newProducts": 0,
-        "newSkus": 2,
+        "newSkus": 4,
         "totalProducts": 67
       }
     ]
