@@ -7,6 +7,40 @@ const safeUrl=v=>{try{const u=new URL(v,origin);return u.origin===origin?u.pathn
  const browser=await chromium.launch({headless:true,...(process.env.MIX_CHROME_EXECUTABLE?{executablePath:process.env.MIX_CHROME_EXECUTABLE}:{})});
  const context=await browser.newContext({storageState:auth});const page=await context.newPage();
  try{
+  if(fs.readFileSync(require('node:path').join(__dirname,'inspect.trigger'),'utf8').includes('legacy-only=yes')){
+   const assert=require('node:assert/strict');
+   const {readAcceptanceTable,convertAudit}=require('./accepted_invoice_rows');
+   const registry='https://dxbx.ru/index#app/list/invoice';
+   const targets=[];
+   page.on('response',async res=>{try{const u=new URL(res.url());if(u.origin!==origin||u.pathname!=='/app/invoice/search'||!res.ok())return;const j=await res.json();for(const x of (j.data||[])){if(String(x.date).startsWith('09.12.2026'))targets.push({date:x.date,number:x.number,innerNumber:x.innerNumber,supplier:x.supplier,version:x.invoiceVersion,status:x.status,sum:x.sum,rowId:x.DT_RowId});}}catch{}});
+   await page.goto(registry,{waitUntil:'domcontentloaded',timeout:45000});
+   await page.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});
+   await page.waitForTimeout(1500);
+   console.log('LEGACY_DAY_ALL_B64='+Buffer.from(JSON.stringify(targets)).toString('base64'));
+   const record=targets.find(x=>x.innerNumber==='DX001868A'&&x.number==='0000-012528');
+   assert.ok(record,'MISSING_ICEBERG_REGISTRY_ROW');
+   const row=page.locator('tbody tr').filter({hasText:'DX001868A'}).filter({hasText:'0000-012528'});
+   assert.equal(await row.count(),1,'AMBIGUOUS_INVOICE_ROW');
+   console.log('LEGACY_TARGET_ROW '+JSON.stringify(await row.evaluate(r=>({attributes:[...r.attributes].map(a=>[a.name,a.value]),cells:[...r.cells].map(e=>({text:e.innerText,links:[...e.querySelectorAll('a')].map(a=>({href:a.getAttribute('href'),text:a.innerText})),className:e.className})),clickable:[...r.querySelectorAll('[onclick],[data-href],[role=link]')].map(e=>({tag:e.tagName,text:e.innerText,href:e.getAttribute('data-href')}))}))));
+   const cell=row.getByText('0000-012528',{exact:true});
+   const open=await cell.count()===1?cell:row;
+   await open.click({timeout:5000});
+   await page.waitForTimeout(1800);
+   let pages=context.pages();let detailPage=pages[pages.length-1];
+   const header=()=>detailPage.getByText(/Накладная №.*0000-012528/i).first();
+   if(!await header().isVisible().catch(()=>false)&&await row.count()===1){await open.dblclick({timeout:5000}).catch(()=>{});await page.waitForTimeout(1800);pages=context.pages();detailPage=pages[pages.length-1];}
+   console.log('LEGACY_OPENED '+JSON.stringify({path:new URL(detailPage.url()).pathname,hash:new URL(detailPage.url()).hash,excerpt:(await detailPage.locator('body').innerText()).slice(0,2000)}));
+   await detailPage.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>{const h=[...t.querySelectorAll('th')].map(e=>e.textContent.trim());return h.includes('Номер')&&h.includes('Сумма')&&h.includes('Кол.')&&h.includes('Номенклатура');}),undefined,{timeout:15000});
+   const raw=await detailPage.evaluate(readAcceptanceTable);
+   assert.ok(raw.title.includes('0000-012528')&&raw.items.length>0,'WRONG_OR_EMPTY_INVOICE');
+   const version=Number(raw.title.match(/\(вер\.(\d+)\)/i)?.[1]||record.version||1);
+   const doc={date:'09.12.2026',supplier:'ООО "Айсберг"',number:record.number,version,...raw};
+   const accepted=convertAudit(doc);
+   console.log('LEGACY_ACCEPTANCE_HEADER_B64='+Buffer.from(JSON.stringify({date:doc.date,supplier:doc.supplier,number:doc.number,version:doc.version,title:doc.title,allHeaders:doc.allHeaders,items:doc.items})).toString('base64'));
+   for(const fullRow of doc.fullRows)console.log('LEGACY_ACCEPTANCE_ROW_B64='+Buffer.from(JSON.stringify(fullRow)).toString('base64'));
+   console.log('LEGACY_ACCEPTED_B64='+Buffer.from(JSON.stringify(accepted)).toString('base64'));
+   return;
+  }
   await page.goto(origin+'/fe/supplies?offset=0',{waitUntil:'domcontentloaded',timeout:45000});
   await page.waitForLoadState('networkidle',{timeout:15000}).catch(()=>{});
   await page.waitForTimeout(1500);
