@@ -1,2 +1,2 @@
-Read-only regression for the permanent two-registry reconciliation
-mode=registry-live-test
+Validate both regular imports end to end using temporary data, including original-registry supplements
+mode=registry-full-test
