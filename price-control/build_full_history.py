@@ -271,91 +271,9 @@ def _aish_transition_price_map(periods, start, end):
 
 
 def build_unified_produce_index(periods, historic):
-    """Continue the entire May index through the Aish supplier transition.
-
-    Keep every earlier index point intact. Bridge the first Aish period
-    to the last valid historic index using the latest matched Paradis /
-    Interfood price per exactly comparable product within 30 calendar days.
-    Use the first Aish delivery quantities as weights. Thereafter apply
-    the existing strict period-to-period calculation, skipping unavailable
-    periods as numeric baselines without inventing any index value.
-    """
-    import copy
-    from datetime import date, timedelta
-    result = copy.deepcopy(historic)
-    aish = sorted(
-        (p for p in periods if p.get("indexGroup") == "aish_garden"),
-        key=lambda p: p["key"],
-    )
-    if not aish:
-        return result
-    result["supplier"] = "Интерфуд / Парадис Экзотика / Айш Гарден"
-    first = aish[0]
-    before = next(p for p in reversed(historic["points"]) if p["value"] is not None)
-    old = [p for p in periods if p.get("indexGroup") in {"paradis", "interfood"} and p["key"] < first["key"]]
-    transition_date = date.fromisoformat(first["key"])
-    start = (transition_date - timedelta(days=30)).isoformat()
-    end = (transition_date - timedelta(days=1)).isoformat()
-    old_map = _aish_transition_price_map(old, start, end)
-    current_map = _aish_transition_price_map(
-        [first], first["key"], date.fromisoformat("-".join(reversed(first["end"].split(".")))).isoformat()
-    )
-    matches = []
-    for key in sorted(set(old_map) & set(current_map)):
-        prior, cur = old_map[key], current_map[key]
-        matches.append({
-            "name": key[0], "unit": key[1], "oldName": prior["name"],
-            "oldPrice": prior["price"], "oldDate": prior["date"],
-            "oldPeriodKey": prior["periodKey"], "newName": cur["name"],
-            "newPrice": cur["price"], "newDate": cur["date"], "qty": cur["qty"],
-        })
-    numerator = sum(x["newPrice"] * x["qty"] for x in matches)
-    denominator = sum(x["oldPrice"] * x["qty"] for x in matches)
-    factor = numerator / denominator if matches and denominator > 0 else None
-    value = round(before["value"] * factor, 1) if factor is not None else None
-    common = len(matches)
-    result["transition"] = {
-        "key": first["key"], "previousKey": before["key"],
-        "windowStart": start, "windowEnd": end,
-        "before": before["value"], "after": value,
-        "changePct": round((factor - 1) * 100, 1) if factor is not None else None,
-        "commonProducts": common, "matches": matches,
-    }
-    result["points"].append({
-        "key": first["key"], "label": first["start"][:5], "value": value,
-        "commonProducts": common,
-        "includedProducts": len(_fresh_produce_price_qty_map(first)),
-        "comparisonBaseKey": before["key"], "supplierTransition": True,
-        **({"noComparableProducts": True} if value is None else {}),
-    })
-    result.update(
-        current=value, prevChange=round((value / before["value"] - 1) * 100, 1) if value is not None else None,
-        periodChange=round(value - 100, 1) if value is not None else None,
-        commonProducts=common, previousCommonProducts=before.get("commonProducts"),
-    )
-    previous, previous_value, previous_common = first, value, common
-    for period in aish[1:]:
-        factor, common = _weighted_index_change(previous, period)
-        value = round(previous_value * factor, 1) if factor is not None and previous_value is not None else None
-        result["points"].append({
-            "key": period["key"], "label": period["start"][:5], "value": value,
-            "commonProducts": common,
-            "includedProducts": len(_fresh_produce_price_qty_map(period)),
-            **({"noComparableProducts": True} if factor is None else
-               {"comparisonBaseKey": previous["key"]}),
-        })
-        result.update(
-            current=value, prevChange=round((value / previous_value - 1) * 100, 1) if value is not None else None,
-            periodChange=round(value - 100, 1) if value is not None else None,
-            commonProducts=common, previousCommonProducts=previous_common,
-        )
-        if value is not None:
-            previous, previous_value, previous_common = period, value, common
-    result["sinceSupplierChange"] = (
-        round((result["current"] / before["value"] - 1) * 100, 1)
-        if result["current"] is not None else None
-    )
-    return result
+    """Build the same continuous product-based index for all periods."""
+    from unified_product_index import rebuild_unified_index
+    return rebuild_unified_index(periods)
 
 
 def validate_period(p):

@@ -84,48 +84,25 @@ jobs:
               for category in ("above", "below", "equal", "unmatched"):
                   assert period[category] == statuses[category.upper()], period["key"]
 
-          index = original["indexGroups"]["paradis"]
-          assert original["indexGroups"]["interfood"] == index, "Suppliers not unified"
+          import sys
+          sys.path.insert(0, "price-control")
+          from unified_product_index import rebuild_unified_index, METHOD
+          index = original["indexGroups"]["unified_produce"]
+          assert index["method"] == METHOD
+          assert index == rebuild_unified_index(old_periods), "Unified index differs from deterministic full-history calculation"
           assert index["baseKey"] == "2026-05-20"
+          assert index["methodFrom"] == "2026-05-20"
           assert index["scope"] == "fresh_produce"
-          assert index["scopeLabel"] == "Фрукты / овощи / салаты"
-          assert all(p.get("includedProducts", 0) >= p.get("commonProducts", 0)
-                     for p in index["points"][1:]), "Invalid produce count metadata"
-          expected_keys = sorted(p["key"] for p in old_periods if p.get("indexGroup") in {"paradis", "interfood"})
-          # Preserve the archived standalone supplier series internally;
-          # the visible continuous index is validated separately below.
-          independent = [p for p in old_periods if p.get("indexGroup") == "aish_garden"]
-          if independent:
-              separate_index = original["indexGroups"]["aish_garden"]
-              assert [p["key"] for p in separate_index["points"]] == sorted(p["key"] for p in independent)
-              assert separate_index["baseKey"] == min(p["key"] for p in independent), "Independent supplier index must start at the earliest date"
-          unified = original["indexGroups"]["unified_produce"]
-          assert unified["baseKey"] == "2026-05-20"
-          assert unified["points"][:len(index["points"])] == index["points"], "Historical index points changed"
-          assert [p["key"] for p in unified["points"]] == sorted(p["key"] for p in old_periods)
-          assert unified["current"] == unified["points"][-1]["value"]
-          if independent:
-              bridge = unified["transition"]
-              assert bridge["key"] == min(p["key"] for p in independent)
-              assert bridge["previousKey"] == "2026-11-16"
-              assert bridge["before"] == 137.4 and bridge["after"] == 121.9
-              assert bridge["changePct"] == -11.3 and bridge["commonProducts"] == 5
-              assert {m["name"] for m in bridge["matches"]} == {
-                  "базилик зеленый", "лайм", "лук репчатый", "редис красный", "розмарин"
-              }
-              assert all(bridge["windowStart"] <= m["oldDate"] <= bridge["windowEnd"] for m in bridge["matches"])
-              by_key = {p["key"]: p for p in unified["points"]}
-              assert by_key["2026-11-19"]["value"] is None
-              if "2026-11-25" in by_key:
-                  assert by_key["2026-11-25"]["value"] == 123.5
           keys = [p["key"] for p in index["points"]]
-          assert keys == expected_keys, "Missing or duplicate index period"
+          assert keys == sorted(p["key"] for p in old_periods)
+          assert index["points"][0]["value"] == 100
+          assert all(p["includedProducts"] >= p["commonProducts"] for p in index["points"])
           assert index["current"] == index["points"][-1]["value"]
-          assert index["commonProducts"] >= 1 or (
-              index["commonProducts"] == 0
-              and index["current"] is None
-              and index["points"][-1].get("noComparableProducts") is True
-          ), "Index without exact common products must not imply a price movement"
+          assert "transition" not in index
+          backup = json.loads(Path("price-control/index_backup_20261209_before_recalc.json").read_text(encoding="utf-8"))
+          assert backup["sourceCommit"] == "694f0498d6827fb22cad4e11aa915134f83640ae"
+          assert backup["periodCount"] == 40
+          assert backup["indexGroups"]["unified_produce"]["points"][0]["value"] == 100
 
           # November 26–27: preserve verified source dates and receipt slices.
           if original["currentKey"] >= "2026-11-27":

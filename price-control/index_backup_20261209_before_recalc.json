@@ -1,0 +1,1077 @@
+{
+  "sourceCommit": "694f0498d6827fb22cad4e11aa915134f83640ae",
+  "currentKey": "2026-12-09",
+  "periodCount": 40,
+  "indexGroups": {
+    "paradis": {
+      "supplier": "Парадис Экзотика / Интерфуд",
+      "scope": "fresh_produce",
+      "scopeLabel": "Фрукты / овощи / салаты",
+      "baseKey": "2026-05-20",
+      "baseLabel": "20.05–26.05",
+      "points": [
+        {
+          "key": "2026-05-20",
+          "label": "20.05–26.05",
+          "value": 100,
+          "includedProducts": 47
+        },
+        {
+          "key": "2026-06-26",
+          "label": "26.06",
+          "value": 105.8,
+          "commonProducts": 15,
+          "includedProducts": 48
+        },
+        {
+          "key": "2026-07-24",
+          "label": "24.07",
+          "value": 106.5,
+          "commonProducts": 33,
+          "includedProducts": 53
+        },
+        {
+          "key": "2026-07-30",
+          "label": "30.07",
+          "value": 111,
+          "commonProducts": 37,
+          "includedProducts": 55
+        },
+        {
+          "key": "2026-08-26",
+          "label": "26.08",
+          "value": 120,
+          "commonProducts": 38,
+          "includedProducts": 63
+        },
+        {
+          "key": "2026-09-03",
+          "label": "03.09",
+          "value": 115.3,
+          "commonProducts": 36,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-11",
+          "label": "11.09",
+          "value": 111.7,
+          "commonProducts": 12,
+          "includedProducts": 18
+        },
+        {
+          "key": "2026-09-12",
+          "label": "12.09",
+          "value": 111.7,
+          "commonProducts": 3,
+          "includedProducts": 11
+        },
+        {
+          "key": "2026-09-15",
+          "label": "15.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-09-16",
+          "label": "16.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 13
+        },
+        {
+          "key": "2026-09-18",
+          "label": "18.09",
+          "value": 115.5,
+          "commonProducts": 8,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-25",
+          "label": "25.09",
+          "value": 118.9,
+          "commonProducts": 35,
+          "includedProducts": 52
+        },
+        {
+          "key": "2026-10-01",
+          "label": "01.10",
+          "value": 122.1,
+          "commonProducts": 25,
+          "includedProducts": 36
+        },
+        {
+          "key": "2026-10-04",
+          "label": "04.10",
+          "value": 124,
+          "commonProducts": 14,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-10-08",
+          "label": "08.10",
+          "value": 125.5,
+          "commonProducts": 25,
+          "includedProducts": 51
+        },
+        {
+          "key": "2026-10-14",
+          "label": "14.10",
+          "value": 117.6,
+          "commonProducts": 19,
+          "includedProducts": 25
+        },
+        {
+          "key": "2026-10-16",
+          "label": "16.10",
+          "value": 116.8,
+          "commonProducts": 7,
+          "includedProducts": 29
+        },
+        {
+          "key": "2026-10-19",
+          "label": "19.10",
+          "value": 116.8,
+          "commonProducts": 5,
+          "includedProducts": 23
+        },
+        {
+          "key": "2026-10-22",
+          "label": "22.10",
+          "value": 126.7,
+          "commonProducts": 9,
+          "includedProducts": 24
+        },
+        {
+          "key": "2026-10-23",
+          "label": "23.10",
+          "value": 128.2,
+          "commonProducts": 6,
+          "includedProducts": 22
+        },
+        {
+          "key": "2026-10-30",
+          "label": "30.10",
+          "value": 129,
+          "commonProducts": 6,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-10-31",
+          "label": "31.10",
+          "value": 117.3,
+          "commonProducts": 6,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-11-05",
+          "label": "05.11",
+          "value": 133.4,
+          "commonProducts": 16,
+          "includedProducts": 39
+        },
+        {
+          "key": "2026-11-10",
+          "label": "10.11",
+          "value": 137.9,
+          "commonProducts": 8,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-11-13",
+          "label": "13.11",
+          "value": 131,
+          "commonProducts": 4,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-11-14",
+          "label": "14.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 13,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-16",
+          "label": "16.11",
+          "value": 137.4,
+          "commonProducts": 4,
+          "includedProducts": 12
+        }
+      ],
+      "current": 137.4,
+      "prevChange": 4.9,
+      "periodChange": 37.4,
+      "commonProducts": 4,
+      "previousCommonProducts": 4
+    },
+    "interfood": {
+      "supplier": "Парадис Экзотика / Интерфуд",
+      "scope": "fresh_produce",
+      "scopeLabel": "Фрукты / овощи / салаты",
+      "baseKey": "2026-05-20",
+      "baseLabel": "20.05–26.05",
+      "points": [
+        {
+          "key": "2026-05-20",
+          "label": "20.05–26.05",
+          "value": 100,
+          "includedProducts": 47
+        },
+        {
+          "key": "2026-06-26",
+          "label": "26.06",
+          "value": 105.8,
+          "commonProducts": 15,
+          "includedProducts": 48
+        },
+        {
+          "key": "2026-07-24",
+          "label": "24.07",
+          "value": 106.5,
+          "commonProducts": 33,
+          "includedProducts": 53
+        },
+        {
+          "key": "2026-07-30",
+          "label": "30.07",
+          "value": 111,
+          "commonProducts": 37,
+          "includedProducts": 55
+        },
+        {
+          "key": "2026-08-26",
+          "label": "26.08",
+          "value": 120,
+          "commonProducts": 38,
+          "includedProducts": 63
+        },
+        {
+          "key": "2026-09-03",
+          "label": "03.09",
+          "value": 115.3,
+          "commonProducts": 36,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-11",
+          "label": "11.09",
+          "value": 111.7,
+          "commonProducts": 12,
+          "includedProducts": 18
+        },
+        {
+          "key": "2026-09-12",
+          "label": "12.09",
+          "value": 111.7,
+          "commonProducts": 3,
+          "includedProducts": 11
+        },
+        {
+          "key": "2026-09-15",
+          "label": "15.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-09-16",
+          "label": "16.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 13
+        },
+        {
+          "key": "2026-09-18",
+          "label": "18.09",
+          "value": 115.5,
+          "commonProducts": 8,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-25",
+          "label": "25.09",
+          "value": 118.9,
+          "commonProducts": 35,
+          "includedProducts": 52
+        },
+        {
+          "key": "2026-10-01",
+          "label": "01.10",
+          "value": 122.1,
+          "commonProducts": 25,
+          "includedProducts": 36
+        },
+        {
+          "key": "2026-10-04",
+          "label": "04.10",
+          "value": 124,
+          "commonProducts": 14,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-10-08",
+          "label": "08.10",
+          "value": 125.5,
+          "commonProducts": 25,
+          "includedProducts": 51
+        },
+        {
+          "key": "2026-10-14",
+          "label": "14.10",
+          "value": 117.6,
+          "commonProducts": 19,
+          "includedProducts": 25
+        },
+        {
+          "key": "2026-10-16",
+          "label": "16.10",
+          "value": 116.8,
+          "commonProducts": 7,
+          "includedProducts": 29
+        },
+        {
+          "key": "2026-10-19",
+          "label": "19.10",
+          "value": 116.8,
+          "commonProducts": 5,
+          "includedProducts": 23
+        },
+        {
+          "key": "2026-10-22",
+          "label": "22.10",
+          "value": 126.7,
+          "commonProducts": 9,
+          "includedProducts": 24
+        },
+        {
+          "key": "2026-10-23",
+          "label": "23.10",
+          "value": 128.2,
+          "commonProducts": 6,
+          "includedProducts": 22
+        },
+        {
+          "key": "2026-10-30",
+          "label": "30.10",
+          "value": 129,
+          "commonProducts": 6,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-10-31",
+          "label": "31.10",
+          "value": 117.3,
+          "commonProducts": 6,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-11-05",
+          "label": "05.11",
+          "value": 133.4,
+          "commonProducts": 16,
+          "includedProducts": 39
+        },
+        {
+          "key": "2026-11-10",
+          "label": "10.11",
+          "value": 137.9,
+          "commonProducts": 8,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-11-13",
+          "label": "13.11",
+          "value": 131,
+          "commonProducts": 4,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-11-14",
+          "label": "14.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 13,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-16",
+          "label": "16.11",
+          "value": 137.4,
+          "commonProducts": 4,
+          "includedProducts": 12
+        }
+      ],
+      "current": 137.4,
+      "prevChange": 4.9,
+      "periodChange": 37.4,
+      "commonProducts": 4,
+      "previousCommonProducts": 4
+    },
+    "aish_garden": {
+      "supplier": "Айш Гарден",
+      "scope": "fresh_produce",
+      "scopeLabel": "Фрукты / овощи / салаты",
+      "baseKey": "2026-11-18",
+      "baseLabel": "18.11",
+      "points": [
+        {
+          "key": "2026-11-18",
+          "label": "18.11",
+          "value": 100,
+          "includedProducts": 17
+        },
+        {
+          "key": "2026-11-19",
+          "label": "19.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 3,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-25",
+          "label": "25.11",
+          "value": 101.3,
+          "commonProducts": 4,
+          "includedProducts": 7,
+          "comparisonBaseKey": "2026-11-18"
+        },
+        {
+          "key": "2026-11-26",
+          "label": "26.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 2,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-27",
+          "label": "27.11",
+          "value": 101.3,
+          "commonProducts": 3,
+          "includedProducts": 16,
+          "comparisonBaseKey": "2026-11-25"
+        },
+        {
+          "key": "2026-11-29",
+          "label": "29.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 10,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-12-02",
+          "label": "02.12",
+          "value": 104.8,
+          "commonProducts": 9,
+          "includedProducts": 25,
+          "comparisonBaseKey": "2026-11-27"
+        },
+        {
+          "key": "2026-12-03",
+          "label": "03.12",
+          "value": 104.8,
+          "commonProducts": 1,
+          "includedProducts": 8,
+          "comparisonBaseKey": "2026-12-02"
+        },
+        {
+          "key": "2026-12-04",
+          "label": "04.12",
+          "value": 104.8,
+          "commonProducts": 4,
+          "includedProducts": 14,
+          "comparisonBaseKey": "2026-12-03"
+        },
+        {
+          "key": "2026-12-05",
+          "label": "05.12",
+          "value": 104.8,
+          "commonProducts": 2,
+          "includedProducts": 10,
+          "comparisonBaseKey": "2026-12-04"
+        },
+        {
+          "key": "2026-12-06",
+          "label": "06.12",
+          "value": 104.8,
+          "commonProducts": 2,
+          "includedProducts": 7,
+          "comparisonBaseKey": "2026-12-05"
+        },
+        {
+          "key": "2026-12-08",
+          "label": "08.12",
+          "value": 98.9,
+          "commonProducts": 1,
+          "includedProducts": 25,
+          "comparisonBaseKey": "2026-12-06"
+        }
+      ],
+      "current": 98.9,
+      "prevChange": -5.6,
+      "periodChange": -1.1,
+      "commonProducts": 1,
+      "previousCommonProducts": 2
+    },
+    "unified_produce": {
+      "supplier": "Интерфуд / Парадис Экзотика / Айш Гарден",
+      "scope": "fresh_produce",
+      "scopeLabel": "Фрукты / овощи / салаты",
+      "baseKey": "2026-05-20",
+      "baseLabel": "20.05–26.05",
+      "points": [
+        {
+          "key": "2026-05-20",
+          "label": "20.05–26.05",
+          "value": 100,
+          "includedProducts": 47
+        },
+        {
+          "key": "2026-06-26",
+          "label": "26.06",
+          "value": 105.8,
+          "commonProducts": 15,
+          "includedProducts": 48
+        },
+        {
+          "key": "2026-07-24",
+          "label": "24.07",
+          "value": 106.5,
+          "commonProducts": 33,
+          "includedProducts": 53
+        },
+        {
+          "key": "2026-07-30",
+          "label": "30.07",
+          "value": 111,
+          "commonProducts": 37,
+          "includedProducts": 55
+        },
+        {
+          "key": "2026-08-26",
+          "label": "26.08",
+          "value": 120,
+          "commonProducts": 38,
+          "includedProducts": 63
+        },
+        {
+          "key": "2026-09-03",
+          "label": "03.09",
+          "value": 115.3,
+          "commonProducts": 36,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-11",
+          "label": "11.09",
+          "value": 111.7,
+          "commonProducts": 12,
+          "includedProducts": 18
+        },
+        {
+          "key": "2026-09-12",
+          "label": "12.09",
+          "value": 111.7,
+          "commonProducts": 3,
+          "includedProducts": 11
+        },
+        {
+          "key": "2026-09-15",
+          "label": "15.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-09-16",
+          "label": "16.09",
+          "value": 111.7,
+          "commonProducts": 1,
+          "includedProducts": 13
+        },
+        {
+          "key": "2026-09-18",
+          "label": "18.09",
+          "value": 115.5,
+          "commonProducts": 8,
+          "includedProducts": 54
+        },
+        {
+          "key": "2026-09-25",
+          "label": "25.09",
+          "value": 118.9,
+          "commonProducts": 35,
+          "includedProducts": 52
+        },
+        {
+          "key": "2026-10-01",
+          "label": "01.10",
+          "value": 122.1,
+          "commonProducts": 25,
+          "includedProducts": 36
+        },
+        {
+          "key": "2026-10-04",
+          "label": "04.10",
+          "value": 124,
+          "commonProducts": 14,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-10-08",
+          "label": "08.10",
+          "value": 125.5,
+          "commonProducts": 25,
+          "includedProducts": 51
+        },
+        {
+          "key": "2026-10-14",
+          "label": "14.10",
+          "value": 117.6,
+          "commonProducts": 19,
+          "includedProducts": 25
+        },
+        {
+          "key": "2026-10-16",
+          "label": "16.10",
+          "value": 116.8,
+          "commonProducts": 7,
+          "includedProducts": 29
+        },
+        {
+          "key": "2026-10-19",
+          "label": "19.10",
+          "value": 116.8,
+          "commonProducts": 5,
+          "includedProducts": 23
+        },
+        {
+          "key": "2026-10-22",
+          "label": "22.10",
+          "value": 126.7,
+          "commonProducts": 9,
+          "includedProducts": 24
+        },
+        {
+          "key": "2026-10-23",
+          "label": "23.10",
+          "value": 128.2,
+          "commonProducts": 6,
+          "includedProducts": 22
+        },
+        {
+          "key": "2026-10-30",
+          "label": "30.10",
+          "value": 129,
+          "commonProducts": 6,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-10-31",
+          "label": "31.10",
+          "value": 117.3,
+          "commonProducts": 6,
+          "includedProducts": 32
+        },
+        {
+          "key": "2026-11-05",
+          "label": "05.11",
+          "value": 133.4,
+          "commonProducts": 16,
+          "includedProducts": 39
+        },
+        {
+          "key": "2026-11-10",
+          "label": "10.11",
+          "value": 137.9,
+          "commonProducts": 8,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-11-13",
+          "label": "13.11",
+          "value": 131,
+          "commonProducts": 4,
+          "includedProducts": 15
+        },
+        {
+          "key": "2026-11-14",
+          "label": "14.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 13,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-16",
+          "label": "16.11",
+          "value": 137.4,
+          "commonProducts": 4,
+          "includedProducts": 12
+        },
+        {
+          "key": "2026-11-18",
+          "label": "18.11",
+          "value": 121.9,
+          "commonProducts": 5,
+          "includedProducts": 17,
+          "comparisonBaseKey": "2026-11-16",
+          "supplierTransition": true
+        },
+        {
+          "key": "2026-11-19",
+          "label": "19.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 3,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-25",
+          "label": "25.11",
+          "value": 123.5,
+          "commonProducts": 4,
+          "includedProducts": 7,
+          "comparisonBaseKey": "2026-11-18"
+        },
+        {
+          "key": "2026-11-26",
+          "label": "26.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 2,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-11-27",
+          "label": "27.11",
+          "value": 123.5,
+          "commonProducts": 3,
+          "includedProducts": 16,
+          "comparisonBaseKey": "2026-11-25"
+        },
+        {
+          "key": "2026-11-29",
+          "label": "29.11",
+          "value": null,
+          "commonProducts": 0,
+          "includedProducts": 10,
+          "noComparableProducts": true
+        },
+        {
+          "key": "2026-12-02",
+          "label": "02.12",
+          "value": 127.8,
+          "commonProducts": 9,
+          "includedProducts": 25,
+          "comparisonBaseKey": "2026-11-27"
+        },
+        {
+          "key": "2026-12-03",
+          "label": "03.12",
+          "value": 127.8,
+          "commonProducts": 1,
+          "includedProducts": 8,
+          "comparisonBaseKey": "2026-12-02"
+        },
+        {
+          "key": "2026-12-04",
+          "label": "04.12",
+          "value": 127.8,
+          "commonProducts": 4,
+          "includedProducts": 14,
+          "comparisonBaseKey": "2026-12-03"
+        },
+        {
+          "key": "2026-12-05",
+          "label": "05.12",
+          "value": 127.8,
+          "commonProducts": 2,
+          "includedProducts": 10,
+          "comparisonBaseKey": "2026-12-04"
+        },
+        {
+          "key": "2026-12-06",
+          "label": "06.12",
+          "value": 127.8,
+          "commonProducts": 2,
+          "includedProducts": 7,
+          "comparisonBaseKey": "2026-12-05"
+        },
+        {
+          "key": "2026-12-08",
+          "label": "08.12",
+          "value": 120.7,
+          "commonProducts": 1,
+          "includedProducts": 25,
+          "comparisonBaseKey": "2026-12-06"
+        },
+        {
+          "key": "2026-12-09",
+          "label": "09.12",
+          "value": 142.9,
+          "commonProducts": 5,
+          "includedProducts": 7,
+          "comparisonMethod": "latest_product_price_v1",
+          "comparisonBaseKey": "2026-12-08",
+          "matches": [
+            {
+              "name": "ананас дель монте спелые 5-6",
+              "unit": "кг",
+              "oldDate": "2026-11-05",
+              "oldPrice": 429.09,
+              "newPrice": 452.73,
+              "qty": 13.45,
+              "previousSources": [
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-39706",
+                  "date": "05.11.2026",
+                  "price": 429.09,
+                  "qty": 6.1
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 452.73,
+                  "qty": 9.8
+                },
+                {
+                  "name": "Ананас Дель Монте спелые (5-6) ,кг (00-00000009)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 452.73,
+                  "qty": 3.65
+                }
+              ]
+            },
+            {
+              "name": "груша конференц",
+              "unit": "кг",
+              "oldDate": "2026-12-08",
+              "oldPrice": 378,
+              "newPrice": 411.08,
+              "qty": 12.4,
+              "previousSources": [
+                {
+                  "name": "Груши <Конференц>,кг. (00000002464)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003570",
+                  "date": "08.12.2026",
+                  "price": 378,
+                  "qty": 9.6
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Груша Конференц 1-кат ,кг (00-00000005)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 411.08,
+                  "qty": 12.4
+                }
+              ]
+            },
+            {
+              "name": "огурцы кураж",
+              "unit": "кг",
+              "oldDate": "2026-11-16",
+              "oldPrice": 458.32,
+              "newPrice": 601.81,
+              "qty": 5,
+              "previousSources": [
+                {
+                  "name": "Огурцы Кураж выс/кат ,кг (00-00000074)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-40833",
+                  "date": "16.11.2026",
+                  "price": 458.32,
+                  "qty": 4.1
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Огурцы Кураж выс/кат ,кг (00-00000074)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 601.81,
+                  "qty": 5
+                }
+              ]
+            },
+            {
+              "name": "редис красный",
+              "unit": "кг",
+              "oldDate": "2026-12-05",
+              "oldPrice": 182,
+              "newPrice": 234.31,
+              "qty": 31,
+              "previousSources": [
+                {
+                  "name": "Редис красный,кг. (00000002605)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003543",
+                  "date": "05.12.2026",
+                  "price": 182,
+                  "qty": 2.8
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Редис красный ,кг (00-00002776)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 234.31,
+                  "qty": 4.2
+                },
+                {
+                  "name": "Редис красный ,кг (00-00002776)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 234.31,
+                  "qty": 26.8
+                }
+              ]
+            },
+            {
+              "name": "салат лолло росса",
+              "unit": "кг",
+              "oldDate": "2026-12-04",
+              "oldPrice": 715,
+              "newPrice": 1164.19,
+              "qty": 1,
+              "previousSources": [
+                {
+                  "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+                  "supplier": "Айш Гарден",
+                  "invoice": "УТАГ0003535",
+                  "date": "04.12.2026",
+                  "price": 715,
+                  "qty": 1.2
+                }
+              ],
+              "currentSources": [
+                {
+                  "name": "Лолло росса ,кг (00-00000091)",
+                  "supplier": "Парадис Экзотика",
+                  "invoice": "ПЭ-43378",
+                  "date": "09.12.2026",
+                  "price": 1164.19,
+                  "qty": 1
+                }
+              ]
+            }
+          ],
+          "unmatchedProducts": [
+            {
+              "name": "картофель мини элитный",
+              "unit": "кг",
+              "price": 116.42,
+              "qty": 21
+            },
+            {
+              "name": "томаты розовые дагестан",
+              "unit": "кг",
+              "price": 543.49,
+              "qty": 22
+            }
+          ]
+        }
+      ],
+      "current": 142.9,
+      "prevChange": 18.4,
+      "periodChange": 42.9,
+      "commonProducts": 5,
+      "previousCommonProducts": 1,
+      "transition": {
+        "key": "2026-11-18",
+        "previousKey": "2026-11-16",
+        "windowStart": "2026-10-19",
+        "windowEnd": "2026-11-17",
+        "before": 137.4,
+        "after": 121.9,
+        "changePct": -11.3,
+        "commonProducts": 5,
+        "matches": [
+          {
+            "name": "базилик зеленый",
+            "unit": "кг",
+            "oldName": "базилик зеленый стандарт",
+            "oldPrice": 2955.94,
+            "oldDate": "2026-11-16",
+            "oldPeriodKey": "2026-11-16",
+            "newName": "базилик зеленый",
+            "newPrice": 2286,
+            "newDate": "2026-11-18",
+            "qty": 0.3
+          },
+          {
+            "name": "лайм",
+            "unit": "кг",
+            "oldName": "лайм стандарт",
+            "oldPrice": 1239.59,
+            "oldDate": "2026-11-07",
+            "oldPeriodKey": "2026-11-05",
+            "newName": "лайм",
+            "newPrice": 889,
+            "newDate": "2026-11-18",
+            "qty": 0.4
+          },
+          {
+            "name": "лук репчатый",
+            "unit": "кг",
+            "oldName": "лук репчатый стандарт",
+            "oldPrice": 47.65,
+            "oldDate": "2026-11-07",
+            "oldPeriodKey": "2026-11-05",
+            "newName": "лук репчатый",
+            "newPrice": 46.99,
+            "newDate": "2026-11-18",
+            "qty": 33
+          },
+          {
+            "name": "редис красный",
+            "unit": "кг",
+            "oldName": "редис красный стандарт",
+            "oldPrice": 229.51,
+            "oldDate": "2026-11-14",
+            "oldPeriodKey": "2026-11-14",
+            "newName": "редис красный",
+            "newPrice": 190.5,
+            "newDate": "2026-11-18",
+            "qty": 1.6
+          },
+          {
+            "name": "розмарин",
+            "unit": "кг",
+            "oldName": "розмарин стандарт",
+            "oldPrice": 1358.22,
+            "oldDate": "2026-11-06",
+            "oldPeriodKey": "2026-11-05",
+            "newName": "розмарин",
+            "newPrice": 1397,
+            "newDate": "2026-11-18",
+            "qty": 0.26
+          }
+        ]
+      },
+      "sinceSupplierChange": 4,
+      "method": "latest_product_price_v1",
+      "methodFrom": "2026-12-09"
+    }
+  }
+}

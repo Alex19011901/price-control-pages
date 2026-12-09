@@ -1,8 +1,10 @@
-"""Supplier-independent fresh-produce price index from last verified prices.
+"""Continuous supplier-independent fresh-produce price index.
 
-Only today's open point is recalculated. Historical receipt reconciliation,
-price sources, and archived index points are immutable. Never use fuzzy
-matching or receipt prices in place of verified price-list prices.
+Use verified price-list prices on archived receipt rows, not their actual
+invoice price. Current quantities weight the comparison; each product uses
+its latest verified comparable price before the current period, with no
+lookback limit. Historical receipts, reconciliation and overpayments are
+never changed by the index calculation.
 """
 from collections import defaultdict
 from copy import deepcopy
@@ -11,8 +13,8 @@ from decimal import Decimal
 import re
 from fresh_produce_scope import is_fresh_produce
 
-METHOD = "latest_product_price_v1"
-START = "2026-12-09"
+METHOD = "latest_product_price_v2"
+START = "2026-05-20"
 
 def norm(s):
     return re.sub(r"\s+", " ", str(s or "").replace("\u00a0"," ").lower().replace("ё","е")).strip()
@@ -20,7 +22,9 @@ def norm(s):
 def name_key(s):
     s = norm(s)
     s = re.sub(r"^[!/*+\s]+", "", s)
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)
     s = re.sub(r"[<>(),]", " ", s)
+    s = re.sub(r"(?<=\d)\s*(?:гр|г)(?=\s|/|\.|$)", " г", s)
     s = re.sub(r"\.(?=\s|$)", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -85,13 +89,64 @@ group("салат айсберг", "айсберг", "салат айсберг 
 group("ананас голд", "ананас сорт голд", "ананас голд стандарт")
 group("баклажаны импорт", "баклажаны импортные", "баклажаны имп", "баклажаны импорт стандарт")
 
+# Additional exact name variants already documented in the purchase-history
+# catalogue. Keep origins/brands/sizes and material preparation distinct.
+group("перец сладкий красный", "перец красный", "перец красный 1-кат", "перец болгарский красный стандарт")
+group("перец сладкий желтый", "перец желтый", "перец желтый 1-кат", "перец болгарский желтый стандарт")
+group("петрушка листовая", "петрушка", "петрушка стандарт")
+group("грибы вешенки", "грибы вешенка", "грибы вешенки стандарт")
+group("грибы шампиньоны", "грибы шампиньоны средние", "грибы шампиньоны средние 1-кат", "грибы шампиньоны средние стандарт")
+group("виноград ред глоб", "виноград ред глоб выс/кат", "виноград розовый ред глоб с/к")
+group("мята", "мята выс/кат")
+group("шпинат", "шпинат выс/кат")
+group("салат радичио", "радиччо стандарт", "радиччо")
+group("капуста белокочанная", "капуста б/к стандарт")
+group("картофель сладкий батат", "картофель батат стандарт")
+group("апельсины для сока", "апельсины для сока стандарт", "апельсины сок", "апельсины д/с")
+group("томаты средние", "помидоры")
+group("лук красный", "лук красный стандарт")
+group("лук репчатый", "лук репчатый стандарт")
+group("лук зеленый", "лук зеленый стандарт")
+group("лук шалот", "лук шалот стандарт")
+group("лук порей", "лук-порей", "лук порей стандарт")
+group("лайм", "лайм стандарт")
+group("кабачки", "кабачки стандарт")
+group("тыква круглая", "тыква круглая стандарт")
+group("сельдерей стебель", "стебель сельдерей стандарт")
+group("корень сельдерея", "корень сельдерей стандарт")
+group("морковь мытая", "морковь мытая стандарт")
+group("томаты плам сливовидные", "томаты плам сливовидные стандарт")
+group("томаты красные", "томаты красные стандарт")
+group("дыня торпеда", "дыня торпеда стандарт")
+group("огурцы бакинские выс/кат", "огурцы бакинские выс/кат")
+group("голубика свежая", "голубика стандарт", "голубика свежая кг")
+group("клубника свежая", "клубника стандарт")
+group("авокадо зеленое", "авокадо зеленое стандарт")
+group("абрикос", "абрикос стандарт")
+group("ежевика", "ежевика стандарт")
+group("малина", "малина стандарт")
+group("капуста цветная", "капуста цветная стандарт")
+group("мандарины", "мандарины б/к")
+group("салат айсберг", "айсберг стандарт")
+group("томат черри красные 250 г", "томаты черри красные 250г стандарт", "помидоры черри красные 250г/шт")
+group("руккола 125 г", "руккола 125г стандарт")
+
 def identity(name, unit):
     raw = core_name(name, unit)
     n = name_key(raw)
-    if not is_fresh_produce(n):
-        return None
     u = norm(unit).rstrip(".")
-    return (ALIASES.get(n,n), u)
+    # Verified existing catalogue mappings for otherwise ambiguous short names.
+    # Supplier is never part of the resulting comparable-product key.
+    code_match = re.search(r"\(([^()]*)\)\s*$", str(name))
+    code = code_match.group(1).lower() if code_match else ""
+    if code == "00000002421" and n == "апельсины":
+        n = "апельсины для сока"
+    if code == "00-00000087" and n == "руккола 125" and u == "шт":
+        n = "руккола 125 г"
+    canonical = ALIASES.get(n, n)
+    if not is_fresh_produce(canonical) and canonical != "мандарины":
+        return None
+    return (canonical, u)
 
 def day(s):
     return datetime.strptime(s,"%d.%m.%Y").date().isoformat()
@@ -115,19 +170,24 @@ def aggregate(rows):
     return {k:{**v,"price":v["cost"]/v["qty"]} for k,v in totals.items()}
 
 def calculate(periods, current):
-    target = day(current["start"])
-    current_rows = [(current,r) for r in current["rowsData"] if day(r[1])==target]
+    start, end = day(current["start"]), day(current.get("end", current["start"]))
+    assert start <= end
+    current_rows = [(current,r) for r in current["rowsData"] if start <= day(r[1]) <= end]
+    assert len(current_rows) == len(current["rowsData"]), (current["key"], "rows outside period")
     current_map = aggregate(current_rows)
     by_day = defaultdict(list)
     for p in periods:
-        for r in p.get("rowsData",[]):
+        for r in p.get("rowsData", []):
             d = day(r[1])
-            if d<target: by_day[d].append((p,r))
+            if d < start:
+                by_day[d].append((p,r))
     latest = {}
-    for d in sorted(by_day,reverse=True):
+    for d in sorted(by_day, reverse=True):
         for k,v in aggregate(by_day[d]).items():
-            if k not in latest: latest[k]=(d,v)
-    numerator=denominator=Decimal(0);matches=[];unmatched=[]
+            if k not in latest:
+                latest[k]=(d,v)
+    numerator=denominator=Decimal(0)
+    matches=[];unmatched=[]
     for k,v in sorted(current_map.items()):
         if k not in latest:
             unmatched.append({"name":k[0],"unit":k[1],"price":float(v["price"]),"qty":float(v["qty"])})
@@ -138,25 +198,55 @@ def calculate(periods, current):
         matches.append({"name":k[0],"unit":k[1],"oldDate":d,"oldPrice":float(previous["price"]),"newPrice":float(v["price"]),"qty":float(v["qty"]),"previousSources":previous["sources"],"currentSources":v["sources"]})
     return (float(numerator/denominator) if denominator>0 else None,matches,unmatched)
 
+def rebuild_unified_index(periods):
+    ordered = sorted(periods, key=lambda p:p["key"])
+    assert ordered and ordered[0]["key"] == START
+    assert len({p["key"] for p in ordered}) == len(ordered)
+    points=[]
+    for i, current in enumerate(ordered):
+        start = day(current["start"])
+        end = day(current.get("end", current["start"]))
+        assert current["key"] == start and start <= end
+        if i:
+            assert day(ordered[i-1].get("end",ordered[i-1]["start"])) < start, "Overlapping periods"
+        label = current["start"][:5] if start == end else current["start"][:5]+"–"+current["end"][:5]
+        if i == 0:
+            initial = aggregate([(current,r) for r in current["rowsData"]])
+            assert initial
+            points.append({"key":current["key"],"label":label,"value":100,
+                           "commonProducts":0,"includedProducts":len(initial),"comparisonMethod":METHOD,
+                           "basePoint":True})
+            continue
+        factor,matches,unmatched = calculate(ordered[:i],current)
+        baseline = next(p for p in reversed(points) if p["value"] is not None)
+        value = round(baseline["value"]*factor,1) if factor is not None else None
+        point = {"key":current["key"],"label":label,"value":value,
+                 "commonProducts":len(matches),"includedProducts":len(matches)+len(unmatched),
+                 "comparisonMethod":METHOD,"comparisonBaseKey":baseline["key"],
+                 "matches":matches,"unmatchedProducts":unmatched}
+        if value is None:
+            point["noComparableProducts"]=True
+        points.append(point)
+    last = points[-1]
+    prior = next((p for p in reversed(points[:-1]) if p["value"] is not None), None)
+    value = last["value"]
+    return {"supplier":"Все поставщики","scope":"fresh_produce","scopeLabel":"Фрукты / овощи / салаты",
+            "baseKey":START,"baseLabel":points[0]["label"],"method":METHOD,"methodFrom":START,
+            "current":value,
+            "prevChange":round((value/prior["value"]-1)*100,1) if value is not None and prior else None,
+            "periodChange":round(value-100,1) if value is not None else None,
+            "commonProducts":last["commonProducts"],
+            "previousCommonProducts":prior["commonProducts"] if prior else None,"points":points}
+
 def update_unified_index(index, periods, current):
     key=current["key"]
-    assert key>=START, "Closed legacy methodology must not be rewritten"
+    assert key>=START
     assert not any(p["key"]>key for p in index["points"]), "Cannot modify an earlier point"
-    old=deepcopy([p for p in index["points"] if p["key"]<key])
-    baseline=next(p for p in reversed(old) if p["value"] is not None)
-    factor,matches,unmatched=calculate(periods,current)
-    value=round(baseline["value"]*factor,1) if factor is not None else None
-    point={"key":key,"label":current["start"][:5],"value":value,
-           "commonProducts":len(matches),"includedProducts":len(matches)+len(unmatched),
-           "comparisonMethod":METHOD,"comparisonBaseKey":baseline["key"],
-           "matches":matches,"unmatchedProducts":unmatched}
-    if value is None: point["noComparableProducts"]=True
-    index["points"]=old+[point]
-    index.update(method=METHOD,methodFrom=START,current=value,
-                 prevChange=round((value/baseline["value"]-1)*100,1) if value is not None else None,
-                 periodChange=round(value-100,1) if value is not None else None,
-                 commonProducts=len(matches),previousCommonProducts=baseline.get("commonProducts"))
-    if index.get("transition"):
-        index["sinceSupplierChange"]=round((value/index["transition"]["before"]-1)*100,1) if value is not None else None
-    assert index["points"][:-1]==old
-    return point
+    assert not any(p["key"]>key for p in periods)
+    all_periods=[p for p in periods if p["key"]!=key]+[current]
+    rebuilt=rebuild_unified_index(all_periods)
+    if index.get("method")==METHOD:
+        assert [p for p in rebuilt["points"] if p["key"]<key] == [p for p in index["points"] if p["key"]<key], "Historical index inputs changed"
+    index.clear()
+    index.update(rebuilt)
+    return index["points"][-1]
