@@ -9,8 +9,22 @@ old=read(name) if (ROOT/name).exists() else None
 snapshot=freeze(source,old)
 assert snapshot is not None
 if old is not None and snapshot==old:
-    assert full["indexGroups"]["unified_produce"]==build(old)
-    print("WEEKLY_INDEX_UNCHANGED "+old["through"])
+    rebuilt=build(old)
+    current=full["indexGroups"]["unified_produce"]
+    if current!=rebuilt:
+        # One-time catalog completeness correction: archived fresh beet,
+        # sold as kg in a 5kg net. Do not change any calculated values.
+        assert current.get("excludedProducts",{}).get("~5КГ СВЕКЛА СЕТКА,КГ (566147)")==1
+        assert "~5КГ СВЕКЛА СЕТКА,КГ (566147)" not in rebuilt["excludedProducts"]
+        assert rebuilt["uniqueProducts"]==current["uniqueProducts"]+1
+        assert rebuilt["uniqueComparedProducts"]==current["uniqueComparedProducts"]
+        assert [p["value"] for p in rebuilt["points"]]==[p["value"] for p in current["points"]]
+        full["indexGroups"]["unified_produce"]=rebuilt
+        assert full["periods"]==before["periods"]
+        write("full.json",full)
+        print("WEEKLY_INDEX_CATALOG_CORRECTED")
+    else:
+        print("WEEKLY_INDEX_UNCHANGED "+old["through"])
 else:
     if old is None:
         backup=read("index_backup_20261209_before_weekly.json")

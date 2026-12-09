@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Freeze completed calendar weeks and calculate actual DocsInBox price index
+      - name: Validate weekly actual index and complete its fresh-product catalog
         run: |
           python -m unittest discover -s price-control -p test_unified_product_index.py
           python -m unittest discover -s price-control -p test_weekly_produce_index.py

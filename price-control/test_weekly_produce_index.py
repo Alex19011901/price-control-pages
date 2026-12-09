@@ -22,6 +22,7 @@ class WeeklyTest(unittest.TestCase):
         self.assertNotEqual(p("Авокадо зеленое"),p("Авокадо Хасс"))
         self.assertNotEqual(p("Руккола 125 г","шт"),p("Руккола вес"))
         self.assertNotEqual(p("Огурцы Кураж"),p("Огурцы длиноплодные"))
+        self.assertEqual(p("~5КГ СВЕКЛА СЕТКА"),("свекла сетка 5 кг","кг"))
         self.assertIsNone(p("Перец черный дробленный 500г","шт"))
         self.assertIsNone(p("2,5КГ ТОМАТЫ MUTTI ОЧИЩЕННЫЕ ЦЕЛЫЕ","шт"))
     def test_duplicates_and_cutoff(self):
