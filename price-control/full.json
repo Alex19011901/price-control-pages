@@ -27855,7 +27855,7 @@
       "prevChange": 9.2,
       "periodChange": 47.2,
       "commonProducts": 53,
-      "uniqueProducts": 146,
+      "uniqueProducts": 147,
       "uniqueComparedProducts": 111,
       "receiptCount": 171,
       "excludedDuplicateCount": 17,
@@ -27865,7 +27865,6 @@
         "2,5КГ ТОМАТЫ MUTTI МЕЛКОНАРЕЗАННЫЕ,ШТ (370013)": 1,
         "2,5КГ ТОМАТЫ MUTTI ОЧИЩЕННЫЕ ЦЕЛЫЕ,ШТ (463244)": 19,
         "500Г ПЕРЕЦ METRO CHEF ЧЕРНЫЙ ДРОБЛЕНЫЙ,ШТ (89604)": 1,
-        "~5КГ СВЕКЛА СЕТКА,КГ (566147)": 1,
         "Перец черный дробленный 500г Спайс Эксперт,шт (ЦБ-00002272)": 1
       },
       "points": [
@@ -87390,7 +87389,7 @@
           "label": "30.11–06.12",
           "value": 147.2,
           "change": 9.2,
-          "includedProducts": 57,
+          "includedProducts": 58,
           "commonProducts": 53,
           "previousWeekProducts": 28,
           "comparisonMethod": "weekly_docs_actual_v1",
@@ -89835,6 +89834,12 @@
               "unit": "кг",
               "price": 2522.42,
               "qty": 1.0
+            },
+            {
+              "name": "свекла сетка 5 кг",
+              "unit": "кг",
+              "price": 40.0,
+              "qty": 3.0
             }
           ]
         }
