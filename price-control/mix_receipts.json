@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-10T00:55:39.589Z",
+  "generatedAt": "2026-12-10T17:58:32.252Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-04",
-  "lastSupplyIso": "2026-12-09",
+  "scanStart": "2026-12-10",
+  "lastSupplyIso": "2026-12-10",
   "products": 89,
-  "suppliesScanned": 27,
-  "invoicesScanned": 34,
+  "suppliesScanned": 2,
+  "invoicesScanned": 2,
   "registryVerification": {
-    "registryRead": 34,
+    "registryRead": 2,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 34,
+    "activeRegistry": 2,
     "pages": 2,
-    "total": 316,
+    "total": 318,
     "from": "2026-09-11",
     "to": "2026-12-17",
-    "requestedFrom": "2026-12-04",
-    "active": 34,
-    "supplementInvoices": 3
+    "requestedFrom": "2026-12-10",
+    "active": 2,
+    "supplementInvoices": 0
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 571,
+  "matchedInvoices": 573,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18033,6 +18033,70 @@
           "unit": "КГ",
           "qty": 2.25,
           "sum": 2697.75
+        }
+      ]
+    },
+    {
+      "date": "10.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003589",
+      "version": 1,
+      "items": [
+        {
+          "line": 13,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 10,
+          "sum": 675
+        }
+      ]
+    },
+    {
+      "date": "10.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610992500199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "sliced_loaf_400",
+          "name": "400Г БАТОН НАРЕЗНОЙ КОЛОМЕНСКИЙ,ШТ (109218)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 690
+        },
+        {
+          "line": 2,
+          "productId": "chicken_egg",
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 3798
+        },
+        {
+          "line": 3,
+          "productId": "ciabatta_frozen",
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1199
+        },
+        {
+          "line": 4,
+          "productId": "aro_crystal_sugar",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 1460
+        },
+        {
+          "line": 6,
+          "productId": "feta",
+          "name": "330Г СЫР РАССОЛЬНЫЙ 35% СИРТАКИ Д/ГРЕЧ САЛАТА CLASSIC БЗМЖ,ШТ (516326)",
+          "unit": "ШТ",
+          "qty": 20,
+          "sum": 5580
         }
       ]
     }

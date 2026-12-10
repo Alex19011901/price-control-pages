@@ -5039,7 +5039,7 @@
         {
           "name": "Салат Лолло Россо кг.",
           "unit": "кг.",
-          "price": 762.0,
+          "price": 762,
           "priceSourceName": "Салат Лолло Росса",
           "sourceRow": 68,
           "sourceUnit": "кг",
@@ -5508,7 +5508,7 @@
         {
           "name": "Ананас, сорт <Голд>",
           "unit": "кг.",
-          "price": 312.0,
+          "price": 312,
           "priceSourceName": "Ананас голд",
           "sourceRow": 101,
           "sourceUnit": "кг",
@@ -5517,7 +5517,7 @@
         {
           "name": "Апельсины",
           "unit": "кг.",
-          "price": 169.0,
+          "price": 169,
           "priceSourceName": "Апельсины для сока",
           "sourceRow": 102,
           "sourceUnit": "кг",
@@ -5526,7 +5526,7 @@
         {
           "name": "Базилик зеленый",
           "unit": "кг.",
-          "price": 2405.0,
+          "price": 2405,
           "priceSourceName": "Базилик зеленый",
           "sourceRow": 86,
           "sourceUnit": "кг",
@@ -5535,7 +5535,7 @@
         {
           "name": "Голубика свежая, кг",
           "unit": "кг.",
-          "price": 2340.0,
+          "price": 2340,
           "priceSourceName": "Голубика",
           "sourceRow": 121,
           "sourceUnit": "кг",
@@ -5544,7 +5544,7 @@
         {
           "name": "Клубника свежая",
           "unit": "кг.",
-          "price": 2860.0,
+          "price": 2860,
           "priceSourceName": "Клубника",
           "sourceRow": 122,
           "sourceUnit": "кг",
@@ -5553,7 +5553,7 @@
         {
           "name": "Картофель сладкий (Батат)",
           "unit": "кг.",
-          "price": 338.0,
+          "price": 338,
           "priceSourceName": "Картофель сладкий Батат",
           "sourceRow": 29,
           "sourceUnit": "кг",
@@ -5562,7 +5562,7 @@
         {
           "name": "Морковь",
           "unit": "кг.",
-          "price": 52.0,
+          "price": 52,
           "priceSourceName": "Морковь",
           "sourceRow": 36,
           "sourceUnit": "кг",
@@ -5571,7 +5571,7 @@
         {
           "name": "Маслины целые, без косточки, ж/б, 300 мл/280 гр.",
           "unit": "шт",
-          "price": 104.0,
+          "price": 104,
           "priceSourceName": "Маслины Слер б/к 280г (ж/б)",
           "sourceRow": 159,
           "sourceUnit": "шт",
@@ -5589,7 +5589,7 @@
         {
           "name": "Редис Дайкон",
           "unit": "кг.",
-          "price": 117.0,
+          "price": 117,
           "priceSourceName": "Редис Дайкон",
           "sourceRow": 53,
           "sourceUnit": "кг",
@@ -5598,7 +5598,7 @@
         {
           "name": "Розмарин",
           "unit": "кг.",
-          "price": 1430.0,
+          "price": 1430,
           "priceSourceName": "Розмарин",
           "sourceRow": 92,
           "sourceUnit": "кг",
@@ -5618,7 +5618,7 @@
         {
           "name": "Салат Лолло Россо кг.",
           "unit": "кг.",
-          "price": 715.0,
+          "price": 715,
           "priceSourceName": "Салат Лолло Росса",
           "sourceRow": 68,
           "sourceUnit": "кг",
@@ -5627,7 +5627,7 @@
         {
           "name": "Салат Радичио",
           "unit": "кг.",
-          "price": 585.0,
+          "price": 585,
           "priceSourceName": "Салат радичио",
           "sourceRow": 71,
           "sourceUnit": "кг",
@@ -5636,7 +5636,7 @@
         {
           "name": "Томаты черри (красные) 250 гр.",
           "unit": "шт.",
-          "price": 143.0,
+          "price": 143,
           "priceSourceName": "Помидоры Черри красные 250 гр",
           "sourceRow": 52,
           "sourceUnit": "кг",
@@ -5647,7 +5647,7 @@
         {
           "name": "Шампиньоны",
           "unit": "кг.",
-          "price": 286.0,
+          "price": 286,
           "priceSourceName": "Грибы шампиньоны",
           "sourceRow": 10,
           "sourceUnit": "кг",
@@ -5656,7 +5656,7 @@
         {
           "name": "Яблоки голден, сорт 1",
           "unit": "кг.",
-          "price": 234.0,
+          "price": 234,
           "priceSourceName": "Яблоки голден",
           "sourceRow": 113,
           "sourceUnit": "кг",
@@ -5673,7 +5673,7 @@
         {
           "name": "Баклажаны (импорт)",
           "unit": "кг.",
-          "price": 325.0,
+          "price": 325,
           "priceSourceName": "Баклажаны",
           "sourceRow": 19,
           "sourceUnit": "кг",
@@ -5682,7 +5682,7 @@
         {
           "name": "Виноград красный <Ред Глоб>",
           "unit": "кг.",
-          "price": 390.0,
+          "price": 390,
           "priceSourceName": "Виноград Ред Глоб",
           "sourceRow": 120,
           "sourceUnit": "кг",
@@ -5691,7 +5691,7 @@
         {
           "name": "Мандарины",
           "unit": "кг.",
-          "price": 260.0,
+          "price": 260,
           "priceSourceName": "Мандарин",
           "sourceRow": 111,
           "sourceUnit": "кг",
@@ -5700,7 +5700,7 @@
         {
           "name": "Огурцы миринда",
           "unit": "кг.",
-          "price": 429.0,
+          "price": 429,
           "priceSourceName": "Огурцы Миринда",
           "sourceRow": 41,
           "sourceUnit": "кг",
@@ -5709,7 +5709,7 @@
         {
           "name": "Петрушка листовая",
           "unit": "кг.",
-          "price": 364.0,
+          "price": 364,
           "priceSourceName": "Петрушка листовая",
           "sourceRow": 15,
           "sourceUnit": "кг",
@@ -5718,7 +5718,7 @@
         {
           "name": "Редис красный",
           "unit": "кг.",
-          "price": 182.0,
+          "price": 182,
           "priceSourceName": "Редис красный",
           "sourceRow": 54,
           "sourceUnit": "кг",
@@ -5738,7 +5738,7 @@
         {
           "name": "Салат Айсберг",
           "unit": "кг.",
-          "price": 325.0,
+          "price": 325,
           "priceSourceName": "Салат Айсберг",
           "sourceRow": 64,
           "sourceUnit": "кг",
@@ -5747,7 +5747,7 @@
         {
           "name": "Томаты черри (красные) 250 гр.",
           "unit": "шт.",
-          "price": 143.0,
+          "price": 143,
           "priceSourceName": "Помидоры Черри красные 250 гр",
           "sourceRow": 52,
           "sourceUnit": "кг",
@@ -5758,7 +5758,7 @@
         {
           "name": "Укроп свежий",
           "unit": "кг.",
-          "price": 364.0,
+          "price": 364,
           "priceSourceName": "Укроп",
           "sourceRow": 17,
           "sourceUnit": "кг",
@@ -5767,7 +5767,7 @@
         {
           "name": "Груши <Конференц>",
           "unit": "кг.",
-          "price": 364.0,
+          "price": 364,
           "priceSourceName": "Груша конференц",
           "sourceRow": 106,
           "sourceUnit": "кг",
@@ -5784,7 +5784,7 @@
         {
           "name": "Имбирь (корень)",
           "unit": "кг.",
-          "price": 429.0,
+          "price": 429,
           "priceSourceName": "Имбирь",
           "sourceRow": 20,
           "sourceUnit": "кг",
@@ -5802,7 +5802,7 @@
         {
           "name": "Картофель мини",
           "unit": "кг.",
-          "price": 104.0,
+          "price": 104,
           "priceSourceName": "Картофель мини",
           "sourceRow": 27,
           "sourceUnit": "кг",
@@ -5811,7 +5811,7 @@
         {
           "name": "Лимоны",
           "unit": "кг.",
-          "price": 221.0,
+          "price": 221,
           "priceSourceName": "Лимоны",
           "sourceRow": 109,
           "sourceUnit": "кг",
@@ -5820,7 +5820,7 @@
         {
           "name": "Салат Айсберг",
           "unit": "кг.",
-          "price": 325.0,
+          "price": 325,
           "priceSourceName": "Салат Айсберг",
           "sourceRow": 64,
           "sourceUnit": "кг",
@@ -5838,7 +5838,7 @@
         {
           "name": "Томаты черри (красные) 250 гр.",
           "unit": "шт.",
-          "price": 143.0,
+          "price": 143,
           "priceSourceName": "Помидоры Черри красные 250 гр",
           "sourceRow": 52,
           "sourceUnit": "кг",
@@ -5849,7 +5849,7 @@
         {
           "name": "Шампиньоны",
           "unit": "кг.",
-          "price": 286.0,
+          "price": 286,
           "priceSourceName": "Грибы шампиньоны",
           "sourceRow": 10,
           "sourceUnit": "кг",
@@ -5884,7 +5884,7 @@
         {
           "name": "Баклажаны (импорт)",
           "unit": "кг.",
-          "price": 405.0,
+          "price": 405,
           "priceSourceName": "Баклажаны",
           "sourceRow": 19,
           "sourceUnit": "кг",
@@ -5893,7 +5893,7 @@
         {
           "name": "Вешенки",
           "unit": "кг.",
-          "price": 750.0,
+          "price": 750,
           "priceSourceName": "Грибы вешенки",
           "sourceRow": 11,
           "sourceUnit": "кг",
@@ -5902,7 +5902,7 @@
         {
           "name": "Виноград красный <Ред Глоб>",
           "unit": "кг.",
-          "price": 405.0,
+          "price": 405,
           "priceSourceName": "Виноград Ред Глоб",
           "sourceRow": 120,
           "sourceUnit": "кг",
@@ -5911,7 +5911,7 @@
         {
           "name": "Грецкий орех очищенный в/с (половинки)",
           "unit": "кг.",
-          "price": 945.0,
+          "price": 945,
           "priceSourceName": "Грецкие орехи половинки",
           "sourceRow": 594,
           "sourceUnit": "кг",
@@ -5920,7 +5920,7 @@
         {
           "name": "Груши <Конференц>",
           "unit": "кг.",
-          "price": 378.0,
+          "price": 378,
           "priceSourceName": "Груша конференц",
           "sourceRow": 106,
           "sourceUnit": "кг",
@@ -5956,7 +5956,7 @@
         {
           "name": "Клубника свежая",
           "unit": "кг.",
-          "price": 2160.0,
+          "price": 2160,
           "priceSourceName": "Клубника",
           "sourceRow": 122,
           "sourceUnit": "кг",
@@ -5992,7 +5992,7 @@
         {
           "name": "Огурцы длиноплодные",
           "unit": "кг.",
-          "price": 486.0,
+          "price": 486,
           "priceSourceName": "Огурцы длинноплодные",
           "sourceRow": 39,
           "sourceUnit": "кг",
@@ -6001,7 +6001,7 @@
         {
           "name": "Перец сладкий (красный)",
           "unit": "кг.",
-          "price": 270.0,
+          "price": 270,
           "priceSourceName": "Перец красный",
           "sourceRow": 44,
           "sourceUnit": "кг",
@@ -6010,7 +6010,7 @@
         {
           "name": "Перец сладкий (желтый)",
           "unit": "кг.",
-          "price": 378.0,
+          "price": 378,
           "priceSourceName": "Перец желтый",
           "sourceRow": 42,
           "sourceUnit": "кг",
@@ -6019,7 +6019,7 @@
         {
           "name": "Петрушка листовая",
           "unit": "кг.",
-          "price": 378.0,
+          "price": 378,
           "priceSourceName": "Петрушка листовая",
           "sourceRow": 15,
           "sourceUnit": "кг",
@@ -6037,7 +6037,7 @@
         {
           "name": "Салат Радичио",
           "unit": "кг.",
-          "price": 810.0,
+          "price": 810,
           "priceSourceName": "Салат радичио",
           "sourceRow": 71,
           "sourceUnit": "кг",
@@ -6055,7 +6055,7 @@
         {
           "name": "Сельдерей стебель",
           "unit": "кг.",
-          "price": 297.0,
+          "price": 297,
           "priceSourceName": "Сельдерей стебель",
           "sourceRow": 95,
           "sourceUnit": "кг",
@@ -6064,7 +6064,7 @@
         {
           "name": "Томаты средние",
           "unit": "кг.",
-          "price": 216.0,
+          "price": 216,
           "priceSourceName": "Помидоры",
           "sourceRow": 47,
           "sourceUnit": "кг",
@@ -6073,7 +6073,7 @@
         {
           "name": "Томаты черри (красные) 250 гр.",
           "unit": "шт.",
-          "price": 135.0,
+          "price": 135,
           "priceSourceName": "Помидоры Черри красные 250 гр",
           "sourceRow": 52,
           "sourceUnit": "кг",
@@ -6084,7 +6084,7 @@
         {
           "name": "Укроп свежий",
           "unit": "кг.",
-          "price": 378.0,
+          "price": 378,
           "priceSourceName": "Укроп",
           "sourceRow": 17,
           "sourceUnit": "кг",
@@ -6102,7 +6102,7 @@
         {
           "name": "Шпинат свежий",
           "unit": "кг.",
-          "price": 810.0,
+          "price": 810,
           "priceSourceName": "Шпинат",
           "sourceRow": 75,
           "sourceUnit": "кг",
@@ -6111,7 +6111,7 @@
         {
           "name": "Петрушка кудрявая",
           "unit": "кг.",
-          "price": 900.0,
+          "price": 900,
           "priceSourceName": "Петрушка",
           "sourceRow": 16,
           "sourceUnit": "кг",
@@ -6197,6 +6197,116 @@
           "sourceRow": 375,
           "sourceUnit": "кг",
           "matchMethod": "exact normalized name + unit"
+        }
+      ]
+    },
+    {
+      "invoice": "УТАГ0003589",
+      "supplyDate": "10.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+      "sourceValidDate": "08.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 405,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Капуста белокочанная",
+          "unit": "кг.",
+          "price": 43.2,
+          "priceSourceName": "Капуста белокочанная",
+          "sourceRow": 22,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 742.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Лимоны",
+          "unit": "кг.",
+          "price": 229.5,
+          "priceSourceName": "Лимоны",
+          "sourceRow": 109,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 513,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 378,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 1080,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 68,
+          "sourceUnit": "кг",
+          "matchMethod": "Exact supplier alias in aish_price_aliases.json"
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 1336.5,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 72,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 135,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 52,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact package weight",
+          "sourcePrice": 540,
+          "formula": "540 ₽/кг × 0.25 кг"
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 378,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 810,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 75,
+          "sourceUnit": "кг",
+          "matchMethod": "verified exact product and unit"
         }
       ]
     }

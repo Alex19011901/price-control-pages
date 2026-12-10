@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T00:55:39.589Z",
+  "generatedAt": "2026-12-10T17:58:32.252Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -8528,6 +8528,23 @@
       "deliveries": [
         {
           "productId": "feta",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "qty": 20,
+          "sum": 5580,
+          "unit": "шт",
+          "fact": 279,
+          "name": "330Г СЫР РАССОЛЬНЫЙ 35% СИРТАКИ Д/ГРЕЧ САЛАТА CLASSIC БЗМЖ,ШТ (516326)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 6.6
+        },
+        {
+          "productId": "feta",
           "date": "10.11.2026",
           "dateIso": "2026-11-10",
           "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
@@ -8799,8 +8816,8 @@
           "indexQty": 4.95
         }
       ],
-      "count": 16,
-      "indexedDeliveries": 16
+      "count": 17,
+      "indexedDeliveries": 17
     },
     {
       "id": "mozzarella_tropolini_2kg",
@@ -14210,6 +14227,23 @@
       "deliveries": [
         {
           "productId": "chicken_egg",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "qty": 2,
+          "sum": 3798,
+          "unit": "шт",
+          "fact": 1899,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "displayFact": 10.55,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 360
+        },
+        {
+          "productId": "chicken_egg",
           "date": "09.12.2026",
           "dateIso": "2026-12-09",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -15246,8 +15280,8 @@
           "indexQty": 180
         }
       ],
-      "count": 61,
-      "indexedDeliveries": 61
+      "count": 62,
+      "indexedDeliveries": 62
     },
     {
       "id": "quail_egg",
@@ -19281,6 +19315,23 @@
       "deliveries": [
         {
           "productId": "aro_crystal_sugar",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "qty": 4,
+          "sum": 1460,
+          "unit": "шт",
+          "fact": 365,
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "displayFact": 73,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20
+        },
+        {
+          "productId": "aro_crystal_sugar",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -19773,7 +19824,7 @@
           "indexQty": 10
         }
       ],
-      "count": 29,
+      "count": 30,
       "indexedDeliveries": 0
     },
     {
@@ -25132,6 +25183,23 @@
       "deliveries": [
         {
           "productId": "ciabatta_frozen",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "qty": 1,
+          "sum": 1199,
+          "unit": "шт",
+          "fact": 1199,
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "displayFact": 266.44,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": null,
+          "indexQty": null
+        },
+        {
+          "productId": "ciabatta_frozen",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -25471,7 +25539,7 @@
           "indexQty": 3.975
         }
       ],
-      "count": 20,
+      "count": 21,
       "indexedDeliveries": 0
     },
     {
@@ -25738,6 +25806,40 @@
       "group": "grocery",
       "indexUnit": null,
       "deliveries": [
+        {
+          "productId": "sliced_loaf_400",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "qty": 10,
+          "sum": 690,
+          "unit": "шт",
+          "fact": 69,
+          "name": "400Г БАТОН НАРЕЗНОЙ КОЛОМЕНСКИЙ,ШТ (109218)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4
+        },
+        {
+          "productId": "sliced_loaf_400",
+          "date": "10.12.2026",
+          "dateIso": "2026-12-10",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "qty": 10,
+          "sum": 675,
+          "unit": "шт",
+          "fact": 67.5,
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4
+        },
         {
           "productId": "sliced_loaf_400",
           "date": "06.12.2026",
@@ -26249,7 +26351,7 @@
           "indexQty": 2
         }
       ],
-      "count": 30,
+      "count": 32,
       "indexedDeliveries": 0
     },
     {
@@ -26589,12 +26691,12 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1508,
-    "matchedInvoices": 522,
-    "rawMatchedInvoices": 571,
+    "matchedDeliveries": 1514,
+    "matchedInvoices": 524,
+    "rawMatchedInvoices": 573,
     "duplicateDocumentsRemoved": 49,
-    "lastSupplyIso": "2026-12-09",
-    "scanStart": "2026-12-04"
+    "lastSupplyIso": "2026-12-10",
+    "scanStart": "2026-12-10"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -29265,6 +29367,17 @@
         "comparedProducts": 8,
         "newProducts": 0,
         "newSkus": 4,
+        "totalProducts": 67
+      },
+      {
+        "date": "10.12.2026",
+        "dateIso": "2026-12-10",
+        "value": 109.57,
+        "coverage": 66,
+        "compared": 1,
+        "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 1,
         "totalProducts": 67
       }
     ]
