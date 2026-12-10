@@ -20,6 +20,7 @@ on:
       - Price Control Unified Product Index
       - Price Control Import December 9
       - Price Control Import December 9 Evening
+      - Price Control Import December 10
     types:
       - completed
   workflow_dispatch:

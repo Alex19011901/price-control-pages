@@ -1,0 +1,120 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+  "sourceValidDate": "08.12.2026",
+  "originalSha256": "f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0",
+  "rows": [
+    {
+      "sourceRow": 19,
+      "name": "Баклажаны",
+      "unit": "кг",
+      "price": 405,
+      "line": 1,
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт)",
+      "factor": 1
+    },
+    {
+      "sku": "00000002478",
+      "receiptName": "Капуста белокочанная",
+      "sourceRow": 22,
+      "name": "Капуста белокочанная",
+      "unit": "кг",
+      "price": 43.2,
+      "factor": 1,
+      "line": 2
+    },
+    {
+      "sourceRow": 13,
+      "name": "Кинза",
+      "unit": "кг",
+      "price": 742.5,
+      "line": 3,
+      "sku": "00000002500",
+      "receiptName": "Кинза",
+      "factor": 1
+    },
+    {
+      "sku": "00000002515",
+      "receiptName": "Лимоны",
+      "sourceRow": 109,
+      "name": "Лимоны",
+      "unit": "кг",
+      "price": 229.5,
+      "factor": 1,
+      "line": 5
+    },
+    {
+      "sku": "00000002571",
+      "receiptName": "Огурцы миринда",
+      "sourceRow": 40,
+      "name": "Огурцы Миринда",
+      "unit": "кг",
+      "price": 513,
+      "factor": 1,
+      "line": 6
+    },
+    {
+      "sourceRow": 15,
+      "name": "Петрушка листовая",
+      "unit": "кг",
+      "price": 378,
+      "line": 7,
+      "sku": "00000002597",
+      "receiptName": "Петрушка листовая",
+      "factor": 1
+    },
+    {
+      "sku": "00000002644",
+      "receiptName": "Салат Лолло Россо кг.",
+      "sourceRow": 68,
+      "name": "Салат Лолло Росса",
+      "unit": "кг",
+      "price": 1080,
+      "factor": 1,
+      "confirmation": "Exact supplier alias in aish_price_aliases.json",
+      "line": 8
+    },
+    {
+      "sourceRow": 72,
+      "name": "Салат романо",
+      "unit": "кг",
+      "price": 1336.5,
+      "line": 9,
+      "sku": "00000002648",
+      "receiptName": "Салат Романо (импорт)",
+      "factor": 1
+    },
+    {
+      "sourceRow": 52,
+      "name": "Помидоры Черри красные 250 гр",
+      "unit": "кг",
+      "price": 540,
+      "line": 10,
+      "sku": "00000002689",
+      "receiptName": "Томаты черри (красные) 250 гр.",
+      "factor": 0.25
+    },
+    {
+      "sourceRow": 17,
+      "name": "Укроп",
+      "unit": "кг",
+      "price": 378,
+      "line": 11,
+      "sku": "00000002698",
+      "receiptName": "Укроп свежий",
+      "factor": 1
+    },
+    {
+      "sourceRow": 75,
+      "name": "Шпинат",
+      "unit": "кг",
+      "price": 810,
+      "line": 12,
+      "sku": "00000002730",
+      "receiptName": "Шпинат свежий",
+      "factor": 1
+    }
+  ],
+  "unmatched": []
+}

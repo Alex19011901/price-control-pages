@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-12-10T17:58:32.252Z",
+  "date": "10.12.2026",
+  "docs": [
+    {
+      "date": "10.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003589",
+      "version": 1,
+      "excluded": 2,
+      "partial": 0,
+      "count": 12,
+      "rows": [
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 1,
+          "sum": 4900.5,
+          "unit": "кг.",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "qty": 12.1,
+          "mix": null,
+          "produce": "veg:баклажаны"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 2,
+          "sum": 125.28,
+          "unit": "кг.",
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "qty": 2.9,
+          "mix": null,
+          "produce": "veg:капуста белокочанная"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 3,
+          "sum": 259.88,
+          "unit": "кг.",
+          "name": "Кинза,кг. (00000002500)",
+          "qty": 0.35,
+          "mix": null,
+          "produce": "green:кинза"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 5,
+          "sum": 665.55,
+          "unit": "кг.",
+          "name": "Лимоны,кг. (00000002515)",
+          "qty": 2.9,
+          "mix": null,
+          "produce": "fruit:лимоны"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 6,
+          "sum": 3591,
+          "unit": "кг.",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "qty": 7,
+          "mix": null,
+          "produce": "veg:огурцы"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 7,
+          "sum": 302.4,
+          "unit": "кг.",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "qty": 0.8,
+          "mix": null,
+          "produce": "green:петрушка листовая"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 8,
+          "sum": 1188,
+          "unit": "кг.",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "qty": 1.1,
+          "mix": null,
+          "produce": "salad:лолло росса"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 9,
+          "sum": 8019,
+          "unit": "кг.",
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "qty": 6,
+          "mix": null,
+          "produce": "salad:романо"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 10,
+          "sum": 1620,
+          "unit": "шт.",
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "qty": 12,
+          "mix": null,
+          "produce": "veg:томаты черри красные"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 11,
+          "sum": 264.6,
+          "unit": "кг.",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "qty": 0.7,
+          "mix": null,
+          "produce": "green:укроп"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 12,
+          "sum": 2025,
+          "unit": "кг.",
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "qty": 2.5,
+          "mix": null,
+          "produce": "salad:шпинат"
+        },
+        {
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003589",
+          "version": 1,
+          "line": 13,
+          "sum": 675,
+          "unit": "шт.",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "qty": 10,
+          "mix": "sliced_loaf_400",
+          "produce": null
+        }
+      ]
+    },
+    {
+      "date": "10.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9610992500199",
+      "version": 1,
+      "excluded": 1,
+      "partial": 0,
+      "count": 5,
+      "rows": [
+        {
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "version": 1,
+          "line": 1,
+          "sum": 690,
+          "unit": "ШТ",
+          "name": "400Г БАТОН НАРЕЗНОЙ КОЛОМЕНСКИЙ,ШТ (109218)",
+          "qty": 10,
+          "mix": "sliced_loaf_400",
+          "produce": null
+        },
+        {
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "version": 1,
+          "line": 2,
+          "sum": 3798,
+          "unit": "ШТ",
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "qty": 2,
+          "mix": "chicken_egg",
+          "produce": null
+        },
+        {
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "version": 1,
+          "line": 3,
+          "sum": 1199,
+          "unit": "ШТ",
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "qty": 1,
+          "mix": "ciabatta_frozen",
+          "produce": null
+        },
+        {
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "version": 1,
+          "line": 4,
+          "sum": 1460,
+          "unit": "ШТ",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "qty": 4,
+          "mix": "aro_crystal_sugar",
+          "produce": null
+        },
+        {
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610992500199",
+          "version": 1,
+          "line": 6,
+          "sum": 5580,
+          "unit": "ШТ",
+          "name": "330Г СЫР РАССОЛЬНЫЙ 35% СИРТАКИ Д/ГРЕЧ САЛАТА CLASSIC БЗМЖ,ШТ (516326)",
+          "qty": 20,
+          "mix": "feta",
+          "produce": null
+        }
+      ]
+    }
+  ],
+  "rows": 17,
+  "excluded": 3,
+  "verification": {
+    "registryRead": 2,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 2
+  },
+  "auditRunId": 48610299570,
+  "listing": {
+    "date": "10.12.2026",
+    "beta": 2,
+    "registry": 2,
+    "diagnostics": {
+      "pages": 2,
+      "total": 318,
+      "from": "2026-09-11",
+      "to": "2026-12-17",
+      "requestedFrom": "2026-12-10",
+      "active": 2
+    },
+    "betaDiagnostics": {
+      "pages": 81,
+      "scannedSupplies": 1601,
+      "shortPages": 1,
+      "olderBeforeRecent": 0,
+      "recentDates": {
+        "2026-12-10": 2
+      },
+      "tailProbes": 19
+    }
+  }
+}

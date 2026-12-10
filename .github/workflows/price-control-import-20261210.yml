@@ -1,0 +1,42 @@
+name: Price Control Import December 10
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-import-20261210.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate and import all audited December 10 receipts
+        run: |
+          node price-control/invoice_registry.test.js
+          node price-control/accepted_invoice_rows.js
+          node price-control/import_20261210.js
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          python price-control/verify_price_20261124.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          git diff --exit-code -- price-control/weekly_produce_index_receipts.json
+      - name: Commit only validated December 10 data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/current.json price-control/full.json price-control/invoice_price_slices.json price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json price-control/import_20261210_accepted.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import all verified December 10 receipts and reconcile Aish December 8 price list"
+          git push origin HEAD:main
