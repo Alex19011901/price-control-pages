@@ -46,6 +46,10 @@ jobs:
         env:
           DOCSINBOX_STORAGE_STATE: /tmp/price-control-dxbx-state.json
         run: |
+          if grep -qx "mode=registry-day-audit-20261210" price-control/inspect.trigger; then
+            node price-control/audit_20261210.js
+            exit $?
+          fi
           if grep -qx "mode=registry-full-test" price-control/inspect.trigger; then
             node price-control/invoice_registry.test.js
             cp price-control/mix_receipts.json /tmp/registry-test-mix.json

@@ -1,2 +1,2 @@
-Validate both regular imports end to end using temporary data, including original-registry supplements
-mode=registry-full-test
+Read all accepted December 10 invoices from both registries before importing
+mode=registry-day-audit-20261210
