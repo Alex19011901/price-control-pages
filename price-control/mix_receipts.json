@@ -1,17 +1,30 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-09T18:50:18.109Z",
+  "generatedAt": "2026-12-10T00:55:39.589Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-09",
+  "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-09",
   "products": 89,
-  "suppliesScanned": 13,
-  "invoicesScanned": 13,
+  "suppliesScanned": 27,
+  "invoicesScanned": 34,
+  "registryVerification": {
+    "registryRead": 34,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 34,
+    "pages": 2,
+    "total": 316,
+    "from": "2026-09-11",
+    "to": "2026-12-17",
+    "requestedFrom": "2026-12-04",
+    "active": 34,
+    "supplementInvoices": 3
+  },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 569,
+  "matchedInvoices": 571,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17417,7 +17430,7 @@
       "date": "04.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003535",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 8,
@@ -17436,7 +17449,7 @@
           "sum": 221
         },
         {
-          "line": 18,
+          "line": 17,
           "productId": "mozzarella_tropolini_2kg",
           "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
           "unit": "кг.",
@@ -17688,10 +17701,42 @@
       ]
     },
     {
+      "date": "06.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003543",
+      "version": 2,
+      "items": [
+        {
+          "line": 8,
+          "productId": "mozzarella_tropolini_2kg",
+          "name": "Сыр Моцарелла <Трополини> (Экстра), 2кг,кг. (00000001289)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 1350
+        },
+        {
+          "line": 11,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 337.5
+        },
+        {
+          "line": 12,
+          "productId": "gouda",
+          "name": "Сыр <Гауда> 45% (BIBERTALER),кг. (УТ000000523)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 1482
+        }
+      ]
+    },
+    {
       "date": "08.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003570",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 6,
@@ -17844,6 +17889,54 @@
           "unit": "кг",
           "qty": 10.115,
           "sum": 5522.79
+        }
+      ]
+    },
+    {
+      "date": "09.12.2026",
+      "supplier": "ООО \"ТД \"ГЛОБАЛ ФУДС\"",
+      "invoice": "ТД0912/0496",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "beef_eye",
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР),кг (80809)",
+          "unit": "кг",
+          "qty": 15.59,
+          "sum": 14429.86
+        },
+        {
+          "line": 2,
+          "productId": "beef_topside",
+          "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Pul™ Бразилия (ПУ) (КОР) ,кг (75959)",
+          "unit": "кг",
+          "qty": 12,
+          "sum": 10407.54
+        },
+        {
+          "line": 3,
+          "productId": "flounder",
+          "name": "Камбала потр б/г с/м 300-500гр 12кг/кор 5%гл 1сорт ГОСТ Альфа-М Россия (КОР),Коробка (16037)",
+          "unit": "Коробка",
+          "qty": 1,
+          "sum": 4865.42
+        },
+        {
+          "line": 4,
+          "productId": "beef_tenderloin",
+          "name": "Говядина вырезка зачищ 4/5 1,8-2,3кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) ,кг (39614)",
+          "unit": "кг",
+          "qty": 9.82,
+          "sum": 22546.76
+        },
+        {
+          "line": 5,
+          "productId": "parmesan",
+          "name": "Сыр Пармезан 45% 11мес ~7,3кг/круг БЗМЖ La Paulina Аргентина (2533),кг (79213)",
+          "unit": "кг",
+          "qty": 14.09,
+          "sum": 20594.61
         }
       ]
     },
