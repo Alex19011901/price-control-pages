@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T17:58:32.252Z",
+  "generatedAt": "2026-12-11T03:26:45.071Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -764,6 +764,40 @@
       "deliveries": [
         {
           "productId": "chicken_fillet",
+          "date": "11.12.2026",
+          "dateIso": "2026-12-11",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД1112/0507",
+          "qty": 11.51,
+          "sum": 6735.91,
+          "unit": "кг",
+          "fact": 585.22,
+          "name": "Куриное филе грудки б/кожи ~1кг/лоток ( ~330грх3шт) РПТ Азбука Птицы™ Россия (КОД 73389) (-18°С),кг (73389)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 11.51
+        },
+        {
+          "productId": "chicken_fillet",
+          "date": "11.12.2026",
+          "dateIso": "2026-12-11",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД1112/0507",
+          "qty": 42.88,
+          "sum": 23277.41,
+          "unit": "кг",
+          "fact": 542.85,
+          "name": "Куриное филе грудки б/кожи ~14кг/кор Халяль Мираторг Россия (1010019912) (КОР) (КОД 63259) (-18°С),кг (63259)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 42.88
+        },
+        {
+          "productId": "chicken_fillet",
           "date": "09.12.2026",
           "dateIso": "2026-12-09",
           "supplier": "ООО \"Айсберг\"",
@@ -1494,8 +1528,8 @@
           "indexQty": 20
         }
       ],
-      "count": 43,
-      "indexedDeliveries": 42
+      "count": 45,
+      "indexedDeliveries": 44
     },
     {
       "id": "chicken_thigh",
@@ -26691,12 +26725,12 @@
     "productsWithData": 88,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1514,
-    "matchedInvoices": 524,
-    "rawMatchedInvoices": 573,
+    "matchedDeliveries": 1516,
+    "matchedInvoices": 525,
+    "rawMatchedInvoices": 574,
     "duplicateDocumentsRemoved": 49,
-    "lastSupplyIso": "2026-12-10",
-    "scanStart": "2026-12-10"
+    "lastSupplyIso": "2026-12-11",
+    "scanStart": "2026-12-04"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -29372,6 +29406,17 @@
       {
         "date": "10.12.2026",
         "dateIso": "2026-12-10",
+        "value": 109.57,
+        "coverage": 66,
+        "compared": 1,
+        "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 1,
+        "totalProducts": 67
+      },
+      {
+        "date": "11.12.2026",
+        "dateIso": "2026-12-11",
         "value": 109.57,
         "coverage": 66,
         "compared": 1,

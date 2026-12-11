@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 11,
-  "generatedAt": "2026-12-10T17:58:32.252Z",
+  "generatedAt": "2026-12-11T03:26:45.071Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-10",
-  "lastSupplyIso": "2026-12-10",
+  "scanStart": "2026-12-04",
+  "lastSupplyIso": "2026-12-11",
   "products": 89,
-  "suppliesScanned": 2,
-  "invoicesScanned": 2,
+  "suppliesScanned": 31,
+  "invoicesScanned": 37,
   "registryVerification": {
-    "registryRead": 2,
+    "registryRead": 37,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 2,
+    "activeRegistry": 37,
     "pages": 2,
-    "total": 318,
-    "from": "2026-09-11",
-    "to": "2026-12-17",
-    "requestedFrom": "2026-12-10",
-    "active": 2,
-    "supplementInvoices": 0
+    "total": 315,
+    "from": "2026-09-12",
+    "to": "2026-12-18",
+    "requestedFrom": "2026-12-04",
+    "active": 37,
+    "supplementInvoices": 2
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 573,
+  "matchedInvoices": 574,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18097,6 +18097,30 @@
           "unit": "ШТ",
           "qty": 20,
           "sum": 5580
+        }
+      ]
+    },
+    {
+      "date": "11.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1112/0507",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "chicken_fillet",
+          "name": "Куриное филе грудки б/кожи ~14кг/кор Халяль Мираторг Россия (1010019912) (КОР) (КОД 63259) (-18°С),кг (63259)",
+          "unit": "кг",
+          "qty": 42.88,
+          "sum": 23277.41
+        },
+        {
+          "line": 3,
+          "productId": "chicken_fillet",
+          "name": "Куриное филе грудки б/кожи ~1кг/лоток ( ~330грх3шт) РПТ Азбука Птицы™ Россия (КОД 73389) (-18°С),кг (73389)",
+          "unit": "кг",
+          "qty": 11.51,
+          "sum": 6735.91
         }
       ]
     }
