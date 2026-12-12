@@ -43,9 +43,41 @@ jobs:
           const assert=require('node:assert/strict');
           const {chromium}=require('playwright');
           const {readRegistry,openRegistryReceipt,readIdentity,Reconciliation}=require('./price-control/invoice_registry');
-          const {readActual}=require('./price-control/actual_invoice_rows');
+          const {convertFactTable}=require('./price-control/actual_invoice_rows');
+          const {readAcceptanceTable}=require('./price-control/accepted_invoice_rows');
           const M=require('./price-control/mix_catalog'),P=require('./price-control/produce-core');
           const mix=require('./price-control/mix_receipts.json'),produce=require('./price-control/produce_receipts.json');
+          async function readProductAcceptance(page){
+           const original=await page.evaluate(readAcceptanceTable);
+           if(!original.items.length)return {title:original.title,rows:[],originalCount:0,excluded:[],partial:[],quantitySource:'Приёмка: Кол. факт'};
+           const tab=page.getByText(/^При[её]мка$/i,{exact:true});
+           assert.equal(await tab.count(),1,'FACT_TAB_MISSING_OR_AMBIGUOUS');
+           await tab.click({timeout:10000});
+           await page.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>{
+            const h=[...t.querySelectorAll('th')].map(e=>String(e.textContent??'').replace(/\s+/g,' ').trim().toLowerCase());
+            return t.getBoundingClientRect().width>0&&h.includes('кол. факт')&&h.includes('цена')&&h.includes('сумма')&&h.includes('номенклатура');
+           }),undefined,{timeout:15000});
+           const view=await page.evaluate(()=>{
+            const c=x=>String(x??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+            const title=c([...document.querySelectorAll('h1,h2,h3,h4')].find(x=>/Накладная №/i.test(c(x.textContent)))?.textContent);
+            const ts=[...document.querySelectorAll('table')].filter(t=>t.getBoundingClientRect().width>0&&t.getBoundingClientRect().height>0).filter(t=>{const h=[...t.querySelectorAll('th')].map(e=>c(e.textContent).toLowerCase());return h.includes('кол. факт')&&h.includes('цена')&&h.includes('сумма')&&h.includes('номенклатура');});
+            if(ts.length!==1)throw Error('FACT_TABLE_MISSING_OR_AMBIGUOUS');
+            return {title,headers:[...ts[0].querySelectorAll('th')].map(e=>c(e.textContent)),rows:[...ts[0].querySelectorAll('tr')].map(r=>[...r.querySelectorAll(':scope > td')]).filter(cs=>cs.length>=7&&/^\d+$/.test(c(cs[0].textContent))).map(cs=>cs.map(e=>({text:c(e.textContent),inputs:[...e.querySelectorAll('input:not([type=password])')].map(i=>({value:i.value,readOnly:i.readOnly,disabled:i.disabled}))})))};
+           });
+           // Some ordinary invoices with an EGAIS attachment show two columns named
+           // "Кол. факт". Accept only the demonstrably unique fact input; the other
+           // text-only quantity is used solely for an independent identity check.
+           const facts=view.headers.map((h,i)=>h.toLowerCase()==='кол. факт'?i:-1).filter(i=>i>=0);
+           if(facts.length===2&&!view.headers.some(h=>h.toLowerCase()==='кол. пост.')){
+            const actual=facts.filter(i=>view.rows.every(r=>r[i]?.inputs?.length===1));
+            assert.equal(actual.length,1,'FACT_DOUBLE_COLUMN_UNRESOLVED');
+            const other=facts.find(i=>i!==actual[0]);assert.ok(view.rows.every(r=>r[other]?.inputs?.length===0),'FACT_DOUBLE_COLUMN_AMBIGUOUS');
+            view.headers[other]='Кол. пост.';
+           }
+           return convertFactTable(original,view);
+          }
+          const norm=s=>M.norm(s).replace(/[«»"]/g,'').trim();
+          const nonFood=s=>/(?:^|[^а-яa-z])(?:вино|водка|коньяк|виски|ром|текила|джин|пиво|сидр|шампанское|ликер|вермут|бренди|кальвадос|напиток|нектар|сок|лимонад|минеральная вода|питьевая вода|вода питьевая|вода минеральная|bona aqua|бумажн[а-я]* полотенц[а-я]*|салфетк[а-я]*|перчатк[а-я]*|пакет[а-я]* мусорн[а-я]*|моющ[а-я]* средств[а-я]*|форм[а-я]* для фуршета|форм[а-я]* д\/фуршета)(?=$|[^а-яa-z])/i.test(norm(s));
           const iso='2026-12-12',ru='12.12.2026',egais=s=>/^TTN[-\s]/i.test(String(s||''));
           const key=(invoice,id,qty,unit,sum)=>JSON.stringify([invoice,id,Number(qty),String(unit).toLowerCase().replace(/\./g,''),Math.round(Number(sum)*100)]);
           const stored=(data)=>data.invoices.filter(d=>d.date===ru).flatMap(d=>d.items.map(r=>key(d.invoice,r.productId,r.qty,r.unit,r.sum))).sort();
@@ -58,12 +90,18 @@ jobs:
               console.log('DAY_REGISTRY '+JSON.stringify(active.map(r=>({supplier:r.supplier,invoice:r.number,version:r.version,status:r.status,egais:r.egais}))));
               const ordinary=active.filter(r=>!egais(r.number));
               const recon=new Reconciliation(ordinary,iso);
-              const page=await context.newPage(),found={mix:[],produce:[]},untracked=[],unreadable=[];
+              const page=await context.newPage(),found={mix:[],produce:[]},untracked=[],unreadable=[],nonFoodDocs=[];
               for(const task of recon.missingTasks()){
                 try{
                   await openRegistryReceipt(page,task);
                   const identity=await readIdentity(page);
-                  const detail=await readActual(page);
+                  const original=await page.evaluate(readAcceptanceTable);
+                  if(original.items.length&&original.items.every(r=>!M.classify(r.name)&&!P.classify(r.name)&&nonFood(r.name))){
+                    recon.noteLegacy(task,{title:original.title},identity);
+                    nonFoodDocs.push({invoice:task.invoice.number,supplier:task.supply.supplier,lines:original.items.length,egais:active.find(r=>r.id===task.registryId)?.egais||''});
+                    continue;
+                  }
+                  const detail=await readProductAcceptance(page);
                   assert.ok(detail.originalCount&&detail.rows.length+detail.excluded.length===detail.originalCount,'INCOMPLETE_ACTUAL_ROWS');
                   recon.noteLegacy(task,detail,identity);
                   const number=task.invoice.number;
@@ -76,7 +114,7 @@ jobs:
                   console.log('DAY_ACTUAL '+JSON.stringify({invoice:number,supplier:task.supply.supplier,ordered:detail.originalCount,accepted:detail.rows.length,excluded:detail.excluded.length}));
                 }catch(e){unreadable.push({invoice:task.invoice.number,supplier:task.supply.supplier,reason:String(e.message||e).split('\n')[0].slice(0,160)});}
               }
-              console.log('DAY_COMPARE '+JSON.stringify({active:active.length,excludedExplicitEgais:active.length-ordinary.length,read:ordinary.length-unreadable.length,unreadable,untracked,mixExpected:found.mix.sort(),mixStored:stored(mix),produceExpected:found.produce.sort(),produceStored:stored(produce)}));
+              console.log('DAY_COMPARE '+JSON.stringify({active:active.length,excludedExplicitEgais:active.length-ordinary.length,read:ordinary.length-unreadable.length,nonFoodDocs,unreadable,untracked,mixExpected:found.mix.sort(),mixStored:stored(mix),produceExpected:found.produce.sort(),produceStored:stored(produce)}));
               if(unreadable.length)throw Error('UNREADABLE_ORDINARY_REGISTRY_DOCUMENTS');
               recon.verify();
               assert.deepEqual(found.mix.sort(),stored(mix),'MIX_DIFFERENCE');
