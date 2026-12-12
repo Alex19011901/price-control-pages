@@ -6236,7 +6236,7 @@
         }
       ],
       "count": 8,
-      "indexedDeliveries": 10
+      "indexedDeliveries": 8
     },
     {
       "id": "canned_salmon",
@@ -8236,7 +8236,7 @@
         }
       ],
       "count": 13,
-      "indexedDeliveries": 15
+      "indexedDeliveries": 13
     },
     {
       "id": "dorblu",
@@ -9194,7 +9194,7 @@
         }
       ],
       "count": 22,
-      "indexedDeliveries": 15
+      "indexedDeliveries": 13
     },
     {
       "id": "mozzarella_mini_150",
@@ -10003,7 +10003,7 @@
         }
       ],
       "count": 47,
-      "indexedDeliveries": 43
+      "indexedDeliveries": 47
     },
     {
       "id": "cream_33",
@@ -13252,7 +13252,7 @@
         }
       ],
       "count": 12,
-      "indexedDeliveries": 14
+      "indexedDeliveries": 12
     },
     {
       "id": "cremette",
@@ -16967,7 +16967,7 @@
         }
       ],
       "count": 46,
-      "indexedDeliveries": 46
+      "indexedDeliveries": 43
     },
     {
       "id": "frying_oil",
@@ -17759,7 +17759,7 @@
         }
       ],
       "count": 46,
-      "indexedDeliveries": 50
+      "indexedDeliveries": 46
     },
     {
       "id": "sesame_oil",
@@ -21140,7 +21140,7 @@
         }
       ],
       "count": 13,
-      "indexedDeliveries": 14
+      "indexedDeliveries": 13
     },
     {
       "id": "wheat_flour",
@@ -24576,7 +24576,7 @@
         }
       ],
       "count": 32,
-      "indexedDeliveries": 33
+      "indexedDeliveries": 32
     },
     {
       "id": "artichokes",
@@ -30130,10 +30130,10 @@
         "dateIso": "2026-01-14",
         "value": 100.78,
         "coverage": 25,
-        "compared": 2,
-        "comparedProducts": 2,
+        "compared": 1,
+        "comparedProducts": 1,
         "newProducts": 11,
-        "newSkus": 11,
+        "newSkus": 12,
         "totalProducts": 67
       },
       {
@@ -30152,10 +30152,10 @@
         "dateIso": "2026-01-16",
         "value": 100.74,
         "coverage": 29,
-        "compared": 5,
-        "comparedProducts": 5,
+        "compared": 4,
+        "comparedProducts": 4,
         "newProducts": 2,
-        "newSkus": 2,
+        "newSkus": 3,
         "totalProducts": 67
       },
       {
@@ -30251,10 +30251,10 @@
         "dateIso": "2026-01-25",
         "value": 100.74,
         "coverage": 39,
-        "compared": 1,
-        "comparedProducts": 1,
+        "compared": 0,
+        "comparedProducts": 0,
         "newProducts": 0,
-        "newSkus": 0,
+        "newSkus": 1,
         "totalProducts": 67
       },
       {
@@ -30359,18 +30359,18 @@
       {
         "date": "14.02.2026",
         "dateIso": "2026-02-14",
-        "value": 101.06,
+        "value": 101.18,
         "coverage": 47,
-        "compared": 2,
-        "comparedProducts": 2,
+        "compared": 3,
+        "comparedProducts": 3,
         "newProducts": 0,
-        "newSkus": 7,
+        "newSkus": 6,
         "totalProducts": 67
       },
       {
         "date": "16.02.2026",
         "dateIso": "2026-02-16",
-        "value": 101.06,
+        "value": 101.18,
         "coverage": 48,
         "compared": 0,
         "comparedProducts": 0,
@@ -30381,7 +30381,7 @@
       {
         "date": "18.02.2026",
         "dateIso": "2026-02-18",
-        "value": 101.06,
+        "value": 101.18,
         "coverage": 48,
         "compared": 0,
         "comparedProducts": 0,
@@ -30392,7 +30392,7 @@
       {
         "date": "19.02.2026",
         "dateIso": "2026-02-19",
-        "value": 101.06,
+        "value": 101.18,
         "coverage": 48,
         "compared": 0,
         "comparedProducts": 0,
@@ -30403,7 +30403,7 @@
       {
         "date": "20.02.2026",
         "dateIso": "2026-02-20",
-        "value": 101,
+        "value": 101.11,
         "coverage": 48,
         "compared": 2,
         "comparedProducts": 2,
@@ -30414,7 +30414,7 @@
       {
         "date": "25.02.2026",
         "dateIso": "2026-02-25",
-        "value": 101.21,
+        "value": 101.32,
         "coverage": 49,
         "compared": 6,
         "comparedProducts": 6,
@@ -30425,7 +30425,7 @@
       {
         "date": "26.02.2026",
         "dateIso": "2026-02-26",
-        "value": 101.21,
+        "value": 101.32,
         "coverage": 49,
         "compared": 1,
         "comparedProducts": 1,
@@ -30436,7 +30436,7 @@
       {
         "date": "28.02.2026",
         "dateIso": "2026-02-28",
-        "value": 101.21,
+        "value": 101.32,
         "coverage": 50,
         "compared": 2,
         "comparedProducts": 2,
@@ -30447,7 +30447,7 @@
       {
         "date": "01.03.2026",
         "dateIso": "2026-03-01",
-        "value": 101.21,
+        "value": 101.32,
         "coverage": 51,
         "compared": 0,
         "comparedProducts": 0,
@@ -30458,7 +30458,7 @@
       {
         "date": "02.03.2026",
         "dateIso": "2026-03-02",
-        "value": 101.27,
+        "value": 101.38,
         "coverage": 51,
         "compared": 2,
         "comparedProducts": 2,
@@ -30469,7 +30469,7 @@
       {
         "date": "03.03.2026",
         "dateIso": "2026-03-03",
-        "value": 101.27,
+        "value": 101.38,
         "coverage": 51,
         "compared": 2,
         "comparedProducts": 2,
@@ -30480,7 +30480,7 @@
       {
         "date": "04.03.2026",
         "dateIso": "2026-03-04",
-        "value": 101.27,
+        "value": 101.38,
         "coverage": 51,
         "compared": 0,
         "comparedProducts": 0,
@@ -30491,7 +30491,7 @@
       {
         "date": "06.03.2026",
         "dateIso": "2026-03-06",
-        "value": 101.31,
+        "value": 101.42,
         "coverage": 51,
         "compared": 6,
         "comparedProducts": 3,
@@ -30502,7 +30502,7 @@
       {
         "date": "07.03.2026",
         "dateIso": "2026-03-07",
-        "value": 101.09,
+        "value": 101.21,
         "coverage": 51,
         "compared": 4,
         "comparedProducts": 4,
@@ -30513,7 +30513,7 @@
       {
         "date": "09.03.2026",
         "dateIso": "2026-03-09",
-        "value": 101.09,
+        "value": 101.21,
         "coverage": 51,
         "compared": 4,
         "comparedProducts": 2,
@@ -30524,7 +30524,7 @@
       {
         "date": "11.03.2026",
         "dateIso": "2026-03-11",
-        "value": 101,
+        "value": 101.11,
         "coverage": 51,
         "compared": 6,
         "comparedProducts": 3,
@@ -30535,7 +30535,7 @@
       {
         "date": "12.03.2026",
         "dateIso": "2026-03-12",
-        "value": 101,
+        "value": 101.11,
         "coverage": 52,
         "compared": 2,
         "comparedProducts": 2,
@@ -30546,7 +30546,7 @@
       {
         "date": "13.03.2026",
         "dateIso": "2026-03-13",
-        "value": 101,
+        "value": 101.11,
         "coverage": 52,
         "compared": 4,
         "comparedProducts": 2,
@@ -30557,7 +30557,7 @@
       {
         "date": "16.03.2026",
         "dateIso": "2026-03-16",
-        "value": 101,
+        "value": 101.11,
         "coverage": 52,
         "compared": 4,
         "comparedProducts": 3,
@@ -30568,7 +30568,7 @@
       {
         "date": "17.03.2026",
         "dateIso": "2026-03-17",
-        "value": 101,
+        "value": 101.11,
         "coverage": 52,
         "compared": 1,
         "comparedProducts": 1,
@@ -30579,7 +30579,7 @@
       {
         "date": "18.03.2026",
         "dateIso": "2026-03-18",
-        "value": 101,
+        "value": 101.11,
         "coverage": 53,
         "compared": 1,
         "comparedProducts": 1,
@@ -30590,7 +30590,7 @@
       {
         "date": "19.03.2026",
         "dateIso": "2026-03-19",
-        "value": 101,
+        "value": 101.11,
         "coverage": 53,
         "compared": 0,
         "comparedProducts": 0,
@@ -30601,7 +30601,7 @@
       {
         "date": "20.03.2026",
         "dateIso": "2026-03-20",
-        "value": 101,
+        "value": 101.11,
         "coverage": 53,
         "compared": 2,
         "comparedProducts": 2,
@@ -30612,7 +30612,7 @@
       {
         "date": "22.03.2026",
         "dateIso": "2026-03-22",
-        "value": 101,
+        "value": 101.11,
         "coverage": 53,
         "compared": 4,
         "comparedProducts": 2,
@@ -30623,7 +30623,7 @@
       {
         "date": "23.03.2026",
         "dateIso": "2026-03-23",
-        "value": 101,
+        "value": 101.11,
         "coverage": 53,
         "compared": 2,
         "comparedProducts": 2,
@@ -30634,7 +30634,7 @@
       {
         "date": "24.03.2026",
         "dateIso": "2026-03-24",
-        "value": 101,
+        "value": 101.11,
         "coverage": 55,
         "compared": 4,
         "comparedProducts": 3,
@@ -30645,7 +30645,7 @@
       {
         "date": "25.03.2026",
         "dateIso": "2026-03-25",
-        "value": 101,
+        "value": 101.11,
         "coverage": 55,
         "compared": 2,
         "comparedProducts": 1,
@@ -30656,7 +30656,7 @@
       {
         "date": "26.03.2026",
         "dateIso": "2026-03-26",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 9,
         "comparedProducts": 7,
@@ -30667,7 +30667,7 @@
       {
         "date": "29.03.2026",
         "dateIso": "2026-03-29",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 6,
         "comparedProducts": 3,
@@ -30678,7 +30678,7 @@
       {
         "date": "31.03.2026",
         "dateIso": "2026-03-31",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 6,
         "comparedProducts": 3,
@@ -30689,7 +30689,7 @@
       {
         "date": "01.04.2026",
         "dateIso": "2026-04-01",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 0,
         "comparedProducts": 0,
@@ -30700,7 +30700,7 @@
       {
         "date": "02.04.2026",
         "dateIso": "2026-04-02",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 7,
         "comparedProducts": 5,
@@ -30711,18 +30711,18 @@
       {
         "date": "03.04.2026",
         "dateIso": "2026-04-03",
-        "value": 101.38,
+        "value": 101.49,
         "coverage": 55,
         "compared": 1,
         "comparedProducts": 1,
         "newProducts": 0,
-        "newSkus": 2,
+        "newSkus": 3,
         "totalProducts": 67
       },
       {
         "date": "07.04.2026",
         "dateIso": "2026-04-07",
-        "value": 101.67,
+        "value": 101.79,
         "coverage": 55,
         "compared": 7,
         "comparedProducts": 7,
@@ -30733,7 +30733,7 @@
       {
         "date": "12.04.2026",
         "dateIso": "2026-04-12",
-        "value": 101.67,
+        "value": 101.79,
         "coverage": 55,
         "compared": 3,
         "comparedProducts": 2,
@@ -30744,7 +30744,7 @@
       {
         "date": "13.04.2026",
         "dateIso": "2026-04-13",
-        "value": 101.78,
+        "value": 101.9,
         "coverage": 55,
         "compared": 6,
         "comparedProducts": 6,
@@ -30755,10 +30755,10 @@
       {
         "date": "14.04.2026",
         "dateIso": "2026-04-14",
-        "value": 101.49,
+        "value": 101.6,
         "coverage": 55,
-        "compared": 13,
-        "comparedProducts": 9,
+        "compared": 14,
+        "comparedProducts": 10,
         "newProducts": 0,
         "newSkus": 1,
         "totalProducts": 67
@@ -30766,7 +30766,7 @@
       {
         "date": "15.04.2026",
         "dateIso": "2026-04-15",
-        "value": 101.49,
+        "value": 101.6,
         "coverage": 55,
         "compared": 0,
         "comparedProducts": 0,
@@ -30777,18 +30777,18 @@
       {
         "date": "16.04.2026",
         "dateIso": "2026-04-16",
-        "value": 101.49,
+        "value": 101.6,
         "coverage": 55,
         "compared": 3,
         "comparedProducts": 3,
         "newProducts": 0,
-        "newSkus": 3,
+        "newSkus": 2,
         "totalProducts": 67
       },
       {
         "date": "17.04.2026",
         "dateIso": "2026-04-17",
-        "value": 101.57,
+        "value": 101.68,
         "coverage": 56,
         "compared": 3,
         "comparedProducts": 3,
@@ -30799,20 +30799,20 @@
       {
         "date": "18.04.2026",
         "dateIso": "2026-04-18",
-        "value": 101.57,
+        "value": 101.68,
         "coverage": 56,
-        "compared": 2,
+        "compared": 1,
         "comparedProducts": 1,
         "newProducts": 0,
-        "newSkus": 2,
+        "newSkus": 1,
         "totalProducts": 67
       },
       {
         "date": "19.04.2026",
         "dateIso": "2026-04-19",
-        "value": 101.57,
+        "value": 101.68,
         "coverage": 56,
-        "compared": 2,
+        "compared": 1,
         "comparedProducts": 1,
         "newProducts": 0,
         "newSkus": 0,
@@ -30821,7 +30821,7 @@
       {
         "date": "20.04.2026",
         "dateIso": "2026-04-20",
-        "value": 101.2,
+        "value": 101.31,
         "coverage": 56,
         "compared": 14,
         "comparedProducts": 11,
@@ -30832,7 +30832,7 @@
       {
         "date": "21.04.2026",
         "dateIso": "2026-04-21",
-        "value": 101.19,
+        "value": 101.31,
         "coverage": 56,
         "compared": 3,
         "comparedProducts": 2,
@@ -30843,7 +30843,7 @@
       {
         "date": "22.04.2026",
         "dateIso": "2026-04-22",
-        "value": 101.21,
+        "value": 101.32,
         "coverage": 57,
         "compared": 4,
         "comparedProducts": 4,
@@ -30854,7 +30854,7 @@
       {
         "date": "23.04.2026",
         "dateIso": "2026-04-23",
-        "value": 101.25,
+        "value": 101.36,
         "coverage": 57,
         "compared": 2,
         "comparedProducts": 1,
@@ -30865,7 +30865,7 @@
       {
         "date": "24.04.2026",
         "dateIso": "2026-04-24",
-        "value": 101.36,
+        "value": 101.47,
         "coverage": 57,
         "compared": 2,
         "comparedProducts": 1,
@@ -30876,7 +30876,7 @@
       {
         "date": "25.04.2026",
         "dateIso": "2026-04-25",
-        "value": 101.36,
+        "value": 101.47,
         "coverage": 57,
         "compared": 4,
         "comparedProducts": 4,
@@ -30887,7 +30887,7 @@
       {
         "date": "26.04.2026",
         "dateIso": "2026-04-26",
-        "value": 101.29,
+        "value": 101.4,
         "coverage": 57,
         "compared": 5,
         "comparedProducts": 3,
@@ -30898,18 +30898,18 @@
       {
         "date": "28.04.2026",
         "dateIso": "2026-04-28",
-        "value": 100.96,
+        "value": 101.08,
         "coverage": 57,
-        "compared": 6,
+        "compared": 5,
         "comparedProducts": 4,
         "newProducts": 0,
-        "newSkus": 1,
+        "newSkus": 2,
         "totalProducts": 67
       },
       {
         "date": "29.04.2026",
         "dateIso": "2026-04-29",
-        "value": 101.37,
+        "value": 101.48,
         "coverage": 57,
         "compared": 7,
         "comparedProducts": 6,
@@ -30920,7 +30920,7 @@
       {
         "date": "30.04.2026",
         "dateIso": "2026-04-30",
-        "value": 101.37,
+        "value": 101.48,
         "coverage": 57,
         "compared": 0,
         "comparedProducts": 0,
@@ -30931,7 +30931,7 @@
       {
         "date": "01.05.2026",
         "dateIso": "2026-05-01",
-        "value": 101.52,
+        "value": 101.64,
         "coverage": 57,
         "compared": 3,
         "comparedProducts": 1,
@@ -30942,7 +30942,7 @@
       {
         "date": "04.05.2026",
         "dateIso": "2026-05-04",
-        "value": 101.52,
+        "value": 101.64,
         "coverage": 57,
         "compared": 0,
         "comparedProducts": 0,
@@ -30953,7 +30953,7 @@
       {
         "date": "05.05.2026",
         "dateIso": "2026-05-05",
-        "value": 101.52,
+        "value": 101.64,
         "coverage": 57,
         "compared": 4,
         "comparedProducts": 4,
@@ -30964,7 +30964,7 @@
       {
         "date": "06.05.2026",
         "dateIso": "2026-05-06",
-        "value": 102.28,
+        "value": 102.39,
         "coverage": 58,
         "compared": 7,
         "comparedProducts": 7,
@@ -30975,7 +30975,7 @@
       {
         "date": "07.05.2026",
         "dateIso": "2026-05-07",
-        "value": 102.28,
+        "value": 102.39,
         "coverage": 59,
         "compared": 5,
         "comparedProducts": 3,
@@ -30986,7 +30986,7 @@
       {
         "date": "08.05.2026",
         "dateIso": "2026-05-08",
-        "value": 102.62,
+        "value": 102.74,
         "coverage": 59,
         "compared": 3,
         "comparedProducts": 2,
@@ -30997,7 +30997,7 @@
       {
         "date": "09.05.2026",
         "dateIso": "2026-05-09",
-        "value": 102.62,
+        "value": 102.74,
         "coverage": 59,
         "compared": 4,
         "comparedProducts": 2,
@@ -31008,7 +31008,7 @@
       {
         "date": "12.05.2026",
         "dateIso": "2026-05-12",
-        "value": 102.53,
+        "value": 102.65,
         "coverage": 59,
         "compared": 10,
         "comparedProducts": 8,
@@ -31019,7 +31019,7 @@
       {
         "date": "14.05.2026",
         "dateIso": "2026-05-14",
-        "value": 102.41,
+        "value": 102.52,
         "coverage": 59,
         "compared": 2,
         "comparedProducts": 2,
@@ -31030,7 +31030,7 @@
       {
         "date": "15.05.2026",
         "dateIso": "2026-05-15",
-        "value": 102.14,
+        "value": 102.25,
         "coverage": 59,
         "compared": 2,
         "comparedProducts": 2,
@@ -31041,7 +31041,7 @@
       {
         "date": "17.05.2026",
         "dateIso": "2026-05-17",
-        "value": 102.14,
+        "value": 102.25,
         "coverage": 59,
         "compared": 0,
         "comparedProducts": 0,
@@ -31052,7 +31052,7 @@
       {
         "date": "18.05.2026",
         "dateIso": "2026-05-18",
-        "value": 101.74,
+        "value": 101.85,
         "coverage": 59,
         "compared": 3,
         "comparedProducts": 3,
@@ -31063,7 +31063,7 @@
       {
         "date": "19.05.2026",
         "dateIso": "2026-05-19",
-        "value": 101.74,
+        "value": 101.85,
         "coverage": 59,
         "compared": 2,
         "comparedProducts": 1,
@@ -31074,7 +31074,7 @@
       {
         "date": "21.05.2026",
         "dateIso": "2026-05-21",
-        "value": 101.74,
+        "value": 101.85,
         "coverage": 59,
         "compared": 2,
         "comparedProducts": 1,
@@ -31085,7 +31085,7 @@
       {
         "date": "22.05.2026",
         "dateIso": "2026-05-22",
-        "value": 101.97,
+        "value": 102.08,
         "coverage": 59,
         "compared": 14,
         "comparedProducts": 10,
@@ -31096,7 +31096,7 @@
       {
         "date": "24.05.2026",
         "dateIso": "2026-05-24",
-        "value": 101.97,
+        "value": 102.08,
         "coverage": 59,
         "compared": 1,
         "comparedProducts": 1,
@@ -31107,7 +31107,7 @@
       {
         "date": "25.05.2026",
         "dateIso": "2026-05-25",
-        "value": 101.97,
+        "value": 102.08,
         "coverage": 59,
         "compared": 1,
         "comparedProducts": 1,
@@ -31118,7 +31118,7 @@
       {
         "date": "26.05.2026",
         "dateIso": "2026-05-26",
-        "value": 101.97,
+        "value": 102.08,
         "coverage": 61,
         "compared": 14,
         "comparedProducts": 10,
@@ -31129,7 +31129,7 @@
       {
         "date": "27.05.2026",
         "dateIso": "2026-05-27",
-        "value": 102,
+        "value": 102.11,
         "coverage": 61,
         "compared": 5,
         "comparedProducts": 3,
@@ -31140,7 +31140,7 @@
       {
         "date": "28.05.2026",
         "dateIso": "2026-05-28",
-        "value": 101.61,
+        "value": 101.72,
         "coverage": 61,
         "compared": 8,
         "comparedProducts": 7,
@@ -31151,7 +31151,7 @@
       {
         "date": "29.05.2026",
         "dateIso": "2026-05-29",
-        "value": 101.61,
+        "value": 101.72,
         "coverage": 61,
         "compared": 3,
         "comparedProducts": 2,
@@ -31162,7 +31162,7 @@
       {
         "date": "01.06.2026",
         "dateIso": "2026-06-01",
-        "value": 101.16,
+        "value": 101.27,
         "coverage": 61,
         "compared": 12,
         "comparedProducts": 12,
@@ -31173,7 +31173,7 @@
       {
         "date": "02.06.2026",
         "dateIso": "2026-06-02",
-        "value": 101.69,
+        "value": 101.8,
         "coverage": 61,
         "compared": 4,
         "comparedProducts": 4,
@@ -31184,7 +31184,7 @@
       {
         "date": "03.06.2026",
         "dateIso": "2026-06-03",
-        "value": 101.69,
+        "value": 101.8,
         "coverage": 61,
         "compared": 2,
         "comparedProducts": 2,
@@ -31195,7 +31195,7 @@
       {
         "date": "04.06.2026",
         "dateIso": "2026-06-04",
-        "value": 101.48,
+        "value": 101.59,
         "coverage": 61,
         "compared": 3,
         "comparedProducts": 3,
@@ -31206,7 +31206,7 @@
       {
         "date": "05.06.2026",
         "dateIso": "2026-06-05",
-        "value": 101.82,
+        "value": 101.93,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31217,7 +31217,7 @@
       {
         "date": "06.06.2026",
         "dateIso": "2026-06-06",
-        "value": 101.82,
+        "value": 101.93,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31228,7 +31228,7 @@
       {
         "date": "07.06.2026",
         "dateIso": "2026-06-07",
-        "value": 101.79,
+        "value": 101.9,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31239,7 +31239,7 @@
       {
         "date": "08.06.2026",
         "dateIso": "2026-06-08",
-        "value": 101.8,
+        "value": 101.91,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31250,7 +31250,7 @@
       {
         "date": "09.06.2026",
         "dateIso": "2026-06-09",
-        "value": 101.32,
+        "value": 101.43,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31261,7 +31261,7 @@
       {
         "date": "10.06.2026",
         "dateIso": "2026-06-10",
-        "value": 101.32,
+        "value": 101.43,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31272,7 +31272,7 @@
       {
         "date": "11.06.2026",
         "dateIso": "2026-06-11",
-        "value": 101.54,
+        "value": 101.65,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31283,7 +31283,7 @@
       {
         "date": "12.06.2026",
         "dateIso": "2026-06-12",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 4,
         "comparedProducts": 4,
@@ -31294,7 +31294,7 @@
       {
         "date": "13.06.2026",
         "dateIso": "2026-06-13",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 0,
         "comparedProducts": 0,
@@ -31305,7 +31305,7 @@
       {
         "date": "14.06.2026",
         "dateIso": "2026-06-14",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 0,
         "comparedProducts": 0,
@@ -31316,7 +31316,7 @@
       {
         "date": "15.06.2026",
         "dateIso": "2026-06-15",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31327,7 +31327,7 @@
       {
         "date": "16.06.2026",
         "dateIso": "2026-06-16",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31338,7 +31338,7 @@
       {
         "date": "19.06.2026",
         "dateIso": "2026-06-19",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 0,
         "comparedProducts": 0,
@@ -31349,7 +31349,7 @@
       {
         "date": "20.06.2026",
         "dateIso": "2026-06-20",
-        "value": 101.65,
+        "value": 101.76,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31360,7 +31360,7 @@
       {
         "date": "22.06.2026",
         "dateIso": "2026-06-22",
-        "value": 101.61,
+        "value": 101.72,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31371,7 +31371,7 @@
       {
         "date": "23.06.2026",
         "dateIso": "2026-06-23",
-        "value": 101.81,
+        "value": 101.92,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31382,7 +31382,7 @@
       {
         "date": "24.06.2026",
         "dateIso": "2026-06-24",
-        "value": 101.83,
+        "value": 101.95,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31393,7 +31393,7 @@
       {
         "date": "25.06.2026",
         "dateIso": "2026-06-25",
-        "value": 101.83,
+        "value": 101.95,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31404,7 +31404,7 @@
       {
         "date": "26.06.2026",
         "dateIso": "2026-06-26",
-        "value": 101.83,
+        "value": 101.95,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31415,7 +31415,7 @@
       {
         "date": "27.06.2026",
         "dateIso": "2026-06-27",
-        "value": 101.83,
+        "value": 101.95,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31426,7 +31426,7 @@
       {
         "date": "28.06.2026",
         "dateIso": "2026-06-28",
-        "value": 101.83,
+        "value": 101.95,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31437,7 +31437,7 @@
       {
         "date": "29.06.2026",
         "dateIso": "2026-06-29",
-        "value": 101.88,
+        "value": 102,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31448,7 +31448,7 @@
       {
         "date": "30.06.2026",
         "dateIso": "2026-06-30",
-        "value": 101.88,
+        "value": 102,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31459,7 +31459,7 @@
       {
         "date": "01.07.2026",
         "dateIso": "2026-07-01",
-        "value": 101.87,
+        "value": 101.98,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31470,7 +31470,7 @@
       {
         "date": "02.07.2026",
         "dateIso": "2026-07-02",
-        "value": 101.99,
+        "value": 102.1,
         "coverage": 62,
         "compared": 7,
         "comparedProducts": 7,
@@ -31481,7 +31481,7 @@
       {
         "date": "03.07.2026",
         "dateIso": "2026-07-03",
-        "value": 101.79,
+        "value": 101.91,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31492,7 +31492,7 @@
       {
         "date": "04.07.2026",
         "dateIso": "2026-07-04",
-        "value": 102.05,
+        "value": 102.16,
         "coverage": 62,
         "compared": 7,
         "comparedProducts": 7,
@@ -31503,7 +31503,7 @@
       {
         "date": "05.07.2026",
         "dateIso": "2026-07-05",
-        "value": 102.13,
+        "value": 102.24,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31514,7 +31514,7 @@
       {
         "date": "06.07.2026",
         "dateIso": "2026-07-06",
-        "value": 102.13,
+        "value": 102.24,
         "coverage": 62,
         "compared": 4,
         "comparedProducts": 4,
@@ -31525,7 +31525,7 @@
       {
         "date": "07.07.2026",
         "dateIso": "2026-07-07",
-        "value": 102.4,
+        "value": 102.52,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31536,7 +31536,7 @@
       {
         "date": "08.07.2026",
         "dateIso": "2026-07-08",
-        "value": 102.09,
+        "value": 102.2,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31547,7 +31547,7 @@
       {
         "date": "09.07.2026",
         "dateIso": "2026-07-09",
-        "value": 102.09,
+        "value": 102.2,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31558,7 +31558,7 @@
       {
         "date": "10.07.2026",
         "dateIso": "2026-07-10",
-        "value": 102.18,
+        "value": 102.29,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 3,
@@ -31569,7 +31569,7 @@
       {
         "date": "11.07.2026",
         "dateIso": "2026-07-11",
-        "value": 102.18,
+        "value": 102.29,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31580,7 +31580,7 @@
       {
         "date": "12.07.2026",
         "dateIso": "2026-07-12",
-        "value": 102.18,
+        "value": 102.29,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31591,7 +31591,7 @@
       {
         "date": "14.07.2026",
         "dateIso": "2026-07-14",
-        "value": 102.27,
+        "value": 102.38,
         "coverage": 62,
         "compared": 1,
         "comparedProducts": 1,
@@ -31602,18 +31602,18 @@
       {
         "date": "15.07.2026",
         "dateIso": "2026-07-15",
-        "value": 103.09,
+        "value": 103.33,
         "coverage": 62,
-        "compared": 5,
-        "comparedProducts": 5,
+        "compared": 2,
+        "comparedProducts": 2,
         "newProducts": 0,
-        "newSkus": 2,
+        "newSkus": 5,
         "totalProducts": 67
       },
       {
         "date": "16.07.2026",
         "dateIso": "2026-07-16",
-        "value": 102.86,
+        "value": 103.1,
         "coverage": 62,
         "compared": 5,
         "comparedProducts": 4,
@@ -31624,7 +31624,7 @@
       {
         "date": "17.07.2026",
         "dateIso": "2026-07-17",
-        "value": 102.77,
+        "value": 103.01,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31635,7 +31635,7 @@
       {
         "date": "19.07.2026",
         "dateIso": "2026-07-19",
-        "value": 103.03,
+        "value": 103.28,
         "coverage": 62,
         "compared": 2,
         "comparedProducts": 2,
@@ -31646,7 +31646,7 @@
       {
         "date": "20.07.2026",
         "dateIso": "2026-07-20",
-        "value": 102.99,
+        "value": 103.23,
         "coverage": 62,
         "compared": 3,
         "comparedProducts": 2,
@@ -31657,7 +31657,7 @@
       {
         "date": "21.07.2026",
         "dateIso": "2026-07-21",
-        "value": 102.99,
+        "value": 103.23,
         "coverage": 62,
         "compared": 0,
         "comparedProducts": 0,
@@ -31668,7 +31668,7 @@
       {
         "date": "22.07.2026",
         "dateIso": "2026-07-22",
-        "value": 103,
+        "value": 103.25,
         "coverage": 63,
         "compared": 3,
         "comparedProducts": 3,
@@ -31679,7 +31679,7 @@
       {
         "date": "23.07.2026",
         "dateIso": "2026-07-23",
-        "value": 102.64,
+        "value": 102.88,
         "coverage": 63,
         "compared": 8,
         "comparedProducts": 8,
@@ -31690,7 +31690,7 @@
       {
         "date": "24.07.2026",
         "dateIso": "2026-07-24",
-        "value": 102.98,
+        "value": 103.22,
         "coverage": 63,
         "compared": 2,
         "comparedProducts": 2,
@@ -31701,7 +31701,7 @@
       {
         "date": "25.07.2026",
         "dateIso": "2026-07-25",
-        "value": 102.98,
+        "value": 103.25,
         "coverage": 63,
         "compared": 3,
         "comparedProducts": 3,
@@ -31712,7 +31712,7 @@
       {
         "date": "26.07.2026",
         "dateIso": "2026-07-26",
-        "value": 103,
+        "value": 103.28,
         "coverage": 63,
         "compared": 2,
         "comparedProducts": 2,
@@ -31723,7 +31723,7 @@
       {
         "date": "27.07.2026",
         "dateIso": "2026-07-27",
-        "value": 103,
+        "value": 103.28,
         "coverage": 63,
         "compared": 1,
         "comparedProducts": 1,
@@ -31734,7 +31734,7 @@
       {
         "date": "28.07.2026",
         "dateIso": "2026-07-28",
-        "value": 103,
+        "value": 103.28,
         "coverage": 63,
         "compared": 1,
         "comparedProducts": 1,
@@ -31745,7 +31745,7 @@
       {
         "date": "29.07.2026",
         "dateIso": "2026-07-29",
-        "value": 102.68,
+        "value": 102.95,
         "coverage": 63,
         "compared": 7,
         "comparedProducts": 7,
@@ -31756,7 +31756,7 @@
       {
         "date": "01.08.2026",
         "dateIso": "2026-08-01",
-        "value": 102.16,
+        "value": 102.43,
         "coverage": 63,
         "compared": 8,
         "comparedProducts": 8,
@@ -31767,7 +31767,7 @@
       {
         "date": "02.08.2026",
         "dateIso": "2026-08-02",
-        "value": 101.76,
+        "value": 102.03,
         "coverage": 63,
         "compared": 1,
         "comparedProducts": 1,
@@ -31778,18 +31778,18 @@
       {
         "date": "04.08.2026",
         "dateIso": "2026-08-04",
-        "value": 101.8,
+        "value": 102.07,
         "coverage": 63,
-        "compared": 10,
-        "comparedProducts": 10,
+        "compared": 9,
+        "comparedProducts": 9,
         "newProducts": 0,
-        "newSkus": 4,
+        "newSkus": 5,
         "totalProducts": 67
       },
       {
         "date": "05.08.2026",
         "dateIso": "2026-08-05",
-        "value": 102.21,
+        "value": 102.49,
         "coverage": 63,
         "compared": 11,
         "comparedProducts": 10,
@@ -31800,7 +31800,7 @@
       {
         "date": "06.08.2026",
         "dateIso": "2026-08-06",
-        "value": 102.25,
+        "value": 102.53,
         "coverage": 63,
         "compared": 3,
         "comparedProducts": 3,
@@ -31811,7 +31811,7 @@
       {
         "date": "07.08.2026",
         "dateIso": "2026-08-07",
-        "value": 102.25,
+        "value": 102.53,
         "coverage": 63,
         "compared": 1,
         "comparedProducts": 1,
@@ -31822,7 +31822,7 @@
       {
         "date": "08.08.2026",
         "dateIso": "2026-08-08",
-        "value": 102.26,
+        "value": 102.38,
         "coverage": 63,
         "compared": 6,
         "comparedProducts": 6,
@@ -31833,7 +31833,7 @@
       {
         "date": "10.08.2026",
         "dateIso": "2026-08-10",
-        "value": 102.51,
+        "value": 102.63,
         "coverage": 63,
         "compared": 4,
         "comparedProducts": 4,
@@ -31844,18 +31844,18 @@
       {
         "date": "11.08.2026",
         "dateIso": "2026-08-11",
-        "value": 102.51,
+        "value": 102.63,
         "coverage": 64,
-        "compared": 3,
-        "comparedProducts": 3,
+        "compared": 0,
+        "comparedProducts": 0,
         "newProducts": 1,
-        "newSkus": 4,
+        "newSkus": 7,
         "totalProducts": 67
       },
       {
         "date": "12.08.2026",
         "dateIso": "2026-08-12",
-        "value": 102.59,
+        "value": 102.71,
         "coverage": 64,
         "compared": 3,
         "comparedProducts": 3,
@@ -31866,7 +31866,7 @@
       {
         "date": "14.08.2026",
         "dateIso": "2026-08-14",
-        "value": 102.59,
+        "value": 102.71,
         "coverage": 64,
         "compared": 0,
         "comparedProducts": 0,
@@ -31877,7 +31877,7 @@
       {
         "date": "17.08.2026",
         "dateIso": "2026-08-17",
-        "value": 103.46,
+        "value": 103.58,
         "coverage": 64,
         "compared": 6,
         "comparedProducts": 6,
@@ -31888,7 +31888,7 @@
       {
         "date": "18.08.2026",
         "dateIso": "2026-08-18",
-        "value": 103.56,
+        "value": 103.68,
         "coverage": 64,
         "compared": 8,
         "comparedProducts": 7,
@@ -31899,7 +31899,7 @@
       {
         "date": "20.08.2026",
         "dateIso": "2026-08-20",
-        "value": 104.4,
+        "value": 104.52,
         "coverage": 64,
         "compared": 4,
         "comparedProducts": 4,
@@ -31910,7 +31910,7 @@
       {
         "date": "21.08.2026",
         "dateIso": "2026-08-21",
-        "value": 104.4,
+        "value": 104.52,
         "coverage": 64,
         "compared": 7,
         "comparedProducts": 7,
@@ -31921,7 +31921,7 @@
       {
         "date": "22.08.2026",
         "dateIso": "2026-08-22",
-        "value": 104.4,
+        "value": 104.52,
         "coverage": 64,
         "compared": 2,
         "comparedProducts": 2,
@@ -31932,7 +31932,7 @@
       {
         "date": "23.08.2026",
         "dateIso": "2026-08-23",
-        "value": 104.41,
+        "value": 104.53,
         "coverage": 64,
         "compared": 2,
         "comparedProducts": 2,
@@ -31943,7 +31943,7 @@
       {
         "date": "25.08.2026",
         "dateIso": "2026-08-25",
-        "value": 104.16,
+        "value": 104.27,
         "coverage": 64,
         "compared": 4,
         "comparedProducts": 4,
@@ -31954,7 +31954,7 @@
       {
         "date": "26.08.2026",
         "dateIso": "2026-08-26",
-        "value": 104.16,
+        "value": 104.27,
         "coverage": 64,
         "compared": 3,
         "comparedProducts": 2,
@@ -31965,7 +31965,7 @@
       {
         "date": "27.08.2026",
         "dateIso": "2026-08-27",
-        "value": 104.16,
+        "value": 104.27,
         "coverage": 64,
         "compared": 3,
         "comparedProducts": 3,
@@ -31976,7 +31976,7 @@
       {
         "date": "28.08.2026",
         "dateIso": "2026-08-28",
-        "value": 104.17,
+        "value": 104.29,
         "coverage": 64,
         "compared": 2,
         "comparedProducts": 2,
@@ -31987,7 +31987,7 @@
       {
         "date": "30.08.2026",
         "dateIso": "2026-08-30",
-        "value": 104.56,
+        "value": 104.67,
         "coverage": 64,
         "compared": 1,
         "comparedProducts": 1,
@@ -31998,7 +31998,7 @@
       {
         "date": "31.08.2026",
         "dateIso": "2026-08-31",
-        "value": 104.52,
+        "value": 104.63,
         "coverage": 65,
         "compared": 5,
         "comparedProducts": 5,
@@ -32009,7 +32009,7 @@
       {
         "date": "01.09.2026",
         "dateIso": "2026-09-01",
-        "value": 104.49,
+        "value": 104.61,
         "coverage": 65,
         "compared": 7,
         "comparedProducts": 7,
@@ -32020,7 +32020,7 @@
       {
         "date": "02.09.2026",
         "dateIso": "2026-09-02",
-        "value": 104.78,
+        "value": 104.9,
         "coverage": 65,
         "compared": 3,
         "comparedProducts": 3,
@@ -32031,7 +32031,7 @@
       {
         "date": "04.09.2026",
         "dateIso": "2026-09-04",
-        "value": 105.39,
+        "value": 105.51,
         "coverage": 65,
         "compared": 4,
         "comparedProducts": 3,
@@ -32042,7 +32042,7 @@
       {
         "date": "05.09.2026",
         "dateIso": "2026-09-05",
-        "value": 105.53,
+        "value": 105.65,
         "coverage": 65,
         "compared": 7,
         "comparedProducts": 7,
@@ -32053,7 +32053,7 @@
       {
         "date": "06.09.2026",
         "dateIso": "2026-09-06",
-        "value": 105.53,
+        "value": 105.65,
         "coverage": 65,
         "compared": 1,
         "comparedProducts": 1,
@@ -32069,7 +32069,7 @@
         "compared": 17,
         "comparedProducts": 15,
         "newProducts": 1,
-        "newSkus": 5,
+        "newSkus": 6,
         "totalProducts": 67
       },
       {
@@ -32165,10 +32165,10 @@
         "dateIso": "2026-09-22",
         "value": 106.45,
         "coverage": 66,
-        "compared": 5,
-        "comparedProducts": 5,
+        "compared": 3,
+        "comparedProducts": 3,
         "newProducts": 0,
-        "newSkus": 3,
+        "newSkus": 5,
         "totalProducts": 67
       },
       {
@@ -32306,7 +32306,7 @@
       {
         "date": "06.10.2026",
         "dateIso": "2026-10-06",
-        "value": 107.41,
+        "value": 107.37,
         "coverage": 66,
         "compared": 7,
         "comparedProducts": 6,
@@ -32317,7 +32317,7 @@
       {
         "date": "08.10.2026",
         "dateIso": "2026-10-08",
-        "value": 107.41,
+        "value": 107.37,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32328,7 +32328,7 @@
       {
         "date": "09.10.2026",
         "dateIso": "2026-10-09",
-        "value": 107.33,
+        "value": 107.29,
         "coverage": 66,
         "compared": 8,
         "comparedProducts": 8,
@@ -32339,7 +32339,7 @@
       {
         "date": "10.10.2026",
         "dateIso": "2026-10-10",
-        "value": 107.33,
+        "value": 107.29,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32350,18 +32350,18 @@
       {
         "date": "12.10.2026",
         "dateIso": "2026-10-12",
-        "value": 107.24,
+        "value": 107.21,
         "coverage": 66,
-        "compared": 9,
-        "comparedProducts": 9,
+        "compared": 8,
+        "comparedProducts": 8,
         "newProducts": 0,
-        "newSkus": 1,
+        "newSkus": 2,
         "totalProducts": 67
       },
       {
         "date": "13.10.2026",
         "dateIso": "2026-10-13",
-        "value": 107.33,
+        "value": 107.29,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32372,10 +32372,10 @@
       {
         "date": "14.10.2026",
         "dateIso": "2026-10-14",
-        "value": 107.28,
+        "value": 107.24,
         "coverage": 66,
-        "compared": 1,
-        "comparedProducts": 1,
+        "compared": 2,
+        "comparedProducts": 2,
         "newProducts": 0,
         "newSkus": 2,
         "totalProducts": 67
@@ -32383,7 +32383,7 @@
       {
         "date": "15.10.2026",
         "dateIso": "2026-10-15",
-        "value": 107.28,
+        "value": 107.24,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32394,18 +32394,18 @@
       {
         "date": "16.10.2026",
         "dateIso": "2026-10-16",
-        "value": 107.28,
+        "value": 107.24,
         "coverage": 66,
-        "compared": 8,
-        "comparedProducts": 8,
+        "compared": 7,
+        "comparedProducts": 7,
         "newProducts": 0,
-        "newSkus": 2,
+        "newSkus": 3,
         "totalProducts": 67
       },
       {
         "date": "19.10.2026",
         "dateIso": "2026-10-19",
-        "value": 108.05,
+        "value": 108.01,
         "coverage": 66,
         "compared": 5,
         "comparedProducts": 5,
@@ -32416,7 +32416,7 @@
       {
         "date": "20.10.2026",
         "dateIso": "2026-10-20",
-        "value": 108.31,
+        "value": 108.28,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32427,7 +32427,7 @@
       {
         "date": "21.10.2026",
         "dateIso": "2026-10-21",
-        "value": 108.53,
+        "value": 108.49,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32438,7 +32438,7 @@
       {
         "date": "22.10.2026",
         "dateIso": "2026-10-22",
-        "value": 108.53,
+        "value": 108.49,
         "coverage": 66,
         "compared": 5,
         "comparedProducts": 5,
@@ -32449,7 +32449,7 @@
       {
         "date": "23.10.2026",
         "dateIso": "2026-10-23",
-        "value": 108.7,
+        "value": 108.66,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32460,7 +32460,7 @@
       {
         "date": "26.10.2026",
         "dateIso": "2026-10-26",
-        "value": 108.77,
+        "value": 108.73,
         "coverage": 66,
         "compared": 4,
         "comparedProducts": 4,
@@ -32471,7 +32471,7 @@
       {
         "date": "28.10.2026",
         "dateIso": "2026-10-28",
-        "value": 109.15,
+        "value": 109.12,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32482,7 +32482,7 @@
       {
         "date": "29.10.2026",
         "dateIso": "2026-10-29",
-        "value": 109.15,
+        "value": 109.12,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32493,7 +32493,7 @@
       {
         "date": "30.10.2026",
         "dateIso": "2026-10-30",
-        "value": 108.59,
+        "value": 108.55,
         "coverage": 66,
         "compared": 5,
         "comparedProducts": 5,
@@ -32504,7 +32504,7 @@
       {
         "date": "31.10.2026",
         "dateIso": "2026-10-31",
-        "value": 108.57,
+        "value": 108.53,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32515,7 +32515,7 @@
       {
         "date": "02.11.2026",
         "dateIso": "2026-11-02",
-        "value": 108.53,
+        "value": 108.49,
         "coverage": 66,
         "compared": 8,
         "comparedProducts": 7,
@@ -32526,18 +32526,18 @@
       {
         "date": "05.11.2026",
         "dateIso": "2026-11-05",
-        "value": 109.33,
+        "value": 109.29,
         "coverage": 66,
         "compared": 4,
         "comparedProducts": 4,
         "newProducts": 0,
-        "newSkus": 5,
+        "newSkus": 3,
         "totalProducts": 67
       },
       {
         "date": "10.11.2026",
         "dateIso": "2026-11-10",
-        "value": 109.33,
+        "value": 109.29,
         "coverage": 66,
         "compared": 4,
         "comparedProducts": 4,
@@ -32548,7 +32548,7 @@
       {
         "date": "11.11.2026",
         "dateIso": "2026-11-11",
-        "value": 109.56,
+        "value": 109.52,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32559,10 +32559,10 @@
       {
         "date": "12.11.2026",
         "dateIso": "2026-11-12",
-        "value": 109.51,
+        "value": 109.49,
         "coverage": 66,
-        "compared": 5,
-        "comparedProducts": 5,
+        "compared": 3,
+        "comparedProducts": 3,
         "newProducts": 0,
         "newSkus": 2,
         "totalProducts": 67
@@ -32570,10 +32570,10 @@
       {
         "date": "14.11.2026",
         "dateIso": "2026-11-14",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
-        "compared": 3,
-        "comparedProducts": 3,
+        "compared": 1,
+        "comparedProducts": 1,
         "newProducts": 0,
         "newSkus": 0,
         "totalProducts": 67
@@ -32581,7 +32581,7 @@
       {
         "date": "17.11.2026",
         "dateIso": "2026-11-17",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32592,18 +32592,18 @@
       {
         "date": "18.11.2026",
         "dateIso": "2026-11-18",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
         "newProducts": 0,
-        "newSkus": 7,
+        "newSkus": 5,
         "totalProducts": 67
       },
       {
         "date": "19.11.2026",
         "dateIso": "2026-11-19",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
@@ -32614,18 +32614,18 @@
       {
         "date": "21.11.2026",
         "dateIso": "2026-11-21",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
         "newProducts": 0,
-        "newSkus": 4,
+        "newSkus": 2,
         "totalProducts": 67
       },
       {
         "date": "23.11.2026",
         "dateIso": "2026-11-23",
-        "value": 109.33,
+        "value": 109.3,
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
@@ -32636,7 +32636,7 @@
       {
         "date": "24.11.2026",
         "dateIso": "2026-11-24",
-        "value": 109.25,
+        "value": 109.22,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32647,7 +32647,7 @@
       {
         "date": "25.11.2026",
         "dateIso": "2026-11-25",
-        "value": 109.25,
+        "value": 109.22,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
@@ -32658,7 +32658,7 @@
       {
         "date": "27.11.2026",
         "dateIso": "2026-11-27",
-        "value": 109.25,
+        "value": 109.22,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
@@ -32669,7 +32669,7 @@
       {
         "date": "29.11.2026",
         "dateIso": "2026-11-29",
-        "value": 109.25,
+        "value": 109.22,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32680,18 +32680,18 @@
       {
         "date": "02.12.2026",
         "dateIso": "2026-12-02",
-        "value": 109.32,
+        "value": 109.29,
         "coverage": 66,
-        "compared": 8,
-        "comparedProducts": 8,
+        "compared": 6,
+        "comparedProducts": 6,
         "newProducts": 0,
-        "newSkus": 4,
+        "newSkus": 5,
         "totalProducts": 67
       },
       {
         "date": "03.12.2026",
         "dateIso": "2026-12-03",
-        "value": 109.32,
+        "value": 109.29,
         "coverage": 66,
         "compared": 2,
         "comparedProducts": 2,
@@ -32702,7 +32702,7 @@
       {
         "date": "04.12.2026",
         "dateIso": "2026-12-04",
-        "value": 109.32,
+        "value": 109.29,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
@@ -32713,18 +32713,18 @@
       {
         "date": "05.12.2026",
         "dateIso": "2026-12-05",
-        "value": 109.37,
+        "value": 109.34,
         "coverage": 66,
-        "compared": 4,
-        "comparedProducts": 4,
+        "compared": 3,
+        "comparedProducts": 3,
         "newProducts": 0,
-        "newSkus": 6,
+        "newSkus": 7,
         "totalProducts": 67
       },
       {
         "date": "06.12.2026",
         "dateIso": "2026-12-06",
-        "value": 109.37,
+        "value": 109.34,
         "coverage": 66,
         "compared": 0,
         "comparedProducts": 0,
@@ -32737,8 +32737,8 @@
         "dateIso": "2026-12-08",
         "value": 109.59,
         "coverage": 66,
-        "compared": 8,
-        "comparedProducts": 8,
+        "compared": 6,
+        "comparedProducts": 6,
         "newProducts": 0,
         "newSkus": 4,
         "totalProducts": 67

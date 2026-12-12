@@ -160,13 +160,13 @@ def build(snapshot):
     while w<=through:
         first=max(w,START);end=w+timedelta(days=6)
         g,ex=totals(by_week[w]);excluded.update(ex);seen.update(g)
-        matches=[];unmatched=[];num=den=Decimal(0)
+        matches=[];unmatched=[];ratios=[]
         for k,v in sorted(g.items()):
             if k not in latest:
                 unmatched.append({"name":k[0],"unit":k[1],"price":float(v["price"]),"qty":float(v["qty"])})
                 continue
             old_week,old=latest[k]
-            num+=v["sum"];den+=old["price"]*v["qty"]
+            ratios.append(v["price"]/old["price"])
             compared.add(k)
             matches.append({"name":k[0],"unit":k[1],"oldWeek":old_week.isoformat(),
                             "oldDate":max(day(s["date"]) for s in old["sources"]).isoformat(),
@@ -177,8 +177,10 @@ def build(snapshot):
         if not points:
             assert g, "Base week has no receipts"
             value=100.0;change=None
-        elif den>0:
-            factor=num/den;last_value*=factor
+        elif ratios:
+            # User-approved: each comparable product has equal weight.
+            # Quantities are used only for the actual average unit price within each week.
+            factor=sum(ratios,Decimal(0))/Decimal(len(ratios));last_value*=factor
             value=float(round(last_value,1));change=float(round((factor-1)*100,1))
         else:
             value=None;change=None
@@ -193,7 +195,7 @@ def build(snapshot):
         for k,v in g.items():latest[k]=(w,v)
         w+=timedelta(days=7)
     last=points[-1]
-    return {"method":METHOD,"methodFrom":START.isoformat(),"baseKey":START.isoformat(),"baseLabel":points[0]["label"],
+    return {"method":METHOD,"aggregation":"equal_product_weight","methodFrom":START.isoformat(),"baseKey":START.isoformat(),"baseLabel":points[0]["label"],
             "supplier":"Все поставщики · DocsInBox","scope":"fresh_produce","scopeLabel":"Фрукты / овощи / салаты",
             "through":through.isoformat(),"current":last["value"],"prevChange":last["change"],
             "periodChange":round(last["value"]-100,1) if last["value"] is not None else None,

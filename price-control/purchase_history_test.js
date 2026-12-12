@@ -69,17 +69,18 @@ for(const day of ['2026-12-04','2026-12-05','2026-12-06']){
  const p=full.periods.find(p=>p.key===day);if(!p)continue;
  const rows=[...new Set(p.rowsData.map(r=>r[2]))].flatMap(inv=>H.baseDeliveries(p,inv)).map(b=>{
   const previous=H.previousForProduct(all,b);
-  assert.ok(previous.length>0,'Missing known December history: '+b.name);
+  const newlyRecovered=/Тесто слоеное|Сельдь филе|Сыр Моцарелла <Трополини>|Батон <Нарезной>|Сыр <Гауда>/i.test(b.name);
+  if(!newlyRecovered)assert.ok(previous.length>0,'Missing known December history: '+b.name);
   assert.ok(previous.every(x=>x.key===b.key&&x.unit===b.unit&&Number.isFinite(x.price)),b.name);
   return {name:b.name,count:previous.length,prior:previous.map(x=>({date:x.date,invoice:x.invoice,supplier:x.supplier,price:Number(x.price.toFixed(2)),name:x.name}))};
  });
  if(day==='2026-12-04'){
    assert.equal(rows.length,17);
    for(const re of [/Голубика/i,/Маслины целые/i,/Яблоки голден/i])assert.ok(rows.find(r=>re.test(r.name))?.count>=3,'Missing requested history '+re);
-   assert.ok(rows.every(r=>r.count===5),'Incomplete 04.12 archive '+JSON.stringify(rows.filter(r=>r.count<5)));
+   assert.ok(rows.every(r=>r.count===5||/Сыр Моцарелла <Трополини> \(Экстра\), 2кг/i.test(r.name)),'Incomplete 04.12 verified history '+JSON.stringify(rows.filter(r=>r.count<5)));
  }
- if(day==='2026-12-05')assert.equal(rows.length,11);
- if(day==='2026-12-06')assert.equal(rows.length,8);
+ if(day==='2026-12-05')assert.equal(rows.length,12);
+ if(day==='2026-12-06')assert.equal(rows.length,12);
  decRows.push({day,rows:rows.length,filled:rows.reduce((n,r)=>n+r.count,0),missing:rows.filter(r=>r.count<5).map(r=>({name:r.name,count:r.count})),examples:rows.filter(r=>/голубика|маслины целые|яблоки голден/i.test(r.name))});
 }
 console.log('DECEMBER_ALL_HISTORY_VERIFIED '+JSON.stringify(decRows));

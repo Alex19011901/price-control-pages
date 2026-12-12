@@ -16,6 +16,15 @@ class WeeklyTest(unittest.TestCase):
         self.assertEqual(index["points"][3]["value"],100)
         self.assertEqual(index["points"][3]["matches"][0]["oldWeek"],"2026-05-25")
         self.assertFalse(index["points"][3]["matches"][0]["previousWeek"])
+    def test_equal_product_weights_independent_of_purchase_volume(self):
+        ds=[inv("20.05.2026","A","1","Авокадо Хасс",1,100),
+            inv("20.05.2026","B","2","Киви",1,100),
+            inv("25.05.2026","A","3","Авокадо Хасс",100,20000),
+            inv("25.05.2026","B","4","Киви",1,50)]
+        ix=build({"through":"2026-05-31","invoices":ds,"duplicateAudit":[]})
+        self.assertEqual(ix["points"][1]["value"],125.0)
+        self.assertEqual(ix["points"][1]["commonProducts"],2)
+        self.assertEqual(ix["aggregation"],"equal_product_weight")
     def test_distinct_and_fresh(self):
         def p(n,u="кг"):return product(inv("20.05.2026","A","1",n,1,1,u)["items"][0])
         self.assertEqual(p("авокадо хасс 18*"),p("Авокадо Хасс"))

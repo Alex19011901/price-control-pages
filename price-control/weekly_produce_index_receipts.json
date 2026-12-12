@@ -1,7 +1,7 @@
 {
   "schema": "weekly_docs_actual_v1",
   "through": "2026-12-06",
-  "sourceGeneratedAt": "2026-12-09T10:26:24.106Z",
+  "sourceGeneratedAt": "2026-12-12T16:17:18.111Z",
   "invoices": [
     {
       "date": "01.06.2026",
@@ -2019,7 +2019,7 @@
         },
         {
           "line": 9,
-          "productId": "veg:картофель",
+          "productId": "veg:батат",
           "name": "Картофель сладкий Батат ,кг (00-00000142)",
           "unit": "кг",
           "qty": 2.2,
@@ -2206,7 +2206,7 @@
     {
       "date": "03.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "invoice": "УТАГ0003524",
+      "invoice": "3524",
       "version": 1,
       "items": [
         {
@@ -3335,7 +3335,7 @@
       "date": "04.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003535",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 1,
@@ -3427,14 +3427,6 @@
         },
         {
           "line": 14,
-          "productId": "salad:радиччо",
-          "name": "Салат Радичио,кг. (00000002647)",
-          "unit": "кг.",
-          "qty": 0.566,
-          "sum": 331.11
-        },
-        {
-          "line": 15,
           "productId": "veg:томаты черри красные",
           "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
           "unit": "шт.",
@@ -3442,7 +3434,7 @@
           "sum": 572
         },
         {
-          "line": 16,
+          "line": 15,
           "productId": "mushroom:шампиньоны",
           "name": "Шампиньоны,кг. (00000002726)",
           "unit": "кг.",
@@ -3450,7 +3442,7 @@
           "sum": 1201.2
         },
         {
-          "line": 17,
+          "line": 16,
           "productId": "fruit:яблоки гольден",
           "name": "Яблоки голден, сорт 1,кг. (00000002733)",
           "unit": "кг.",
@@ -5478,8 +5470,8 @@
     {
       "date": "06.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "invoice": "3543",
-      "version": 1,
+      "invoice": "УТАГ0003543",
+      "version": 2,
       "items": [
         {
           "line": 1,
@@ -7651,7 +7643,7 @@
         },
         {
           "line": 8,
-          "productId": "veg:картофель",
+          "productId": "veg:батат",
           "name": "Картофель сладкий Батат ,кг (00-00000142)",
           "unit": "кг",
           "qty": 1.088,
@@ -13559,7 +13551,7 @@
       "date": "21.11.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003367",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 1,
@@ -13682,7 +13674,15 @@
           "sum": 220.47
         },
         {
-          "line": 20,
+          "line": 19,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 619.14
+        },
+        {
+          "line": 21,
           "productId": "green:петрушка кудрявая",
           "name": "Петрушка кудрявая,кг. (00000002596)",
           "unit": "кг.",
@@ -14919,18 +14919,10 @@
       "date": "23.11.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003391",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 1,
-          "productId": "green:базилик зеленый",
-          "name": "Базилик зеленый,кг. (00000002426)",
-          "unit": "кг.",
-          "qty": 0.2,
-          "sum": 457.2
-        },
-        {
-          "line": 2,
           "productId": "veg:баклажаны",
           "name": "Баклажаны (импорт),кг. (00000002428)",
           "unit": "кг.",
@@ -14938,7 +14930,7 @@
           "sum": 1701.8
         },
         {
-          "line": 3,
+          "line": 2,
           "productId": "veg:кабачки",
           "name": "Кабачки,кг. (00000002477)",
           "unit": "кг.",
@@ -14946,7 +14938,7 @@
           "sum": 949.96
         },
         {
-          "line": 4,
+          "line": 3,
           "productId": "veg:капуста белокочанная",
           "name": "Капуста белокочанная,кг. (00000002478)",
           "unit": "кг.",
@@ -14954,15 +14946,7 @@
           "sum": 312.42
         },
         {
-          "line": 5,
-          "productId": "green:кинза",
-          "name": "Кинза,кг. (00000002500)",
-          "unit": "кг.",
-          "qty": 0.3,
-          "sum": 209.55
-        },
-        {
-          "line": 6,
+          "line": 4,
           "productId": "green:мята",
           "name": "Мята свежая,кг. (00000002563)",
           "unit": "кг.",
@@ -14970,7 +14954,7 @@
           "sum": 285.75
         },
         {
-          "line": 7,
+          "line": 5,
           "productId": "salad:руккола",
           "name": "Руккола 125 гр.,шт. (00000002618)",
           "unit": "шт.",
@@ -14978,7 +14962,7 @@
           "sum": 1651.04
         },
         {
-          "line": 8,
+          "line": 6,
           "productId": "veg:свекла",
           "name": "Свекла,кг. (00000002653)",
           "unit": "кг.",
@@ -14986,7 +14970,7 @@
           "sum": 133.35
         },
         {
-          "line": 9,
+          "line": 7,
           "productId": "veg:томаты розовые",
           "name": "Томаты розовые,кг. (00000002682)",
           "unit": "кг.",
@@ -14994,7 +14978,7 @@
           "sum": 1005.84
         },
         {
-          "line": 10,
+          "line": 8,
           "productId": "mushroom:шампиньоны",
           "name": "Шампиньоны,кг. (00000002726)",
           "unit": "кг.",
@@ -15002,7 +14986,7 @@
           "sum": 203.2
         },
         {
-          "line": 11,
+          "line": 9,
           "productId": "salad:шпинат",
           "name": "Шпинат свежий,кг. (00000002730)",
           "unit": "кг.",
@@ -19829,41 +19813,6 @@
     }
   ],
   "duplicateAudit": [
-    {
-      "date": "02.12.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "excluded": "3506",
-      "kept": "УТАГ0003506",
-      "reason": "same supplier/date/normalized invoice ID; latest version/official copy"
-    },
-    {
-      "date": "03.12.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "excluded": "3524",
-      "kept": "УТАГ0003524",
-      "reason": "same supplier/date/normalized invoice ID; latest version/official copy"
-    },
-    {
-      "date": "04.12.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "excluded": "3535",
-      "kept": "УТАГ0003535",
-      "reason": "same supplier/date/normalized invoice ID; latest version/official copy"
-    },
-    {
-      "date": "21.11.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "excluded": "3367",
-      "kept": "УТАГ0003367",
-      "reason": "same supplier/date/normalized invoice ID; latest version/official copy"
-    },
-    {
-      "date": "23.11.2026",
-      "supplier": "ООО \"АЙШ ГАРДЕН\"",
-      "excluded": "3391",
-      "kept": "УТАГ0003391",
-      "reason": "same supplier/date/normalized invoice ID; latest version/official copy"
-    },
     {
       "date": "01.06.2026",
       "supplier": "ООО \"ИНТЕРФУД\"",
