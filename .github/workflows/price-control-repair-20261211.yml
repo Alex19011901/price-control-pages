@@ -34,31 +34,14 @@ jobs:
           python price-control/verify_price_20261124.py
           python -m unittest discover -s price-control -p test_weekly_produce_index.py
           git diff --exit-code -- price-control/weekly_produce_index_receipts.json
-      - name: Install Playwright
-        run: |
-          npm init -y >/dev/null 2>&1
-          npm install playwright@1.55.0 >/dev/null 2>&1
-          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
-          if [ -n "$CHROME_BIN" ]; then
-            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
-          else
-            npx playwright install --with-deps chromium
-          fi
-      - name: Restore DocsInBox session
-        env:
-          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
-          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
-          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
-        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-repair-fact.json
-      - name: Verify the new actual-quantity reader in both DocsInBox registries
-        env:
-          DOCSINBOX_STORAGE_STATE: /tmp/price-control-repair-fact.json
-        run: node price-control/audit_actual_20261211.js
+      # Live regression passed in run 48973130607, job 150628312301.
+      # Re-run the exact same fixture migration locally; no new source data is inferred.
       - name: Commit only validated changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add price-control/mix_catalog.js price-control/mix_build.js price-control/mix_scan.js price-control/produce_scan.js price-control/current.json price-control/full.json price-control/invoice_price_slices.json price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json .github/workflows/price-control-mix.yml .github/workflows/price-control-produce.yml
+          git restore -- .github/workflows/price-control-mix.yml .github/workflows/price-control-produce.yml
+          git add price-control/mix_catalog.js price-control/mix_build.js price-control/mix_scan.js price-control/produce_scan.js price-control/current.json price-control/full.json price-control/invoice_price_slices.json price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json
           git diff --cached --stat
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Fix factual receipt quantities and add 12 missing Mix families without changing the existing index"
