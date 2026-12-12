@@ -28,7 +28,11 @@ def slice_key(name,u):return (norm(re.sub(r"^[!/*+\s]+","",str(name))),unit(u))
 def iso(s):return datetime.datetime.strptime(s,"%d.%m.%Y").date().isoformat()
 def stamp():return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00","Z")
 full=read("full.json");old=copy.deepcopy(full)
-audit=json.loads(Path("/tmp/price-control-history-audit/price_facts.json").read_text())
+facts_paths=list(Path("/tmp/price-control-history-audit").rglob("price_facts.json"))
+assert len(facts_paths)==1,("Expected exactly one completed actual-acceptance artifact",facts_paths)
+audit=json.loads(facts_paths[0].read_text())
+assert audit["sourceCommit"]=="f79796ca0bdc4514601e4bdf708118f6e5b10517"
+assert audit["counts"]["resolved"]==113 and audit["counts"]["errors"]==0 and audit["counts"]["ambiguous"]==0
 assert audit["registry"]["complete"] and audit["counts"]["periods"]==len(old["periods"])
 assert audit["counts"]["requests"]==audit["counts"]["resolved"]+audit["counts"]["ambiguous"]
 sources={d["key"]:d for d in audit["resolved"]}

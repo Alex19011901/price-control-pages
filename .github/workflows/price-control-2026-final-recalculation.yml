@@ -46,6 +46,7 @@ jobs:
           path: /tmp/price-control-history-audit
       - name: Apply corrected indices and verified price comparisons
         run: |
+          find /tmp/price-control-history-audit -name price_facts.json -print
           cp .github/price-control-audit/weekly_equal_weight.py price-control/weekly_produce_index.py
           cp .github/price-control-audit/test_weekly_equal_weight.py price-control/test_weekly_produce_index.py
           cp .github/price-control-audit/purchase_history_test_corrected.js price-control/purchase_history_test.js
