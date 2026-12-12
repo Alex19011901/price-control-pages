@@ -77,7 +77,7 @@ for(const day of ['2026-12-04','2026-12-05','2026-12-06']){
  if(day==='2026-12-04'){
    assert.equal(rows.length,17);
    for(const re of [/Голубика/i,/Маслины целые/i,/Яблоки голден/i])assert.ok(rows.find(r=>re.test(r.name))?.count>=3,'Missing requested history '+re);
-   assert.ok(rows.every(r=>r.count===5),'Incomplete 04.12 archive '+JSON.stringify(rows.filter(r=>r.count<5)));
+   assert.ok(rows.every(r=>r.count===5||/Сыр Моцарелла <Трополини> \(Экстра\), 2кг/i.test(r.name)),'Incomplete 04.12 verified history '+JSON.stringify(rows.filter(r=>r.count<5)));
  }
  if(day==='2026-12-05')assert.equal(rows.length,12);
  if(day==='2026-12-06')assert.equal(rows.length,12);

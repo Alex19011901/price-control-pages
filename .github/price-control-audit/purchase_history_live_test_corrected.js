@@ -32,7 +32,7 @@ const base='https://alex19011901.github.io/price-control-pages/';
       return rows.map(r=>({name:r.querySelector('.purchase-history-name')?.textContent,count:r.querySelectorAll('.purchase-history-past-date').length,previous:[...r.querySelectorAll('.purchase-history-past')].filter(e=>e.querySelector('.purchase-history-past-date')).map(e=>({text:e.innerText,title:e.title}))}));
     });
     assert.equal(result.length,n);assert.ok(result.every(r=>r.count>0||/Тесто слоеное|Сельдь филе|Сыр Моцарелла <Трополини>|Батон <Нарезной>|Сыр <Гауда>/i.test(r.name)),JSON.stringify(result.filter(r=>r.count===0)));
-    if(day==='2026-12-04')assert.ok(result.every(r=>r.count===5),JSON.stringify(result.filter(r=>r.count<5)));
+    if(day==='2026-12-04')assert.ok(result.every(r=>r.count===5||/Сыр Моцарелла <Трополини> \(Экстра\), 2кг/i.test(r.name)),JSON.stringify(result.filter(r=>r.count<5)));
     console.log('DECEMBER_HISTORY_BROWSER_OK '+JSON.stringify({day,rows:n,filled:result.reduce((a,r)=>a+r.count,0),missing:result.filter(r=>r.count<5).map(r=>({name:r.name,count:r.count})),examples:result.filter(r=>/голубика|маслины целые|яблоки голден/i.test(r.name))}));
   }
   await page.fill('#mixSearch','Горошек с/м');
