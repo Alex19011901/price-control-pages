@@ -23,6 +23,7 @@ on:
       - Price Control Import December 10
       - Price Control Import December 11
       - Price Control Repair December 11 Facts
+      - Price Control 2026 Verified Historical Repair
     types:
       - completed
   workflow_dispatch:

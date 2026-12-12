@@ -1,0 +1,11 @@
+{
+  "price-control/mix_receipts.json": "d754c2939e81adf3d0cb603157763d07d2610bb3",
+  "price-control/mix_data.json": "9f734f0d65de79acfc4b98cbb18411d9337e372e",
+  "price-control/produce_receipts.json": "dd258e1589a67afcc1a8d250d16bc2acc06f5da5",
+  "price-control/purchase_history.json": "bc8711ab770e5ab6d9198ec52d5fa0e976ebed58",
+  "price-control/full.json": "0cfad3e22397d1a72ea6580dd37d3d2914197982",
+  "price-control/current.json": "d67ad233d75b5eef443cbabba54356d78379da35",
+  "price-control/weekly_produce_index_receipts.json": "ac0bd619c0a6e86519680fa8ecf936aad729b816",
+  "price-control/invoice_price_slices.json": "7a399a2f776eb089f955772f0e9b03e6f3587804",
+  "price-control/mix_build.js": "c13c9bbdd9116d115c19442303dcdf237f4c71d8"
+}
