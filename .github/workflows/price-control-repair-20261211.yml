@@ -1,0 +1,68 @@
+name: Price Control Repair December 11 Facts
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-repair-20261211.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Apply reviewed migration and preserve previous index
+        run: |
+          node price-control/actual_invoice_rows.js
+          node .github/repair-20261211/apply.js
+          node price-control/mix_catalog.js
+          node --check price-control/mix_scan.js
+          node --check price-control/produce_scan.js
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          node price-control/invoice_registry.test.js
+          python price-control/verify_price_20261124.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          git diff --exit-code -- price-control/weekly_produce_index_receipts.json
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-repair-fact.json
+      - name: Verify the new actual-quantity reader in both DocsInBox registries
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-repair-fact.json
+        run: node price-control/audit_actual_20261211.js
+      - name: Commit only validated changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/mix_catalog.js price-control/mix_build.js price-control/mix_scan.js price-control/produce_scan.js price-control/current.json price-control/full.json price-control/invoice_price_slices.json price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json .github/workflows/price-control-mix.yml .github/workflows/price-control-produce.yml
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Fix factual receipt quantities and add 12 missing Mix families without changing the existing index"
+          git push origin HEAD:main
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-repair-fact.json /tmp/price-control-repair-fact.json.*.tmp

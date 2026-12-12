@@ -22,6 +22,7 @@ on:
       - Price Control Import December 9 Evening
       - Price Control Import December 10
       - Price Control Import December 11
+      - Price Control Repair December 11 Facts
     types:
       - completed
   workflow_dispatch:
