@@ -10,6 +10,7 @@ on:
       - "price-control/prepare_dxbx_auth.js"
       - "price-control/invoice_registry.js"
       - "price-control/invoice_registry.test.js"
+      - "price-control/actual_invoice_rows.js"
       - "price-control/produce_scan.js"
       - "price-control/produce-core.js"
       - "price-control/produce_test.js"
@@ -53,6 +54,7 @@ jobs:
           node price-control/mix_catalog.js
           node --check price-control/invoice_registry.js
           node price-control/invoice_registry.test.js
+          node price-control/actual_invoice_rows.js
 
       - name: Install Playwright and find hosted Chrome
         run: |
@@ -92,9 +94,9 @@ jobs:
           data=json.loads(Path("price-control/mix_data.json").read_text())
           assert raw["schemaVersion"]==1 and raw["invoiceErrors"]==0
           assert raw["registryVerification"]["registryRead"]>=raw["registryVerification"]["activeRegistry"], "Original registry coverage incomplete"
-          assert len(data["products"])==89 and len(data["groups"])==8
-          assert len({p["id"] for p in data["products"]})==89
-          assert data["stats"]["selectedProducts"]==89
+          assert len(data["products"])==101 and len(data["groups"])==8
+          assert len({p["id"] for p in data["products"]})==101
+          assert data["stats"]["selectedProducts"]==101
           groups={g["id"] for g in data["groups"]}
           assert "olives_black" in groups and "olives_green" in groups
           assert next(p for p in data["products"] if p["id"]=="black_olives")["group"]=="olives_black"

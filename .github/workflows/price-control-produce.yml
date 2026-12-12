@@ -29,6 +29,7 @@ jobs:
           node --check price-control/produce-widget.js
           node price-control/produce_test.js
           node price-control/invoice_registry.test.js
+          node price-control/actual_invoice_rows.js
       - name: Install Playwright
         run: |
           npm init -y >/dev/null 2>&1
