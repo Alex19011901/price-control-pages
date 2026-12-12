@@ -1,0 +1,70 @@
+name: Price Control Closed Archive Identifier Audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-closed-archive-identifier-audit.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      AUDIT_OUTPUT: /tmp/price-control-history-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download exact unresolved archive identifiers
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-2026-targeted-reconciliation
+          run-id: 48995145269
+          github-token: ${{ github.token }}
+          path: /tmp/pc-target-audit
+      - name: Validate read-only audit and actual quantity reader
+        run: |
+          node --check .github/price-control-audit/closed_archive_identifier_audit.js
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-history-audit-auth.json
+      - name: Verify archived identifiers without changing closed periods
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-history-audit-auth.json
+        run: node .github/price-control-audit/closed_archive_identifier_audit.js
+      - name: Publish audit result, without raw unrelated invoice data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-closed-archive-identifier-audit
+          path: /tmp/price-control-history-audit/archive_identifiers.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Verify that all dashboard files remained unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-history-audit-auth.json /tmp/price-control-history-audit-auth.json.*.tmp
