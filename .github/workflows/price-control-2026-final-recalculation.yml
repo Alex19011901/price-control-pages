@@ -37,26 +37,13 @@ jobs:
           node price-control/actual_invoice_rows.js
           node price-control/invoice_registry.test.js
           python -m py_compile .github/price-control-audit/final_recalculation.py
-      - name: Install Playwright
-        run: |
-          npm init -y >/dev/null 2>&1
-          npm install playwright@1.55.0 >/dev/null 2>&1
-          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
-          if [ -n "$CHROME_BIN" ]; then
-            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
-          else
-            npx playwright install --with-deps chromium
-          fi
-      - name: Restore DocsInBox session
-        env:
-          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
-          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
-          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
-        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-final-recalc-auth.json
-      - name: Re-read every price-comparison invoice from actual acceptance
-        env:
-          DOCSINBOX_STORAGE_STATE: /tmp/price-control-final-recalc-auth.json
-        run: node .github/price-control-audit/final_price_facts.js
+      - name: Reuse completed actual acceptance audit (113 of 113 invoices)
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-2026-final-recalculation
+          run-id: 48998878237
+          github-token: ${{ github.token }}
+          path: /tmp/price-control-history-audit
       - name: Apply corrected indices and verified price comparisons
         run: |
           cp .github/price-control-audit/weekly_equal_weight.py price-control/weekly_produce_index.py

@@ -44,9 +44,12 @@ for p in old["periods"]:
     for r in p["rowsData"]:
         add_price(p["supplier"],p["priceDocumentDate"],key(r[0],r[4]),r[5],{"kind":"existing verified price row","period":p["key"],"invoice":r[2],"name":r[0]})
 for sl in read("invoice_price_slices.json")["slices"]:
+    matches={p["supplier"] for p in old["periods"] if p["priceDocumentDate"]==sl["sourceValidDate"] and any(r[1]==sl["supplyDate"] and r[2]==sl["invoice"] for r in p["rowsData"])}
+    sl_supplier=sl.get("supplier") or (next(iter(matches)) if len(matches)==1 else None)
+    if sl_supplier is None:continue
     for r in sl["rows"]:
         if r.get("unmatched") or r.get("price") is None:continue
-        add_price(sl["supplier"],sl["sourceValidDate"],slice_key(r["name"],r["unit"]),r["price"],{"kind":"archived original price slice","invoice":sl["invoice"],"source":sl.get("source"),"sourceRow":r.get("sourceRow"),"sourceName":r.get("priceSourceName"),"sourceUnit":r.get("sourceUnit")})
+        add_price(sl_supplier,sl["sourceValidDate"],slice_key(r["name"],r["unit"]),r["price"],{"kind":"archived original price slice","invoice":sl["invoice"],"source":sl.get("source"),"sourceRow":r.get("sourceRow"),"sourceName":r.get("priceSourceName"),"sourceUnit":r.get("sourceUnit")})
 # Directly verified price-list row from the original Aish 08.12 workbook
 # (index 12, worksheet row 14): exact product name and kg.
 add_price("Айш Гарден","08.12.2026",("лук зеленый","кг"),378,{"kind":"original workbook exact match","source":"ПРАЙС-СВЕТЛЫЙ 08.12.2026(2).xlsx","sourceRow":14,"sourceName":"Лук зеленый","sourceUnit":"кг"})
