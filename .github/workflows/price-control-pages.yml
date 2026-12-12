@@ -21,6 +21,7 @@ on:
       - Price Control Import December 9
       - Price Control Import December 9 Evening
       - Price Control Import December 10
+      - Price Control Import December 11
     types:
       - completed
   workflow_dispatch:
