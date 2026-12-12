@@ -273,5 +273,32 @@ const output={
    coverage:points.at(-1)?.coverage||0,productsWithNoIndex:products.filter(x=>!x.indexUnit&&!displayOnlyIds.has(x.id)).map(x=>x.id),
    points}
 };
+
+// The historical acceptance audit can correct the displayed receipt history.
+// Closed index inputs remain the previously approved immutable snapshot;
+// the exact existing index algorithm is run on that snapshot plus new dates.
+const archivePath=path.join(__dirname,'mix_index_frozen_receipts.json');
+if(fs.existsSync(archivePath)&&process.env.PC_MIX_INDEX_CHILD!=='1'){
+ const assert=require('node:assert/strict'),os=require('node:os'),cp=require('node:child_process');
+ const frozen=JSON.parse(fs.readFileSync(archivePath,'utf8'));
+ assert.equal(frozen.schemaVersion,1);
+ assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(frozen.through)&&Array.isArray(frozen.invoices)&&Array.isArray(frozen.index?.points));
+ assert.ok(frozen.invoices.every(d=>iso(d.date)<=frozen.through),'FROZEN_INDEX_INPUT_OUTSIDE_PERIOD');
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mix-closed-index-'));
+ try{
+  const input=path.join(tmp,'input.json'),result=path.join(tmp,'output.json');
+  fs.writeFileSync(input,JSON.stringify({...data,invoices:[...frozen.invoices,...data.invoices.filter(d=>iso(d.date)>frozen.through)]}));
+  cp.execFileSync(process.execPath,[__filename,input,result],{env:{...process.env,PC_MIX_INDEX_CHILD:'1'},stdio:['ignore','ignore','pipe']});
+  const indexData=JSON.parse(fs.readFileSync(result,'utf8'));
+  assert.deepEqual(indexData.index.points.filter(p=>p.dateIso<=frozen.through),frozen.index.points,'CLOSED_MIX_INDEX_CHANGED');
+  output.index=indexData.index;
+  output.stats.indexedProducts=indexData.stats.indexedProducts;
+  for(const p of output.products){
+   const indexed=indexData.products.find(x=>x.id===p.id);assert.ok(indexed,'INDEX_PRODUCT_MISSING');
+   p.indexUnit=indexed.indexUnit;p.indexedDeliveries=indexed.indexedDeliveries;
+  }
+ }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+}
+
 fs.writeFileSync(OUT,JSON.stringify(output,null,2)+'\n');
 console.log('MIX_BUILD_OK',JSON.stringify(output.stats),'index=',output.index.current,'points=',points.length);
