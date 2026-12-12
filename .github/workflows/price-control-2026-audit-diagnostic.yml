@@ -1,0 +1,51 @@
+name: Price Control 2026 Audit Diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-2026-audit-diagnostic.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      AUDIT_OUTPUT: /tmp/price-control-history-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate diagnostic script
+        run: node --check .github/price-control-audit/diagnostic_2026.js
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-history-audit-auth.json
+      - name: Inspect registry date filter and acceptance layouts (read only)
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-history-audit-auth.json
+        run: node .github/price-control-audit/diagnostic_2026.js
+      - name: Verify that all dashboard files remained unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-history-audit-auth.json /tmp/price-control-history-audit-auth.json.*.tmp
