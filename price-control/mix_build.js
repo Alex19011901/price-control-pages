@@ -148,7 +148,7 @@ function confirmedFrozenPeaPacks(x,name){
   return {pieces:2,gramsPerPack:400};
 }
 // Four user-selected categories: display actual RUB/kg without changing invoice facts or index.
-const DISPLAY_KG_IDS=new Set(['ciabatta_frozen','cranberry_frozen','cherry_frozen_pitted','french_fries']);
+const DISPLAY_KG_IDS=new Set(['ciabatta_frozen','cranberry_frozen','cherry_frozen_pitted','french_fries','blackcurrant_frozen']);
 function displayKgQuantity(x,name,n){
  if(!DISPLAY_KG_IDS.has(x.productId))return null;
  if(n?.u==='кг'&&Number.isFinite(n.qty)&&n.qty>0)return n.qty;

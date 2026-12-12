@@ -5,13 +5,13 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./produce-core');
-const {readAccepted}=require('./accepted_invoice_rows');
+const {readActual,factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
 const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'produce_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const AUDIT_START='2026-12-04';
+const AUDIT_START='2026-12-11';
 const ARCHIVE_THROUGH='2026-12-03';
 const CATALOG_REVISION=1; // Separate fresh-produce catalog.
 const WORKERS=5;
@@ -105,6 +105,7 @@ function num(s){
       else{
       const url=new URL(link,'https://dxbx.ru');
       if(url.origin!=='https://dxbx.ru')throw new Error('PRODUCE_UNTRUSTED_INVOICE_LINK');
+      await page.goto('about:blank');
       await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
       await page.waitForFunction(()=>{
         const c=s=>String(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
@@ -115,7 +116,9 @@ function num(s){
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
       }
-      const detail=await readAccepted(page);
+      const identity=await readIdentity(page);
+      const detail=await readActual(page);
+      if(detail.rows.length+detail.excluded.length!==detail.originalCount)throw Error('FACT_ROW_COVERAGE_INCOMPLETE');
       if(!detail.originalCount)throw new Error('PRODUCE_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
       const items=[];
@@ -124,13 +127,12 @@ function num(s){
         if(!match)continue;
         items.push({...row,productId:match.id});
       }
-      const identity=await readIdentity(page);
       if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
       else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
-        publicId:invoice.publicId,items
+        publicId:invoice.publicId,factSignature:factSignature(detail.rows),items
       });
     }
     async function worker(no){
@@ -174,7 +176,7 @@ function num(s){
       const prev=newest.get(key);
       if(!prev||versionOrder(d,prev)>0)newest.set(key,d);
     }
-    const fresh=[...newest.values()].filter(x=>x.items.length).map(d=>({
+    const fresh=dedupeExactGlobal([...newest.values()]).filter(x=>x.items.length).map(d=>({
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
     }));
@@ -196,7 +198,7 @@ function num(s){
       scanStart:START,lastSupplyIso,
       products:PRODUCTS.length,suppliesScanned:supplies.length,invoicesScanned:scanned,
       registryVerification:{...registryVerification,...registry.diagnostics,supplementInvoices:supplements.length},
-      invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
+      quantitySource:'Приёмка: Кол. факт',invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,
       invoices

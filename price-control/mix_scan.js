@@ -5,13 +5,14 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./mix_catalog');
-const {readAccepted}=require('./accepted_invoice_rows');
+const {classify:classifyProduce}=require('./produce-core');
+const {readActual,factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
 const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const MIN_DATE='2026-01-01';
 const RECHECK_DAYS=45;
-const CATALOG_REVISION=11; // Correct the verified December Knyaz Igor cheese classification.
+const CATALOG_REVISION=12; // Correct the verified December Knyaz Igor cheese classification.
 const WORKERS=5;
 if(!AUTH||!fs.existsSync(AUTH))throw new Error('DOCSINBOX_AUTH_MISSING');
 const old=fs.existsSync(OUT)?JSON.parse(fs.readFileSync(OUT,'utf8')):null;
@@ -19,7 +20,7 @@ function pastDays(isoDate,days){
   return new Date(Date.parse(isoDate+'T12:00:00Z')-days*86400000).toISOString().slice(0,10);
 }
 if(old?.catalogRevision!==CATALOG_REVISION)throw Error('MIX_ARCHIVE_MIGRATION_REQUIRED');
-const START=activeStart('2026-12-04',RECHECK_DAYS);
+const START=activeStart('2026-12-11',RECHECK_DAYS);
 const PROTECTED_BEFORE=START;
 const AUDIT_FROM='2026-11-28';
 function versionOrder(a,b){
@@ -122,6 +123,7 @@ function num(s){
       else{
       const url=new URL(link,'https://dxbx.ru');
       if(url.origin!=='https://dxbx.ru')throw new Error('MIX_UNTRUSTED_INVOICE_LINK');
+      await page.goto('about:blank');
       await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
       await page.waitForFunction(()=>{
         const c=s=>String(s||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
@@ -132,7 +134,9 @@ function num(s){
         return table&&[...table.querySelectorAll('tr')].some(tr=>tr.querySelectorAll(':scope > td').length>=5);
       },undefined,{timeout:30000});
       }
-      const detail=await readAccepted(page);
+      const identity=await readIdentity(page);
+      const detail=await readActual(page);
+      if(detail.rows.length+detail.excluded.length!==detail.originalCount)throw Error('FACT_ROW_COVERAGE_INCOMPLETE');
       if(!detail.originalCount)throw new Error('MIX_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
       const items=[];
@@ -143,15 +147,14 @@ function num(s){
       }
       const sourceDate=detail.title.match(/(?:^|\s)от\s+(\d{2}\.\d{2}\.\d{4})/i)?.[1]||null;
       if(iso(supply.date)>=AUDIT_FROM||(sourceDate&&iso(sourceDate)>=AUDIT_FROM)){
-        console.log('MIX_RECEIPT_AUDIT '+JSON.stringify({date:supply.date,sourceDate,supplier:supply.supplier,invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,rows:detail.rows.length,selected:items.map(x=>({name:x.name,id:x.productId,qty:x.qty,unit:x.unit,sum:x.sum})),notSelected:detail.rows.length-items.length}));
+        console.log('MIX_RECEIPT_AUDIT '+JSON.stringify({date:supply.date,sourceDate,supplier:supply.supplier,invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,rows:detail.rows.length,selected:items.map(x=>({name:x.name,id:x.productId,qty:x.qty,unit:x.unit,sum:x.sum})),originalRows:detail.originalCount,zeroFactRows:detail.excluded.length,notSelected:detail.rows.length-items.length,untracked:detail.rows.filter(r=>!classify(r.name)&&!classifyProduce(r.name)).map(r=>({name:r.name,qty:r.qty,sum:r.sum,unit:r.unit}))}));
       }
-      const identity=await readIdentity(page);
       if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
       else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
-        publicId:invoice.publicId,items
+        publicId:invoice.publicId,factSignature:factSignature(detail.rows),items
       });
     }
     async function worker(no){
@@ -195,7 +198,7 @@ function num(s){
       const prev=newest.get(key);
       if(!prev||versionOrder(d,prev)>0)newest.set(key,d);
     }
-    const fresh=[...newest.values()].map(d=>selectConfirmedEcorReceipt(d,docs,old?.invoices||[])).filter(x=>x.items.length).map(d=>({
+    const fresh=dedupeExactGlobal([...newest.values()]).map(d=>selectConfirmedEcorReceipt(d,docs,old?.invoices||[])).filter(x=>x.items.length).map(d=>({
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       ...(d.latestSourceVersion?{latestSourceVersion:d.latestSourceVersion,receiptConfirmation:d.receiptConfirmation}:{}),
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
@@ -213,7 +216,7 @@ function num(s){
       scanStart:START,lastSupplyIso,
       products:PRODUCTS.length,suppliesScanned:supplies.length,invoicesScanned:scanned,
       registryVerification:{...registryVerification,...registry.diagnostics,supplementInvoices:supplements.length},
-      invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
+      quantitySource:'Приёмка: Кол. факт',invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,
       invoices

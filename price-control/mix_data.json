@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T03:23:45.873Z",
+  "generatedAt": "2026-12-12T12:04:53.502Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -26699,6 +26699,347 @@
       ],
       "count": 7,
       "indexedDeliveries": 0
+    },
+    {
+      "id": "beef_ribeye",
+      "label": "Говядина — рибай",
+      "group": "meat",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "beef_ribeye",
+          "date": "11.12.2026",
+          "dateIso": "2026-12-11",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД1112/0507",
+          "qty": 10.33,
+          "sum": 30932.92,
+          "unit": "кг",
+          "fact": 2994.47,
+          "name": "Говядина Рибай толстый край б/к зачищ 9реб ~20кг/кор grain fed Rioplatense Аргентина(КОР)(КОД 73175)(-18°С),кг (73175)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10.33
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "borodinsky_700",
+      "label": "Хлеб бородинский формовой — 700 г",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "borodinsky_700",
+          "date": "11.12.2026",
+          "dateIso": "2026-12-11",
+          "supplier": "ООО \"Парадис Экзотика\"",
+          "invoice": "ПЭ-43686",
+          "qty": 5,
+          "sum": 471.3,
+          "unit": "шт",
+          "fact": 94.26,
+          "name": "Хлеб Бородинский Формовой 700 г,шт (00-00000518)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3.5
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "pistachio_peeled",
+      "label": "Фисташки очищенные",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "pistachio_peeled",
+          "date": "11.12.2026",
+          "dateIso": "2026-12-11",
+          "supplier": "ООО \"Парадис Экзотика\"",
+          "invoice": "ПЭ-43686",
+          "qty": 0.38,
+          "sum": 1849.25,
+          "unit": "кг",
+          "fact": 4866.45,
+          "name": "Фисташки Очищенные,кг (00-00000892)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.38
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "jubilee_cookies_403",
+      "label": "Печенье Юбилейное традиционное — 403 г",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "jubilee_cookies_403",
+          "date": "09.12.2026",
+          "dateIso": "2026-12-09",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610987590199",
+          "qty": 12,
+          "sum": 1512.84,
+          "unit": "шт",
+          "fact": 126.07,
+          "name": "403Г ПЕЧЕНЬЕ ЮБИЛЕЙНОЕ ТРАДИЦИОННОЕ,ШТ (218671)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4.836
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "pasta_horns_450",
+      "label": "Макароны MAKFA рожки — 450 г",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "pasta_horns_450",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 5,
+          "sum": 345,
+          "unit": "шт",
+          "fact": 69,
+          "name": "450Г МАКАРОНЫ МАКФА РОЖКИ ГЛАДКИЕ,ШТ (75946)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.25
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "pasta_picolletti_450",
+      "label": "Макароны MAKFA полубублики — 450 г",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "pasta_picolletti_450",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 5,
+          "sum": 345,
+          "unit": "шт",
+          "fact": 69,
+          "name": "450Г МАКАРОНЫ MAKFA ПИКОЛЛЕТТИ ПОЛУБУБЛИКИ,шт (228319)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.25
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "pickled_cornichons_18l",
+      "label": "Корнишоны маринованные — 1,8 л",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "pickled_cornichons_18l",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 5,
+          "sum": 2095,
+          "unit": "шт",
+          "fact": 419,
+          "name": "1,8Л КОРНИШОНЫ METRO CHEF МАРИНОВАННЫЕ,ШТ (118811)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 9
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "blackcurrant_frozen",
+      "label": "Смородина чёрная замороженная",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "blackcurrant_frozen",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 1,
+          "sum": 5499,
+          "unit": "шт",
+          "fact": 5499,
+          "name": "10КГ ЧЕРНАЯ СМОРОДИНА БЫСТРОЗАМОРОЖЕННАЯ,ШТ (205631)",
+          "displayFact": 549.9,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "rice_parboiled_900",
+      "label": "Рис Мистраль Янтарь пропаренный — 900 г",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "rice_parboiled_900",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 8,
+          "sum": 1288,
+          "unit": "шт",
+          "fact": 161,
+          "name": "900Г РИС МИСТРАЛЬ ЯНТАРЬ ПРОПАРЕННЫЙ,ШТ (469028)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 7.2
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "herring_matias_1kg",
+      "label": "Сельдь Матиас оригинал — 1 кг",
+      "group": "seafood",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "herring_matias_1kg",
+          "date": "08.12.2026",
+          "dateIso": "2026-12-08",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610984480199",
+          "qty": 3,
+          "sum": 2247,
+          "unit": "шт",
+          "fact": 749,
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3
+        },
+        {
+          "productId": "herring_matias_1kg",
+          "date": "05.12.2026",
+          "dateIso": "2026-12-05",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610974720199",
+          "qty": 4,
+          "sum": 2996,
+          "unit": "шт",
+          "fact": 749,
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4
+        }
+      ],
+      "count": 2,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "vanilla_sugar_1kg",
+      "label": "Сахар ванильный — 1 кг",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "vanilla_sugar_1kg",
+          "date": "05.12.2026",
+          "dateIso": "2026-12-05",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610974720199",
+          "qty": 2,
+          "sum": 461.18,
+          "unit": "шт",
+          "fact": 230.59,
+          "name": "1КГ ВАНИЛЬНЫЙ САХАР METRO CHEF,ШТ (202875)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
+    },
+    {
+      "id": "powdered_sugar_1kg",
+      "label": "Сахарная пудра — 1 кг",
+      "group": "grocery",
+      "indexUnit": null,
+      "deliveries": [
+        {
+          "productId": "powdered_sugar_1kg",
+          "date": "05.12.2026",
+          "dateIso": "2026-12-05",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9610974720199",
+          "qty": 2,
+          "sum": 318.02,
+          "unit": "шт",
+          "fact": 159.01,
+          "name": "1КГ САХАРНАЯ ПУДРА METRO CHEF,шт (202876)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        }
+      ],
+      "count": 1,
+      "indexedDeliveries": 0
     }
   ],
   "suppliers": [
@@ -26721,13 +27062,13 @@
     "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\""
   ],
   "stats": {
-    "selectedProducts": 89,
-    "productsWithData": 88,
+    "selectedProducts": 101,
+    "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 17,
-    "matchedDeliveries": 1516,
-    "matchedInvoices": 525,
-    "rawMatchedInvoices": 574,
+    "matchedDeliveries": 1529,
+    "matchedInvoices": 526,
+    "rawMatchedInvoices": 575,
     "duplicateDocumentsRemoved": 49,
     "lastSupplyIso": "2026-12-12",
     "scanStart": "2026-12-04"

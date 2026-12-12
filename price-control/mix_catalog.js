@@ -111,6 +111,20 @@ const PRODUCTS=[
   {id:'french_fries',label:'Картофель фри',group:'grocery',displayOnly:true,re:/картофел[ья]\s+фри/,exclude:/готовое\s+блюдо|пюре/},
   {id:'dry_yeast',label:'Дрожжи сухие',group:'grocery',displayOnly:true,re:/дрожж.{0,30}сухи|сухи.{0,30}дрожж/},
   {id:'tempura_flour',label:'Мука темпурная',group:'grocery',displayOnly:true,re:/мук.{0,40}темпур|темпур.{0,40}мук/},
+  // 11 December audit: new history-only families, excluded from the existing index.
+  {id:'beef_ribeye',label:'Говядина — рибай',group:'meat',displayOnly:true,re:/(?:говядин|говяж).{0,80}(?:рибай|ribeye)|(?:рибай|ribeye).{0,80}(?:говядин|говяж)/},
+  {id:'borodinsky_700',label:'Хлеб бородинский формовой — 700 г',group:'grocery',displayOnly:true,re:/хлеб.{0,60}бородин|бородин.{0,60}хлеб/,require:/(?=.*формов)(?=.*700\s*(?:г|гр)(?=$|[^а-яa-z]))/,exclude:/резан|нарез/},
+  {id:'pistachio_peeled',label:'Фисташки очищенные',group:'grocery',displayOnly:true,re:/фисташк.{0,40}очищ|очищ.{0,40}фисташк/},
+  {id:'jubilee_cookies_403',label:'Печенье Юбилейное традиционное — 403 г',group:'grocery',displayOnly:true,re:/печень[ея].{0,40}юбилейн/,require:/(?=.*традицион)(?=.*403\s*(?:г|гр)(?=$|[^а-яa-z]))/},
+  {id:'pasta_horns_450',label:'Макароны MAKFA рожки — 450 г',group:'grocery',displayOnly:true,re:/макарон.{0,60}рожки/,require:/(?=.*(?:макфа|makfa))(?=.*450\s*(?:г|гр)(?=$|[^а-яa-z]))/},
+  {id:'pasta_picolletti_450',label:'Макароны MAKFA полубублики — 450 г',group:'grocery',displayOnly:true,re:/макарон.{0,70}(?:полубублик|пиколлетти|picolletti)/,require:/(?=.*(?:макфа|makfa))(?=.*450\s*(?:г|гр)(?=$|[^а-яa-z]))/},
+  {id:'pickled_cornichons_18l',label:'Корнишоны маринованные — 1,8 л',group:'grocery',displayOnly:true,re:/корнишон.{0,60}маринован|маринован.{0,60}корнишон/,require:/1[,.]8\s*л(?=$|[^а-яa-z])/},
+  {id:'blackcurrant_frozen',label:'Смородина чёрная замороженная',group:'grocery',displayOnly:true,re:/смородин.{0,40}черн|черн.{0,40}смородин/,require:/заморо[жз]|с\/м/,exclude:/сок|пюре|сироп|соус/},
+  {id:'rice_parboiled_900',label:'Рис Мистраль Янтарь пропаренный — 900 г',group:'grocery',displayOnly:true,re:/(?:^|[^\p{L}])рис(?=$|[^\p{L}])/u,require:/(?=.*мистраль)(?=.*янтар)(?=.*пропарен)(?=.*900\s*(?:г|гр)(?=$|[^а-яa-z]))/},
+  {id:'herring_matias_1kg',label:'Сельдь Матиас оригинал — 1 кг',group:'seafood',displayOnly:true,re:/сельд.{0,40}филе|филе.{0,40}сельд/,require:/(?=.*матиас)(?=.*оригинал)(?=.*1\s*кг(?=$|[^а-яa-z]))/},
+  {id:'vanilla_sugar_1kg',label:'Сахар ванильный — 1 кг',group:'grocery',displayOnly:true,re:/сахар.{0,35}ванильн|ванильн.{0,35}сахар/,require:/1\s*кг(?=$|[^а-яa-z])/},
+  {id:'powdered_sugar_1kg',label:'Сахарная пудра — 1 кг',group:'grocery',displayOnly:true,re:/сахарн.{0,35}пудр|пудр.{0,35}сахарн/,require:/1\s*кг(?=$|[^а-яa-z])/},
+
 ];
 function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();}
 function classify(name){
@@ -127,8 +141,8 @@ function unit(s){return norm(s).replace(/[.]/g,'');}
 module.exports={GROUPS,PRODUCTS,klassify:classify,classify,iso,round2,unit,norm};
 if(require.main===module){
   const assert=require('node:assert/strict');
-  assert.equal(PRODUCTS.length,89);
-  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,89);
+  assert.equal(PRODUCTS.length,101);
+  assert.equal(new Set(PRODUCTS.map(p=>p.id)).size,101);
   const yes=[
     ["Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",'cheese_knyaz_igor'],
     ["*Чиабатта 265гр Европейский хлеб (16 шт/кор),шт (00-00004148)","ciabatta_frozen"],

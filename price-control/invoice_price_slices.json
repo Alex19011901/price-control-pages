@@ -6314,7 +6314,7 @@
       "invoice": "ПЭ-43686",
       "supplyDate": "11.12.2026",
       "supplier": "Парадис Экзотика",
-      "source": "Светлый 08,12 (1).xlsx",
+      "source": "Светлый 08,12.xlsx",
       "sourceValidDate": "08.12.2026",
       "rows": [
         {
@@ -6336,11 +6336,38 @@
           "matchMethod": "exact normalized name + unit"
         },
         {
+          "name": "Перец болгарский красный 1-кат",
+          "unit": "кг",
+          "price": 271.64,
+          "priceSourceName": "Перец болгарский красный 1-кат",
+          "sourceRow": 367,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Перец болгарский желтый 1-кат",
+          "unit": "кг",
+          "price": 426.62,
+          "priceSourceName": "Перец болгарский желтый 1-кат",
+          "sourceRow": 365,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
           "name": "Баклажаны",
           "unit": "кг",
           "price": 446.83,
           "priceSourceName": "Баклажаны",
           "sourceRow": 189,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Томаты Банч (Фламенко)",
+          "unit": "кг",
+          "price": 546.82,
+          "priceSourceName": "Томаты Банч (Фламенко)",
+          "sourceRow": 442,
           "sourceUnit": "кг",
           "matchMethod": "exact normalized name + unit"
         },
@@ -6359,6 +6386,15 @@
           "price": 188.49,
           "priceSourceName": "Томаты Черри красные 250г 1-кат",
           "sourceRow": 455,
+          "sourceUnit": "шт",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Хлеб Бородинский Формовой 700 г",
+          "unit": "шт",
+          "price": 94.26,
+          "priceSourceName": "Хлеб Бородинский Формовой 700 г",
+          "sourceRow": 1425,
           "sourceUnit": "шт",
           "matchMethod": "exact normalized name + unit"
         },
@@ -6404,6 +6440,42 @@
           "price": 1552.26,
           "priceSourceName": "Романо Лукас",
           "sourceRow": 392,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Малина",
+          "unit": "кг",
+          "price": 5174.19,
+          "priceSourceName": "Малина",
+          "sourceRow": 522,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Ежевика",
+          "unit": "кг",
+          "price": 10865.79,
+          "priceSourceName": "Ежевика",
+          "sourceRow": 520,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Клубника",
+          "unit": "кг",
+          "price": 2663.23,
+          "priceSourceName": "Клубника",
+          "sourceRow": 521,
+          "sourceUnit": "кг",
+          "matchMethod": "exact normalized name + unit"
+        },
+        {
+          "name": "Фисташки Очищенные",
+          "unit": "кг",
+          "price": 4866.44,
+          "priceSourceName": "Фисташки Очищенные",
+          "sourceRow": 566,
           "sourceUnit": "кг",
           "matchMethod": "exact normalized name + unit"
         }

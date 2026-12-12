@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "catalogRevision": 11,
-  "generatedAt": "2026-12-12T03:23:45.873Z",
+  "catalogRevision": 12,
+  "generatedAt": "2026-12-12T12:04:53.502Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-04",
   "lastSupplyIso": "2026-12-12",
-  "products": 89,
+  "products": 101,
   "suppliesScanned": 35,
   "invoicesScanned": 41,
   "registryVerification": {
@@ -24,7 +24,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 574,
+  "matchedInvoices": 575,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -17595,6 +17595,22 @@
           "sum": 990
         },
         {
+          "line": 8,
+          "productId": "vanilla_sugar_1kg",
+          "name": "1КГ ВАНИЛЬНЫЙ САХАР METRO CHEF,ШТ (202875)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 461.18
+        },
+        {
+          "line": 9,
+          "productId": "powdered_sugar_1kg",
+          "name": "1КГ САХАРНАЯ ПУДРА METRO CHEF,шт (202876)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 318.02
+        },
+        {
           "line": 10,
           "productId": "green_olives",
           "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
@@ -17633,6 +17649,14 @@
           "unit": "ШТ",
           "qty": 9,
           "sum": 1701
+        },
+        {
+          "line": 15,
+          "productId": "herring_matias_1kg",
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 2996
         },
         {
           "line": 17,
@@ -17755,12 +17779,28 @@
       "version": 1,
       "items": [
         {
+          "line": 1,
+          "productId": "pasta_horns_450",
+          "name": "450Г МАКАРОНЫ МАКФА РОЖКИ ГЛАДКИЕ,ШТ (75946)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 345
+        },
+        {
           "line": 3,
           "productId": "frozen_peas",
           "name": "1КГ ГОРОШЕК ARO ЗЕЛЕНЫЙ ЗАМОРОЖЕННЫЙ,ШТ (115671)",
           "unit": "ШТ",
           "qty": 3,
           "sum": 736.5
+        },
+        {
+          "line": 4,
+          "productId": "pickled_cornichons_18l",
+          "name": "1,8Л КОРНИШОНЫ METRO CHEF МАРИНОВАННЫЕ,ШТ (118811)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 2095
         },
         {
           "line": 6,
@@ -17803,6 +17843,22 @@
           "sum": 4497
         },
         {
+          "line": 14,
+          "productId": "blackcurrant_frozen",
+          "name": "10КГ ЧЕРНАЯ СМОРОДИНА БЫСТРОЗАМОРОЖЕННАЯ,ШТ (205631)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 5499
+        },
+        {
+          "line": 16,
+          "productId": "pasta_picolletti_450",
+          "name": "450Г МАКАРОНЫ MAKFA ПИКОЛЛЕТТИ ПОЛУБУБЛИКИ,шт (228319)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 345
+        },
+        {
           "line": 19,
           "productId": "pizza_sausages",
           "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
@@ -17817,6 +17873,14 @@
           "unit": "ШТ",
           "qty": 2,
           "sum": 1497.98
+        },
+        {
+          "line": 22,
+          "productId": "herring_matias_1kg",
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 2247
         },
         {
           "line": 23,
@@ -17841,6 +17905,14 @@
           "unit": "ШТ",
           "qty": 24,
           "sum": 10536
+        },
+        {
+          "line": 27,
+          "productId": "rice_parboiled_900",
+          "name": "900Г РИС МИСТРАЛЬ ЯНТАРЬ ПРОПАРЕННЫЙ,ШТ (469028)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 1288
         },
         {
           "line": 29,
@@ -18011,6 +18083,14 @@
           "sum": 1899
         },
         {
+          "line": 3,
+          "productId": "jubilee_cookies_403",
+          "name": "403Г ПЕЧЕНЬЕ ЮБИЛЕЙНОЕ ТРАДИЦИОННОЕ,ШТ (218671)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 1512.84
+        },
+        {
           "line": 4,
           "productId": "puff_pastry",
           "name": "500Г ТЕСТО СЛОЁНОЕ ХЛЕБНЫЙ ДОМ ЗВЁЗДНОЕ БЕЗДРОЖЖЕВОЕ ЗАМ,УП (361517)",
@@ -18102,6 +18182,30 @@
     },
     {
       "date": "11.12.2026",
+      "supplier": "ООО \"Парадис Экзотика\"",
+      "invoice": "ПЭ-43686",
+      "version": 1,
+      "items": [
+        {
+          "line": 9,
+          "productId": "borodinsky_700",
+          "name": "Хлеб Бородинский Формовой 700 г,шт (00-00000518)",
+          "unit": "шт",
+          "qty": 5,
+          "sum": 471.3
+        },
+        {
+          "line": 18,
+          "productId": "pistachio_peeled",
+          "name": "Фисташки Очищенные,кг (00-00000892)",
+          "unit": "кг",
+          "qty": 0.38,
+          "sum": 1849.25
+        }
+      ]
+    },
+    {
+      "date": "11.12.2026",
       "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
       "invoice": "ТД1112/0507",
       "version": 1,
@@ -18115,6 +18219,14 @@
           "sum": 23277.41
         },
         {
+          "line": 2,
+          "productId": "beef_ribeye",
+          "name": "Говядина Рибай толстый край б/к зачищ 9реб ~20кг/кор grain fed Rioplatense Аргентина(КОР)(КОД 73175)(-18°С),кг (73175)",
+          "unit": "кг",
+          "qty": 10.33,
+          "sum": 30932.92
+        },
+        {
           "line": 3,
           "productId": "chicken_fillet",
           "name": "Куриное филе грудки б/кожи ~1кг/лоток ( ~330грх3шт) РПТ Азбука Птицы™ Россия (КОД 73389) (-18°С),кг (73389)",
@@ -18124,5 +18236,11 @@
         }
       ]
     }
-  ]
+  ],
+  "factQuantityFrom": "2026-12-11",
+  "repairVerification": {
+    "auditRunId": 48971930085,
+    "uniqueDocs": 2,
+    "uniqueRows": 21
+  }
 }
