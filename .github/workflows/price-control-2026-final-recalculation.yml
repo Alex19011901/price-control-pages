@@ -1,0 +1,94 @@
+name: Price Control 2026 Final Recalculation
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-2026-final-recalculation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  recalc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      AUDIT_OUTPUT: /tmp/price-control-history-audit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download independently verified historical invoice identities
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-2026-targeted-reconciliation
+          run-id: 48995145269
+          github-token: ${{ github.token }}
+          path: /tmp/pc-target-audit
+      - name: Validate audit and receipt parser
+        run: |
+          node --check .github/price-control-audit/final_price_facts.js
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+          python -m py_compile .github/price-control-audit/final_recalculation.py
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-final-recalc-auth.json
+      - name: Re-read every price-comparison invoice from actual acceptance
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-final-recalc-auth.json
+        run: node .github/price-control-audit/final_price_facts.js
+      - name: Apply corrected indices and verified price comparisons
+        run: |
+          cp .github/price-control-audit/weekly_equal_weight.py price-control/weekly_produce_index.py
+          cp .github/price-control-audit/test_weekly_equal_weight.py price-control/test_weekly_produce_index.py
+          cp .github/price-control-audit/purchase_history_test_corrected.js price-control/purchase_history_test.js
+          cp .github/price-control-audit/purchase_history_live_test_corrected.js price-control/purchase_history_live_test.js
+          python .github/price-control-audit/final_recalculation.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          python -m unittest discover -s price-control -p test_unified_product_index.py
+          python price-control/verify_price_20261124.py
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          git diff --exit-code -- price-control/mix_receipts.json price-control/produce_receipts.json price-control/purchase_history.json price-control/invoice_price_slices.json
+      - name: Publish verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-2026-final-recalculation
+          path: |
+            /tmp/price-control-history-audit/price_facts.json
+            /tmp/pc-final-recalc/result.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Commit only validated corrected calculations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/full.json price-control/current.json price-control/mix_data.json price-control/mix_index_frozen_receipts.json price-control/weekly_produce_index_receipts.json price-control/weekly_produce_index.py price-control/test_weekly_produce_index.py price-control/purchase_history_test.js price-control/purchase_history_live_test.js
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Recalculate both indices and verified 2026 price comparisons from actual acceptance"
+          git push origin HEAD:main
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-final-recalc-auth.json /tmp/price-control-final-recalc-auth.json.*.tmp
