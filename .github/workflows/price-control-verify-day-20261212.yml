@@ -1,0 +1,93 @@
+name: Price Control December 12 Read-only Verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-verify-day-20261212.yml"
+permissions:
+  contents: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-verify-day-auth.json
+      - name: Verify December 12 registry and actual food receipts without writing
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-verify-day-auth.json
+        run: |
+          node <<'NODE'
+          'use strict';
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          const {readRegistry,openRegistryReceipt,readIdentity,Reconciliation}=require('./price-control/invoice_registry');
+          const {readActual}=require('./price-control/actual_invoice_rows');
+          const M=require('./price-control/mix_catalog'),P=require('./price-control/produce-core');
+          const mix=require('./price-control/mix_receipts.json'),produce=require('./price-control/produce_receipts.json');
+          const iso='2026-12-12',ru='12.12.2026',egais=s=>/^TTN[-\s]/i.test(String(s||''));
+          const key=(invoice,id,qty,unit,sum)=>JSON.stringify([invoice,id,Number(qty),String(unit).toLowerCase().replace(/\./g,''),Math.round(Number(sum)*100)]);
+          const stored=(data)=>data.invoices.filter(d=>d.date===ru).flatMap(d=>d.items.map(r=>key(d.invoice,r.productId,r.qty,r.unit,r.sum))).sort();
+          (async()=>{
+            const browser=await chromium.launch({headless:true,...(process.env.MIX_CHROME_EXECUTABLE?{executablePath:process.env.MIX_CHROME_EXECUTABLE}:{})});
+            try{
+              const context=await browser.newContext({storageState:process.env.DOCSINBOX_STORAGE_STATE});
+              const registry=await readRegistry(context,iso);
+              const active=registry.rows.filter(r=>r.iso===iso&&r.status.toLowerCase()!=='аннулирована');
+              console.log('DAY_REGISTRY '+JSON.stringify(active.map(r=>({supplier:r.supplier,invoice:r.number,version:r.version,status:r.status,egais:r.egais}))));
+              const ordinary=active.filter(r=>!egais(r.number));
+              const recon=new Reconciliation(ordinary,iso);
+              const page=await context.newPage(),found={mix:[],produce:[]},untracked=[],unreadable=[];
+              for(const task of recon.missingTasks()){
+                try{
+                  await openRegistryReceipt(page,task);
+                  const identity=await readIdentity(page);
+                  const detail=await readActual(page);
+                  assert.ok(detail.originalCount&&detail.rows.length+detail.excluded.length===detail.originalCount,'INCOMPLETE_ACTUAL_ROWS');
+                  recon.noteLegacy(task,detail,identity);
+                  const number=task.invoice.number;
+                  for(const r of detail.rows){
+                    const m=M.classify(r.name),p=P.classify(r.name);
+                    if(m)found.mix.push(key(number,m.id,r.qty,r.unit,r.sum));
+                    if(p)found.produce.push(key(number,p.id,r.qty,r.unit,r.sum));
+                    if(!m&&!p)untracked.push({invoice:number,name:r.name,qty:r.qty,unit:r.unit});
+                  }
+                  console.log('DAY_ACTUAL '+JSON.stringify({invoice:number,supplier:task.supply.supplier,ordered:detail.originalCount,accepted:detail.rows.length,excluded:detail.excluded.length}));
+                }catch(e){unreadable.push({invoice:task.invoice.number,supplier:task.supply.supplier,reason:String(e.message||e).split('\n')[0].slice(0,160)});}
+              }
+              console.log('DAY_COMPARE '+JSON.stringify({active:active.length,excludedExplicitEgais:active.length-ordinary.length,read:ordinary.length-unreadable.length,unreadable,untracked,mixExpected:found.mix.sort(),mixStored:stored(mix),produceExpected:found.produce.sort(),produceStored:stored(produce)}));
+              if(unreadable.length)throw Error('UNREADABLE_ORDINARY_REGISTRY_DOCUMENTS');
+              recon.verify();
+              assert.deepEqual(found.mix.sort(),stored(mix),'MIX_DIFFERENCE');
+              assert.deepEqual(found.produce.sort(),stored(produce),'PRODUCE_DIFFERENCE');
+              console.log('DAY_ACTUAL_REGISTRY_MATCH_VERIFIED');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(String(e.message||e).slice(0,350));process.exit(1);});
+          NODE
+      - name: Verify dashboard unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-verify-day-auth.json /tmp/price-control-verify-day-auth.json.*.tmp
