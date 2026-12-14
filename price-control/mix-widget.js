@@ -157,7 +157,7 @@ function install(){
  '<div class="mix-table-scroll"><table class="mix-table"><thead><tr>'+
  '<th>Товар</th><th>Последняя закупка</th><th>Пред. 1</th><th>Пред. 2</th><th>Пред. 3</th><th>Пред. 4</th><th>Пред. 5</th>'+
  '</tr></thead><tbody id="mixRows"><tr><td colspan="7">Загрузка истории…</td></tr></tbody></table></div>'+
- '<div class="mix-note">История закупок DocsInBox по всем поставщикам. В каждом столбце дата, фактическая цена и поставщик; номер накладной и полное название видны при наведении. Несколько строк одного товара в одной накладной объединяются по сумме и количеству. Яйца показываются по цене за 1 шт; креветки и коробки с указанным весом — за 1 кг. Варианты филе утки на коже собраны в одну строку, а для остальных товаров сохраняется единица накладной. Сахар ARO кусковой и кристаллический показаны отдельно, цена за 1 кг. Кристаллический сахар, мёд, свиная шея и отдельная строка куриного бедра добавлены в историю закупок без изменения индекса. Цены по этим позициям показываются за кг, когда вес подтверждён накладной. Оливки 850 г и маслины 820 г показаны отдельно (цена за банку); оливки 300 г — за штуку. Фасовки другого веса здесь не показываются.</div>';
+ '<div class="mix-note">История закупок DocsInBox по всем поставщикам. В каждом столбце дата, фактическая цена и поставщик; номер накладной и полное название видны при наведении. Несколько строк одного товара в одной накладной объединяются по сумме и количеству. Яйца показываются по цене за 1 шт; креветки и коробки с указанным весом — за 1 кг. Варианты филе утки на коже собраны в одну строку, а для остальных товаров сохраняется единица накладной. Сахар ARO кусковой и кристаллический показаны отдельно, цена за 1 кг. Кристаллический сахар, мёд, свиная шея и отдельная строка куриного бедра добавлены в историю закупок без изменения индекса. Цены по этим позициям показываются за кг, когда вес подтверждён накладной. Оливки 850 г и маслины 820 г показаны отдельно (цена за банку); оливки 300 г — за штуку. Фасовки другого веса здесь не показываются. Прочие продукты с 12.12.2026 показываются отдельно, по точной номенклатуре, поставщику и единице накладной, без включения в индекс.</div>';
  const b=document.createElement('section');b.id='mixIndexCard';b.className='card mix-index-card';
  b.innerHTML=
  '<div class="mix-title"><h2>Индекс Микс</h2><span class="mix-muted">База 100</span></div>'+
@@ -250,11 +250,13 @@ async function load(){
  if(!r.ok)throw new Error('HTTP '+r.status);
  const j=await r.json();
  if(!Array.isArray(j.products)||!Array.isArray(j.groups)||!j.index)throw new Error('Неверный формат данных');
- state={...j,groups:[...j.groups.filter(g=>!OLIVE_GROUP_IDS.has(g.id)),...OLIVE_VIEW_GROUPS]};
+ const other=Array.isArray(j.otherProducts)?j.otherProducts:[];
+ state={...j,products:[...j.products,...other],groups:[...j.groups.filter(g=>!OLIVE_GROUP_IDS.has(g.id)),...OLIVE_VIEW_GROUPS,...(other.length?[{id:'other_food',label:'Прочие продукты (вне индекса)'}]:[])]};
+ const suppliers=[...new Set([...j.suppliers,...other.flatMap(p=>p.deliveries.map(r=>r.supplier))])].sort((a,b)=>a.localeCompare(b,'ru'));
  id('mixGroup').innerHTML='<option value="">Все категории</option>'+state.groups.map(g=>'<option value="'+esc(g.id)+'">'+esc(g.label)+'</option>').join('');
- id('mixSupplier').innerHTML='<option value="">Все поставщики</option>'+j.suppliers.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+ id('mixSupplier').innerHTML='<option value="">Все поставщики</option>' +suppliers.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
  id('mixUpdated').textContent='По '+(j.stats.lastSupplyIso||'—');
- id('mixMeta').textContent='Выбрано '+j.stats.selectedProducts+' · с закупками '+j.stats.productsWithData+' · поставщиков '+j.stats.suppliers+' · записей '+j.stats.matchedDeliveries;
+ id('mixMeta').textContent='Выбрано '+j.stats.selectedProducts+' · с закупками '+j.stats.productsWithData+' · поставщиков '+j.stats.suppliers+' · записей '+j.stats.matchedDeliveries+(other.length?' · прочих продуктов '+other.length+' (вне индекса)':'');
  renderTable();draw();
 }
 function init(){

@@ -7,6 +7,9 @@ on:
       - "price-control/mix_catalog.js"
       - "price-control/mix_scan.js"
       - "price-control/mix_build.js"
+      - "price-control/food_scope.js"
+      - "price-control/other_products.js"
+      - "price-control/other_products.test.js"
       - "price-control/prepare_dxbx_auth.js"
       - "price-control/invoice_registry.js"
       - "price-control/invoice_registry.test.js"
@@ -55,6 +58,7 @@ jobs:
           node --check price-control/invoice_registry.js
           node price-control/invoice_registry.test.js
           node price-control/actual_invoice_rows.js
+          node price-control/other_products.test.js
 
       - name: Install Playwright and find hosted Chrome
         run: |
@@ -95,6 +99,11 @@ jobs:
           assert raw["schemaVersion"]==1 and raw["invoiceErrors"]==0
           assert raw["registryVerification"]["registryRead"]>=raw["registryVerification"]["activeRegistry"], "Original registry coverage incomplete"
           assert len(data["products"])==101 and len(data["groups"])==8
+          others=data.get("otherProducts",[])
+          assert all(p["displayOnly"] and p["indexUnit"] is None and p["indexedDeliveries"]==0 for p in others)
+          expected_other=sum(len(d["items"]) for d in raw.get("otherReceipts",[]))
+          assert data["stats"]["otherReceiptRows"]==expected_other==sum(len(r["sourceLines"]) for p in others for r in p["deliveries"])
+          assert len({p["id"] for p in others})==len(others)
           assert len({p["id"] for p in data["products"]})==101
           assert data["stats"]["selectedProducts"]==101
           groups={g["id"] for g in data["groups"]}

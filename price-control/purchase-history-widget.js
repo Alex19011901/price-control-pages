@@ -330,7 +330,7 @@
     for(const p of data.periods||[])for(const d of collapseDeliveries(p.rowsData||[],p.supplier))add(d,1);
     for(const d of collapseHistoryDeliveries(history))add(d,3);
     for(const d of collapseHistoryDeliveries(produce))add(d,4);
-    for(const product of mix?.products||[])for(const r of product.deliveries||[]){
+    for(const product of [...(mix?.products||[]),...(mix?.otherProducts||[])])for(const r of product.deliveries||[]){
       const i=productIdentity(r.name,r.unit,r.supplier);
       const qty=Number(r.qty),sum=r.sum==null?NaN:Number(r.sum);
       if(!(qty>0))continue;

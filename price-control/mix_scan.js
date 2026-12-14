@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./mix_catalog');
 const {classify:classifyProduce}=require('./produce-core');
+const {mergeOtherReceipts}=require('./other_products');
 const {factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
 const {isEgaisRepresentation,selectRegistry,readFoodActual,isDryPepper}=require('./food_scope');
 const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
@@ -164,10 +165,11 @@ function num(s){
       }
       if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
       else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
+      const otherItems=foodRows.filter(r=>!classify(r.name)&&(!classifyProduce(r.name)||isDryPepper(r.name)));
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
-        publicId:invoice.publicId,factSignature:factSignature(foodRows),items
+        publicId:invoice.publicId,factSignature:factSignature(foodRows),items,otherItems
       });
     }
     async function worker(no){
@@ -207,13 +209,16 @@ function num(s){
     const foodScope={excludedEgaisBeta,excludedEgaisRegistry,excludedAlcoholOnlyDocuments:excludedAlcoholDocs.size};
     console.log('MIX_FOOD_SCOPE_VERIFIED '+JSON.stringify(foodScope));
     verifyPriorCoverage(old,docs,START);
+    verifyPriorCoverage({invoices:old?.otherReceipts||[]},docs,START);
     const newest=new Map();
     for(const d of docs){
       const key=norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
       const prev=newest.get(key);
       if(!prev||versionOrder(d,prev)>0)newest.set(key,d);
     }
-    const fresh=dedupeExactGlobal([...newest.values()]).map(d=>selectConfirmedEcorReceipt(d,docs,old?.invoices||[])).filter(x=>x.items.length).map(d=>({
+    const uniqueDocs=dedupeExactGlobal([...newest.values()]);
+    const otherReceipts=mergeOtherReceipts(old?.otherReceipts,uniqueDocs,START);
+    const fresh=uniqueDocs.map(d=>selectConfirmedEcorReceipt(d,docs,old?.invoices||[])).filter(x=>x.items.length).map(d=>({
       date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,
       ...(d.latestSourceVersion?{latestSourceVersion:d.latestSourceVersion,receiptConfirmation:d.receiptConfirmation}:{}),
       items:d.items.map(x=>({line:x.line,productId:x.productId,name:x.name,unit:x.unit,qty:x.qty,sum:round2(x.sum)}))
@@ -234,8 +239,9 @@ function num(s){
       quantitySource:'Приёмка: Кол. факт',foodScope,invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,
-      invoices
+      invoices,otherReceipts
     };
+    console.log('OTHER_RECEIPTS_VERIFIED '+JSON.stringify({docs:otherReceipts.length,rows:otherReceipts.reduce((n,d)=>n+d.items.length,0),from:'2026-12-12'}));
     fs.writeFileSync(OUT,JSON.stringify(payload,null,2)+'\n');
     console.log('MIX_SCAN_OK',JSON.stringify({scanStart:START,protectedBefore:PROTECTED_BEFORE,acceptanceVerified:true,lastSupplyIso,matchedInvoices:invoices.length,items:invoices.reduce((n,d)=>n+d.items.length,0),suppliers:new Set(invoices.map(d=>d.supplier)).size,nonItemDocs:nonItemDocs.length,nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))]}));
   }finally{

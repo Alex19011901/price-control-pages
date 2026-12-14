@@ -2,6 +2,7 @@
 // Build the public Mix widgets without modifying the original price dashboard.
 const fs=require('node:fs'),path=require('node:path');
 const {PRODUCTS,GROUPS,iso,unit,round2,norm}=require('./mix_catalog');
+const {buildOtherProducts}=require('./other_products');
 const INPUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const OUT=process.argv[3]||path.join(__dirname,'mix_data.json');
 const data=JSON.parse(fs.readFileSync(INPUT,'utf8'));
@@ -300,5 +301,8 @@ if(fs.existsSync(archivePath)&&process.env.PC_MIX_INDEX_CHILD!=='1'){
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
 
+output.otherProducts=buildOtherProducts(data.otherReceipts||[],data.invoices);
+output.stats.otherProducts=output.otherProducts.length;
+output.stats.otherReceiptRows=output.otherProducts.reduce((n,p)=>n+p.deliveries.reduce((m,r)=>m+r.sourceLines.length,0),0);
 fs.writeFileSync(OUT,JSON.stringify(output,null,2)+'\n');
 console.log('MIX_BUILD_OK',JSON.stringify(output.stats),'index=',output.index.current,'points=',points.length);
