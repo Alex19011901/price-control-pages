@@ -1,0 +1,165 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+  "sourceValidDate": "08.12.2026",
+  "originalSha256": "f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0",
+  "rows": [
+    {
+      "sku": "00000002426",
+      "receiptName": "Базилик зеленый",
+      "name": "Базилик зеленый",
+      "unit": "кг",
+      "sourceRow": 86,
+      "price": 2497.5,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт)",
+      "name": "Баклажаны",
+      "unit": "кг",
+      "sourceRow": 19,
+      "price": 405,
+      "matchMethod": "approved exact alias",
+      "factor": 1
+    },
+    {
+      "sku": "00000002433",
+      "receiptName": "Брокколи свежие",
+      "name": "Капуста брокколи",
+      "unit": "кг",
+      "sourceRow": 23,
+      "price": 337.5,
+      "matchMethod": "previously confirmed explicit alias",
+      "factor": 1
+    },
+    {
+      "sku": "00000002478",
+      "receiptName": "Капуста белокочанная",
+      "name": "Капуста белокочанная",
+      "unit": "кг",
+      "sourceRow": 22,
+      "price": 43.2,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002489",
+      "receiptName": "Картофель",
+      "name": "Картофель",
+      "unit": "кг",
+      "sourceRow": 26,
+      "price": 44.55,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002500",
+      "receiptName": "Кинза",
+      "name": "Кинза",
+      "unit": "кг",
+      "sourceRow": 13,
+      "price": 742.5,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002526",
+      "receiptName": "Лук красный",
+      "name": "Лук красный",
+      "unit": "кг",
+      "sourceRow": 31,
+      "price": 60.75,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002530",
+      "receiptName": "Лук репчатый",
+      "name": "Лук репчатый",
+      "unit": "кг",
+      "sourceRow": 33,
+      "price": 60.75,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002551",
+      "receiptName": "Морковь",
+      "name": "Морковь",
+      "unit": "кг",
+      "sourceRow": 36,
+      "price": 54,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002611",
+      "receiptName": "Розмарин",
+      "name": "Розмарин",
+      "unit": "кг",
+      "sourceRow": 92,
+      "price": 1485,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002597",
+      "receiptName": "Петрушка листовая",
+      "name": "Петрушка листовая",
+      "unit": "кг",
+      "sourceRow": 15,
+      "price": 378,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000002698",
+      "receiptName": "Укроп свежий",
+      "name": "Укроп",
+      "unit": "кг",
+      "sourceRow": 17,
+      "price": 378,
+      "matchMethod": "confirmed exact alias",
+      "factor": 1
+    },
+    {
+      "sku": "00000002721",
+      "receiptName": "Чеснок",
+      "name": "Чеснок",
+      "unit": "кг",
+      "sourceRow": 61,
+      "price": 297,
+      "matchMethod": "exact",
+      "factor": 1
+    },
+    {
+      "sku": "00000001390",
+      "receiptName": "Крабовые палочки (имитация) 200 гр.",
+      "name": "Крабовые палочки (имитация) 200 г",
+      "unit": "шт",
+      "sourceRow": 552,
+      "price": 67.5,
+      "matchMethod": "identical name, unit, 200 g package; standard gram notation",
+      "factor": 1
+    }
+  ],
+  "unmatched": [
+    {
+      "name": "Анчоусы в масле <Балтийский берег> 145 гр. (чист.вес 100 гр.),шт. (УТ000001151)",
+      "qty": 4,
+      "unit": "шт.",
+      "actualPrice": 405,
+      "reason": "No exact item in 08.12 price list"
+    },
+    {
+      "name": "Перец черный (горошек) 500 гр.,шт. (УТ000001324)",
+      "qty": 1,
+      "unit": "шт.",
+      "actualPrice": 810,
+      "reason": "Price list has 450g, receipt has 500g; different packaging"
+    }
+  ],
+  "receiptAuditRunId": 49245450293
+}

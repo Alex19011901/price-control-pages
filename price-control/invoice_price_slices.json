@@ -6480,6 +6480,141 @@
           "matchMethod": "exact normalized name + unit"
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003619",
+      "supplyDate": "13.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+      "sourceValidDate": "08.12.2026",
+      "rows": [
+        {
+          "name": "Базилик зеленый",
+          "unit": "кг.",
+          "price": 2497.5,
+          "priceSourceName": "Базилик зеленый",
+          "sourceRow": 86,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 405,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "matchMethod": "approved exact alias"
+        },
+        {
+          "name": "Брокколи свежие",
+          "unit": "кг.",
+          "price": 337.5,
+          "priceSourceName": "Капуста брокколи",
+          "sourceRow": 23,
+          "sourceUnit": "кг",
+          "matchMethod": "previously confirmed explicit alias"
+        },
+        {
+          "name": "Капуста белокочанная",
+          "unit": "кг.",
+          "price": 43.2,
+          "priceSourceName": "Капуста белокочанная",
+          "sourceRow": 22,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Картофель",
+          "unit": "кг.",
+          "price": 44.55,
+          "priceSourceName": "Картофель",
+          "sourceRow": 26,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 742.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Лук красный",
+          "unit": "кг.",
+          "price": 60.75,
+          "priceSourceName": "Лук красный",
+          "sourceRow": 31,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Лук репчатый",
+          "unit": "кг.",
+          "price": 60.75,
+          "priceSourceName": "Лук репчатый",
+          "sourceRow": 33,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Морковь",
+          "unit": "кг.",
+          "price": 54,
+          "priceSourceName": "Морковь",
+          "sourceRow": 36,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Розмарин",
+          "unit": "кг.",
+          "price": 1485,
+          "priceSourceName": "Розмарин",
+          "sourceRow": 92,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 378,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 378,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "matchMethod": "confirmed exact alias"
+        },
+        {
+          "name": "Чеснок",
+          "unit": "кг.",
+          "price": 297,
+          "priceSourceName": "Чеснок",
+          "sourceRow": 61,
+          "sourceUnit": "кг",
+          "matchMethod": "exact"
+        },
+        {
+          "name": "Крабовые палочки (имитация) 200 гр.",
+          "unit": "шт.",
+          "price": 67.5,
+          "priceSourceName": "Крабовые палочки (имитация) 200 г",
+          "sourceRow": 552,
+          "sourceUnit": "шт",
+          "matchMethod": "identical name, unit, 200 g package; standard gram notation"
+        }
+      ]
     }
   ]
 }

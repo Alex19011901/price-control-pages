@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T16:17:18.044Z",
+  "generatedAt": "2026-12-14T08:36:06.542Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -7285,6 +7285,23 @@
       "deliveries": [
         {
           "productId": "anchovies",
+          "date": "13.12.2026",
+          "dateIso": "2026-12-13",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003619",
+          "qty": 4,
+          "sum": 1620,
+          "unit": "шт",
+          "fact": 405,
+          "name": "Анчоусы в масле <Балтийский берег> 145 гр. (чист.вес 100 гр.),шт. (УТ000001151)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 4
+        },
+        {
+          "productId": "anchovies",
           "date": "19.10.2026",
           "dateIso": "2026-10-19",
           "supplier": "ООО \"Парадис Экзотика\"",
@@ -7437,7 +7454,7 @@
           "indexQty": 0.24
         }
       ],
-      "count": 9,
+      "count": 10,
       "indexedDeliveries": 5
     },
     {
@@ -22472,6 +22489,23 @@
       "deliveries": [
         {
           "productId": "black_olives",
+          "date": "14.12.2026",
+          "dateIso": "2026-12-14",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611004710199",
+          "qty": 6,
+          "sum": 594,
+          "unit": "шт",
+          "fact": 99,
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.8
+        },
+        {
+          "productId": "black_olives",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -23066,8 +23100,8 @@
           "indexQty": 3
         }
       ],
-      "count": 35,
-      "indexedDeliveries": 20
+      "count": 36,
+      "indexedDeliveries": 21
     },
     {
       "id": "green_olives",
@@ -23075,6 +23109,23 @@
       "group": "olives_green",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "green_olives",
+          "date": "14.12.2026",
+          "dateIso": "2026-12-14",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611004710199",
+          "qty": 6,
+          "sum": 534,
+          "unit": "шт",
+          "fact": 89,
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.8
+        },
         {
           "productId": "green_olives",
           "date": "05.12.2026",
@@ -23637,8 +23688,8 @@
           "indexQty": 1.9
         }
       ],
-      "count": 33,
-      "indexedDeliveries": 22
+      "count": 34,
+      "indexedDeliveries": 23
     },
     {
       "id": "buckwheat",
@@ -30076,12 +30127,12 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1706,
-    "matchedInvoices": 545,
-    "rawMatchedInvoices": 545,
+    "matchedDeliveries": 1709,
+    "matchedInvoices": 547,
+    "rawMatchedInvoices": 547,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-12",
-    "scanStart": "2026-12-04"
+    "lastSupplyIso": "2026-12-14",
+    "scanStart": "2026-12-12"
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -32774,6 +32825,17 @@
         "comparedProducts": 1,
         "newProducts": 0,
         "newSkus": 1,
+        "totalProducts": 67
+      },
+      {
+        "date": "14.12.2026",
+        "dateIso": "2026-12-14",
+        "value": 109.57,
+        "coverage": 66,
+        "compared": 2,
+        "comparedProducts": 2,
+        "newProducts": 0,
+        "newSkus": 0,
         "totalProducts": 67
       }
     ]

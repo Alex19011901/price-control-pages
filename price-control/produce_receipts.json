@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-12T16:17:18.111Z",
+  "generatedAt": "2026-12-14T08:36:06.542Z",
   "from": "2026-01-01",
-  "scanStart": "2026-12-04",
-  "lastSupplyIso": "2026-12-12",
+  "scanStart": "2026-12-12",
+  "lastSupplyIso": "2026-12-14",
   "products": 96,
-  "suppliesScanned": 35,
-  "invoicesScanned": 41,
+  "suppliesScanned": 6,
+  "invoicesScanned": 6,
   "registryVerification": {
-    "registryRead": 41,
+    "pages": 2,
+    "total": 324,
+    "from": "2026-09-15",
+    "to": "2026-12-21",
+    "requestedFrom": "2026-12-12",
+    "active": 6,
+    "registryRead": 6,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 41,
-    "pages": 2,
-    "total": 318,
-    "from": "2026-09-13",
-    "to": "2026-12-19",
-    "requestedFrom": "2026-12-04",
-    "active": 41,
+    "activeRegistry": 6,
     "supplementInvoices": 2
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 327,
+  "matchedInvoices": 329,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38153,6 +38153,134 @@
           "sum": 332.9
         }
       ]
+    },
+    {
+      "date": "13.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003619",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "productId": "green:базилик зеленый",
+          "name": "Базилик зеленый,кг. (00000002426)",
+          "unit": "кг.",
+          "qty": 0.295,
+          "sum": 736.76
+        },
+        {
+          "line": 3,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2713.5
+        },
+        {
+          "line": 4,
+          "productId": "veg:брокколи",
+          "name": "Брокколи свежие,кг. (00000002433)",
+          "unit": "кг.",
+          "qty": 1.4,
+          "sum": 472.5
+        },
+        {
+          "line": 5,
+          "productId": "veg:капуста белокочанная",
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 129.6
+        },
+        {
+          "line": 6,
+          "productId": "veg:картофель",
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 41,
+          "sum": 1826.55
+        },
+        {
+          "line": 7,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.35,
+          "sum": 259.88
+        },
+        {
+          "line": 8,
+          "productId": "veg:лук красный",
+          "name": "Лук красный,кг. (00000002526)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 224.78
+        },
+        {
+          "line": 9,
+          "productId": "veg:лук репчатый",
+          "name": "Лук репчатый,кг. (00000002530)",
+          "unit": "кг.",
+          "qty": 24,
+          "sum": 1458
+        },
+        {
+          "line": 10,
+          "productId": "veg:морковь",
+          "name": "Морковь,кг. (00000002551)",
+          "unit": "кг.",
+          "qty": 39.8,
+          "sum": 2149.2
+        },
+        {
+          "line": 11,
+          "productId": "green:розмарин",
+          "name": "Розмарин,кг. (00000002611)",
+          "unit": "кг.",
+          "qty": 0.2,
+          "sum": 297
+        },
+        {
+          "line": 12,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.8,
+          "sum": 302.4
+        },
+        {
+          "line": 13,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 0.9,
+          "sum": 340.2
+        },
+        {
+          "line": 14,
+          "productId": "veg:чеснок",
+          "name": "Чеснок ,кг. (00000002721)",
+          "unit": "кг.",
+          "qty": 4.5,
+          "sum": 1336.5
+        }
+      ]
+    },
+    {
+      "date": "14.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611004710199",
+      "version": 1,
+      "items": [
+        {
+          "line": 9,
+          "productId": "veg:капуста белокочанная",
+          "name": "КАПУСТА Б/К ВЕС,кг (378353)",
+          "unit": "КГ",
+          "qty": 3.9,
+          "sum": 202.8
+        }
+      ]
     }
   ],
   "factQuantityFrom": "2026-12-11",
@@ -38172,5 +38300,13 @@
     "protectedUserConfirmedDocuments": 1,
     "readErrors": 0,
     "closedIndexPreserved": true
+  },
+  "rangeAcceptanceAudit": {
+    "from": "2026-12-12",
+    "to": "2026-12-14",
+    "sourceRunId": 49245450293,
+    "registryRead": 6,
+    "productDocuments": 4,
+    "nonFoodDocuments": 2
   }
 }
