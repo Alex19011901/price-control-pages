@@ -308,5 +308,19 @@
   "paradisReceipts": 0,
   "closedPeriodsUnchanged": true,
   "historyBaseRows": 16,
-  "produceWidgetRows": 14
+  "produceWidgetRows": 14,
+  "importRunId": 49246302657,
+  "sourcePriceProvenance": {
+    "aish": {
+      "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
+      "date": "08.12.2026",
+      "sha256": "f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0"
+    },
+    "paradis": {
+      "source": "Светлый 08,12.xlsx",
+      "date": "08.12.2026",
+      "sha256": "4bf59713f3cedc024d2d5a0de0a26f4dab62197ef97f72a19eeaec7754525c8b",
+      "receiptsInRange": 0
+    }
+  }
 }
