@@ -23,3 +23,19 @@ verifyPriorCoverage({invoices:[{date:'09.12.2026',supplier:'ООО "Айсбер
 const ambiguity=new Reconciliation([rows[0],make('5','ПЭ-43378','ООО "Парадис Экзотика" (7720417680)')],'2026-12-09');
 assert.throws(()=>ambiguity.noteBeta(s,i,{title:'Накладная № ПЭ-43378 (вер.01)'},{id:'',inner:''}));
 console.log('REGISTRY_REGRESSION_TESTS_PASSED');
+
+const food=require('./food_scope');
+assert.equal(food.isEgaisRepresentation('TTN-0990355889'),true);
+assert.equal(food.isEgaisRepresentation(' ttn 0990389308 '),true);
+assert.equal(food.isEgaisRepresentation('УТАГ0003619'),false);
+const egaisRow=make('6','TTN-0990355889','ООО "СИМПЛ"');
+const linked=rows[2];
+assert.deepEqual(food.selectRegistry([egaisRow,linked,rows[0]]),[linked,rows[0]]);
+assert.equal(food.isAlcoholOnly({items:[{name:'Вино красное сухое 0,75 л'},{name:'Виски 0,7 л'}]},linked),true);
+assert.equal(food.isAlcoholOnly({items:[{name:'Вино красное сухое'},{name:'Сыр моцарелла'}]},linked),false);
+assert.equal(food.isAlcoholOnly({items:[{name:'Вино красное сухое'}]},rows[0]),false);
+assert.equal(food.isAlcoholOnly({items:[]},linked),false);
+for(const n of ['Уксус винный','Соус с вином','Сыр с ромом','Пивные дрожжи','Виноград розовый','Куриное филе','Клюква замороженная'])assert.equal(food.isAlcohol(n),false,n);
+assert.equal(food.isDryPepper('Перец черный (горошек) 500 гр.,шт. (УТ000001324)'),true);
+assert.equal(food.isDryPepper('Перец болгарский красный,кг'),false);
+console.log('FOOD_SCOPE_REGRESSION_TESTS_PASSED');

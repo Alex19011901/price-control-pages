@@ -44,22 +44,39 @@ function convertFactTable(original,view){
  assert.equal(rows.length+excluded.length,original.items.length,'FACT_UNACCOUNTED_LINES');
  return {title:original.title,rows,originalCount:original.items.length,excluded,partial,quantitySource:'Приёмка: Кол. факт'};
 }
-function readFactView(){
+function readFactView(allowEgaisDuplicateFact=false){
  const c=x=>String(x??'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
  const title=c([...document.querySelectorAll('h1,h2,h3,h4')].find(x=>/Накладная №/i.test(c(x.textContent)))?.textContent);
- const tables=[...document.querySelectorAll('table')].filter(t=>t.getBoundingClientRect().width>0&&t.getBoundingClientRect().height>0).filter(t=>{const h=[...t.querySelectorAll('th')].map(e=>c(e.textContent).toLowerCase());return h.includes('кол. факт')&&h.includes('кол. пост.')&&h.includes('цена')&&h.includes('сумма');});
+ const tables=[...document.querySelectorAll('table')].filter(t=>t.getBoundingClientRect().width>0&&t.getBoundingClientRect().height>0).filter(t=>{const h=[...t.querySelectorAll('th')].map(e=>c(e.textContent).toLowerCase());return h.includes('кол. факт')&&(h.includes('кол. пост.')||(allowEgaisDuplicateFact&&h.filter(x=>x==='кол. факт').length===2))&&h.includes('цена')&&h.includes('сумма');});
  if(tables.length!==1)throw Error('FACT_TABLE_MISSING_OR_AMBIGUOUS');
  const t=tables[0];
  return {title,headers:[...t.querySelectorAll('th')].map(e=>c(e.textContent)),rows:[...t.querySelectorAll('tr')].map(r=>[...r.querySelectorAll(':scope > td')]).filter(cells=>cells.length>=7&&/^\d+$/.test(c(cells[0].textContent))).map(cells=>cells.map(e=>({text:c(e.textContent),inputs:[...e.querySelectorAll('input:not([type=password])')].map(i=>({value:i.value}))})))};
 }
-async function readActual(page){
+// Some ordinary invoices linked to EGAIS repeat the 'Кол. факт' header.
+// Only the uniquely editable actual column is accepted, and convertFactTable
+// independently verifies the posted quantity against the supplier row.
+function normalizeFactColumns(view,allowEgaisDuplicateFact=false){
+ const h=view.headers.map(norm);
+ if(!allowEgaisDuplicateFact||h.includes('кол. пост.'))return view;
+ const facts=h.map((x,i)=>x==='кол. факт'?i:-1).filter(i=>i>=0);
+ if(facts.length!==2)return view;
+ assert.ok(view.rows.length>0,'FACT_DOUBLE_COLUMN_EMPTY');
+ const actual=facts.filter(i=>view.rows.every(r=>r[i]?.inputs?.length===1));
+ assert.equal(actual.length,1,'FACT_DOUBLE_COLUMN_UNRESOLVED');
+ const other=facts.find(i=>i!==actual[0]);
+ assert.ok(view.rows.every(r=>r[other]?.inputs?.length===0),'FACT_DOUBLE_COLUMN_AMBIGUOUS');
+ const headers=view.headers.slice();headers[other]='Кол. пост.';
+ return {...view,headers};
+}
+async function readActual(page,{allowEgaisDuplicateFact=false}={}){
  const original=await page.evaluate(readAcceptanceTable);
  if(!original.items.length)return {title:original.title,rows:[],originalCount:0,excluded:[],partial:[],quantitySource:'Приёмка: Кол. факт'};
  const tab=page.getByText(/^При[её]мка$/i,{exact:true});
  assert.equal(await tab.count(),1,'FACT_TAB_MISSING_OR_AMBIGUOUS');
  await tab.click({timeout:10000});
- await page.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>{const h=[...t.querySelectorAll('th')].map(e=>String(e.textContent??'').replace(/\s+/g,' ').trim().toLowerCase());return t.getBoundingClientRect().width>0&&h.includes('кол. факт')&&h.includes('кол. пост.')&&h.includes('цена')&&h.includes('сумма');}),undefined,{timeout:15000});
- return convertFactTable(original,await page.evaluate(readFactView));
+ await page.waitForFunction(allow=>[...document.querySelectorAll('table')].some(t=>{const h=[...t.querySelectorAll('th')].map(e=>String(e.textContent??'').replace(/\s+/g,' ').trim().toLowerCase());return t.getBoundingClientRect().width>0&&h.includes('кол. факт')&&(h.includes('кол. пост.')||(allow&&h.filter(x=>x==='кол. факт').length===2))&&h.includes('цена')&&h.includes('сумма');}),allowEgaisDuplicateFact,{timeout:15000});
+ const view=await page.evaluate(readFactView,allowEgaisDuplicateFact);
+ return convertFactTable(original,normalizeFactColumns(view,allowEgaisDuplicateFact));
 }
 function factSignature(rows){
  return JSON.stringify(rows.map(r=>[r.line,String(r.name).match(/\(([^()]*)\)\s*$/)?.[1]??norm(r.name),unit(r.unit),r.qty,round2(r.sum)]).sort((a,b)=>a[0]-b[0]));
@@ -87,5 +104,10 @@ if(require.main===module){
  assert.throws(()=>convertFactTable(t,{...view,rows:view.rows.slice(1)}),/FACT_ROW_COUNT/);
  const blank=JSON.parse(JSON.stringify(view));blank.rows[0][4].inputs[0].value='';assert.throws(()=>convertFactTable(t,blank),/FACT_NUMBER/);
  const wrong=JSON.parse(JSON.stringify(view));wrong.rows[0][1].text='Другой товар';assert.throws(()=>convertFactTable(t,wrong),/FACT_LINE_IDENTITY/);
+ const dual={...view,headers:view.headers.map(h=>h==='Кол. пост.'?'Кол. факт':h)};
+ assert.deepEqual(convertFactTable(t,normalizeFactColumns(dual,true)),out);
+ assert.throws(()=>convertFactTable(t,normalizeFactColumns(dual,false)),/FACT_COLUMN/);
+ const ambiguous=JSON.parse(JSON.stringify(dual));ambiguous.rows.forEach(r=>{r[3].inputs=[{value:r[3].text}]});
+ assert.throws(()=>normalizeFactColumns(ambiguous,true),/FACT_DOUBLE_COLUMN_UNRESOLVED/);
  console.log('ACTUAL_RECEIPT_RULES_VERIFIED');
 }

@@ -5,7 +5,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./produce-core');
-const {readActual,factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
+const {factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
+const {isEgaisRepresentation,selectRegistry,readFoodActual,isDryPepper}=require('./food_scope');
 const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
 const OUT=process.argv[2]||path.join(__dirname,'produce_receipts.json');
@@ -85,12 +86,17 @@ function num(s){
     },{startIso:START,auditFrom:AUDIT_START});
     const supplies=listing.supplies;
     const registry=await readRegistry(context,START);
-    const reconciliation=new Reconciliation(registry.rows,START);
+    const scopedRegistry=selectRegistry(registry.rows);
+    const reconciliation=new Reconciliation(scopedRegistry,START);
+    let excludedEgaisBeta=0;
+    const excludedEgaisRegistry=registry.rows.filter(r=>r.iso>=START&&isEgaisRepresentation(r.number)).length;
+    const excludedAlcoholDocs=new Set();
     console.log('PRODUCE_PAGINATION_VERIFIED '+JSON.stringify(listing.diagnostics));
     await seed.close();
     const tasks=[];
     for(const supply of supplies){
       for(const invoice of supply.invoices){
+        if(isEgaisRepresentation(invoice.number)){excludedEgaisBeta++;continue;}
         if(!invoice.link)throw new Error('PRODUCE_INVOICE_LINK_MISSING:'+invoice.number);
         tasks.push({supply,invoice});
       }
@@ -117,12 +123,20 @@ function num(s){
       },undefined,{timeout:30000});
       }
       const identity=await readIdentity(page);
-      const detail=await readActual(page);
+      const result=await readFoodActual(page,task,identity,reconciliation);
+      const {detail,foodRows,excludedAlcoholRows}=result;
+      if(result.alcoholOnly){
+        if(task.registryId)reconciliation.noteLegacy(task,detail,identity);
+        else if(!reconciliation.noteBeta(supply,invoice,detail,identity))return;
+        excludedAlcoholDocs.add([supply.date,norm(supply.supplier),invoice.number||supply.number].join('\0'));
+        return;
+      }
       if(detail.rows.length+detail.excluded.length!==detail.originalCount)throw Error('FACT_ROW_COVERAGE_INCOMPLETE');
       if(!detail.originalCount)throw new Error('PRODUCE_NO_INVOICE_ROWS');
       const version=detail.title.match(/\(вер\.(\d+)\)/i);
       const items=[];
-      for(const row of detail.rows){
+      for(const row of foodRows){
+        if(isDryPepper(row.name))continue;
         const match=classify(row.name);
         if(!match)continue;
         items.push({...row,productId:match.id});
@@ -132,7 +146,7 @@ function num(s){
       docs.push({
         date:supply.date,supplier:supply.supplier,
         invoice:invoice.number||supply.number,version:version?Number(version[1]):-1,
-        publicId:invoice.publicId,factSignature:factSignature(detail.rows),items
+        publicId:invoice.publicId,factSignature:factSignature(foodRows),items
       });
     }
     async function worker(no){
@@ -169,6 +183,8 @@ function num(s){
     }
     if(errors.length)throw new Error('PRODUCE_INVOICE_SCAN_ERRORS:'+errors.length+':'+JSON.stringify(errors.slice(0,3)));
     const registryVerification=reconciliation.verify();
+    const foodScope={excludedEgaisBeta,excludedEgaisRegistry,excludedAlcoholOnlyDocuments:excludedAlcoholDocs.size};
+    console.log('PRODUCE_FOOD_SCOPE_VERIFIED '+JSON.stringify(foodScope));
     verifyPriorCoverage(old,docs,START);
     const newest=new Map();
     for(const d of docs){
@@ -198,7 +214,7 @@ function num(s){
       scanStart:START,lastSupplyIso,
       products:PRODUCTS.length,suppliesScanned:supplies.length,invoicesScanned:scanned,
       registryVerification:{...registryVerification,...registry.diagnostics,supplementInvoices:supplements.length},
-      quantitySource:'Приёмка: Кол. факт',invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
+      quantitySource:'Приёмка: Кол. факт',foodScope,invoiceErrors:0,nonItemDocuments:nonItemDocs.length,
       nonItemSuppliers:[...new Set(nonItemDocs.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru')),
       matchedInvoices:invoices.length,
       invoices
