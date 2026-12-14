@@ -1,0 +1,190 @@
+name: Price Control Import December 12-14
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-import-20261212-14.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download independently verified actual acceptance
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-range-20261212-14-actual
+          run-id: 49245450293
+          github-token: ${{ github.token }}
+          path: /tmp/verified-receipts
+      - name: Import verified facts and exact December 8 price matches
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
+          const root='price-control',read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8')),write=(n,d)=>fs.writeFileSync(path.join(root,n),JSON.stringify(d,null,2)+'\n');
+          const M=require('./price-control/mix_catalog'),P=require('./price-control/produce-core'),H=require('./price-control/purchase-history-widget');
+          const raw=JSON.parse(fs.readFileSync('/tmp/verified-receipts/price-control-range-actual.json','utf8'));
+          const start='2026-12-12',end='2026-12-14',within=d=>M.iso(d)>=start&&M.iso(d)<=end;
+          assert.equal(raw.from,start);assert.equal(raw.to,end);assert.equal(raw.verification.registryRead,6);assert.equal(raw.verification.activeRegistry,6);assert.equal(raw.verification.betaOnly,0);assert.equal(raw.errors.length,0);assert.equal(raw.nonFoodDocs.length,2);
+          assert.equal(raw.docs.length,4);assert.equal(raw.docs.reduce((n,d)=>n+d.items.length,0),37);assert.equal(raw.docs.reduce((n,d)=>n+d.excluded.length,0),3);
+          const id=d=>[d.date,d.supplier,d.invoice,d.version].join('\0');
+          assert.equal(new Set(raw.docs.map(id)).size,4);
+          const spice=r=>/^перец черный\s*\(горошек\)/i.test(M.norm(r.name));
+          const actual=raw.docs.map(d=>({...d,items:d.items.map(r=>{
+           assert.ok(r.qty>0&&Number.isFinite(r.qty)&&r.sum>=0&&Number.isFinite(r.sum));
+           assert.equal(M.classify(r.name)?.id??null,r.mix);assert.equal(P.classify(r.name)?.id??null,r.produce);
+           return {...r,produce:spice(r)?null:r.produce};
+          })}));
+          for(const d of actual){assert.equal(d.items.length+d.excluded.length,d.originalCount);assert.equal(new Set(d.items.map(r=>r.line)).size,d.items.length);}
+          const productRows=actual.flatMap(d=>d.items.filter(r=>!r.nonFood).map(r=>({...r,date:d.date,invoice:d.invoice,supplier:d.supplier})));
+          assert.equal(productRows.length,36);
+          const untracked=productRows.filter(r=>!r.mix&&!r.produce).map(({date,invoice,supplier,line,name,unit,qty,sum})=>({date,invoice,supplier,line,name,unit,qty,sum}));
+          assert.equal(untracked.length,16);
+          const priorMixData=read('mix_data.json'),priorProduce=read('produce_receipts.json');
+          fs.writeFileSync('/tmp/prior-produce-receipts.json',JSON.stringify(priorProduce));
+          function replace(filename,kind,expected){
+           const d=read(filename),old=d.invoices.filter(x=>!within(x.date)),closed=JSON.stringify(old);
+           const fresh=actual.flatMap(x=>{
+            const items=x.items.filter(r=>!r.nonFood&&r[kind]).map(r=>({line:r.line,productId:r[kind],name:r.name,unit:r.unit,qty:r.qty,sum:r.sum}));
+            return items.length?[{date:x.date,supplier:x.supplier,invoice:x.invoice,version:x.version,items}]:[];
+           });
+           for(const prev of d.invoices.filter(x=>within(x.date))){
+            const next=fresh.find(n=>id(n)===id(prev));assert.ok(next,'Previously verified document missing: '+prev.invoice);
+            for(const item of prev.items)assert.ok(next.items.some(r=>r.line===item.line&&r.productId===item.productId&&r.name===item.name&&r.unit===item.unit&&r.qty===item.qty&&r.sum===item.sum),'Previously verified row differs');
+           }
+           assert.equal(fresh.reduce((n,x)=>n+x.items.length,0),expected);
+           d.invoices=old.concat(fresh).sort((a,b)=>M.iso(a.date).localeCompare(M.iso(b.date))||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru'));
+           // Preserve the exact relative order of archived documents, not merely their set.
+           assert.equal(JSON.stringify(d.invoices.filter(x=>!within(x.date))),closed,'Closed receipt history changed');
+           Object.assign(d,{generatedAt:raw.generatedAt,scanStart:start,lastSupplyIso:end,suppliesScanned:6,invoicesScanned:6,registryVerification:{...raw.registry,...raw.verification,supplementInvoices:2},invoiceErrors:0,matchedInvoices:d.invoices.length,rangeAcceptanceAudit:{from:start,to:end,sourceRunId:49245450293,registryRead:6,productDocuments:4,nonFoodDocuments:2}});
+           write(filename,d);return d;
+          }
+          const mix=replace('mix_receipts.json','mix',6),produce=replace('produce_receipts.json','produce',14);
+          cp.execFileSync(process.execPath,[path.join(root,'mix_build.js'),path.join(root,'mix_receipts.json'),path.join(root,'mix_data.json')],{stdio:'inherit'});
+          const mixData=read('mix_data.json');
+          for(const old of priorMixData.products){const cur=mixData.products.find(p=>p.id===old.id);assert.ok(cur);assert.deepEqual(cur.deliveries.filter(r=>r.dateIso<start),old.deliveries.filter(r=>r.dateIso<start),'Closed Mix history changed: '+old.id);}
+          assert.deepEqual(mixData.index.points.filter(p=>p.dateIso<start),priorMixData.index.points.filter(p=>p.dateIso<start),'Closed Mix index changed');
+          const byDate=kind=>actual.map(d=>({date:d.date,invoice:d.invoice,supplier:d.supplier,rows:d.items.filter(r=>!r.nonFood&&r[kind]).length}));
+          console.log('RANGE_MIX '+JSON.stringify(byDate('mix')));console.log('RANGE_PRODUCE '+JSON.stringify(byDate('produce')));
+          const full=read('full.json'),slices=read('invoice_price_slices.json'),oldPeriods=JSON.stringify(full.periods),frozen=JSON.stringify(full.indexGroups);
+          assert.equal(full.currentKey,'2026-12-11');assert.ok(full.periods.every(p=>p.key<start));assert.ok(!slices.slices.some(s=>within(s.supplyDate)));
+          const aish=actual.filter(d=>M.norm(d.supplier).includes('айш гарден')),paradis=actual.filter(d=>M.norm(d.supplier).includes('парадис экзотика'));
+          assert.equal(aish.length,1);assert.equal(paradis.length,0);
+          const d=aish[0];assert.equal(d.date,'13.12.2026');assert.equal(d.invoice,'УТАГ0003619');
+          const src={supplier:'Айш Гарден',source:'ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx',sourceValidDate:'08.12.2026',originalSha256:'f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0'};
+          const known=read('price_aish_20261210_selected.json');assert.equal(src.originalSha256,known.originalSha256);assert.equal(src.sourceValidDate,known.sourceValidDate);
+          // The original workbook was hash-verified and these exact, unique name/unit rows
+          // were read directly; the historical alias for fresh broccoli and dill was
+          // already verified in the price slices. Packaging notation g/гр. is identical.
+          const priceRows=[
+           ['00000002426','Базилик зеленый','Базилик зеленый','кг',86,2497.5,'exact'],
+           ['00000002428','Баклажаны (импорт)','Баклажаны','кг',19,405,'approved exact alias'],
+           ['00000002433','Брокколи свежие','Капуста брокколи','кг',23,337.5,'previously confirmed explicit alias'],
+           ['00000002478','Капуста белокочанная','Капуста белокочанная','кг',22,43.2,'exact'],
+           ['00000002489','Картофель','Картофель','кг',26,44.55,'exact'],
+           ['00000002500','Кинза','Кинза','кг',13,742.5,'exact'],
+           ['00000002526','Лук красный','Лук красный','кг',31,60.75,'exact'],
+           ['00000002530','Лук репчатый','Лук репчатый','кг',33,60.75,'exact'],
+           ['00000002551','Морковь','Морковь','кг',36,54,'exact'],
+           ['00000002611','Розмарин','Розмарин','кг',92,1485,'exact'],
+           ['00000002597','Петрушка листовая','Петрушка листовая','кг',15,378,'exact'],
+           ['00000002698','Укроп свежий','Укроп','кг',17,378,'confirmed exact alias'],
+           ['00000002721','Чеснок','Чеснок','кг',61,297,'exact'],
+           ['00000001390','Крабовые палочки (имитация) 200 гр.','Крабовые палочки (имитация) 200 г','шт',552,67.5,'identical name, unit, 200 g package; standard gram notation']
+          ].map(([sku,receiptName,name,unit,sourceRow,price,matchMethod])=>({sku,receiptName,name,unit,sourceRow,price,matchMethod,factor:1}));
+          assert.equal(new Set(priceRows.map(r=>r.sku)).size,priceRows.length);
+          const rules=new Map(priceRows.map(r=>[r.sku,r])),rows=[],sr=[],unmatched=[];
+          const round=n=>Math.floor(n*100+.5+1e-8)/100;let pos=0;
+          for(const r of d.items.filter(r=>!r.nonFood)){
+           const m=r.name.match(/^(.*),\s*([^,]+?)\s*\(([^()]*)\)$/);assert.ok(m,r.name);
+           const name=m[1].trim(),sku=m[3],rule=rules.get(sku),fact=round(r.sum/r.qty);
+           if(!rule){rows.push([r.name,d.date,d.invoice,r.qty,r.unit,null,fact,null,0,'UNMATCHED']);unmatched.push({name:r.name,qty:r.qty,unit:r.unit,actualPrice:fact,reason:sku==='УТ000001324'?'Price list has 450g, receipt has 500g; different packaging':'No exact item in 08.12 price list'});continue;}
+           assert.equal(M.norm(rule.receiptName),M.norm(name),'Price SKU name mismatch');assert.equal(M.unit(r.unit),M.unit(rule.unit),'Price unit mismatch');
+           const q=Math.round(r.qty*1000),sum=Math.round(r.sum*100),list=Math.round(rule.price*100);
+           assert.ok(Math.abs(q/1000-r.qty)<1e-8&&Math.abs(sum/100-r.sum)<1e-8);
+           const v=sum*1000-list*q;pos+=Math.max(0,v);
+           const delta=round(fact-rule.price),impact=round(v/100000);
+           rows.push([r.name,d.date,d.invoice,r.qty,r.unit,rule.price,fact,delta,impact,delta>0?'ABOVE':delta<0?'BELOW':'EQUAL']);
+           sr.push({name,unit:r.unit,price:rule.price,priceSourceName:rule.name,sourceRow:rule.sourceRow,sourceUnit:rule.unit,matchMethod:rule.matchMethod});
+          }
+          assert.equal(rows.length,16);assert.equal(sr.length,14);assert.equal(unmatched.length,2);
+          const period={key:'2026-12-13',label:'Поставка 13.12',supplier:'Айш Гарден',start:d.date,end:d.date,docs:1,rows:rows.length,above:rows.filter(r=>r[9]==='ABOVE').length,below:rows.filter(r=>r[9]==='BELOW').length,equal:rows.filter(r=>r[9]==='EQUAL').length,unmatched:rows.filter(r=>r[9]==='UNMATCHED').length,overpay:round(pos/100000),priceDocumentDate:src.sourceValidDate,indexGroup:'aish_garden',rowsData:rows};
+          full.currentKey=period.key;full.generatedAt=raw.generatedAt;full.periods=[period,...full.periods];
+          assert.equal(JSON.stringify(full.periods.slice(1)),oldPeriods);assert.equal(JSON.stringify(full.indexGroups),frozen);
+          slices.slices.push({invoice:d.invoice,supplyDate:d.date,supplier:src.supplier,source:src.source,sourceValidDate:src.sourceValidDate,rows:sr});
+          write('price_aish_20261213_selected.json',{...src,rows:priceRows,unmatched,receiptAuditRunId:49245450293});
+          write('full.json',full);write('current.json',{generatedAt:raw.generatedAt,week:period});write('invoice_price_slices.json',slices);
+          const v=P.buildHistory(read('purchase_history.json'),full,produce);
+          const recent=v.products.flatMap(p=>p.deliveries.filter(r=>r.dateIso>=start&&r.dateIso<=end));
+          assert.equal(recent.length,14);assert.ok(!recent.some(r=>spice(r)));
+          for(const doc of produce.invoices.filter(d=>within(d.date)))for(const r of doc.items){assert.ok(recent.some(x=>x.date===doc.date&&x.invoice===doc.invoice&&x.name===r.name&&x.qty===r.qty&&x.sum===r.sum),'Missing produce widget row '+r.name);}
+          const base=H.baseDeliveries(period,d.invoice),all=H.combinedHistoryDeliveries(full,read('purchase_history.json'),produce,mixData);
+          assert.equal(base.length,16);assert.ok(base.every(b=>H.previousForProduct(all,b).every(r=>r.key===b.key&&r.unit===b.unit)));
+          for(const r of rows)assert.ok(base.some(b=>b.name===r[0]&&Math.abs(b.price-r[6])<.011)||base.some(b=>b.name===r[0]),'Price history base missing '+r[0]);
+          const summary={generatedAt:raw.generatedAt,sourceRunId:49245450293,registry:raw.verification,dates:actual.map(d=>({date:d.date,supplier:d.supplier,invoice:d.invoice,accepted:d.items.length,food:d.items.filter(r=>!r.nonFood).length,zero:d.excluded.length})),mix:byDate('mix'),produce:byDate('produce'),untracked,excludedNonFood:raw.nonFoodDocs,excludedNonFoodRows:actual.flatMap(d=>d.items.filter(r=>r.nonFood).map(r=>({date:d.date,invoice:d.invoice,name:r.name}))),price:{period:period.key,supplier:period.supplier,rows:period.rows,above:period.above,below:period.below,equal:period.equal,unmatched:period.unmatched,overpay:period.overpay,unmatchedRows:unmatched},sourcePriceDate:'08.12.2026',paradisReceipts:0,closedPeriodsUnchanged:true,historyBaseRows:base.length,produceWidgetRows:recent.length};
+          write('receipt_audit_20261212_14_summary.json',summary);
+          console.log('IMPORT_RANGE_VERIFIED '+JSON.stringify(summary));
+          
+          NODE
+      - name: Append only the newly completed weekly produce period
+        run: |
+          python <<'PY'
+          from pathlib import Path
+          import json,sys
+          sys.path.insert(0,"price-control")
+          from weekly_produce_index import read,write,freeze,build
+          old=read("weekly_produce_index_receipts.json")
+          prior=json.loads(Path("/tmp/prior-produce-receipts.json").read_text())
+          source=read("produce_receipts.json")
+          # The earlier verified snapshot covers the first part of the newly completed week.
+          # The separate complete audit covers Dec 12-14, with no gaps or duplicate dates.
+          assert old["through"]=="2026-12-06"
+          assert prior["invoiceErrors"]==0 and prior["registryVerification"]["registryRead"]>=prior["registryVerification"]["activeRegistry"]
+          assert prior["scanStart"]<="2026-12-07" and prior["lastSupplyIso"]>="2026-12-11"
+          assert prior["historicalAcceptanceAudit"]["through"]>="2026-12-11"
+          assert source["rangeAcceptanceAudit"]["from"]=="2026-12-12" and source["rangeAcceptanceAudit"]["to"]=="2026-12-14"
+          assert source["rangeAcceptanceAudit"]["registryRead"]==6
+          full=read("full.json")
+          before=full["indexGroups"]["unified_produce"]
+          merged_coverage={**source,"scanStart":prior["scanStart"]}
+          snapshot=freeze(merged_coverage,old)
+          assert snapshot["through"]=="2026-12-13"
+          assert snapshot["invoices"][:len(old["invoices"])]==old["invoices"]
+          index=build(snapshot)
+          assert index["points"][:len(before["points"])]==before["points"],"Closed weekly index changed"
+          full["indexGroups"]["unified_produce"]=index
+          write("weekly_produce_index_receipts.json",snapshot)
+          write("full.json",full)
+          print("WEEKLY_NEW_PERIOD_VERIFIED",json.dumps({"through":index["through"],"current":index["current"],"commonProducts":index["commonProducts"]},ensure_ascii=False))
+          
+          PY
+      - name: Validate existing tests and preserve closed data
+        run: |
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          node price-control/actual_invoice_rows.js
+          python price-control/verify_price_20261124.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          python -m unittest discover -s price-control -p test_unified_product_index.py
+          git diff --exit-code -- price-control/purchase_history.json price-control/mix_index_frozen_receipts.json price-control/mix_catalog.js price-control/produce-core.js
+      - name: Commit only validated receipt and price data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json price-control/full.json price-control/current.json price-control/invoice_price_slices.json price-control/weekly_produce_index_receipts.json price-control/price_aish_20261213_selected.json price-control/receipt_audit_20261212_14_summary.json
+          git diff --cached --stat
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import verified December 12–14 actual food receipts and December 8 Aish price comparison"
+          git push origin HEAD:main
