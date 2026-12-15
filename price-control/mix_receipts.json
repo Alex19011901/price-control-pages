@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-14T11:55:01.702Z",
+  "generatedAt": "2026-12-15T07:40:53.161Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-14",
+  "lastSupplyIso": "2026-12-15",
   "products": 101,
-  "suppliesScanned": 9,
-  "invoicesScanned": 9,
+  "suppliesScanned": 12,
+  "invoicesScanned": 12,
   "registryVerification": {
-    "registryRead": 9,
+    "registryRead": 12,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 9,
+    "activeRegistry": 12,
     "pages": 2,
     "total": 324,
-    "from": "2026-09-15",
-    "to": "2026-12-21",
+    "from": "2026-09-16",
+    "to": "2026-12-22",
     "requestedFrom": "2026-12-11",
-    "active": 9,
-    "supplementInvoices": 2
+    "active": 12,
+    "supplementInvoices": 3
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
-    "excludedEgaisBeta": 2,
+    "excludedEgaisBeta": 3,
     "excludedEgaisRegistry": 0,
-    "excludedAlcoholOnlyDocuments": 2
+    "excludedAlcoholOnlyDocuments": 3
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 547,
+  "matchedInvoices": 549,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18255,6 +18255,70 @@
           "unit": "ШТ",
           "qty": 6,
           "sum": 534
+        }
+      ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"ПТК ЭКОР\"",
+      "invoice": "ЭКУТ-069011",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "salmon_fillet",
+          "name": "Филе Семги (Лосось Атлантический) н/шк 1,3-1,8кг (3-4lb) ТРИМ Д Премиум в/у 1/10кг Чили,кг (УТ-00004354)",
+          "unit": "кг",
+          "qty": 20,
+          "sum": 41584
+        },
+        {
+          "line": 2,
+          "productId": "duck_fillet_china",
+          "name": "Филе грудки утки б/к с кожей Халяль 1/10кг Китай,кг (УТ-0014915)",
+          "unit": "кг",
+          "qty": 20,
+          "sum": 11654
+        }
+      ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1512/0768",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "pork_neck",
+          "name": "Свинина шейка б/к узкий обрез ~2,5 -3,5кг в/у Мираторг™ Россия (ПУ) (КОД 14375) (-18°С),кг (14375)",
+          "unit": "кг",
+          "qty": 17.19,
+          "sum": 8887.23
+        },
+        {
+          "line": 2,
+          "productId": "chicken_nuggets",
+          "name": "Наггетсы куриные Хрустящие готовые ~23гр 1,115кг/пакет Compass Foods™ (1010722480)(КОД 64826) (-18°С),шт (64826)",
+          "unit": "шт",
+          "qty": 15,
+          "sum": 6405.96
+        },
+        {
+          "line": 3,
+          "productId": "beef_tenderloin",
+          "name": "Говядина вырезка зачищ 4/5 1,8-2,3кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39614) (-18°С),кг (39614)",
+          "unit": "кг",
+          "qty": 28.42,
+          "sum": 65252.42
+        },
+        {
+          "line": 4,
+          "productId": "beef_eye",
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+          "unit": "кг",
+          "qty": 15.9,
+          "sum": 14716.79
         }
       ]
     }
