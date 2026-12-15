@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-14T11:56:33.264Z",
+  "generatedAt": "2026-12-15T07:42:28.902Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-14",
+  "lastSupplyIso": "2026-12-15",
   "products": 96,
-  "suppliesScanned": 9,
-  "invoicesScanned": 9,
+  "suppliesScanned": 12,
+  "invoicesScanned": 12,
   "registryVerification": {
-    "registryRead": 9,
+    "registryRead": 12,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 9,
+    "activeRegistry": 12,
     "pages": 2,
     "total": 324,
-    "from": "2026-09-15",
-    "to": "2026-12-21",
+    "from": "2026-09-16",
+    "to": "2026-12-22",
     "requestedFrom": "2026-12-11",
-    "active": 9,
-    "supplementInvoices": 2
+    "active": 12,
+    "supplementInvoices": 3
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
-    "excludedEgaisBeta": 2,
+    "excludedEgaisBeta": 3,
     "excludedEgaisRegistry": 0,
-    "excludedAlcoholOnlyDocuments": 2
+    "excludedAlcoholOnlyDocuments": 3
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
