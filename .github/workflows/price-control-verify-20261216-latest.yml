@@ -1,0 +1,159 @@
+name: Price Control December 16 Latest Actual Acceptance Audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-verify-20261216-latest.yml"
+permissions:
+  contents: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Validate approved actual receipt reader
+        run: |
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/price-control-range-auth.json
+      - name: Verify both registries and factual acceptance of December 16 Latest
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/price-control-range-auth.json
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const {chromium}=require('playwright');
+          const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,day}=require('./price-control/invoice_registry');
+          const {readActual,factSignature,dedupeExactGlobal}=require('./price-control/actual_invoice_rows');
+          const F=require('./price-control/food_scope');
+          const M=require('./price-control/mix_catalog'),P=require('./price-control/produce-core');
+          const origin='https://dxbx.ru',START='2026-12-16',END='2026-12-16',AUDIT_FROM=START;
+          const egais=s=>/^TTN[-\s]/i.test(String(s??''));
+          const norm=s=>M.norm(s).replace(/[«»"]/g,'').trim();
+          const nonFood=s=>/(?:^|[^а-яa-z])(?:вино|водка|коньяк|виски|ром|текила|джин|пиво|сидр|шампанское|ликер|вермут|бренди|кальвадос|напиток|нектар|сок|лимонад|минеральная вода|питьевая вода|вода питьевая|вода минеральная|bona aqua|бумажн[а-я]* полотенц[а-я]*|салфетк[а-я]*|перчатк[а-я]*|пакет[а-я]* мусорн[а-я]*|моющ[а-я]* средств[а-я]*|форм[а-я]* для фуршета|форм[а-я]* д\/фуршета)(?=$|[^а-яa-z])/i.test(norm(s));
+          const version=d=>Number(String(d.title||'').match(/\(вер\.\s*(\d+)\)/i)?.[1]??-1);
+          (async()=>{
+           const browser=await chromium.launch({headless:true,...(process.env.MIX_CHROME_EXECUTABLE?{executablePath:process.env.MIX_CHROME_EXECUTABLE}:{})});
+           const context=await browser.newContext({storageState:process.env.DOCSINBOX_STORAGE_STATE});
+           try{
+           const seed=await context.newPage();await seed.goto(origin+'/fe/supplies?offset=0',{waitUntil:'domcontentloaded',timeout:60000});
+           const listing=await seed.evaluate(async({startIso,auditFrom})=>{
+                const toIso=s=>{const m=String(s||'').match(/^(\d{2})\.(\d{2})\.(\d{4})$/);return m?m[3]+'-'+m[2]+'-'+m[1]:'';};
+                const out=[],pageKeys=new Set(),recentDates={};
+                let offset=0,pages=0,shortPages=0,finished=false,olderBeforeRecent=0,oldSeen=false;
+                let lastSignature=null,maxPageSize=0,tailProbes=0,uniqueSupplies=0;
+                for(let pageNo=0;pageNo<1000;pageNo++){
+                  const response=await fetch('/api/front/supplies?offset='+offset,{credentials:'include'});
+                  if(!response.ok)throw new Error('MIX_SUPPLIES_HTTP_'+response.status);
+                  const json=await response.json(),rows=json.data;
+                  if(!Array.isArray(rows))throw Error('MIX_SUPPLIES_INVALID_SHAPE');
+                  if(!rows.length){finished=true;break;}
+                  const sig=JSON.stringify(rows.map(r=>[r.number,r.date,r.supplier?.name,(r.invoices||[]).map(i=>[i.number,i.publicId])]));
+                  if(pageKeys.has(sig)){
+                    // DocsInBox can repeat the last short page for several offsets.
+                    // Probe only an identical adjacent tail whose dates are all outside
+                    // this refresh. Require an actual empty page before publishing.
+                    const archivedTail=rows.every(r=>Boolean(toIso(r.date))&&toIso(r.date)<startIso);
+                    if(sig!==lastSignature || rows.length>=maxPageSize || !archivedTail || tailProbes>=64){
+                      throw Error('MIX_SUPPLIES_REPEATED_PAGE offset='+offset);
+                    }
+                    tailProbes++;offset++;continue;
+                  }
+                  if(tailProbes)throw Error('MIX_SUPPLIES_DATA_AFTER_REPEATED_TAIL offset='+offset);
+                  pageKeys.add(sig);lastSignature=sig;maxPageSize=Math.max(maxPageSize,rows.length);
+                  uniqueSupplies+=rows.length;pages++;if(rows.length<10)shortPages++;
+                  for(const row of rows){
+                    const day=toIso(row.date);
+                    if(!day)throw Error('MIX_SUPPLIES_INVALID_DATE');
+                    if(day<auditFrom)oldSeen=true;
+                    else{recentDates[day.slice(0,7)]=(recentDates[day.slice(0,7)]||0)+1;if(oldSeen)olderBeforeRecent++;}
+                    out.push(row);
+                  }
+                  // Do not infer the final page from its length or stop just because
+                  // supply dates temporarily become older. Read until an empty page.
+                  offset+=rows.length;
+                }
+                if(!finished)throw Error('MIX_SUPPLIES_PAGINATION_LIMIT');
+                return {supplies:out.map(s=>({date:s.date,supplier:String(s.supplier?.name||'').replace(/\s+/g,' ').trim()||'Не указан',
+                  number:s.number||'',invoices:(s.invoices||[]).map(i=>({number:i.number||'',link:i.link||'',publicId:i.publicId||''}))})),
+                  diagnostics:{pages,scannedSupplies:uniqueSupplies,shortPages,olderBeforeRecent,recentDates,tailProbes}};
+              },{startIso:START,auditFrom:AUDIT_FROM});
+           const supplies=listing.supplies.filter(s=>day(s.date)>=START&&day(s.date)<=END);
+           const reg=await readRegistry(context,START);
+           const scoped=reg.rows.filter(r=>r.iso>=START&&r.iso<=END);
+           const excludedRegistry=scoped.filter(r=>egais(r.number));
+           const registryRows=scoped.filter(r=>!egais(r.number));
+           const recon=new Reconciliation(registryRows,START);
+           const betaEgais=supplies.flatMap(s=>s.invoices.filter(i=>egais(i.number)).map(i=>({date:s.date,supplier:s.supplier,invoice:i.number})));
+           const tasks=supplies.flatMap(s=>s.invoices.filter(i=>!egais(i.number)).map(i=>({supply:s,invoice:i})));
+           const docs=[],nonFoodDocs=[],errors=[];
+           console.log('RANGE_LIST '+JSON.stringify({start:START,end:END,beta:supplies.map(s=>({date:s.date,supplier:s.supplier,invoices:s.invoices.map(i=>i.number)})),betaEgais,registry:scoped.map(r=>({date:r.date,supplier:r.supplier,invoice:r.number,status:r.status,version:r.version,egais:r.egais})),diagnostics:reg.diagnostics,betaDiagnostics:listing.diagnostics}));
+           async function read(task){
+            const s=task.supply,i=task.invoice;
+            if(task.registryId)await openRegistryReceipt(seed,task);
+            else{
+             assert.ok(i.link,'INVOICE_LINK_MISSING');const u=new URL(i.link,origin);assert.equal(u.origin,origin);
+             await seed.goto('about:blank');await seed.goto(u.href,{waitUntil:'domcontentloaded',timeout:60000});
+             await seed.waitForFunction(()=>[...document.querySelectorAll('table')].some(t=>{const h=[...t.querySelectorAll('th')].map(e=>e.textContent.trim());return h.includes('Номер')&&h.includes('Сумма')&&h.includes('Кол.')&&h.includes('Номенклатура');}),undefined,{timeout:25000});
+            }
+            const identity=await readIdentity(seed);
+            const result=await F.readFoodActual(seed,task,identity,recon);
+            const {detail,foodRows}=result,isExcluded=result.alcoholOnly;
+            if(!isExcluded)assert.ok(detail.originalCount&&detail.rows.length+detail.excluded.length===detail.originalCount,'INCOMPLETE_ACTUAL_ROWS');
+            if(task.registryId)recon.noteLegacy(task,detail,identity);
+            else if(!recon.noteBeta(s,i,detail,identity))return;
+            if(isExcluded){nonFoodDocs.push({date:s.date,supplier:s.supplier,invoice:i.number||s.number,lines:result.excludedAlcoholRows});return;}
+            docs.push({date:s.date,supplier:s.supplier,invoice:i.number||s.number,version:version(detail),items:detail.rows.map(r=>({...r,mix:M.classify(r.name)?.id??null,produce:F.isDryPepper(r.name)?null:(P.classify(r.name)?.id??null),nonFood:F.isAlcohol(r.name)||F.isJuice(r.name)||F.isHouseholdSupply(r.name)})),excluded:detail.excluded,originalCount:detail.originalCount,partial:detail.partial,factSignature:factSignature(foodRows)});
+           }
+           for(const t of tasks){try{await read(t);}catch(e){errors.push({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number,reason:String(e.message||e).split('\n')[0].slice(0,200)});}}
+           for(const t of recon.missingTasks()){try{await read(t);}catch(e){errors.push({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number,reason:String(e.message||e).split('\n')[0].slice(0,200)});}}
+           const verification=recon.verify();
+           assert.equal(errors.length,0,JSON.stringify(errors));
+           const sorted=dedupeExactGlobal(docs);
+           const keys=new Map();for(const d of sorted){const k=[d.date,norm(d.supplier),d.invoice].join('\0'),prev=keys.get(k);if(prev){assert.notEqual(d.version,prev.version,'DUPLICATE_ACTIVE_DOCUMENT');if(d.version<prev.version)continue;}keys.set(k,d);}
+           const final=[...keys.values()].sort((a,b)=>day(a.date).localeCompare(day(b.date))||a.supplier.localeCompare(b.supplier)||a.invoice.localeCompare(b.invoice));
+           const result={generatedAt:new Date().toISOString(),from:START,to:END,verification,registry:reg.diagnostics,beta:listing.diagnostics,excludedRegistry:excludedRegistry.length,betaEgais,nonFoodDocs,errors,docs:final};
+           fs.writeFileSync('/tmp/price-control-range-actual.json',JSON.stringify(result,null,2));
+           for(const d of final){console.log('RANGE_DOC '+JSON.stringify({date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,originalCount:d.originalCount,accepted:d.items.length,excluded:d.excluded.length,partial:d.partial.length}));for(const r of d.items)console.log('RANGE_ROW '+JSON.stringify({date:d.date,supplier:d.supplier,invoice:d.invoice,...r}));}
+           console.log('RANGE_VERIFIED '+JSON.stringify({generatedAt:result.generatedAt,verification,nonFoodDocs,docs:final.length,accepted:final.reduce((n,d)=>n+d.items.length,0),excluded:final.reduce((n,d)=>n+d.excluded.length,0),errors}));
+           }finally{await context.close();await browser.close();}
+          })().catch(e=>{console.error('RANGE_ERROR '+String(e.message||e).slice(0,500));process.exit(1);});
+          
+          NODE
+      - name: Store verified source audit
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-range-20261216-latest-actual
+          path: /tmp/price-control-range-actual.json
+          retention-days: 7
+          if-no-files-found: error
+      - name: Verify dashboard unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/price-control-range-auth.json /tmp/price-control-range-auth.json.*.tmp
