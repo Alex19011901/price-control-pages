@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-15T07:42:28.902Z",
+  "generatedAt": "2026-12-16T04:48:14.951Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-15",
+  "lastSupplyIso": "2026-12-16",
   "products": 96,
-  "suppliesScanned": 12,
-  "invoicesScanned": 12,
+  "suppliesScanned": 19,
+  "invoicesScanned": 20,
   "registryVerification": {
-    "registryRead": 12,
+    "registryRead": 20,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 12,
+    "activeRegistry": 20,
     "pages": 2,
-    "total": 324,
-    "from": "2026-09-16",
-    "to": "2026-12-22",
+    "total": 331,
+    "from": "2026-09-17",
+    "to": "2026-12-23",
     "requestedFrom": "2026-12-11",
-    "active": 12,
-    "supplementInvoices": 3
+    "active": 20,
+    "supplementInvoices": 6
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
-    "excludedEgaisBeta": 3,
+    "excludedEgaisBeta": 5,
     "excludedEgaisRegistry": 0,
-    "excludedAlcoholOnlyDocuments": 3
+    "excludedAlcoholOnlyDocuments": 5
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 329,
+  "matchedInvoices": 331,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38163,6 +38163,118 @@
     {
       "date": "13.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3619",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "productId": "green:базилик зеленый",
+          "name": "Базилик зеленый,кг. (00000002426)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 736.76
+        },
+        {
+          "line": 3,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2713.5
+        },
+        {
+          "line": 4,
+          "productId": "veg:брокколи",
+          "name": "Брокколи свежие,кг. (00000002433)",
+          "unit": "кг.",
+          "qty": 1.4,
+          "sum": 472.5
+        },
+        {
+          "line": 5,
+          "productId": "veg:капуста белокочанная",
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 129.6
+        },
+        {
+          "line": 6,
+          "productId": "veg:картофель",
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 41,
+          "sum": 1826.55
+        },
+        {
+          "line": 7,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.35,
+          "sum": 259.88
+        },
+        {
+          "line": 8,
+          "productId": "veg:лук красный",
+          "name": "Лук красный,кг. (00000002526)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 224.78
+        },
+        {
+          "line": 9,
+          "productId": "veg:лук репчатый",
+          "name": "Лук репчатый,кг. (00000002530)",
+          "unit": "кг.",
+          "qty": 24,
+          "sum": 1458
+        },
+        {
+          "line": 10,
+          "productId": "veg:морковь",
+          "name": "Морковь,кг. (00000002551)",
+          "unit": "кг.",
+          "qty": 39.8,
+          "sum": 2149.2
+        },
+        {
+          "line": 11,
+          "productId": "green:розмарин",
+          "name": "Розмарин,кг. (00000002611)",
+          "unit": "кг.",
+          "qty": 0.2,
+          "sum": 297
+        },
+        {
+          "line": 12,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.8,
+          "sum": 302.4
+        },
+        {
+          "line": 13,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 0.9,
+          "sum": 340.2
+        },
+        {
+          "line": 14,
+          "productId": "veg:чеснок",
+          "name": "Чеснок,кг. (00000002721)",
+          "unit": "кг.",
+          "qty": 4.5,
+          "sum": 1336.5
+        }
+      ]
+    },
+    {
+      "date": "13.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003619",
       "version": 1,
       "items": [
@@ -38285,6 +38397,214 @@
           "unit": "КГ",
           "qty": 3.9,
           "sum": 202.8
+        }
+      ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003645",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 11.2,
+          "sum": 4296.32
+        },
+        {
+          "line": 2,
+          "productId": "veg:имбирь",
+          "name": "Имбирь (корень),кг. (00000002472)",
+          "unit": "кг.",
+          "qty": 1.4,
+          "sum": 632.94
+        },
+        {
+          "line": 3,
+          "productId": "veg:картофель мини",
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 16.9,
+          "sum": 1852.24
+        },
+        {
+          "line": 4,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.4,
+          "sum": 301.4
+        },
+        {
+          "line": 5,
+          "productId": "fruit:лимоны",
+          "name": "Лимоны,кг. (00000002515)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 963.11
+        },
+        {
+          "line": 6,
+          "productId": "fruit:мандарины",
+          "name": "Мандарины,кг. (00000002545)",
+          "unit": "кг.",
+          "qty": 14,
+          "sum": 4603.2
+        },
+        {
+          "line": 7,
+          "productId": "veg:огурцы",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 8.5,
+          "sum": 4425.1
+        },
+        {
+          "line": 10,
+          "productId": "veg:перец сладкий красный",
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 4.2,
+          "sum": 1611.12
+        },
+        {
+          "line": 11,
+          "productId": "veg:перец сладкий желтый",
+          "name": "Перец сладкий (желтый),кг. (00000002585)",
+          "unit": "кг.",
+          "qty": 4,
+          "sum": 1534.4
+        },
+        {
+          "line": 12,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 460.32
+        },
+        {
+          "line": 13,
+          "productId": "veg:редис красный",
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 5.4,
+          "sum": 1257.66
+        },
+        {
+          "line": 14,
+          "productId": "salad:руккола",
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04
+        },
+        {
+          "line": 15,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04
+        },
+        {
+          "line": 16,
+          "productId": "salad:айсберг",
+          "name": "Салат Айсберг,кг. (00000002631)",
+          "unit": "кг.",
+          "qty": 3.1,
+          "sum": 1911.15
+        },
+        {
+          "line": 17,
+          "productId": "salad:лолло росса",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1.3,
+          "sum": 1513.85
+        },
+        {
+          "line": 18,
+          "productId": "salad:романо",
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 5.2,
+          "sum": 4630.6
+        },
+        {
+          "line": 19,
+          "productId": "veg:томаты на ветке",
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 9,
+          "sum": 2219.4
+        },
+        {
+          "line": 20,
+          "productId": "veg:томаты розовые",
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2386.54
+        },
+        {
+          "line": 21,
+          "productId": "veg:томаты черри красные",
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 1644
+        },
+        {
+          "line": 22,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.15,
+          "sum": 441.14
+        },
+        {
+          "line": 24,
+          "productId": "mushroom:шампиньоны",
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 6,
+          "sum": 1890.6
+        },
+        {
+          "line": 25,
+          "productId": "fruit:яблоки гольден",
+          "name": "Яблоки голден, сорт 1,кг. (00000002733)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 912.42
+        },
+        {
+          "line": 26,
+          "productId": "veg:кабачки",
+          "name": "Кабачки,кг. (00000002477)",
+          "unit": "кг.",
+          "qty": 5.5,
+          "sum": 2637.25
+        },
+        {
+          "line": 27,
+          "productId": "mushroom:вешенки",
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 9,
+          "sum": 6781.5
+        },
+        {
+          "line": 28,
+          "productId": "veg:фенхель",
+          "name": "Фенхель,кг. (00000002704)",
+          "unit": "кг.",
+          "qty": 0.8,
+          "sum": 720
         }
       ]
     }
