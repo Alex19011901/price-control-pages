@@ -1,0 +1,18 @@
+{
+  "method": "mix_daily_equal_prices_v2",
+  "base": 100,
+  "baseDate": "11.01.2026",
+  "through": "2026-12-16",
+  "closedThrough": "2026-12-12",
+  "points": 247,
+  "frozenInvoices": 545,
+  "receiptRows": 1728,
+  "oldCurrent": 109.73,
+  "newCurrent": 109.73,
+  "coverage": 66,
+  "protectedFiles": 17,
+  "priceVolumeWeighting": false,
+  "receiptFactsUnchanged": true,
+  "comparisonCoverageUnchanged": true,
+  "produceIndexUnchanged": true
+}

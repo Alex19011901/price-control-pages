@@ -18192,6 +18192,9 @@
     }
   ],
   "index": {
+    "method": "mix_daily_equal_prices_v2",
+    "observationAggregation": "arithmetic_mean_unit_prices",
+    "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
     "current": 109.57,

@@ -3,6 +3,8 @@
 const fs=require('node:fs'),path=require('node:path');
 const {PRODUCTS,GROUPS,iso,unit,round2,norm}=require('./mix_catalog');
 const {buildOtherProducts}=require('./other_products');
+const assert=require('node:assert/strict');
+const INDEX_METHOD='mix_daily_equal_prices_v2';
 const INPUT=process.argv[2]||path.join(__dirname,'mix_receipts.json');
 const OUT=process.argv[3]||path.join(__dirname,'mix_data.json');
 const data=JSON.parse(fs.readFileSync(INPUT,'utf8'));
@@ -120,8 +122,11 @@ for(const invoice of distinctInvoices){
    if(!(q>0)||!(sum>=0)||!Number.isFinite(sum)||!rawUnit)throw new Error('MIX_BAD_RECEIPT_ROW');
    // Keep separate receipt lines for different products/units even inside same invoice.
    const key=[item.productId,date,supplier,number,rawUnit,norm(item.name)].join('\u0000');
-   if(!grouped.has(key))grouped.set(key,{productId:item.productId,date,dateIso,supplier,invoice:number,qty:0,sum:0,unit:rawUnit,names:new Set()});
+   if(!grouped.has(key))grouped.set(key,{productId:item.productId,date,dateIso,supplier,invoice:number,qty:0,sum:0,unit:rawUnit,names:new Set(),priceRows:[]});
    const g=grouped.get(key);g.qty+=q;g.sum+=sum;g.names.add(String(item.name||''));
+   // Keep the accepted source lines separate for the price index. The
+   // combined receipt totals remain for the display only.
+   g.priceRows.push({qty:q,sum});
  }
 }
 // Special invoice convention: one 3 kg wholesale pack contains 24 individual
@@ -166,6 +171,7 @@ function displayKgQuantity(x,name,n){
  }
  return null;
 }
+const priceObservations=new Map();
 const entries=[...grouped.values()].map(x=>{
  const name=[...x.names].sort((a,b)=>a.localeCompare(b,'ru'))[0];
  const n=normalizeIndexQty({name,qty:x.qty,unit:x.unit},x.productId);
@@ -177,7 +183,7 @@ const entries=[...grouped.values()].map(x=>{
  const mozzaTotalPieces=mozzaPieces&&x.qty>0?x.qty*mozzaPieces:null;
  const peaPacks=confirmedFrozenPeaPacks(x,name);
  const displayKg=displayKgQuantity(x,name,n);
- return{
+ const entry={
    productId:x.productId,date:x.date,dateIso:x.dateIso,supplier:x.supplier,
    invoice:x.invoice,qty:round2(x.qty),sum:round2(x.sum),unit:x.unit,
    fact:round2(x.sum/x.qty),name,
@@ -187,6 +193,24 @@ const entries=[...grouped.values()].map(x=>{
    displayPack:peaPacks?'2 пачки по 400 г':null,
    indexUnit:n?.u||null,indexQty:n?Number(n.qty.toFixed(6)):null
  };
+ // Retain every factual unit-price observation, before the display
+ // grouping. Quantity only recovers a unit price from that line's total.
+ // Use the existing exact pack/physical-unit conversions; fail closed if
+ // grouping a pack creates an inconsistent interpretation of its unit.
+ const observations=[];
+ if(n&&n.qty>0&&entry.indexQty>0){
+   const conversion=n.qty/x.qty;
+   for(const r of x.priceRows){
+     const normalized=normalizeIndexQty({name,qty:r.qty,unit:x.unit},x.productId);
+     assert.ok(normalized&&normalized.u===n.u&&Math.abs(normalized.qty/r.qty-conversion)<=1e-8*Math.max(1,Math.abs(conversion)),'MIX_INDEX_AMBIGUOUS_PACK_QUANTITY:'+x.invoice);
+     if(r.sum===0)continue;
+     const price=r.sum/normalized.qty;
+     assert.ok(Number.isFinite(price)&&price>0,'MIX_INDEX_INVALID_SOURCE_UNIT_PRICE');
+     observations.push(price);
+   }
+ }
+ priceObservations.set(entry,observations);
+ return entry;
 }).sort(byDateAsc);
 const byProduct=new Map(PRODUCTS.map(p=>[p.id,[]]));
 for(const e of entries)byProduct.get(e.productId).push(e);
@@ -212,8 +236,12 @@ for(const p of indexedProducts){
     const sku=[p.id,norm(r.supplier),norm(r.name),r.indexUnit].join('\u0000');
     if(!daily.has(r.dateIso))daily.set(r.dateIso,new Map());
     const day=daily.get(r.dateIso);
-    if(!day.has(sku))day.set(sku,{productId:p.id,sku,sum:0,qty:0});
-    const v=day.get(sku);v.sum+=r.sum;v.qty+=r.indexQty;
+    const prices=priceObservations.get(r);
+    assert.ok(prices&&prices.length>0,'MIX_INDEX_MISSING_PRICE_OBSERVATIONS');
+    if(!day.has(sku))day.set(sku,{productId:p.id,sku,priceSum:0,observationCount:0});
+    const v=day.get(sku);
+    for(const price of prices){v.priceSum+=price;v.observationCount++;}
+    // No sum/quantity pooling: each accepted price has weight 1.
   }
 }
 const lastSkuPrices=new Map();
@@ -225,7 +253,7 @@ for(const [dateIso,day] of [...daily].sort((a,b)=>a[0].localeCompare(b[0]))){
   const comparableByProduct=new Map();
   let comparableSkus=0,newSkus=0;
   for(const [sku,item] of day){
-    const price=item.sum/item.qty;
+    const price=item.priceSum/item.observationCount;
     if(!(price>0)||!Number.isFinite(price))throw new Error('MIX_INDEX_INVALID_SKU_PRICE');
     const previous=lastSkuPrices.get(sku);
     if(previous!==undefined){
@@ -237,7 +265,7 @@ for(const [dateIso,day] of [...daily].sort((a,b)=>a[0].localeCompare(b[0]))){
     }else newSkus++;
   }
   // Geometric mean across independently comparable SKUs of one product.
-  // Arithmetic equal-weight mean across the already observed 30 product families.
+  // Arithmetic equal-weight mean across the already observed approved product families.
   // Unchanged products contribute 1; a new SKU begins at its first verified
   // purchase with ratio 1, never generating a synthetic price jump.
   if(productsBefore>0){
@@ -251,7 +279,7 @@ for(const [dateIso,day] of [...daily].sort((a,b)=>a[0].localeCompare(b[0]))){
     value*=factor;
   }
   for(const [sku,item] of day){
-    lastSkuPrices.set(sku,item.sum/item.qty);
+    lastSkuPrices.set(sku,item.priceSum/item.observationCount);
     activeProductIds.add(item.productId);
   }
   if(!(value>0)||!Number.isFinite(value))throw new Error('MIX_INDEX_NONFINITE');
@@ -263,26 +291,27 @@ for(const [dateIso,day] of [...daily].sort((a,b)=>a[0].localeCompare(b[0]))){
 const suppliers=[...new Set(entries.map(x=>x.supplier))].sort((a,b)=>a.localeCompare(b,'ru'));
 const output={
  schemaVersion:1,generatedAt:data.generatedAt,source:'DocsInBox',start:data.from,
- methodology:'Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.',
+ methodology:'Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.',
  groups:GROUPS,products,suppliers,
  stats:{selectedProducts:PRODUCTS.length,productsWithData:products.filter(p=>p.count>0).length,
    indexedProducts:indexedProducts.length,suppliers:suppliers.length,
    matchedDeliveries:entries.length,matchedInvoices:distinctInvoices.length,
    rawMatchedInvoices:data.matchedInvoices,duplicateDocumentsRemoved,
    lastSupplyIso:data.lastSupplyIso,scanStart:data.scanStart},
- index:{baseDate:points[0]?.date||null,base:100,current:points.at(-1)?.value??null,
+ index:{method:INDEX_METHOD,observationAggregation:'arithmetic_mean_unit_prices',familyAggregation:'geometric_mean_sku_ratios_equal_active_family_weight',baseDate:points[0]?.date||null,base:100,current:points.at(-1)?.value??null,
    coverage:points.at(-1)?.coverage||0,productsWithNoIndex:products.filter(x=>!x.indexUnit&&!displayOnlyIds.has(x.id)).map(x=>x.id),
    points}
 };
 
 // The historical acceptance audit can correct the displayed receipt history.
 // Closed index inputs remain the previously approved immutable snapshot;
-// the exact existing index algorithm is run on that snapshot plus new dates.
+// the approved price-only index algorithm is run on that snapshot plus new dates.
 const archivePath=path.join(__dirname,'mix_index_frozen_receipts.json');
 if(fs.existsSync(archivePath)&&process.env.PC_MIX_INDEX_CHILD!=='1'){
  const assert=require('node:assert/strict'),os=require('node:os'),cp=require('node:child_process');
  const frozen=JSON.parse(fs.readFileSync(archivePath,'utf8'));
  assert.equal(frozen.schemaVersion,1);
+ assert.equal(frozen.index?.method,INDEX_METHOD,'MIX_INDEX_METHOD_MIGRATION_REQUIRED');
  assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(frozen.through)&&Array.isArray(frozen.invoices)&&Array.isArray(frozen.index?.points));
  assert.ok(frozen.invoices.every(d=>iso(d.date)<=frozen.through),'FROZEN_INDEX_INPUT_OUTSIDE_PERIOD');
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mix-closed-index-'));

@@ -103,3 +103,7 @@ for(const day of ['2026-12-04','2026-12-05','2026-12-06']){
  decRows.push({day,rows:rows.length,filled:rows.reduce((n,r)=>n+r.count,0),missing:rows.filter(r=>r.count<5).map(r=>({name:r.name,count:r.count})),examples:rows.filter(r=>/голубика|маслины целые|яблоки голден/i.test(r.name))});
 }
 console.log('DECEMBER_ALL_HISTORY_VERIFIED '+JSON.stringify(decRows));
+// Verify the active Mix formula and its published frozen history before deployment.
+process.env.PC_MIX_VERIFY_PUBLISHED='1';
+require('./mix_index_price_test.js');
+delete process.env.PC_MIX_VERIFY_PUBLISHED;

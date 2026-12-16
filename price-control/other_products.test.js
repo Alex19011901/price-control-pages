@@ -19,3 +19,4 @@ assert.throws(()=>buildOtherProducts([{...a,items:[{...a.items[0],name:'Сок �
 assert.throws(()=>buildOtherProducts([a],[a]),/OTHER_DUPLICATE_ROW/);
 assert.deepEqual(mergeOtherReceipts(raw,[docs[1]],'2026-12-14'),raw);
 console.log('OTHER_PRODUCTS_RULES_VERIFIED');
+require('./mix_index_price_test.js');
