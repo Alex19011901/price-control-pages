@@ -30384,12 +30384,12 @@
     "suppliers": 18,
     "matchedDeliveries": 1724,
     "matchedInvoices": 551,
-    "rawMatchedInvoices": 552,
-    "duplicateDocumentsRemoved": 1,
+    "rawMatchedInvoices": 551,
+    "duplicateDocumentsRemoved": 0,
     "lastSupplyIso": "2026-12-16",
     "scanStart": "2026-12-11",
     "otherProducts": 23,
-    "otherReceiptRows": 25
+    "otherReceiptRows": 23
   },
   "index": {
     "baseDate": "11.01.2026",
@@ -33602,24 +33602,9 @@
             16
           ],
           "fact": 67.5
-        },
-        {
-          "productId": "other_a8d67d01f88cbfe7832ae51c",
-          "date": "13.12.2026",
-          "dateIso": "2026-12-13",
-          "supplier": "ООО \"АЙШ ГАРДЕН\"",
-          "invoice": "3619",
-          "name": "Крабовые палочки (имитация) 200 гр.,шт. (00000001390)",
-          "unit": "шт",
-          "qty": 5,
-          "sum": 337.5,
-          "sourceLines": [
-            16
-          ],
-          "fact": 67.5
         }
       ],
-      "count": 2
+      "count": 1
     },
     {
       "id": "other_89d73fda59f19fb0c24a361d",
@@ -33671,24 +33656,9 @@
             17
           ],
           "fact": 810
-        },
-        {
-          "productId": "other_8e3c37eef79c080898f319bf",
-          "date": "13.12.2026",
-          "dateIso": "2026-12-13",
-          "supplier": "ООО \"АЙШ ГАРДЕН\"",
-          "invoice": "3619",
-          "name": "Перец черный (горошек) 500 гр.,шт. (УТ000001324)",
-          "unit": "шт",
-          "qty": 1,
-          "sum": 810,
-          "sourceLines": [
-            17
-          ],
-          "fact": 810
         }
       ],
-      "count": 2
+      "count": 1
     },
     {
       "id": "other_b05c5a4f7f0cec5ae3e7aeee",

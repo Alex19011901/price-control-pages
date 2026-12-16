@@ -1,0 +1,22 @@
+{
+  "dateRange": [
+    "2026-12-12",
+    "2026-12-14"
+  ],
+  "sourceAuditRun": 49245450293,
+  "uniqueFoodRows": 36,
+  "total": 60409,
+  "duplicatesRemoved": 16,
+  "duplicateSum": 15014.37,
+  "canonical": "УТАГ0003619",
+  "basil": {
+    "qty": 0.295,
+    "sum": 736.76,
+    "price": 2497.49
+  },
+  "mixRows": 6,
+  "produceRows": 14,
+  "otherRows": 16,
+  "mixIndexUnchanged": true,
+  "closedPeriodsUnchanged": true
+}

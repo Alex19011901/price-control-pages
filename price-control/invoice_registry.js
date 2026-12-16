@@ -2,6 +2,7 @@
 // Read-only cross-check of the original DocsInBox invoice registry and Beta supplies.
 // The registry's real DataTables request is captured from the UI; only pagination is replayed.
 const assert=require('node:assert/strict');
+const {aishKey,factSignature}=require('./actual_invoice_rows');
 const ORIGIN='https://dxbx.ru';
 const REGISTRY=ORIGIN+'/index#app/list/invoice';
 const SEARCH='/app/invoice/search';
@@ -122,7 +123,7 @@ const invoiceVersion=detail=>Number(String(detail.title||'').match(/\(вер\.\s
 const docKey=(s,i)=>[ru(s.date),norm(supplierName(s.supplier)),clean(i.number||s.number)].join('\0');
 class Reconciliation{
  constructor(rows,startIso){
-  this.rows=rows;this.startIso=startIso;this.byId=new Map(rows.map(r=>[r.id,r]));this.byInner=new Map(rows.map(r=>[r.inner,r]));this.seen=new Map();this.betaOnly=new Set();this.duplicates=0;
+  this.rows=rows;this.startIso=startIso;this.byId=new Map(rows.map(r=>[r.id,r]));this.byInner=new Map(rows.map(r=>[r.inner,r]));this.seen=new Map();this.seenFacts=new Map();this.betaOnly=new Set();this.duplicates=0;
  }
  candidates(s,i){
   const n=clean(i.number||s.number),supplyNum=clean(s.number);
@@ -147,10 +148,24 @@ class Reconciliation{
    if(this.betaOnly.has(k)){this.duplicates++;return false;}
    this.betaOnly.add(k);return true;
   }
-  assert.ok(candidates.some(r=>r.id===row.id),'REGISTRY_BETA_DOCUMENT_MISMATCH');
+  // If the internal ID proves this is the same Aish document, but Beta
+  // shows a different number format, independently read the registry
+  // document directly. Never publish the rounded Beta representation.
+  if(!candidates.some(r=>r.id===row.id)){
+   const betaKey=aishKey({date:ru(s.date),supplier:s.supplier,invoice:i.number||s.number});
+   const registryKey=aishKey({date:row.date,supplier:row.supplier,invoice:row.number});
+   assert.ok(betaKey!==null&&betaKey===registryKey&&version===row.version,'REGISTRY_BETA_DOCUMENT_MISMATCH');
+   console.log('REGISTRY_AISH_ALIAS_DIRECT_READ '+JSON.stringify({date:row.date,beta:i.number,registry:row.number}));
+   return false;
+  }
   assert.equal(version,row.version,'REGISTRY_BETA_VERSION_MISMATCH');
   const prior=this.seen.get(row.id);
-  if(prior!==undefined){assert.equal(prior,key,'REGISTRY_SAME_DOCUMENT_DIFFERENT_SUPPLY');this.duplicates++;return false;}
+  if(prior!==undefined){
+   assert.equal(prior,key,'REGISTRY_SAME_DOCUMENT_DIFFERENT_SUPPLY');
+   if(Array.isArray(detail.rows)&&this.seenFacts.has(row.id))assert.equal(factSignature(detail.rows),this.seenFacts.get(row.id),'REGISTRY_SAME_ID_FACTS_CONFLICT');
+   this.duplicates++;return false;
+  }
+  if(Array.isArray(detail.rows))this.seenFacts.set(row.id,factSignature(detail.rows));
   this.seen.set(row.id,key);
   return !annulled(row);
  }
@@ -175,7 +190,13 @@ class Reconciliation{
 // Never erase a previously verified invoice solely because a source stopped returning it.
 function verifyPriorCoverage(old,docs,startIso){
  const current=new Set(docs.map(d=>docKey({date:d.date,supplier:d.supplier},{number:d.invoice})));
- const missing=(old?.invoices||[]).filter(d=>day(d.date)>=startIso&&!current.has(docKey({date:d.date,supplier:d.supplier},{number:d.invoice})));
+ const missing=(old?.invoices||[]).filter(d=>{
+  if(day(d.date)<startIso||current.has(docKey({date:d.date,supplier:d.supplier},{number:d.invoice})))return false;
+  const k=aishKey(d);if(k===null)return true;
+  // A changed display number is not a lost receipt, but only when the
+  // same version and every previously saved row are independently present.
+  return !docs.some(n=>aishKey(n)===k&&n.version===d.version&&d.items.every(r=>[...(n.items||[]),...(n.otherItems||[])].some(x=>factSignature([x])===factSignature([r]))));
+ });
  assert.equal(missing.length,0,'REGISTRY_PREVIOUS_RECEIPT_MISSING:'+missing.map(d=>d.date+' '+d.invoice).join(','));
 }
 module.exports={paginationBody,validateRows,normalizeRow,readRegistry,readIdentity,openRegistryReceipt,invoiceIdentity,Reconciliation,verifyPriorCoverage,activeStart,day,supplierName};

@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 const fs=require('node:fs');
 const path=require('node:path');
 const {classify,PRODUCTS,iso,round2,norm}=require('./produce-core');
-const {factSignature,dedupeExactGlobal}=require('./actual_invoice_rows');
+const {factSignature,dedupeExactGlobal,assertUniqueAish}=require('./actual_invoice_rows');
 const {isEgaisRepresentation,selectRegistry,readFoodActual,isDryPepper}=require('./food_scope');
 const {readRegistry,Reconciliation,readIdentity,openRegistryReceipt,verifyPriorCoverage,activeStart}=require('./invoice_registry');
 const AUTH=process.env.DOCSINBOX_STORAGE_STATE;
@@ -190,6 +190,7 @@ function num(s){
     for(const d of docs){
       const key=norm(d.supplier)+'\u0000'+d.invoice+'\u0000'+d.date;
       const prev=newest.get(key);
+      if(prev&&d.version===prev.version&&d.factSignature!==prev.factSignature)throw Error('SAME_VERSION_FACTS_CONFLICT:'+d.invoice);
       if(!prev||versionOrder(d,prev)>0)newest.set(key,d);
     }
     const fresh=dedupeExactGlobal([...newest.values()]).filter(x=>x.items.length).map(d=>({
@@ -209,6 +210,7 @@ function num(s){
     const keys=invoices.map(d=>norm(d.supplier)+'\0'+d.invoice+'\0'+d.date);
     if(keys.length!==new Set(keys).size)throw new Error('PRODUCE_DUPLICATE_INVOICE');
     const lastSupplyIso=[...supplies.map(s=>iso(s.date)),...supplements.map(t=>iso(t.supply.date)),old?.lastSupplyIso,START].filter(Boolean).sort().at(-1);
+    assertUniqueAish(invoices);
     const payload={
       schemaVersion:1,catalogRevision:CATALOG_REVISION,generatedAt:new Date().toISOString(),from:MIN_DATE,
       scanStart:START,lastSupplyIso,

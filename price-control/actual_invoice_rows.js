@@ -81,9 +81,66 @@ async function readActual(page,{allowEgaisDuplicateFact=false}={}){
 function factSignature(rows){
  return JSON.stringify(rows.map(r=>[r.line,String(r.name).match(/\(([^()]*)\)\s*$/)?.[1]??norm(r.name),unit(r.unit),r.qty,round2(r.sum)]).sort((a,b)=>a[0]-b[0]));
 }
+
+ // Aish's numeric Beta number and the УТАГ-prefixed registry number can
+ // identify the same invoice. Never dedupe across suppliers or dates.
+function aishNumber(d){
+ if(!norm(d.supplier).includes('айш гарден'))return null;
+ const m=clean(d.invoice).toLowerCase().replace(/\s/g,'').match(/^(?:утаг)?0*(\d+)$/);
+ return m?m[1]:null;
+}
+function aishFull(d){return /^утаг0*\d+$/i.test(clean(d.invoice).replace(/\s/g,''));}
+function aishKey(d){
+ const n=aishNumber(d);
+ return n===null?null:[d.date,'айш гарден',n].join('\0');
+}
+function receiptIdentityKey(d){return aishKey(d)??[d.date,norm(d.supplier),clean(d.invoice)].join('\0');}
+function assertUniqueAish(docs){
+ const seen=new Set();
+ for(const d of docs){
+  const k=aishKey(d);if(k===null)continue;
+  assert.ok(!seen.has(k),'AISH_DUPLICATE_INVOICE:'+d.date+' '+d.invoice);seen.add(k);
+ }
+}
+// Narrow, independently verified exception. Audit 49245450293 and frozen
+// weekly source establish exact 0.295 kg in the full 13.12 document;
+// the short view has the same 736.76 RUB sum but rounds to 0.300 kg.
+// Accept ONLY the complete matching audited row signatures, never a generic
+// tolerance or a price-based quantity inference.
+const verified3619=[{"line":1,"name":"Анчоусы в масле <Балтийский берег> 145 гр. (чист.вес 100 гр.),шт. (УТ000001151)","unit":"шт.","qty":4,"sum":1620,"nonFood":false},{"line":2,"name":"Базилик зеленый,кг. (00000002426)","unit":"кг.","qty":0.295,"sum":736.76,"nonFood":false},{"line":3,"name":"Баклажаны (импорт),кг. (00000002428)","unit":"кг.","qty":6.7,"sum":2713.5,"nonFood":false},{"line":4,"name":"Брокколи свежие,кг. (00000002433)","unit":"кг.","qty":1.4,"sum":472.5,"nonFood":false},{"line":5,"name":"Капуста белокочанная,кг. (00000002478)","unit":"кг.","qty":3,"sum":129.6,"nonFood":false},{"line":6,"name":"Картофель,кг. (00000002489)","unit":"кг.","qty":41,"sum":1826.55,"nonFood":false},{"line":7,"name":"Кинза,кг. (00000002500)","unit":"кг.","qty":0.35,"sum":259.88,"nonFood":false},{"line":8,"name":"Лук красный,кг. (00000002526)","unit":"кг.","qty":3.7,"sum":224.78,"nonFood":false},{"line":9,"name":"Лук репчатый,кг. (00000002530)","unit":"кг.","qty":24,"sum":1458,"nonFood":false},{"line":10,"name":"Морковь,кг. (00000002551)","unit":"кг.","qty":39.8,"sum":2149.2,"nonFood":false},{"line":11,"name":"Розмарин,кг. (00000002611)","unit":"кг.","qty":0.2,"sum":297,"nonFood":false},{"line":12,"name":"Петрушка листовая,кг. (00000002597)","unit":"кг.","qty":0.8,"sum":302.4,"nonFood":false},{"line":13,"name":"Укроп свежий,кг. (00000002698)","unit":"кг.","qty":0.9,"sum":340.2,"nonFood":false},{"line":14,"name":"Чеснок ,кг. (00000002721)","unit":"кг.","qty":4.5,"sum":1336.5,"nonFood":false},{"line":15,"name":"Сок <Апельсин> (РИЧ) 1 л.,шт. (00000001865)","unit":"шт.","qty":1,"sum":345,"nonFood":true},{"line":16,"name":"Крабовые палочки (имитация) 200 гр.,шт. (00000001390)","unit":"шт.","qty":5,"sum":337.5,"nonFood":false},{"line":17,"name":"Перец черный (горошек) 500 гр.,шт. (УТ000001324)","unit":"шт.","qty":1,"sum":810,"nonFood":false}];
+function known3619(d){return d.date==='13.12.2026'&&aishNumber(d)==='3619'&&d.version===1;}
+function expected3619(d,short){
+ return [verified3619,verified3619.filter(r=>!r.nonFood)].some(rows=>factSignature(rows.map(r=>short&&r.line===2?{...r,qty:0.3}:r))===d.factSignature);
+}
+function dedupeAish(docs){
+ const groups=new Map(),result=[];
+ for(const d of docs){
+  const k=aishKey(d);if(k===null){result.push(d);continue;}
+  if(!groups.has(k))groups.set(k,[]);groups.get(k).push(d);
+ }
+ for(const group of groups.values()){
+  const full=group.filter(aishFull);
+  const chosen=(full.length?full:group).slice().sort((a,b)=>String(b.invoice).length-String(a.invoice).length||String(a.invoice).localeCompare(String(b.invoice)))[0];
+  if(known3619(chosen)){
+   assert.ok(aishFull(chosen)&&expected3619(chosen,false),'AISH_VERIFIED_3619_FULL_SOURCE_REQUIRED');
+  }
+  for(const d of group){
+   if(d===chosen)continue;
+   assert.equal(d.version,chosen.version,'AISH_ALIAS_VERSION_CONFLICT:'+chosen.invoice);
+   if(d.factSignature===chosen.factSignature)continue;
+   const verified=known3619(chosen)&&known3619(d)&&aishFull(chosen)&&!aishFull(d)&&expected3619(chosen,false)&&expected3619(d,true);
+   assert.ok(verified,'AISH_ALIAS_FACTS_CONFLICT:'+chosen.date+' '+chosen.invoice);
+   console.log('AISH_VERIFIED_ROUNDING_ALIAS '+JSON.stringify({date:chosen.date,canonical:chosen.invoice,discarded:d.invoice,sourceAudit:49245450293,exactQty:0.295,roundedQty:0.3}));
+  }
+  if(group.length>1)console.log('AISH_ALIASES_RECONCILED '+JSON.stringify({date:chosen.date,canonical:chosen.invoice,aliases:group.map(x=>x.invoice),version:chosen.version}));
+  result.push(chosen);
+ }
+ assertUniqueAish(result);return result;
+}
+
 function dedupeExactGlobal(docs){
  const result=[],keys=new Map();
- for(const d of docs){
+ for(const d of dedupeAish(docs)){
   if(!norm(d.supplier).includes('глобал фудс')){result.push(d);continue;}
   const key=[d.date,d.invoice,d.version].join('\0'),prev=keys.get(key);
   if(!prev){keys.set(key,d);result.push(d);continue;}
@@ -94,7 +151,7 @@ function dedupeExactGlobal(docs){
  }
  return result;
 }
-module.exports={readActual,convertFactTable,factSignature,dedupeExactGlobal};
+module.exports={readActual,convertFactTable,factSignature,dedupeExactGlobal,dedupeAish,aishNumber,aishKey,aishFull,receiptIdentityKey,assertUniqueAish};
 if(require.main===module){
  const t={title:'Накладная № X',items:[{line:1,name:'Рибай (73175)',unit:'кг',count:10.33,sum:30932.92},{line:2,name:'Тест (2)',unit:'кг',count:8,sum:100},{line:3,name:'Тест (3)',unit:'шт',count:2,sum:20}]};
  const cell=(text,inputs=[])=>({text:String(text),inputs});
@@ -109,5 +166,20 @@ if(require.main===module){
  assert.throws(()=>convertFactTable(t,normalizeFactColumns(dual,false)),/FACT_COLUMN/);
  const ambiguous=JSON.parse(JSON.stringify(dual));ambiguous.rows.forEach(r=>{r[3].inputs=[{value:r[3].text}]});
  assert.throws(()=>normalizeFactColumns(ambiguous,true),/FACT_DOUBLE_COLUMN_UNRESOLVED/);
+
+ const aish=(invoice,date='13.12.2026',version=1,rows=verified3619.filter(r=>!r.nonFood))=>({date,supplier:'ООО "АЙШ ГАРДЕН"',invoice,version,factSignature:factSignature(rows)});
+ const exact=aish('УТАГ0003619'),short=aish('3619',exact.date,1,verified3619.filter(r=>!r.nonFood).map(r=>r.line===2?{...r,qty:0.3}:r));
+ assert.deepEqual(dedupeExactGlobal([short,exact]),[exact]);
+ assert.deepEqual(dedupeExactGlobal([exact,short]),[exact]);
+ assert.throws(()=>dedupeExactGlobal([short]),/FULL_SOURCE_REQUIRED/);
+ const sample=[{line:1,name:'Товар (00000000123)',unit:'кг',qty:1.234,sum:123.4}];
+ const b=aish('9123','16.12.2026',1,sample),c=aish('УТАГ0009123','16.12.2026',1,sample);
+ assert.deepEqual(dedupeExactGlobal([b,c]),[c]);
+ assert.throws(()=>dedupeExactGlobal([b,{...c,factSignature:factSignature([{...sample[0],qty:1.23}])}]),/ALIAS_FACTS_CONFLICT/);
+ assert.throws(()=>dedupeExactGlobal([b,{...c,version:2}]),/ALIAS_VERSION_CONFLICT/);
+ assert.equal(dedupeExactGlobal([b,{...c,date:'15.12.2026'}]).length,2);
+ assert.equal(dedupeExactGlobal([b,{...c,supplier:'ООО Другой поставщик'}]).length,2);
+ assert.throws(()=>assertUniqueAish([b,c]),/DUPLICATE_INVOICE/);
+ console.log('AISH_ALIAS_REGRESSION_TESTS_PASSED');
  console.log('ACTUAL_RECEIPT_RULES_VERIFIED');
 }

@@ -38,4 +38,13 @@ assert.equal(food.isAlcoholOnly({items:[]},linked),false);
 for(const n of ['Уксус винный','Соус с вином','Сыр с ромом','Пивные дрожжи','Виноград розовый','Куриное филе','Клюква замороженная'])assert.equal(food.isAlcohol(n),false,n);
 assert.equal(food.isDryPepper('Перец черный (горошек) 500 гр.,шт. (УТ000001324)'),true);
 assert.equal(food.isDryPepper('Перец болгарский красный,кг'),false);
+
+const ar=make('42','УТАГ0009123','ООО "АЙШ ГАРДЕН"');
+const aliasRecon=new Reconciliation([ar],'2026-12-09');
+const aliasSupply={date:'09.12.2026',supplier:'ООО "АЙШ ГАРДЕН"',number:'9123'};
+assert.equal(aliasRecon.noteBeta(aliasSupply,{number:'9123',publicId:'a'},{title:'Накладная № 9123 (вер.01)'},{id:'42',inner:''}),false);
+assert.equal(aliasRecon.missingTasks().length,1);
+aliasRecon.noteLegacy(aliasRecon.missingTasks()[0],{title:'Накладная № УТАГ0009123 (вер.01)'},{id:'42',inner:''});
+assert.equal(aliasRecon.verify().registryRead,1);
+console.log('REGISTRY_AISH_ALIAS_DIRECT_READ_TEST_PASSED');
 console.log('FOOD_SCOPE_REGRESSION_TESTS_PASSED');

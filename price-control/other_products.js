@@ -5,10 +5,11 @@ const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {iso,norm,unit,round2}=require('./mix_catalog');
 const {isAlcohol,isJuice,isHouseholdSupply,isEgaisRepresentation}=require('./food_scope');
+const {receiptIdentityKey,assertUniqueAish}=require('./actual_invoice_rows');
 const FLOOR='2026-12-12';
 const GROUP={id:'other_food',label:'Прочие продукты (вне индекса)'};
 const byDate=(a,b)=>a.dateIso.localeCompare(b.dateIso)||a.supplier.localeCompare(b.supplier,'ru')||a.invoice.localeCompare(b.invoice,'ru');
-const docKey=d=>[iso(d.date),norm(d.supplier),String(d.invoice)].join('\0');
+const docKey=d=>receiptIdentityKey(d);
 function mergeOtherReceipts(previous,docs,start){
  const prior=(previous||[]).filter(d=>iso(d.date)<start);
  const incoming=docs.filter(d=>iso(d.date)>=start&&iso(d.date)>=FLOOR&&(d.otherItems||[]).length).map(d=>({
@@ -20,6 +21,7 @@ function mergeOtherReceipts(previous,docs,start){
  return all;
 }
 function buildOtherProducts(receipts,tracked=[]){
+ assertUniqueAish(receipts||[]);
  const groups=new Map(),seen=new Set(),trackedLines=new Set(tracked.flatMap(d=>d.items.map(r=>docKey(d)+'\0'+r.line)));
  for(const d of receipts||[]){
   const dateIso=iso(d.date);assert.ok(dateIso>=FLOOR&&d.supplier&&d.invoice&&!isEgaisRepresentation(d.invoice),'OTHER_INVALID_INVOICE');
