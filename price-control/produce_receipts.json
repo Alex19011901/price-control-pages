@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-16T04:48:14.951Z",
+  "generatedAt": "2026-12-16T11:04:34.276Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
   "lastSupplyIso": "2026-12-16",
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 330,
+  "matchedInvoices": 332,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38495,6 +38495,114 @@
           "sum": 720
         }
       ]
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003662",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veg:кабачки",
+          "name": "Кабачки,кг. (00000002477)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 1438.5
+        },
+        {
+          "line": 2,
+          "productId": "veg:капуста цветная",
+          "name": "Капуста цветная,кг. (00000002487)",
+          "unit": "кг.",
+          "qty": 1.1,
+          "sum": 301.4
+        },
+        {
+          "line": 3,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 4,
+          "sum": 1027.52
+        },
+        {
+          "line": 4,
+          "productId": "veg:тыква",
+          "name": "Тыква ГИТАРА,кг. (00000002695)",
+          "unit": "кг.",
+          "qty": 5.5,
+          "sum": 414.43
+        },
+        {
+          "line": 5,
+          "productId": "salad:шпинат",
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 2329
+        },
+        {
+          "line": 6,
+          "productId": "green:петрушка кудрявая",
+          "name": "Петрушка кудрявая,кг. (00000002596)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 432
+        },
+        {
+          "line": 7,
+          "productId": "green:мята",
+          "name": "Мята свежая,кг. (00000002563)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 554.85
+        },
+        {
+          "line": 8,
+          "productId": "salad:лолло росса",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 0.6,
+          "sum": 698.7
+        }
+      ]
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+      "invoice": "ОСУТ-024757",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "fruit:ананас",
+          "name": "ананас желтый 5* (CRI),кг (УТ-00001368)",
+          "unit": "кг",
+          "qty": 11.6,
+          "sum": 3480
+        },
+        {
+          "line": 2,
+          "productId": "fruit:авокадо хасс",
+          "name": "авокадо хасс 12-16*,кг (УТ-00001158)",
+          "unit": "кг",
+          "qty": 5,
+          "sum": 2500
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "16.12.2026",
+    "generatedAt": "2026-12-16T11:04:34.276Z",
+    "sourceRunId": 49781349451,
+    "registry": {
+      "registryRead": 7,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 7
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

@@ -6921,6 +6921,92 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003662",
+      "supplyDate": "16.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+      "sourceValidDate": "15.12.2026",
+      "rows": [
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 479.5,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "sourcePrice": 479.5,
+          "matchMethod": "exact name and unit",
+          "factor": 1
+        },
+        {
+          "name": "Капуста цветная",
+          "unit": "кг.",
+          "price": 274,
+          "priceSourceName": "Капуста цветная",
+          "sourceRow": 25,
+          "sourceUnit": "кг",
+          "sourcePrice": 274,
+          "matchMethod": "exact name and unit",
+          "factor": 1
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 220,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 67,
+          "sourceUnit": "шт",
+          "sourcePrice": 220,
+          "matchMethod": "verified identical 125 g packaging and unit",
+          "factor": 1
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 73,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "previously verified fresh spinach alias",
+          "factor": 1
+        },
+        {
+          "name": "Петрушка кудрявая",
+          "unit": "кг.",
+          "price": 900,
+          "priceSourceName": "Петрушка",
+          "sourceRow": 16,
+          "sourceUnit": "кг",
+          "sourcePrice": 900,
+          "matchMethod": "user-confirmed 27.11.2026",
+          "factor": 1
+        },
+        {
+          "name": "Мята свежая",
+          "unit": "кг.",
+          "price": 1849.5,
+          "priceSourceName": "Мята",
+          "sourceRow": 88,
+          "sourceUnit": "кг",
+          "sourcePrice": 1849.5,
+          "matchMethod": "verified exact alias in aish_price_aliases.json",
+          "factor": 1
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 66,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "verified exact alias in aish_price_aliases.json",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

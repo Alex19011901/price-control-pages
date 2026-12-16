@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-16T11:04:34.276Z",
+  "sourceRunId": 49781349451,
+  "registry": {
+    "registryRead": 7,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 7
+  },
+  "dates": [
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"Айсберг\"",
+      "invoice": "0000-013192",
+      "accepted": 3,
+      "mix": 3,
+      "produce": 0,
+      "other": 0,
+      "sum": 28389.89
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003662",
+      "accepted": 8,
+      "mix": 0,
+      "produce": 8,
+      "other": 0,
+      "sum": 7196.4
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+      "invoice": "ОСУТ-024757",
+      "accepted": 2,
+      "mix": 0,
+      "produce": 2,
+      "other": 0,
+      "sum": 5980
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1612/0389",
+      "accepted": 2,
+      "mix": 2,
+      "produce": 0,
+      "other": 0,
+      "sum": 17979.71
+    }
+  ],
+  "accepted": 15,
+  "amount": 59546,
+  "newRows": 13,
+  "newAmount": 41566.29,
+  "counts": {
+    "mix": 5,
+    "produce": 10,
+    "other": 0
+  },
+  "excludedNonFood": [
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"АСТ-интернэшнл инваэронмэнт\"",
+      "invoice": "РНк-0876501",
+      "lines": 1
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126715809",
+      "lines": 5
+    }
+  ],
+  "excludedEgais": 2,
+  "price": {
+    "period": "2026-12-16",
+    "supplier": "Айш Гарден",
+    "rows": 8,
+    "above": 2,
+    "below": 0,
+    "equal": 5,
+    "unmatched": 1,
+    "overpay": 309.52
+  },
+  "sourcePriceDate": "15.12.2026",
+  "closedPeriodsUnchanged": true,
+  "historyBaseRows": 8,
+  "produceWidgetRows": 10,
+  "unmatchedRows": [
+    {
+      "sku": "00000002695",
+      "name": "Тыква ГИТАРА,кг. (00000002695)",
+      "qty": 5.5,
+      "unit": "кг.",
+      "actualPrice": 75.35,
+      "reason": "В прайсе есть Тыква (круглая) и Тыква длинная по 75,35 ₽/кг; точное соответствие сорту ГИТАРА не подтверждено."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "sku": "00000002477",
+      "receiptName": "Кабачки",
+      "name": "Кабачки",
+      "sourceRow": 21,
+      "price": 479.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name and unit"
+    },
+    {
+      "sku": "00000002487",
+      "receiptName": "Капуста цветная",
+      "name": "Капуста цветная",
+      "sourceRow": 25,
+      "price": 274,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name and unit"
+    },
+    {
+      "sku": "00000002645",
+      "receiptName": "Салат микс 125 гр.",
+      "name": "Салат микс 125 гр",
+      "sourceRow": 67,
+      "price": 220,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "verified identical 125 g packaging and unit"
+    },
+    {
+      "sku": "00000002730",
+      "receiptName": "Шпинат свежий",
+      "name": "Шпинат",
+      "sourceRow": 73,
+      "price": 1164.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "previously verified fresh spinach alias"
+    },
+    {
+      "sku": "00000002596",
+      "receiptName": "Петрушка кудрявая",
+      "name": "Петрушка",
+      "sourceRow": 16,
+      "price": 900,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "user-confirmed 27.11.2026"
+    },
+    {
+      "sku": "00000002563",
+      "receiptName": "Мята свежая",
+      "name": "Мята",
+      "sourceRow": 88,
+      "price": 1849.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified exact alias in aish_price_aliases.json"
+    },
+    {
+      "sku": "00000002644",
+      "receiptName": "Салат Лолло Россо кг.",
+      "name": "Салат Лолло Росса",
+      "sourceRow": 66,
+      "price": 1164.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified exact alias in aish_price_aliases.json"
+    }
+  ],
+  "unmatched": [
+    {
+      "sku": "00000002695",
+      "name": "Тыква ГИТАРА,кг. (00000002695)",
+      "qty": 5.5,
+      "unit": "кг.",
+      "actualPrice": 75.35,
+      "reason": "В прайсе есть Тыква (круглая) и Тыква длинная по 75,35 ₽/кг; точное соответствие сорту ГИТАРА не подтверждено."
+    }
+  ],
+  "receiptAuditRunId": 49781349451
+}

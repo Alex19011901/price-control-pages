@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T04:46:41.681Z",
+  "generatedAt": "2026-12-16T11:04:34.276Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -45,6 +45,23 @@
       "group": "meat",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "chicken_legs",
+          "date": "16.12.2026",
+          "dateIso": "2026-12-16",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-013192",
+          "qty": 15.33,
+          "sum": 3939.81,
+          "unit": "кг",
+          "fact": 257,
+          "name": "Окорочка куриные с/хр монолит Halal вес Домашние Правила Каббалкптица Россия,кг (00-00001645)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 15.33
+        },
         {
           "productId": "chicken_legs",
           "date": "04.12.2026",
@@ -216,8 +233,8 @@
           "indexQty": 13
         }
       ],
-      "count": 10,
-      "indexedDeliveries": 10
+      "count": 11,
+      "indexedDeliveries": 11
     },
     {
       "id": "chicken_nuggets",
@@ -1865,6 +1882,23 @@
       "deliveries": [
         {
           "productId": "chicken_wings",
+          "date": "16.12.2026",
+          "dateIso": "2026-12-16",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-013192",
+          "qty": 10,
+          "sum": 2670,
+          "unit": "кг",
+          "fact": 267,
+          "name": "Крыло куриное (2 фал) пакет 2,5кг 1/20 Экомит Россия,кг (00-00001376)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
+        {
+          "productId": "chicken_wings",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"Айсберг\"",
@@ -2289,8 +2323,8 @@
           "indexQty": 16
         }
       ],
-      "count": 25,
-      "indexedDeliveries": 25
+      "count": 26,
+      "indexedDeliveries": 26
     },
     {
       "id": "beef_topside",
@@ -4850,6 +4884,23 @@
       "deliveries": [
         {
           "productId": "turkey_fillet",
+          "date": "16.12.2026",
+          "dateIso": "2026-12-16",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-013192",
+          "qty": 30.59,
+          "sum": 21780.08,
+          "unit": "кг",
+          "fact": 712,
+          "name": "Филе грудки индейки вес Halal ТОО Ордабасы кус Казахстан,кг (00-00001041)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 30.59
+        },
+        {
+          "productId": "turkey_fillet",
           "date": "13.10.2026",
           "dateIso": "2026-10-13",
           "supplier": "ООО \"Арктика\"",
@@ -4985,8 +5036,8 @@
           "indexQty": 21.58
         }
       ],
-      "count": 8,
-      "indexedDeliveries": 8
+      "count": 9,
+      "indexedDeliveries": 9
     },
     {
       "id": "parma_ham",
@@ -30382,9 +30433,9 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1724,
-    "matchedInvoices": 551,
-    "rawMatchedInvoices": 551,
+    "matchedDeliveries": 1727,
+    "matchedInvoices": 552,
+    "rawMatchedInvoices": 552,
     "duplicateDocumentsRemoved": 0,
     "lastSupplyIso": "2026-12-16",
     "scanStart": "2026-12-11",
@@ -33111,10 +33162,10 @@
         "dateIso": "2026-12-16",
         "value": 109.73,
         "coverage": 66,
-        "compared": 0,
-        "comparedProducts": 0,
+        "compared": 1,
+        "comparedProducts": 1,
         "newProducts": 0,
-        "newSkus": 1,
+        "newSkus": 3,
         "totalProducts": 67
       }
     ]

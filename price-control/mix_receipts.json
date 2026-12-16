@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-16T04:46:41.681Z",
+  "generatedAt": "2026-12-16T11:04:34.276Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
   "lastSupplyIso": "2026-12-16",
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 551,
+  "matchedInvoices": 552,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18388,6 +18388,38 @@
     },
     {
       "date": "16.12.2026",
+      "supplier": "ООО \"Айсберг\"",
+      "invoice": "0000-013192",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "turkey_fillet",
+          "name": "Филе грудки индейки вес Halal ТОО Ордабасы кус Казахстан,кг (00-00001041)",
+          "unit": "кг",
+          "qty": 30.59,
+          "sum": 21780.08
+        },
+        {
+          "line": 2,
+          "productId": "chicken_legs",
+          "name": "Окорочка куриные с/хр монолит Halal вес Домашние Правила Каббалкптица Россия,кг (00-00001645)",
+          "unit": "кг",
+          "qty": 15.33,
+          "sum": 3939.81
+        },
+        {
+          "line": 3,
+          "productId": "chicken_wings",
+          "name": "Крыло куриное (2 фал) пакет 2,5кг 1/20 Экомит Россия,кг (00-00001376)",
+          "unit": "кг",
+          "qty": 10,
+          "sum": 2670
+        }
+      ]
+    },
+    {
+      "date": "16.12.2026",
       "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
       "invoice": "ТД1612/0389",
       "version": 1,
@@ -18621,5 +18653,17 @@
         }
       ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "16.12.2026",
+    "generatedAt": "2026-12-16T11:04:34.276Z",
+    "sourceRunId": 49781349451,
+    "registry": {
+      "registryRead": 7,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 7
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }
