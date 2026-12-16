@@ -1,11 +1,13 @@
-"""Weekly fresh-produce index: actual accepted DocsInBox quantities and sums only."""
+"""Weekly fresh-produce price index: arithmetic mean of accepted unit prices; no volume weights."""
 import json,re
 from collections import defaultdict, Counter
 from datetime import date,timedelta,datetime,timezone
 from decimal import Decimal
 from pathlib import Path
 from unified_product_index import identity as legacy_identity, core_name, name_key, norm
-METHOD="weekly_docs_actual_v1"
+METHOD="weekly_docs_equal_prices_v2"
+# Receipt snapshot schema is independent of the price aggregation method.
+SNAPSHOT_SCHEMA="weekly_docs_actual_v1"
 START=date(2026,5,20)
 ROOT=Path(__file__).resolve().parent
 def read(n):return json.loads((ROOT/n).read_text(encoding="utf-8"))
@@ -113,7 +115,7 @@ def product(item):
     return legacy_identity(name,item["unit"])
 
 def totals(docs):
-    groups=defaultdict(lambda:{"qty":Decimal(0),"sum":Decimal(0),"sources":[]})
+    groups=defaultdict(lambda:{"qty":Decimal(0),"sum":Decimal(0),"price_sum":Decimal(0),"observation_count":0,"sources":[]})
     excluded=Counter()
     for d in docs:
         for i in d["items"]:
@@ -121,9 +123,14 @@ def totals(docs):
             if k is None or q<=0 or s<=0:
                 excluded[i["name"]]+=1
                 continue
+            # The immutable receipt snapshot stores quantity and accepted total.
+            # Recover each factual unit price independently; quantity is NOT
+            # a weight, neither inside the week nor between product groups.
+            unit_price=s/q
             g=groups[k];g["qty"]+=q;g["sum"]+=s
-            g["sources"].append({"date":d["date"],"supplier":d["supplier"],"invoice":d["invoice"],"line":i.get("line"),"name":i["name"],"qty":float(q),"sum":float(s),"price":float(s/q)})
-    return {k:{**g,"price":g["sum"]/g["qty"]} for k,g in groups.items()},excluded
+            g["price_sum"]+=unit_price;g["observation_count"]+=1
+            g["sources"].append({"date":d["date"],"supplier":d["supplier"],"invoice":d["invoice"],"line":i.get("line"),"name":i["name"],"qty":float(q),"sum":float(s),"price":float(unit_price)})
+    return {k:{**g,"price":g["price_sum"]/Decimal(g["observation_count"])} for k,g in groups.items()},excluded
 
 def cutoff_from_scan(source):
     # A successful scan after Monday 00:00 Moscow proves the prior calendar
@@ -143,7 +150,7 @@ def freeze(source,old=None):
         assert date.fromisoformat(source["scanStart"])<=prior+timedelta(days=1), "Scan does not cover the new week"
     docs=[d for d in source["invoices"] if max(START,prior+timedelta(days=1))<=day(d["date"])<=cutoff]
     chosen,audit=deduplicate(docs)
-    return {"schema":METHOD,"through":cutoff.isoformat(),"sourceGeneratedAt":source["generatedAt"],
+    return {"schema":SNAPSHOT_SCHEMA,"through":cutoff.isoformat(),"sourceGeneratedAt":source["generatedAt"],
             "invoices":(old["invoices"] if old else [])+chosen,
             "duplicateAudit":(old["duplicateAudit"] if old else [])+audit}
 
@@ -172,14 +179,15 @@ def build(snapshot):
                             "oldDate":max(day(s["date"]) for s in old["sources"]).isoformat(),
                             "oldPrice":float(old["price"]),"newPrice":float(v["price"]),
                             "qty":float(v["qty"]),"sum":float(v["sum"]),
+                            "previousObservations":old["observation_count"],"currentObservations":v["observation_count"],
                             "previousSources":old["sources"],"currentSources":v["sources"],
                             "previousWeek":old_week==w-timedelta(days=7)})
         if not points:
             assert g, "Base week has no receipts"
             value=100.0;change=None
         elif ratios:
-            # User-approved: each comparable product has equal weight.
-            # Quantities are used only for the actual average unit price within each week.
+            # Every product contributes one equally weighted price relative.
+            # Each accepted price observation also has equal weight within its week.
             factor=sum(ratios,Decimal(0))/Decimal(len(ratios));last_value*=factor
             value=float(round(last_value,1));change=float(round((factor-1)*100,1))
         else:
@@ -195,7 +203,7 @@ def build(snapshot):
         for k,v in g.items():latest[k]=(w,v)
         w+=timedelta(days=7)
     last=points[-1]
-    return {"method":METHOD,"aggregation":"equal_product_weight","methodFrom":START.isoformat(),"baseKey":START.isoformat(),"baseLabel":points[0]["label"],
+    return {"method":METHOD,"aggregation":"equal_product_weight","withinWeekAggregation":"arithmetic_mean_unit_prices","missingPricePolicy":"last_observed_week_exclude_absent","methodFrom":START.isoformat(),"baseKey":START.isoformat(),"baseLabel":points[0]["label"],
             "supplier":"Все поставщики · DocsInBox","scope":"fresh_produce","scopeLabel":"Фрукты / овощи / салаты",
             "through":through.isoformat(),"current":last["value"],"prevChange":last["change"],
             "periodChange":round(last["value"]-100,1) if last["value"] is not None else None,

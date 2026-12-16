@@ -1,0 +1,40 @@
+{
+  "method": "weekly_docs_equal_prices_v2",
+  "base": "2026-05-20",
+  "through": "2026-12-13",
+  "weeks": 30,
+  "receiptCount": 177,
+  "checkedPriceComparisons": 1301,
+  "oldCurrent": 295.2,
+  "newCurrent": 297.5,
+  "newPrevChange": 12.7,
+  "newPeriodChange": 197.5,
+  "lastComparedProducts": 51,
+  "avocado": [
+    {
+      "week": "2026-11-09",
+      "price": 766.1030633083731,
+      "observations": 2
+    },
+    {
+      "week": "2026-11-16",
+      "price": 585.0,
+      "observations": 2
+    },
+    {
+      "week": "2026-11-30",
+      "price": 470.0,
+      "observations": 1
+    },
+    {
+      "week": "2026-12-07",
+      "price": 470.0,
+      "observations": 1
+    }
+  ],
+  "protectedFiles": 18,
+  "protectedReceiptSnapshotSha256": "520c078a56906c4cc6b8ad11148d58f74f687647e4f90fb5a8398929a38a525f",
+  "allPricePeriodsUnchanged": 45,
+  "mixIndexUnchanged": true,
+  "priceVolumeWeighting": false
+}

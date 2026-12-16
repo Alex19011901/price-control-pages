@@ -28,6 +28,8 @@ def slice_key(name,u):return (norm(re.sub(r"^[!/*+\s]+","",str(name))),unit(u))
 def iso(s):return datetime.datetime.strptime(s,"%d.%m.%Y").date().isoformat()
 def stamp():return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00","Z")
 full=read("full.json");old=copy.deepcopy(full)
+# The archived workflow must not replace the explicitly approved newer method.
+assert full["indexGroups"]["unified_produce"]["method"] != "weekly_docs_equal_prices_v2", "Archived December 12 recalculation must not overwrite the approved price-only index"
 facts_paths=list(Path("/tmp/price-control-history-audit").rglob("price_facts.json"))
 assert len(facts_paths)==1,("Expected exactly one completed actual-acceptance artifact",facts_paths)
 audit=json.loads(facts_paths[0].read_text())
