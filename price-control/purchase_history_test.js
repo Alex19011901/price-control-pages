@@ -3,6 +3,25 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const H=require('./purchase-history-widget'),M=require('./mix-widget'),P=require('./produce-core');
 const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),'utf8'));
 const full=read('full.json'),history=read('purchase_history.json'),produce=read('produce_receipts.json'),mix=read('mix_data.json');
+// Publishing must reject cross-registry aliases even if an importer was bypassed.
+const F=require('./actual_invoice_rows'),rawMix=read('mix_receipts.json');
+const receiptSets=[rawMix.invoices,rawMix.otherReceipts||[],produce.invoices];
+for(const docs of receiptSets)F.assertUniqueAish(docs);
+const lines=new Set();
+for(const docs of receiptSets)for(const d of docs){
+ const k=F.aishKey(d);if(k===null||P.iso(d.date)<'2026-12-12')continue;
+ for(const r of d.items){
+  const line=k+'\0'+r.line;
+  assert.ok(!lines.has(line),'PUBLISH_DUPLICATE_AISH_LINE:'+d.date+' '+d.invoice+' '+r.line);lines.add(line);
+ }
+}
+const verified=receiptSets.flat().filter(d=>d.date==='13.12.2026'&&F.aishNumber(d)==='3619');
+assert.ok(verified.every(d=>d.invoice==='УТАГ0003619'));
+assert.equal(verified.reduce((n,d)=>n+d.items.length,0),16);
+assert.equal(Math.round(verified.reduce((n,d)=>n+d.items.reduce((s,r)=>s+r.sum,0),0)*100),1501437);
+const basil=verified.flatMap(d=>d.items).find(r=>r.line===2);
+assert.equal(basil.qty,0.295);assert.equal(basil.sum,736.76);
+console.log('PUBLISH_AISH_ALIAS_AND_EXACT_FACTS_VERIFIED');
 const key=(n,u,s)=>H.productIdentity(n,u,s).key;
 assert.equal(key('Капуста белокочанная,кг. (00000002478)','кг.','Айш Гарден'),key('Капуста б/к Стандарт,кг (00-00009341)','кг','Парадис Экзотика'));
 assert.equal(key('Петрушка листовая,кг. (00000002597)','кг.','Айш Гарден'),key('Петрушка Стандарт,кг (00-00009403)','кг','Парадис Экзотика'));
