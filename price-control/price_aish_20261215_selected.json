@@ -1,15 +1,19 @@
 {
   "supplier": "Айш Гарден",
-  "source": "ПРАЙС-СВЕТЛЫЙ 08.12.2026.xlsx",
-  "sourceValidDate": "08.12.2026",
-  "originalSha256": "f729a945a97b84811f98cf07579cb1d736f570e53c522064c42ef2e60f6eabb0",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
   "rows": [
     {
       "sku": "00000002428",
       "receiptName": "Баклажаны (импорт)",
       "name": "Баклажаны",
       "sourceRow": 19,
-      "price": 405,
+      "price": 383.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -19,7 +23,7 @@
       "receiptName": "Имбирь (корень)",
       "name": "Имбирь",
       "sourceRow": 20,
-      "price": 445.5,
+      "price": 452.1,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -29,7 +33,7 @@
       "receiptName": "Картофель мини",
       "name": "Картофель мини",
       "sourceRow": 27,
-      "price": 108,
+      "price": 109.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -39,7 +43,7 @@
       "receiptName": "Кинза",
       "name": "Кинза",
       "sourceRow": 13,
-      "price": 742.5,
+      "price": 753.5,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -48,8 +52,8 @@
       "sku": "00000002515",
       "receiptName": "Лимоны",
       "name": "Лимоны",
-      "sourceRow": 109,
-      "price": 229.5,
+      "sourceRow": 106,
+      "price": 260.3,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -58,8 +62,8 @@
       "sku": "00000002545",
       "receiptName": "Мандарины",
       "name": "Мандарин",
-      "sourceRow": 111,
-      "price": 310.5,
+      "sourceRow": 108,
+      "price": 328.8,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -69,7 +73,7 @@
       "receiptName": "Огурцы миринда",
       "name": "Огурцы Миринда",
       "sourceRow": 40,
-      "price": 513,
+      "price": 520.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -78,8 +82,8 @@
       "sku": "00000002392",
       "receiptName": "Огурцы соленые",
       "name": "Огурцы соленые",
-      "sourceRow": 79,
-      "price": 243,
+      "sourceRow": 77,
+      "price": 246.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -88,8 +92,8 @@
       "sku": "00000002402",
       "receiptName": "Помидоры соленые (зелёные)",
       "name": "Помидоры соленые зеленые",
-      "sourceRow": 81,
-      "price": 243,
+      "sourceRow": 79,
+      "price": 246.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -98,8 +102,8 @@
       "sku": "00000002587",
       "receiptName": "Перец сладкий (красный)",
       "name": "Перец красный",
-      "sourceRow": 44,
-      "price": 270,
+      "sourceRow": 43,
+      "price": 383.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -109,7 +113,7 @@
       "receiptName": "Перец сладкий (желтый)",
       "name": "Перец желтый",
       "sourceRow": 42,
-      "price": 378,
+      "price": 383.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -119,7 +123,7 @@
       "receiptName": "Петрушка листовая",
       "name": "Петрушка листовая",
       "sourceRow": 15,
-      "price": 378,
+      "price": 383.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -128,8 +132,8 @@
       "sku": "00000002605",
       "receiptName": "Редис красный",
       "name": "Редис красный",
-      "sourceRow": 54,
-      "price": 229.5,
+      "sourceRow": 53,
+      "price": 232.9,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -138,8 +142,8 @@
       "sku": "00000002618",
       "receiptName": "Руккола 125 гр.",
       "name": "Салат руккола  125 гр",
-      "sourceRow": 73,
-      "price": 1755,
+      "sourceRow": 71,
+      "price": 2055,
       "factor": 0.125,
       "unit": "кг",
       "matchMethod": "previously verified explicit package weight"
@@ -148,7 +152,7 @@
       "sku": "00000002645",
       "receiptName": "Салат микс 125 гр.",
       "name": "Салат микс 125 гр",
-      "sourceRow": 69,
+      "sourceRow": 67,
       "price": 220,
       "factor": 1,
       "unit": "шт",
@@ -158,8 +162,8 @@
       "sku": "00000002631",
       "receiptName": "Салат Айсберг",
       "name": "Салат Айсберг",
-      "sourceRow": 64,
-      "price": 567,
+      "sourceRow": 62,
+      "price": 616.5,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -168,8 +172,8 @@
       "sku": "00000002644",
       "receiptName": "Салат Лолло Россо кг.",
       "name": "Салат Лолло Росса",
-      "sourceRow": 68,
-      "price": 1080,
+      "sourceRow": 66,
+      "price": 1164.5,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -178,8 +182,8 @@
       "sku": "00000002648",
       "receiptName": "Салат Романо (импорт)",
       "name": "Салат романо",
-      "sourceRow": 72,
-      "price": 1336.5,
+      "sourceRow": 70,
+      "price": 890.5,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -188,8 +192,8 @@
       "sku": "00000002681",
       "receiptName": "Томаты на ветке",
       "name": "Помидоры",
-      "sourceRow": 47,
-      "price": 216,
+      "sourceRow": 46,
+      "price": 246.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -198,8 +202,8 @@
       "sku": "00000002682",
       "receiptName": "Томаты розовые",
       "name": "Помидоры Розовые",
-      "sourceRow": 48,
-      "price": 364.5,
+      "sourceRow": 47,
+      "price": 356.2,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -208,8 +212,8 @@
       "sku": "00000002689",
       "receiptName": "Томаты черри (красные) 250 гр.",
       "name": "Помидоры Черри красные 250 гр",
-      "sourceRow": 52,
-      "price": 540,
+      "sourceRow": 51,
+      "price": 548,
       "factor": 0.25,
       "unit": "кг",
       "matchMethod": "previously verified explicit package weight"
@@ -219,7 +223,7 @@
       "receiptName": "Укроп свежий",
       "name": "Укроп",
       "sourceRow": 17,
-      "price": 378,
+      "price": 383.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -228,8 +232,8 @@
       "sku": "00000002408",
       "receiptName": "Чеснок маринованный (красный)",
       "name": "Чеснок маринованный красный",
-      "sourceRow": 84,
-      "price": 540,
+      "sourceRow": 82,
+      "price": 548,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -239,7 +243,7 @@
       "receiptName": "Шампиньоны",
       "name": "Грибы шампиньоны",
       "sourceRow": 10,
-      "price": 310.5,
+      "price": 315.1,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -248,8 +252,8 @@
       "sku": "00000002733",
       "receiptName": "Яблоки голден, сорт 1",
       "name": "Яблоки голден",
-      "sourceRow": 113,
-      "price": 243,
+      "sourceRow": 110,
+      "price": 246.6,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -259,7 +263,7 @@
       "receiptName": "Кабачки",
       "name": "Кабачки",
       "sourceRow": 21,
-      "price": 472.5,
+      "price": 479.5,
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
@@ -273,18 +277,18 @@
       "factor": 1,
       "unit": "кг",
       "matchMethod": "exact normalized name or documented explicit alias"
-    },
-    {
-      "sku": "00000002704",
-      "receiptName": "Фенхель",
-      "name": "Фенхель",
-      "sourceRow": 59,
-      "price": 742.5,
-      "factor": 1,
-      "unit": "кг",
-      "matchMethod": "exact normalized name or documented explicit alias"
     }
   ],
-  "unmatched": [],
-  "receiptAuditRunId": 49729905090
+  "unmatched": [
+    {
+      "sku": "00000002704",
+      "name": "Фенхель,кг. (00000002704)",
+      "qty": 0.8,
+      "unit": "кг.",
+      "actualPrice": 900,
+      "reason": "В прайсе 15.12.2026 нет фенхеля; цена не подставлена"
+    }
+  ],
+  "receiptAuditRunId": 49729905090,
+  "replacesSourceValidDate": "08.12.2026"
 }

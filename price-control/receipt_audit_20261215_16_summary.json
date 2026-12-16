@@ -99,15 +99,33 @@
     "period": "2026-12-15",
     "supplier": "Айш Гарден",
     "rows": 28,
-    "above": 25,
-    "below": 3,
-    "equal": 0,
-    "unmatched": 0,
-    "overpay": 2438.74
+    "above": 2,
+    "below": 0,
+    "equal": 25,
+    "unmatched": 1,
+    "overpay": 326.54
   },
-  "sourcePriceDate": "08.12.2026",
+  "sourcePriceDate": "15.12.2026",
   "paradisReceipts": 0,
   "closedPeriodsUnchanged": true,
   "historyBaseRows": 28,
-  "produceWidgetRows": 25
+  "produceWidgetRows": 25,
+  "priceRevision": {
+    "previousPriceDate": "08.12.2026",
+    "previousPrice": {
+      "period": "2026-12-15",
+      "supplier": "Айш Гарден",
+      "rows": 28,
+      "above": 25,
+      "below": 3,
+      "equal": 0,
+      "unmatched": 0,
+      "overpay": 2438.74
+    },
+    "newPriceDate": "15.12.2026",
+    "newSource": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+    "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+    "actualRowsUnchanged": true,
+    "closedPeriodsUnchanged": true
+  }
 }
