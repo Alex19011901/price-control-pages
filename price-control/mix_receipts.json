@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-15T07:40:53.161Z",
+  "generatedAt": "2026-12-16T04:46:41.681Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-15",
+  "lastSupplyIso": "2026-12-16",
   "products": 101,
-  "suppliesScanned": 12,
-  "invoicesScanned": 12,
+  "suppliesScanned": 19,
+  "invoicesScanned": 20,
   "registryVerification": {
-    "registryRead": 12,
+    "registryRead": 20,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 12,
+    "activeRegistry": 20,
     "pages": 2,
-    "total": 324,
-    "from": "2026-09-16",
-    "to": "2026-12-22",
+    "total": 331,
+    "from": "2026-09-17",
+    "to": "2026-12-23",
     "requestedFrom": "2026-12-11",
-    "active": 12,
-    "supplementInvoices": 3
+    "active": 20,
+    "supplementInvoices": 6
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
-    "excludedEgaisBeta": 3,
+    "excludedEgaisBeta": 5,
     "excludedEgaisRegistry": 0,
-    "excludedAlcoholOnlyDocuments": 3
+    "excludedAlcoholOnlyDocuments": 5
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 549,
+  "matchedInvoices": 552,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18221,6 +18221,22 @@
     {
       "date": "13.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3619",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "anchovies",
+          "name": "Анчоусы в масле <Балтийский берег> 145 гр. (чист.вес 100 гр.),шт. (УТ000001151)",
+          "unit": "шт.",
+          "qty": 4,
+          "sum": 1620
+        }
+      ]
+    },
+    {
+      "date": "13.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003619",
       "version": 1,
       "items": [
@@ -18321,6 +18337,94 @@
           "sum": 14716.79
         }
       ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611008050199",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "productId": "pizza_sausages",
+          "name": "~1,5КГ СОСИСКИ МОЛОЧНЫЕ ПАПА МОЖЕТ ПРЕМИУМ ВАРЕНЫЕ,КГ (117937)",
+          "unit": "КГ",
+          "qty": 4.658,
+          "sum": 2627.11
+        },
+        {
+          "line": 3,
+          "productId": "mayonnaise",
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 3997.98
+        },
+        {
+          "line": 4,
+          "productId": "chicken_egg",
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1999
+        },
+        {
+          "line": 6,
+          "productId": "brie_camembert",
+          "name": "1КГ СЫР БРИ 50% METRO CHEF БЗМЖ,ШТ (208847)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 2998
+        },
+        {
+          "line": 8,
+          "productId": "mozzarella_mini_150",
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 567
+        },
+        {
+          "line": 11,
+          "productId": "puff_pastry",
+          "name": "2КГ ТЕСТО СЛОЕНОЕ METRO CHEF БЕЗДРОЖЖЕВОЕ ЗАМОРОЖЕННОЕ,ШТ (383341)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 558
+        },
+        {
+          "line": 12,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 1.23,
+          "sum": 1536.27
+        }
+      ]
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1612/0389",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "pork_neck",
+          "name": "Свинина шейка б/к узкий обрез ~2,5 -3,5кг в/у Мираторг™ Россия (ПУ) (КОД 14375) (-18°С),кг (14375)",
+          "unit": "кг",
+          "qty": 12.212,
+          "sum": 6313.6
+        },
+        {
+          "line": 2,
+          "productId": "beef_topside",
+          "name": "Говядина оковалок тазобедр отруб боковая часть б/к ~25кг/кор Supremo™ SIF 4293 Бразилия(КОР)(КОД 81067)(-18°С),кг (81067)",
+          "unit": "кг",
+          "qty": 11.72,
+          "sum": 11666.11
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18343,6 +18447,28 @@
           "unit": "ШТ",
           "qty": 2,
           "sum": 7779.98
+        }
+      ]
+    },
+    {
+      "date": "13.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "3619",
+      "version": 1,
+      "items": [
+        {
+          "line": 16,
+          "name": "Крабовые палочки (имитация) 200 гр.,шт. (00000001390)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 337.5
+        },
+        {
+          "line": 17,
+          "name": "Перец черный (горошек) 500 гр.,шт. (УТ000001324)",
+          "unit": "шт.",
+          "qty": 1,
+          "sum": 810
         }
       ]
     },
@@ -18465,6 +18591,71 @@
           "unit": "КГ",
           "qty": 13.22,
           "sum": 3635.5
+        }
+      ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003645",
+      "version": 1,
+      "items": [
+        {
+          "line": 8,
+          "name": "Огурцы соленые,кг. (00000002392)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8
+        },
+        {
+          "line": 9,
+          "name": "Помидоры соленые (зелёные),кг. (00000002402)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8
+        },
+        {
+          "line": 23,
+          "name": "Чеснок маринованный (красный),кг. (00000002408)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 1096
+        }
+      ]
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611008050199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "125Г СЫР МОЦАРЕЛЛА 45% METRO CHEF ФИОРДИЛАТТ БЗМЖ,ШТ (116706)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 1112
+        },
+        {
+          "line": 7,
+          "name": "470Г ХЛЕБ Д/ТОСТ HARRY'S AMERICAN SANDWICH ПШЕНИЧНЫЙ,ШТ (229047)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 564
+        },
+        {
+          "line": 9,
+          "name": "~400Г САЛО ВЕЛКОМ С ЧЕРНЫМ ПЕРЦЕМ И ЧЕСНОКОМ В/У,КГ (337643)",
+          "unit": "КГ",
+          "qty": 0.946,
+          "sum": 1134.25
+        },
+        {
+          "line": 10,
+          "name": "~900ГР ПЕЧЕНЬ ЦБ ЯСНЫЕ ЗОРИ ПОДЛ ОХЛ,КГ (368404)",
+          "unit": "КГ",
+          "qty": 4.897,
+          "sum": 1072.44
         }
       ]
     }
