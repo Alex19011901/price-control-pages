@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-16T11:04:34.276Z",
+  "generatedAt": "2026-12-16T19:56:35.684Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
   "lastSupplyIso": "2026-12-16",
   "products": 101,
-  "suppliesScanned": 19,
-  "invoicesScanned": 20,
+  "suppliesScanned": 23,
+  "invoicesScanned": 24,
   "registryVerification": {
-    "registryRead": 20,
+    "registryRead": 24,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 20,
+    "activeRegistry": 24,
     "pages": 2,
-    "total": 331,
+    "total": 342,
     "from": "2026-09-17",
     "to": "2026-12-23",
     "requestedFrom": "2026-12-11",
-    "active": 20,
+    "active": 24,
     "supplementInvoices": 6
   },
   "quantitySource": "Приёмка: Кол. факт",
@@ -18653,17 +18653,5 @@
         }
       ]
     }
-  ],
-  "lastManualAudit": {
-    "date": "16.12.2026",
-    "generatedAt": "2026-12-16T11:04:34.276Z",
-    "sourceRunId": 49781349451,
-    "registry": {
-      "registryRead": 7,
-      "betaOnly": 0,
-      "duplicatesRemoved": 0,
-      "activeRegistry": 7
-    },
-    "quantitySource": "Приёмка: Кол. факт"
-  }
+  ]
 }
