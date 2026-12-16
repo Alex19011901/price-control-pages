@@ -1,0 +1,125 @@
+name: Price Control December 16 Mix Price Only Index Migration
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-mix-price-only-20261216.yml"
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Confirm the old published Mix and closed snapshot are reproducible
+        run: |
+          node price-control/mix_build.js price-control/mix_receipts.json /tmp/old-mix.json
+          node -e "require('node:assert/strict').deepEqual(require('/tmp/old-mix.json'),require('./price-control/mix_data.json'))"
+      - name: Apply approved no-volume-weight formula, regression tests and rule
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          patches=[["price-control/mix_build.js","const {buildOtherProducts}=require('./other_products');","const {buildOtherProducts}=require('./other_products');\nconst assert=require('node:assert/strict');\nconst INDEX_METHOD='mix_daily_equal_prices_v2';"],["price-control/mix_build.js","if(!grouped.has(key))grouped.set(key,{productId:item.productId,date,dateIso,supplier,invoice:number,qty:0,sum:0,unit:rawUnit,names:new Set()});\n   const g=grouped.get(key);g.qty+=q;g.sum+=sum;g.names.add(String(item.name||''));","if(!grouped.has(key))grouped.set(key,{productId:item.productId,date,dateIso,supplier,invoice:number,qty:0,sum:0,unit:rawUnit,names:new Set(),priceRows:[]});\n   const g=grouped.get(key);g.qty+=q;g.sum+=sum;g.names.add(String(item.name||''));\n   // Keep the accepted source lines separate for the price index. The\n   // combined receipt totals remain for the display only.\n   g.priceRows.push({qty:q,sum});"],["price-control/mix_build.js","const entries=[...grouped.values()].map(x=>{","const priceObservations=new Map();\nconst entries=[...grouped.values()].map(x=>{"],["price-control/mix_build.js"," const displayKg=displayKgQuantity(x,name,n);\n return{"," const displayKg=displayKgQuantity(x,name,n);\n const entry={"],["price-control/mix_build.js","   indexUnit:n?.u||null,indexQty:n?Number(n.qty.toFixed(6)):null\n };\n}).sort(byDateAsc);","   indexUnit:n?.u||null,indexQty:n?Number(n.qty.toFixed(6)):null\n };\n // Retain every factual unit-price observation, before the display\n // grouping. Quantity only recovers a unit price from that line's total.\n // Use the existing exact pack/physical-unit conversions; fail closed if\n // grouping a pack creates an inconsistent interpretation of its unit.\n const observations=[];\n if(n&&n.qty>0&&entry.indexQty>0){\n   const conversion=n.qty/x.qty;\n   for(const r of x.priceRows){\n     const normalized=normalizeIndexQty({name,qty:r.qty,unit:x.unit},x.productId);\n     assert.ok(normalized&&normalized.u===n.u&&Math.abs(normalized.qty/r.qty-conversion)<=1e-8*Math.max(1,Math.abs(conversion)),'MIX_INDEX_AMBIGUOUS_PACK_QUANTITY:'+x.invoice);\n     if(r.sum===0)continue;\n     const price=r.sum/normalized.qty;\n     assert.ok(Number.isFinite(price)&&price>0,'MIX_INDEX_INVALID_SOURCE_UNIT_PRICE');\n     observations.push(price);\n   }\n }\n priceObservations.set(entry,observations);\n return entry;\n}).sort(byDateAsc);"],["price-control/mix_build.js","    if(!day.has(sku))day.set(sku,{productId:p.id,sku,sum:0,qty:0});\n    const v=day.get(sku);v.sum+=r.sum;v.qty+=r.indexQty;","    const prices=priceObservations.get(r);\n    assert.ok(prices&&prices.length>0,'MIX_INDEX_MISSING_PRICE_OBSERVATIONS');\n    if(!day.has(sku))day.set(sku,{productId:p.id,sku,priceSum:0,observationCount:0});\n    const v=day.get(sku);\n    for(const price of prices){v.priceSum+=price;v.observationCount++;}\n    // No sum/quantity pooling: each accepted price has weight 1."],["price-control/mix_build.js","    const price=item.sum/item.qty;","    const price=item.priceSum/item.observationCount;"],["price-control/mix_build.js","    lastSkuPrices.set(sku,item.sum/item.qty);","    lastSkuPrices.set(sku,item.priceSum/item.observationCount);"],["price-control/mix_build.js","  // Arithmetic equal-weight mean across the already observed 30 product families.","  // Arithmetic equal-weight mean across the already observed approved product families."],["price-control/mix_build.js","methodology:'Индекс Микс: база 100, равный вес каждой из выбранных товарных групп. Индекс изменяется только при повторной закупке одной и той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются между собой для расчёта изменения цены. При отсутствии повторной закупки предыдущее значение сохраняется, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.',","methodology:'Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.',"],["price-control/mix_build.js"," index:{baseDate:points[0]?.date||null,base:100,current:points.at(-1)?.value??null,"," index:{method:INDEX_METHOD,observationAggregation:'arithmetic_mean_unit_prices',familyAggregation:'geometric_mean_sku_ratios_equal_active_family_weight',baseDate:points[0]?.date||null,base:100,current:points.at(-1)?.value??null,"],["price-control/mix_build.js","// the exact existing index algorithm is run on that snapshot plus new dates.","// the approved price-only index algorithm is run on that snapshot plus new dates."],["price-control/mix_build.js"," assert.equal(frozen.schemaVersion,1);"," assert.equal(frozen.schemaVersion,1);\n assert.equal(frozen.index?.method,INDEX_METHOD,'MIX_INDEX_METHOD_MIGRATION_REQUIRED');"],["price-control/mix-widget.js","Цепной индекс с базой 100: равный вес товарных групп. Для изменения цены сравниваются только повторные закупки одной номенклатуры у того же поставщика в сопоставимой единице. Разные марки, сорта, упаковки и поставщики друг с другом не сравниваются. Без сопоставимой повторной закупки значение сохраняется, новые позиции включаются без искусственного скачка. Фильтры таблицы на индекс не влияют.","Ежедневный цепной индекс с базой 100. Цена одинаковой номенклатуры за день — простое среднее фактических цен за единицу по строкам закупок. Количество и сумма закупок не используются как веса. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные марки, сорта, упаковки и поставщики друг с другом не сравниваются. Равный вес товарных групп, внутри группы — геометрическое среднее изменений сопоставимых номенклатур. Без повторной закупки вклад группы равен нулю, новые позиции не создают искусственного скачка. Фильтры таблицы на индекс не влияют."],["price-control/mix-widget.js","Несколько строк одного товара в одной накладной объединяются по сумме и количеству.","Несколько строк одного товара в одной накладной объединяются по сумме и количеству только для отображения истории; индекс использует отдельные фактические цены за единицу без взвешивания."],["AGENTS.md","Индекс «Микс» сохраняет собственную утверждённую методику и состав.","Индекс «Микс» сохраняет свой состав и отдельный ежедневный расчёт по правилам раздела 4."]]
+          for p,fr,to in patches:
+              f=Path(p);s=f.read_text(encoding="utf-8")
+              assert s.count(fr)==1,(p,s.count(fr),fr[:100])
+              f.write_text(s.replace(fr,to),encoding="utf-8")
+          p=Path("AGENTS.md");p.write_text(p.read_text(encoding="utf-8").rstrip()+"\n\n## 4. Индекс «Микс»: отслеживание только цен (16.12.2026)\n\n- По прямому поручению пользователя индекс «Микс», как и «Растительность», должен быть независим от объёмов закупок. Средняя цена одинаковой номенклатуры за день = простое арифметическое среднее фактических цен за единицу по принятым строкам. Каждая строка имеет одинаковый вес. Даже если несколько строк одной номенклатуры входят в одну накладную, нельзя объединять суммы и количества для расчёта цены индекса. Такое объединение допустимо только для отображения фактической истории.\n- Фактическая цена строки берётся из «Приёмки»; для ранее проверенного архива, в котором сохранены количество и сумма, цена за единицу восстанавливается делением суммы данной строки на её количество с применением только действующих подтверждённых преобразований единиц. Количество и сумма не используются как веса. Различные поставщики, бренды, сорта, фасовки и несопоставимые единицы не объединяются.\n- Сохранить утверждённую структуру и ежедневную цепную методику «Микс»: сравнение с последней закупкой того же SKU у того же поставщика, геометрическое среднее отношений цен сопоставимых SKU внутри товарной группы, равный вес ранее наблюдавшихся товарных групп. При отсутствии повторной закупки вклад соответствующей группы равен нулю; новый SKU сам по себе не создаёт скачка. Не переносить недельную агрегацию «Растительности» на «Микс» без отдельного поручения.\n- Метод `mix_daily_equal_prices_v2` применяется ко всей ранее рассчитанной истории «Микс» с исходной базой 100 (11.01.2026). Пересчитать только индекс на неизменных подтверждённых исходных накладных, сохранить прежние цены, историю поставок, состав каталога и закрытые расчёты переплат. Контрольный тест: цены 100, 200 и 300 ₽/ед. за один день дают среднюю 200 ₽/ед. при любых фактических объёмах; изменение объёмов без изменения цен не должно изменять ни одну точку индекса. Сохранить прежнюю версию индекса в резервной копии и зафиксировать новую версию закрытых расчётов; последующие обновления обязаны воспроизводить её без изменений.\n"+"\n",encoding="utf-8")
+          Path("price-control/mix_index_price_test.js").write_text("'use strict';\n// Regression tests for equal observation weights at every input level.\n// Also verify that the published archive is reproducible with the active code.\nconst fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),cp=require('node:child_process');\nconst root=__dirname,method='mix_daily_equal_prices_v2';\nconst read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));\nconst temp=fs.mkdtempSync(path.join(os.tmpdir(),'mix-price-only-test-'));\nfunction build(data,child=true){\n const input=path.join(temp,'input.json'),output=path.join(temp,'output.json');\n fs.writeFileSync(input,JSON.stringify(data));\n const env={...process.env};\n if(child)env.PC_MIX_INDEX_CHILD='1';else delete env.PC_MIX_INDEX_CHILD;\n cp.execFileSync(process.execPath,[path.join(root,'mix_build.js'),input,output],{env,stdio:['ignore','pipe','pipe']});\n return JSON.parse(fs.readFileSync(output,'utf8'));\n}\nfunction doc(date,supplier,invoice,items){return {date,supplier,invoice,version:1,items:items.map(([productId,name,unit,qty,price],i)=>({line:i+1,productId,name,unit,qty,sum:qty*price}))};}\nconst name='Филе грудки курицы,кг (SKU-A)',otherName='Крылья куриные,кг (SKU-B)';\nconst A=(qty,price,n=name)=>['chicken_fillet',n,'кг',qty,price];\nconst B=(qty,price)=>['chicken_wings',otherName,'кг',qty,price];\nconst synthetic=[\n doc('01.01.2026','Поставщик A','A1',[A(1,100),A(90,200),B(1,200)]),\n doc('01.01.2026','Поставщик A','A2',[A(7,300)]),\n doc('02.01.2026','Поставщик A','A3',[A(1,220),A(100,220),A(1,9900,'Филе грудки курицы Бренд 2,кг (SKU-C)')]),\n doc('02.01.2026','Поставщик B','B1',[A(12,10000)]),\n doc('01.02.2026','Поставщик A','A4',[B(50,400)]),\n doc('02.02.2026','Поставщик A','A5',[A(1,220)]),\n doc('02.02.2026','Поставщик B','B2',[A(1,10000)])\n];\ntry{\n const sample={schemaVersion:1,invoiceErrors:0,generatedAt:'2026-02-02T10:00:00Z',from:'2026-01-01',matchedInvoices:synthetic.length,lastSupplyIso:'2026-02-02',scanStart:'2026-01-01',invoices:synthetic,otherReceipts:[]};\n const result=build(sample);\n assert.equal(result.index.method,method);\n assert.equal(result.index.observationAggregation,'arithmetic_mean_unit_prices');\n // Day 1 SKU-A: (100+200+300)/3 = 200, NOT a quantity-weighted price.\n // Day 2 SKU-A: 220/200=1.1. Wings are absent, neutral. A new\n // brand and new supplier are not comparable and cannot change the index.\n assert.deepEqual(result.index.points.map(p=>p.value),[100,105,157.5,157.5]);\n assert.deepEqual(result.index.points.map(p=>p.compared),[0,1,1,2]);\n assert.deepEqual(result.index.points.map(p=>p.comparedProducts),[0,1,1,1]);\n assert.equal(result.index.points[1].newSkus,2);\n const scaled=JSON.parse(JSON.stringify(sample));\n for(const [di,d] of scaled.invoices.entries())for(const [ri,r] of d.items.entries()){\n   const factor=2+((di*7+ri*3)%11);\n   r.qty*=factor;r.sum*=factor;\n }\n assert.deepEqual(build(scaled).index,result.index,'Synthetic quantity-invariance failed');\n // An exact package unit price (one 180-piece carton) must stay per egg.\n const egg=doc('01.01.2026','Поставщик A','E1',[['chicken_egg','180ШТ ЯЙЦО КУРИНОЕ,ШТ (EGG)','ШТ',1,1800]]);\n const egg2=doc('02.01.2026','Поставщик A','E2',[['chicken_egg','180ШТ ЯЙЦО КУРИНОЕ,ШТ (EGG)','ШТ',2,1980]]);\n const eggs=build({...sample,invoices:[egg,egg2],matchedInvoices:2});\n assert.equal(eggs.index.current,110);\n assert.equal(eggs.products.find(p=>p.id==='chicken_egg').deliveries[0].displayFact,11);\n console.log('MIX_PRICE_ONLY_REGRESSION_OK',JSON.stringify({values:result.index.points.map(p=>p.value),quantityInvariant:true,newSupplierNoJump:true,newBrandNoJump:true,rarePurchase:true,eggUnitPreserved:true}));\n if(process.env.PC_MIX_VERIFY_PUBLISHED==='1'){\n   const raw=read('mix_receipts.json'),frozen=read('mix_index_frozen_receipts.json'),published=read('mix_data.json');\n   assert.equal(frozen.index.method,method);\n   assert.equal(published.index.method,method);\n   assert.deepEqual(build(raw,false),published,'Published Mix differs from reproducible price-only result');\n   const combined={...raw,invoices:[...frozen.invoices,...raw.invoices.filter(d=>d.date.split('.').reverse().join('-')>frozen.through)]};\n   const actual=build(combined);\n   assert.deepEqual(actual.index,published.index);\n   // Vary each non-egg purchase volume separately while retaining its\n   // exact unit price. Egg carton/count conventions intentionally remain\n   // unchanged; they have their own regression above.\n   const varied=JSON.parse(JSON.stringify(combined));\n   let changed=0;\n   for(const [di,d] of varied.invoices.entries())for(const [ri,r] of d.items.entries()){\n     if(r.productId==='chicken_egg'||r.productId==='quail_egg')continue;\n     const k=2+(di+ri*5)%9;r.qty*=k;r.sum*=k;changed++;\n   }\n   assert.deepEqual(build(varied).index,actual.index,'Real archived price index depends on purchase quantities');\n   console.log('MIX_PRICE_ONLY_ARCHIVE_VERIFIED',JSON.stringify({points:actual.index.points.length,volumeVariedRows:changed,base:actual.index.baseDate,current:actual.index.current,closedArchiveUnchanged:true}));\n }\n}finally{fs.rmSync(temp,{recursive:true,force:true});}\n",encoding="utf-8")
+          # The scheduled Mix build already runs this test module, and Pages already
+          # runs purchase_history_test.js. Wire the new regression into both paths
+          # without modifying workflow credentials or workflow permissions.
+          p=Path("price-control/other_products.test.js");p.write_text(p.read_text(encoding="utf-8").rstrip()+"\nrequire('./mix_index_price_test.js');\n",encoding="utf-8")
+          p=Path("price-control/purchase_history_test.js");p.write_text(p.read_text(encoding="utf-8").rstrip()+"\n// Verify the active Mix formula and its published frozen history before deployment.\nprocess.env.PC_MIX_VERIFY_PUBLISHED='1';\nrequire('./mix_index_price_test.js');\ndelete process.env.PC_MIX_VERIFY_PUBLISHED;\n",encoding="utf-8")
+          PY
+      - name: Recalculate both closed and current Mix index from unchanged receipt facts
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+          const root='price-control',read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8')),write=(n,d)=>fs.writeFileSync(path.join(root,n),JSON.stringify(d,null,2)+'\n');
+          const old=read('mix_data.json'),raw=read('mix_receipts.json'),frozen=read('mix_index_frozen_receipts.json');
+          const freezeCopy=JSON.parse(JSON.stringify(frozen)),method='mix_daily_equal_prices_v2';
+          assert.ok(!old.index.method);assert.ok(!frozen.index.method);
+          assert.equal(old.index.current,109.73);
+          const protectedFiles=['full.json','current.json','mix_receipts.json','produce_receipts.json','purchase_history.json','invoice_price_slices.json','weekly_produce_index_receipts.json','mix_catalog.js','produce-core.js',...fs.readdirSync(root).filter(n=>/^price_.*_selected\.json$/.test(n))];
+          const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
+          const hashes=Object.fromEntries(protectedFiles.map(n=>[n,digest(n)]));
+          const frozenHash=digest('mix_index_frozen_receipts.json');
+          const commit=cp.execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mix-price-only-migration-'));
+          function child(data){
+           const input=path.join(tmp,'in.json'),output=path.join(tmp,'out.json');fs.writeFileSync(input,JSON.stringify(data));
+           cp.execFileSync(process.execPath,[root+'/mix_build.js',input,output],{env:{...process.env,PC_MIX_INDEX_CHILD:'1'},stdio:['ignore','pipe','pipe']});
+           return JSON.parse(fs.readFileSync(output,'utf8'));
+          }
+          try{
+           const closed=child({...raw,invoices:frozen.invoices});
+           const combined=child({...raw,invoices:[...frozen.invoices,...raw.invoices.filter(d=>d.date.split('.').reverse().join('-')>frozen.through)]});
+           assert.equal(closed.index.method,method);assert.equal(combined.index.method,method);
+           assert.deepEqual(combined.index.points.filter(p=>p.dateIso<=frozen.through),closed.index.points,'Frozen index differs from combined inputs');
+           for(const [a,b] of [[frozen.index,closed.index],[old.index,combined.index]]){
+            assert.equal(a.baseDate,b.baseDate);assert.equal(a.base,b.base);
+            assert.deepEqual(a.productsWithNoIndex,b.productsWithNoIndex);
+            assert.equal(a.points.length,b.points.length);
+            assert.deepEqual(a.points.map(({value,...p})=>p),b.points.map(({value,...p})=>p),'SKU selection or comparison coverage changed');
+           }
+           // The user explicitly approved this one-time replacement of the frozen
+           // calculation; its immutable accepted receipt rows must remain identical.
+           frozen.index=closed.index;
+           assert.deepEqual({...frozen,index:freezeCopy.index},freezeCopy);
+           write('mix_index_frozen_receipts.json',frozen);
+           cp.execFileSync(process.execPath,[root+'/mix_build.js',root+'/mix_receipts.json',root+'/mix_data.json'],{stdio:'inherit'});
+           const updated=read('mix_data.json');
+           assert.deepEqual(updated.index,combined.index);
+           assert.deepEqual(updated.products,old.products,'Displayed receipt facts changed');
+           assert.deepEqual(updated.otherProducts,old.otherProducts,'Unrelated food changed');
+           assert.deepEqual(updated.stats,old.stats,'Receipt or coverage stats changed');
+           const {methodology:oldDescription,index:oldIndex,...oldUnchanged}=old;
+           const {methodology:newDescription,index:newIndex,...newUnchanged}=updated;
+           assert.deepEqual(newUnchanged,oldUnchanged);
+           for(const [n,h] of Object.entries(hashes))assert.equal(digest(n),h,'Protected file changed '+n);
+           const backup={sourceCommit:commit,originalFrozenReceiptSha256:frozenHash,reason:'User-approved equal unit price weights 16.12.2026',frozenThrough:frozen.through,frozenIndex:freezeCopy.index,index:old.index};
+           write('mix_index_backup_20261216_before_price_only.json',backup);
+           const summary={method,base:updated.index.base,baseDate:updated.index.baseDate,through:updated.index.points.at(-1).dateIso,closedThrough:frozen.through,points:updated.index.points.length,frozenInvoices:frozen.invoices.length,receiptRows:frozen.invoices.reduce((n,d)=>n+d.items.length,0),oldCurrent:old.index.current,newCurrent:updated.index.current,coverage:updated.index.coverage,protectedFiles:Object.keys(hashes).length,priceVolumeWeighting:false,receiptFactsUnchanged:true,comparisonCoverageUnchanged:true,produceIndexUnchanged:true};
+           write('mix_index_price_only_20261216_verification.json',summary);
+           console.log('MIX_PRICE_ONLY_MIGRATION_VERIFIED '+JSON.stringify(summary));
+           console.log('MIX_PRICE_ONLY_RECENT_POINTS '+JSON.stringify(updated.index.points.slice(-6)));
+          }finally{fs.rmSync(tmp,{recursive:true,force:true});}
+          NODE
+      - name: Verify price-only arithmetic, actual history, and future refresh
+        run: |
+          node --check price-control/mix_build.js
+          node --check price-control/mix-widget.js
+          node price-control/mix_index_price_test.js
+          node price-control/other_products.test.js
+          node price-control/mix_catalog.js
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+          node price-control/purchase_history_test.js
+          node price-control/produce_test.js
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          python -m unittest discover -s price-control -p test_unified_product_index.py
+          python price-control/verify_price_20261124.py
+          sha256sum price-control/mix_data.json price-control/mix_index_frozen_receipts.json > /tmp/pc-mix-index-repeat
+          node price-control/mix_build.js price-control/mix_receipts.json price-control/mix_data.json
+          sha256sum --check /tmp/pc-mix-index-repeat
+          git diff --exit-code -- price-control/full.json price-control/current.json price-control/mix_receipts.json price-control/produce_receipts.json price-control/purchase_history.json price-control/invoice_price_slices.json price-control/weekly_produce_index_receipts.json price-control/mix_catalog.js price-control/produce-core.js
+      - name: Save tested Mix index migration only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AGENTS.md price-control/mix_build.js price-control/mix-widget.js price-control/mix_index_price_test.js price-control/other_products.test.js price-control/purchase_history_test.js price-control/mix_data.json price-control/mix_index_frozen_receipts.json price-control/mix_index_backup_20261216_before_price_only.json price-control/mix_index_price_only_20261216_verification.json
+          git diff --cached --stat
+          git commit -m "Recalculate daily Mix index with equal unit-price observations and preserve accepted receipts"
+          git push origin HEAD:main
