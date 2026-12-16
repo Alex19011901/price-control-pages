@@ -1,0 +1,157 @@
+name: Price Control December 16 Price Only Weekly Index Migration
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-price-only-index-20261216.yml"
+permissions:
+  contents: write
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Apply approved arithmetic price-only method and verify full historical index
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, subprocess, sys
+          from copy import deepcopy
+          from collections import defaultdict
+          from decimal import Decimal
+          from datetime import datetime,timedelta
+          patches=[["price-control/weekly_produce_index.py","\"\"\"Weekly fresh-produce index: actual accepted DocsInBox quantities and sums only.\"\"\"","\"\"\"Weekly fresh-produce price index: arithmetic mean of accepted unit prices; no volume weights.\"\"\""],["price-control/weekly_produce_index.py","METHOD=\"weekly_docs_actual_v1\"","METHOD=\"weekly_docs_equal_prices_v2\"\n# Receipt snapshot schema is independent of the price aggregation method.\nSNAPSHOT_SCHEMA=\"weekly_docs_actual_v1\""],["price-control/weekly_produce_index.py","groups=defaultdict(lambda:{\"qty\":Decimal(0),\"sum\":Decimal(0),\"sources\":[]})","groups=defaultdict(lambda:{\"qty\":Decimal(0),\"sum\":Decimal(0),\"price_sum\":Decimal(0),\"observation_count\":0,\"sources\":[]})"],["price-control/weekly_produce_index.py","            g=groups[k];g[\"qty\"]+=q;g[\"sum\"]+=s\n            g[\"sources\"].append({\"date\":d[\"date\"],\"supplier\":d[\"supplier\"],\"invoice\":d[\"invoice\"],\"line\":i.get(\"line\"),\"name\":i[\"name\"],\"qty\":float(q),\"sum\":float(s),\"price\":float(s/q)})\n    return {k:{**g,\"price\":g[\"sum\"]/g[\"qty\"]} for k,g in groups.items()},excluded","            # The immutable receipt snapshot stores quantity and accepted total.\n            # Recover each factual unit price independently; quantity is NOT\n            # a weight, neither inside the week nor between product groups.\n            unit_price=s/q\n            g=groups[k];g[\"qty\"]+=q;g[\"sum\"]+=s\n            g[\"price_sum\"]+=unit_price;g[\"observation_count\"]+=1\n            g[\"sources\"].append({\"date\":d[\"date\"],\"supplier\":d[\"supplier\"],\"invoice\":d[\"invoice\"],\"line\":i.get(\"line\"),\"name\":i[\"name\"],\"qty\":float(q),\"sum\":float(s),\"price\":float(unit_price)})\n    return {k:{**g,\"price\":g[\"price_sum\"]/Decimal(g[\"observation_count\"])} for k,g in groups.items()},excluded"],["price-control/weekly_produce_index.py","return {\"schema\":METHOD,\"through\":cutoff.isoformat()","return {\"schema\":SNAPSHOT_SCHEMA,\"through\":cutoff.isoformat()"],["price-control/weekly_produce_index.py","                            \"qty\":float(v[\"qty\"]),\"sum\":float(v[\"sum\"]),","                            \"qty\":float(v[\"qty\"]),\"sum\":float(v[\"sum\"]),\n                            \"previousObservations\":old[\"observation_count\"],\"currentObservations\":v[\"observation_count\"],"],["price-control/weekly_produce_index.py","            # User-approved: each comparable product has equal weight.\n            # Quantities are used only for the actual average unit price within each week.","            # Every product contributes one equally weighted price relative.\n            # Each accepted price observation also has equal weight within its week."],["price-control/weekly_produce_index.py","return {\"method\":METHOD,\"aggregation\":\"equal_product_weight\",\"methodFrom\":START.isoformat()","return {\"method\":METHOD,\"aggregation\":\"equal_product_weight\",\"withinWeekAggregation\":\"arithmetic_mean_unit_prices\",\"missingPricePolicy\":\"last_observed_week_exclude_absent\",\"methodFrom\":START.isoformat()"],["price-control/unified_product_index.py","if index.get(\"method\") == \"weekly_docs_actual_v1\":","if index.get(\"method\") in (\"weekly_docs_actual_v1\", \"weekly_docs_equal_prices_v2\"):"],["price-control/draft.html","Цена товара = сумма закупки / количество за неделю. Сравнение с предыдущей сопоставимой неделей по товару и единице, с весом по количеству текущей недели. Если товар на прошлой неделе не закупался, берётся последняя более ранняя сопоставимая неделя.","Цена товара за неделю = простое среднее фактических цен за единицу по закупкам. Общий индекс = предыдущий индекс × среднее отношений цен сопоставимых товаров. Все закупочные цены внутри товара и все товары имеют равный вес; объём и сумма закупок не используются как веса. Если товар на этой неделе не закупался, он не участвует в расчёте; при следующей закупке цена сравнивается с последней неделей, когда товар закупался."],["price-control/draft.html","lastPoint.comparisonMethod==='weekly_docs_actual_v1'","lastPoint.comparisonMethod==='weekly_docs_equal_prices_v2'"],["price-control/draft.html","o.p.comparisonMethod==='weekly_docs_actual_v1'","o.p.comparisonMethod==='weekly_docs_equal_prices_v2'"],["price-control/test_weekly_produce_index.py","from weekly_produce_index import product,build,deduplicate,freeze,METHOD","from weekly_produce_index import product,build,deduplicate,freeze,totals,METHOD"],["price-control/test_weekly_produce_index.py","def test_actual_weighted_week(self):","def test_arithmetic_mean_week_and_return_after_gap(self):"],["price-control/test_weekly_produce_index.py","self.assertEqual(index[\"points\"][1][\"matches\"][0][\"oldPrice\"],440)","self.assertEqual(index[\"points\"][1][\"matches\"][0][\"oldPrice\"],450)"],["price-control/test_weekly_produce_index.py","self.assertEqual(index[\"points\"][1][\"value\"],106.8)","self.assertEqual(index[\"points\"][1][\"value\"],104.4)"],["price-control/test_weekly_produce_index.py","self.assertEqual(index[\"points\"][3][\"value\"],100)","self.assertEqual(index[\"points\"][3][\"value\"],97.8)"],["price-control/test_weekly_produce_index.py","    def test_distinct_and_fresh(self):","    def test_avocado_example_no_volume_weights(self):\n        ds=[inv(\"13.11.2026\",\"Парадис Экзотика\",\"ПЭ-40572\",\"Авокадо Хасс Стандарт\",1.3,951.31),\n            inv(\"18.11.2026\",\"Айш Гарден\",\"3335\",\"Авокадо хасс\",2.2,1540),\n            inv(\"21.11.2026\",\"Органик Стандарт\",\"ОСУТ-022777\",\"авокадо хасс 18*\",5,2350)]\n        a,_=totals(ds[1:])\n        self.assertEqual(a[(\"авокадо хасс\",\"кг\")][\"price\"],585)\n        self.assertEqual(a[(\"авокадо хасс\",\"кг\")][\"observation_count\"],2)\n        # 700 and 470 are unchanged even if 2.2 kg becomes 220 kg.\n        ds[1][\"items\"][0].update(qty=220,sum=154000)\n        b,_=totals(ds[1:])\n        self.assertEqual(a[(\"авокадо хасс\",\"кг\")][\"price\"],b[(\"авокадо хасс\",\"кг\")][\"price\"])\n    def test_three_products_and_missing_monthly_product(self):\n        ds=[inv(\"20.05.2026\",\"A\",\"1\",\"Авокадо Хасс\",1,500),\n            inv(\"20.05.2026\",\"A\",\"2\",\"Киви\",1,200),\n            inv(\"20.05.2026\",\"B\",\"3\",\"Лимоны\",1,300),\n            inv(\"25.05.2026\",\"A\",\"4\",\"Киви\",100,22000),\n            inv(\"25.05.2026\",\"B\",\"5\",\"Лимоны\",1,315),\n            inv(\"22.06.2026\",\"A\",\"6\",\"Киви\",1,242),\n            inv(\"22.06.2026\",\"B\",\"7\",\"Лимоны\",2,661.5),\n            inv(\"22.06.2026\",\"C\",\"8\",\"Авокадо Хасс\",200,120000)]\n        ix=build({\"through\":\"2026-06-28\",\"invoices\":ds,\"duplicateAudit\":[]})\n        self.assertEqual(ix[\"points\"][1][\"value\"],107.5)\n        self.assertEqual(ix[\"points\"][1][\"commonProducts\"],2)\n        self.assertIsNone(ix[\"points\"][2][\"value\"])\n        self.assertEqual(ix[\"points\"][-1][\"commonProducts\"],3)\n        self.assertEqual(ix[\"points\"][-1][\"change\"],11.7)\n        self.assertEqual(ix[\"points\"][-1][\"value\"],120.0)\n        hass=next(m for m in ix[\"points\"][-1][\"matches\"] if m[\"name\"]==\"авокадо хасс\")\n        self.assertEqual(hass[\"oldWeek\"],\"2026-05-18\")\n        self.assertEqual(hass[\"oldPrice\"],500)\n        self.assertEqual(hass[\"newPrice\"],600)\n        self.assertFalse(hass[\"previousWeek\"])\n        self.assertEqual(ix[\"withinWeekAggregation\"],\"arithmetic_mean_unit_prices\")\n    def test_distinct_and_fresh(self):"],["AGENTS.md","- Неделя понедельник–воскресенье, только завершённые недели. Товары сопоставляются независимо от поставщика по утверждённым точным идентификаторам и сопоставимой единице. Средняя цена товара за неделю = сумма фактических закупок / количество за неделю.","- Неделя понедельник–воскресенье, только завершённые недели. Товары сопоставляются независимо от поставщика по утверждённым точным идентификаторам и сопоставимой единице. По прямому уточнению пользователя от 16.12.2026 цель индекса — исключительно отслеживание цен, без влияния объёмов закупок. Средняя цена товара за неделю = простое арифметическое среднее фактических цен за единицу по строкам закупок. Каждая подтверждённая цена имеет одинаковый вес. Если в историческом источнике хранятся только фактическая сумма и количество строки, её цена за единицу восстанавливается делением суммы этой строки на её количество; это не является взвешиванием. Запрещено делить суммарную стоимость закупок за неделю на суммарный объём для расчёта недельной цены."],["AGENTS.md","- Все сопоставленные товары имеют **одинаковый вес**: изменение общего индекса = среднее арифметическое отношений недельных цен (текущая / предыдущая доступная). Объём покупки не определяет вес товара в индексе. Сравнение с предыдущей неделей, при отсутствии закупки — с последней предыдущей неделей закупки.","- Все сопоставленные товары имеют **одинаковый вес**: новый индекс = предыдущий индекс × среднее арифметическое отношений недельных цен (текущая / последняя доступная). Если товар не закупался в текущей неделе, он не участвует в расчёте; при возобновлении закупок сравнивать с последней неделей, когда он закупался. Новый товар без предыдущей цены не создаёт скачка. Ни количество, ни сумма закупки, ни частота закупки товара не определяют его вес в общем индексе. Если нет сопоставимых товаров, не рассчитывать значение для этой недели. Контрольный пример: 18.11 и 21.11 авокадо Хасс закуплен по 700 и 470 ₽/кг — средняя цена 585 ₽/кг независимо от объёмов 2,2 и 5 кг. Метод `weekly_docs_equal_prices_v2` применяется ко всей истории индекса «Растительность» с 20.05.2026 по разрешению пользователя 16.12.2026. Старые сценарии с `weekly_docs_actual_v1` не должны заменять этот расчёт."],[".github/workflows/price-control-2026-final-recalculation.yml","      - name: Download independently verified historical invoice identities","      - name: Protect approved December 16 price-only index from archived recalculation\n        run: |\n          python - <<'PY'\n          import json\n          from pathlib import Path\n          index=json.loads(Path(\"price-control/full.json\").read_text(encoding=\"utf-8\"))[\"indexGroups\"][\"unified_produce\"]\n          assert index[\"method\"] != \"weekly_docs_equal_prices_v2\", \"Archived December 12 recalculation must not overwrite the approved price-only index\"\n          PY\n      - name: Download independently verified historical invoice identities"],["price-control/recalculate_unified_product_index.py","from copy import deepcopy\nfrom weekly_produce_index import read,write,freeze,build,METHOD,ROOT\nimport json\nfull=read(\"full.json\")\nbefore=deepcopy(full)\nsource=read(\"produce_receipts.json\")\nname=\"weekly_produce_index_receipts.json\"\nold=read(name) if (ROOT/name).exists() else None\nsnapshot=freeze(source,old)\nassert snapshot is not None\nif old is not None and snapshot==old:\n    rebuilt=build(old)\n    current=full[\"indexGroups\"][\"unified_produce\"]\n    if current!=rebuilt:\n        # One-time catalog completeness correction: archived fresh beet,\n        # sold as kg in a 5kg net. Do not change any calculated values.\n        assert current.get(\"excludedProducts\",{}).get(\"~5КГ СВЕКЛА СЕТКА,КГ (566147)\")==1\n        assert \"~5КГ СВЕКЛА СЕТКА,КГ (566147)\" not in rebuilt[\"excludedProducts\"]\n        assert rebuilt[\"uniqueProducts\"]==current[\"uniqueProducts\"]+1\n        assert rebuilt[\"uniqueComparedProducts\"]==current[\"uniqueComparedProducts\"]\n        assert [p[\"value\"] for p in rebuilt[\"points\"]]==[p[\"value\"] for p in current[\"points\"]]\n        full[\"indexGroups\"][\"unified_produce\"]=rebuilt\n        assert full[\"periods\"]==before[\"periods\"]\n        write(\"full.json\",full)\n        print(\"WEEKLY_INDEX_CATALOG_CORRECTED\")\n    else:\n        print(\"WEEKLY_INDEX_UNCHANGED \"+old[\"through\"])\nelse:\n    if old is None:\n        backup=read(\"index_backup_20261209_before_weekly.json\")\n        assert full[\"indexGroups\"][\"unified_produce\"]==backup[\"index\"]\n    index=build(snapshot)\n    if old is not None:\n        assert index[\"points\"][:len(before[\"indexGroups\"][\"unified_produce\"][\"points\"])]==before[\"indexGroups\"][\"unified_produce\"][\"points\"]\n    full[\"indexGroups\"][\"unified_produce\"]=index\n    assert full[\"periods\"]==before[\"periods\"]\n    assert all(full[\"indexGroups\"][k]==before[\"indexGroups\"][k] for k in before[\"indexGroups\"] if k!=\"unified_produce\")\n    assert all(full[k]==before[k] for k in full if k!=\"indexGroups\")\n    write(name,snapshot)\n    write(\"full.json\",full)\n    print(\"WEEKLY_INDEX_RECALCULATED \"+json.dumps({k:v for k,v in index.items() if k not in (\"points\",\"excludedProducts\")},ensure_ascii=False))\n    print(\"WEEKLY_SERIES \"+json.dumps([[p[\"label\"],p[\"value\"],p[\"commonProducts\"],p[\"includedProducts\"],p[\"previousWeekProducts\"]] for p in index[\"points\"]],ensure_ascii=False))\n","from copy import deepcopy\nfrom weekly_produce_index import read,write,freeze,build,METHOD,ROOT\nimport json\n\nfull=read(\"full.json\")\nbefore=deepcopy(full)\nsource=read(\"produce_receipts.json\")\nname=\"weekly_produce_index_receipts.json\"\nold=read(name)\nassert old is not None, \"Verified receipt snapshot required\"\ncurrent=full[\"indexGroups\"][\"unified_produce\"]\nassert current[\"method\"]==METHOD, \"Method migration must be explicitly verified before regular weekly refresh\"\n# A completed week is immutable once published. Reproduce the current\n# approved index exactly before extending the immutable receipt snapshot.\nassert current==build(old), \"Published weekly price-only index does not match frozen receipts\"\nsnapshot=freeze(source,old)\nassert snapshot is not None\nif snapshot==old:\n    print(\"WEEKLY_INDEX_UNCHANGED \"+old[\"through\"])\nelse:\n    index=build(snapshot)\n    assert index[\"points\"][:len(current[\"points\"])]==current[\"points\"], \"Closed weekly price-only history changed\"\n    full[\"indexGroups\"][\"unified_produce\"]=index\n    assert full[\"periods\"]==before[\"periods\"]\n    assert all(full[\"indexGroups\"][k]==before[\"indexGroups\"][k] for k in before[\"indexGroups\"] if k!=\"unified_produce\")\n    assert all(full[k]==before[k] for k in full if k!=\"indexGroups\")\n    write(name,snapshot)\n    write(\"full.json\",full)\n    print(\"WEEKLY_INDEX_RECALCULATED \"+json.dumps({k:v for k,v in index.items() if k not in (\"points\",\"excludedProducts\")},ensure_ascii=False))\n    print(\"WEEKLY_SERIES \"+json.dumps([[p[\"label\"],p[\"value\"],p[\"commonProducts\"],p[\"includedProducts\"],p[\"previousWeekProducts\"]] for p in index[\"points\"]],ensure_ascii=False))\n"]]
+          root=pathlib.Path(".")
+          def file(p):return root/p
+          def load(p):return json.loads(file(p).read_text(encoding="utf-8"))
+          def save(p,d):file(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          def sha(p):return hashlib.sha256(file(p).read_bytes()).hexdigest()
+          PC="price-control/"
+          sys.path.insert(0,PC)
+          from weekly_produce_index import build as old_build
+          snapshot_path=PC+"weekly_produce_index_receipts.json"
+          snapshot=load(snapshot_path)
+          full=load(PC+"full.json")
+          before=deepcopy(full)
+          old=before["indexGroups"]["unified_produce"]
+          assert old["method"]=="weekly_docs_actual_v1"
+          assert old==old_build(snapshot),"Historical baseline cannot be reproduced"
+          assert old["through"]=="2026-12-13" and old["baseKey"]=="2026-05-20"
+          protected=[PC+n for n in ("current.json","mix_receipts.json","mix_data.json","produce_receipts.json","purchase_history.json","invoice_price_slices.json","mix_index_frozen_receipts.json","weekly_produce_index_receipts.json","mix_catalog.js","produce-core.js")]
+          protected+=[str(x) for x in file(PC).glob("price_*_selected.json")]
+          hashes={p:sha(p) for p in protected}
+          for p,fr,to in patches:
+              s=file(p).read_text(encoding="utf-8")
+              n=s.count(fr)
+              assert n==(2 if p==PC+"draft.html" and fr.startswith("lastPoint.comparisonMethod") else 1),(p,n,fr[:80])
+              file(p).write_text(s.replace(fr,to),encoding="utf-8")
+          # Reload the actual active index module, not a stale imported object.
+          import importlib, weekly_produce_index as W
+          importlib.invalidate_caches()
+          W=importlib.reload(W)
+          assert W.METHOD=="weekly_docs_equal_prices_v2"
+          new=W.build(snapshot)
+          assert new["method"]==W.METHOD and new["withinWeekAggregation"]=="arithmetic_mean_unit_prices"
+          assert new["aggregation"]=="equal_product_weight" and new["baseKey"]==old["baseKey"]
+          assert new["through"]==old["through"]
+          assert len(new["points"])==len(old["points"])==30
+          for prop in ("receiptCount","excludedDuplicateCount","excludedProducts","uniqueProducts","uniqueComparedProducts","commonProducts","scope"):
+              assert new[prop]==old[prop],("Scope or receipt selection changed",prop)
+          for a,b in zip(old["points"],new["points"]):
+              for prop in ("key","weekStart","weekEnd","label","includedProducts","commonProducts","previousWeekProducts"):
+                  assert a[prop]==b[prop],(prop,a["key"])
+              assert len(a["matches"])==len(b["matches"])
+              for x,y in zip(a["matches"],b["matches"]):
+                  for prop in ("name","unit","oldWeek","oldDate","previousSources","currentSources","previousWeek","qty","sum"):
+                      assert x[prop]==y[prop],(a["key"],prop)
+          # Independent arithmetic verification, from frozen actual source rows,
+          # not the index implementation's totals function.
+          D=Decimal
+          source_groups=defaultdict(lambda:defaultdict(list))
+          for d in snapshot["invoices"]:
+              day=W.day(d["date"]);w=day-timedelta(days=day.weekday())
+              for item in d["items"]:
+                  k=W.product(item);q=D(str(item["qty"]));s=D(str(item["sum"]))
+                  if k is None or q<=0 or s<=0:continue
+                  source_groups[w][k].append(s/q)
+          latest={};value=D(100);checked=0;avocado=[]
+          for j,p in enumerate(new["points"]):
+              w=datetime.fromisoformat(p["weekStart"]).date()
+              group=source_groups[w]
+              current={k:sum(v,D(0))/D(len(v)) for k,v in group.items()}
+              common=set(current)&set(latest)
+              assert p["commonProducts"]==len(common)
+              assert p["includedProducts"]==len(current)
+              assert len(p["matches"])==len(common)
+              for m in p["matches"]:
+                  k=(m["name"],m["unit"])
+                  old_week,old_price,old_count=latest[k]
+                  assert m["oldWeek"]==old_week.isoformat()
+                  assert abs(D(str(m["oldPrice"]))-old_price)<D("0.00000001")
+                  assert abs(D(str(m["newPrice"]))-current[k])<D("0.00000001")
+                  assert m["currentObservations"]==len(group[k]) and m["previousObservations"]==old_count
+                  checked+=1
+              if j==0:
+                  assert p["value"]==100 and p["change"] is None
+              elif common:
+                  factor=sum((current[k]/latest[k][1] for k in common),D(0))/D(len(common))
+                  value*=factor
+                  assert p["value"]==float(round(value,1))
+                  assert p["change"]==float(round((factor-1)*100,1))
+              else:
+                  assert p["value"] is None and p["change"] is None
+              k=("авокадо хасс","кг")
+              if k in current and w.isoformat()>="2026-11-09":
+                  avocado.append({"week":w.isoformat(),"price":float(current[k]),"observations":len(group[k])})
+              for k,v in current.items():latest[k]=(w,v,len(group[k]))
+          assert new["current"]==new["points"][-1]["value"]
+          assert abs(next(x["price"] for x in avocado if x["week"]=="2026-11-16")-585)<1e-8, avocado
+          # Full archive recalculation approved only for produce index. Preserve every
+          # factual receipt, all historical overpayment periods and all other indices.
+          full["indexGroups"]["unified_produce"]=new
+          assert full["periods"]==before["periods"]
+          assert all(full["indexGroups"][k]==before["indexGroups"][k] for k in before["indexGroups"] if k!="unified_produce")
+          assert all(full[k]==before[k] for k in full if k!="indexGroups")
+          save(PC+"full.json",full)
+          assert all(sha(p)==h for p,h in hashes.items())
+          # Store old index in an explicit migration backup with its source revision.
+          commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          backup={"sourceCommit":commit,"index":old,"receiptSnapshotSha256":hashes[snapshot_path],"reason":"User-approved equal price observation weights 16.12.2026"}
+          save(PC+"index_backup_20261216_before_price_only.json",backup)
+          summary={"method":new["method"],"base":new["baseKey"],"through":new["through"],"weeks":len(new["points"]),"receiptCount":new["receiptCount"],"checkedPriceComparisons":checked,"oldCurrent":old["current"],"newCurrent":new["current"],"newPrevChange":new["prevChange"],"newPeriodChange":new["periodChange"],"lastComparedProducts":new["commonProducts"],"avocado":avocado,"protectedFiles":len(hashes),"protectedReceiptSnapshotSha256":hashes[snapshot_path],"allPricePeriodsUnchanged":len(full["periods"]),"mixIndexUnchanged":True,"priceVolumeWeighting":False}
+          save(PC+"index_price_only_20261216_verification.json",summary)
+          print("PRICE_ONLY_INDEX_VERIFIED "+json.dumps(summary,ensure_ascii=False))
+          print("PRICE_ONLY_WEEKLY_SERIES "+json.dumps([[p["label"],p["value"],p["commonProducts"]] for p in new["points"]],ensure_ascii=False))
+          PY
+      - name: Test volume independence, rare purchases, future refresh, and protected factual data
+        run: |
+          python -m py_compile price-control/weekly_produce_index.py price-control/recalculate_unified_product_index.py
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          python -m unittest discover -s price-control -p test_unified_product_index.py
+          python -m unittest discover -s price-control -p test_sync_manifest.py
+          python price-control/test_fresh_produce_scope.py
+          python price-control/verify_price_20261124.py
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          sha256sum price-control/full.json price-control/weekly_produce_index_receipts.json > /tmp/pc-index-before-repeat
+          python price-control/recalculate_unified_product_index.py
+          sha256sum --check /tmp/pc-index-before-repeat
+          git diff --exit-code -- price-control/current.json price-control/mix_receipts.json price-control/mix_data.json price-control/produce_receipts.json price-control/purchase_history.json price-control/invoice_price_slices.json price-control/mix_index_frozen_receipts.json price-control/weekly_produce_index_receipts.json
+      - name: Commit only approved index calculation, tests, documentation and history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AGENTS.md .github/workflows/price-control-2026-final-recalculation.yml price-control/weekly_produce_index.py price-control/recalculate_unified_product_index.py price-control/unified_product_index.py price-control/test_weekly_produce_index.py price-control/draft.html price-control/full.json price-control/index_backup_20261216_before_price_only.json price-control/index_price_only_20261216_verification.json
+          git diff --cached --stat
+          git commit -m "Recalculate weekly fresh produce index using equal unit-price observations and equal product weights"
+          git push origin HEAD:main
