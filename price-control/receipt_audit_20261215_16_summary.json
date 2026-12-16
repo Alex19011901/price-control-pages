@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2026-12-16T05:53:38.297Z",
+  "sourceRunId": 49729905090,
+  "registry": {
+    "registryRead": 10,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 10
+  },
+  "dates": [
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003645",
+      "accepted": 28,
+      "mix": 0,
+      "produce": 25,
+      "other": 3,
+      "sum": 56311.94,
+      "zero": 0
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"ПТК ЭКОР\"",
+      "invoice": "ЭКУТ-069011",
+      "accepted": 2,
+      "mix": 2,
+      "produce": 0,
+      "other": 0,
+      "sum": 53238,
+      "zero": 0
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1512/0768",
+      "accepted": 4,
+      "mix": 4,
+      "produce": 0,
+      "other": 0,
+      "sum": 95262.4,
+      "zero": 0
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611008050199",
+      "accepted": 11,
+      "mix": 7,
+      "produce": 0,
+      "other": 4,
+      "sum": 18166.05,
+      "zero": 1
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД1612/0389",
+      "accepted": 2,
+      "mix": 2,
+      "produce": 0,
+      "other": 0,
+      "sum": 17979.71,
+      "zero": 0
+    }
+  ],
+  "counts": {
+    "mix": 15,
+    "produce": 25,
+    "other": 7
+  },
+  "accepted": 47,
+  "amount": 240958.1,
+  "excludedNonFood": [
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО \"АСТ-интернэшнл инваэронмэнт\"",
+      "invoice": "РНк-0876501",
+      "lines": 1,
+      "egais": "TTN-0991376457"
+    },
+    {
+      "date": "16.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126715809",
+      "lines": 5,
+      "egais": "TTN-0991307001"
+    },
+    {
+      "date": "15.12.2026",
+      "supplier": "ООО \"Новабев Маркет\"",
+      "invoice": "BMK1\\619017",
+      "lines": 2,
+      "egais": "TTN-0991000148"
+    }
+  ],
+  "excludedEgais": 3,
+  "price": {
+    "period": "2026-12-15",
+    "supplier": "Айш Гарден",
+    "rows": 28,
+    "above": 25,
+    "below": 3,
+    "equal": 0,
+    "unmatched": 0,
+    "overpay": 2438.74
+  },
+  "sourcePriceDate": "08.12.2026",
+  "paradisReceipts": 0,
+  "closedPeriodsUnchanged": true,
+  "historyBaseRows": 28,
+  "produceWidgetRows": 25
+}
