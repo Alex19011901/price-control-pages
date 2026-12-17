@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-17T09:52:19.045Z",
+  "generatedAt": "2026-12-17T16:34:43.619Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
   "lastSupplyIso": "2026-12-17",
   "products": 101,
-  "suppliesScanned": 23,
-  "invoicesScanned": 24,
+  "suppliesScanned": 27,
+  "invoicesScanned": 30,
   "registryVerification": {
-    "registryRead": 24,
+    "registryRead": 30,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 24,
+    "activeRegistry": 30,
     "pages": 2,
-    "total": 342,
-    "from": "2026-09-17",
-    "to": "2026-12-23",
+    "total": 344,
+    "from": "2026-09-18",
+    "to": "2026-12-24",
     "requestedFrom": "2026-12-11",
-    "active": 24,
-    "supplementInvoices": 6
+    "active": 30,
+    "supplementInvoices": 9
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
-    "excludedEgaisBeta": 5,
+    "excludedEgaisBeta": 6,
     "excludedEgaisRegistry": 0,
     "excludedAlcoholOnlyDocuments": 5
   },
@@ -18726,6 +18726,28 @@
     },
     {
       "date": "17.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126723272",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 21214 Объём: 0.7 л Крепость: 25.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Ликер десертный \"Кофе\",бут (0.7 л) (0300004290750008062)",
+          "unit": "бут (0.7 л)",
+          "qty": 1,
+          "sum": 2694
+        },
+        {
+          "line": 2,
+          "name": "i Код вида алкогольной продукции: 21214 Объём: 0.7 л Крепость: 25.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Ликер десертный \"Амаретто\",бут (0.7 л) (0300004290750008070)",
+          "unit": "бут (0.7 л)",
+          "qty": 1,
+          "sum": 2694
+        }
+      ]
+    },
+    {
+      "date": "17.12.2026",
       "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
       "invoice": "9611017930199",
       "version": 1,
@@ -18753,17 +18775,5 @@
         }
       ]
     }
-  ],
-  "lastManualAudit": {
-    "date": "17.12.2026",
-    "generatedAt": "2026-12-17T09:52:19.045Z",
-    "sourceRunId": 50024786033,
-    "registry": {
-      "registryRead": 4,
-      "betaOnly": 0,
-      "duplicatesRemoved": 0,
-      "activeRegistry": 4
-    },
-    "quantitySource": "Приёмка: Кол. факт"
-  }
+  ]
 }
