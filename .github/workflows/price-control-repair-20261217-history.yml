@@ -1,0 +1,151 @@
+name: Price Control December 17 History and Price Recheck
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-repair-20261217-history.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  verify-and-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download independently rechecked actual acceptance
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-range-20261217-recheck-actual
+          run-id: 50033105132
+          github-token: ${{ github.token }}
+          path: /tmp/verified-receipts
+      - name: Compare all actual rows, fix history identity and price rounding
+        run: |
+          node <<'NODE'
+          
+          'use strict';
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const root='price-control/',read=n=>JSON.parse(fs.readFileSync(root+n,'utf8')),write=(n,v)=>fs.writeFileSync(root+n,JSON.stringify(v,null,2)+'\n');
+          const raw=JSON.parse(fs.readFileSync('/tmp/verified-receipts/price-control-range-actual.json','utf8'));
+          const date='17.12.2026',key='2026-12-17',invoice='УТАГ0003669',runId=50033105132,round=v=>Math.round((v+1e-10)*100)/100;
+          assert.equal(raw.from,key);assert.equal(raw.to,key);assert.equal(raw.errors.length,0);assert.equal(raw.verification.registryRead,4);assert.equal(raw.verification.activeRegistry,4);assert.equal(raw.verification.betaOnly,0);assert.equal(raw.docs.length,4);assert.equal(raw.betaEgais.length,1);
+          const leader=raw.docs.find(d=>d.invoice==='УТЛ00119734'),simple=raw.docs.find(d=>d.invoice==='SL11126723272');
+          assert.equal(leader.items.length,14);assert.equal(simple.items.length,0);assert.equal(simple.excluded.length,3);
+          const docs=raw.docs.filter(d=>d!==leader&&d!==simple);
+          const aish=docs.find(d=>d.invoice===invoice);assert.equal(aish.items.length,23);
+          const metro=docs.find(d=>d.invoice==='9611017930199');assert.equal(metro.items.length,9);
+          const full=read('full.json'),current=read('current.json'),history=read('purchase_history.json'),produce=read('produce_receipts.json'),mix=read('mix_receipts.json'),mixData=read('mix_data.json'),source=read('price_aish_20261217_selected.json'),slices=read('invoice_price_slices.json');
+          const originalPeriod=full.periods.find(p=>p.key===key);assert.deepEqual(current.week,originalPeriod);assert.equal(full.currentKey,key);assert.equal(source.sourceValidDate,'15.12.2026');assert.equal(source.rows.length,23);assert.equal(source.originalSha256,'b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24');
+          const signature=(d,r)=>JSON.stringify([d.date,d.supplier,d.invoice,d.version,r.line,r.name,r.unit,r.qty,r.sum]);
+          const expected=docs.flatMap(d=>d.items.map(r=>signature(d,r))).sort();
+          const actual=[...produce.invoices,...mix.invoices,...mix.otherReceipts].filter(d=>d.date===date).flatMap(d=>d.items.map(r=>signature(d,r))).sort();
+          assert.deepEqual(actual,expected,'Rechecked actual acceptance differs from dashboard');
+          assert.equal(new Set(actual).size,32);assert.equal(round(docs.flatMap(d=>d.items).reduce((s,r)=>s+r.sum,0)),49642.92);
+          for(const d of docs)for(const r of d.items)assert.equal(round(r.sum/r.qty),r.acceptancePrice,'Explicit accepted price differs from saved price '+r.name);
+          const M=require('./price-control/mix_catalog'),P=require('./price-control/produce-core');
+          const priceRows=new Map(source.rows.map(r=>[r.sku,r]));
+          const period=JSON.parse(JSON.stringify(originalPeriod));
+          let totalCents=0,above=0,equal=0,below=0;
+          for(const r of period.rowsData){
+           const a=aish.items.find(x=>x.name===r[0]);assert.ok(a);assert.deepEqual([r[1],r[2],r[3],r[4]],[date,invoice,a.qty,a.unit]);
+           const rule=priceRows.get(r[0].match(/\(([^()]*)\)$/)[1]);assert.ok(rule);
+           assert.equal(r[5],round(rule.price*rule.factor));assert.equal(r[6],a.acceptancePrice);
+           const cents=Math.round((a.acceptancePrice-r[5])*100);const delta=cents/100;
+           assert.equal(r[7],delta);
+           const status=cents>0?'ABOVE':cents<0?'BELOW':'EQUAL';assert.equal(r[9],status);
+           // Compare the explicit accepted unit price with the price-list unit price.
+           // Invoice-sum rounding by itself must not create an overpayment.
+           const impact=round(delta*a.qty);r[8]=impact;
+           if(status==='ABOVE'){above++;totalCents+=Math.round(impact*100);}
+           else if(status==='EQUAL')equal++;else below++;
+          }
+          assert.deepEqual([above,equal,below,totalCents],[2,21,0,2451]);period.overpay=totalCents/100;
+          const frozen=JSON.stringify(full.indexGroups),closed=JSON.stringify(full.periods.filter(p=>p.key!==key));
+          full.periods=full.periods.map(p=>p.key===key?period:p);assert.equal(JSON.stringify(full.indexGroups),frozen);assert.equal(JSON.stringify(full.periods.filter(p=>p.key!==key)),closed);
+          const Hpath=root+'purchase-history-widget.js';
+          let js=fs.readFileSync(Hpath,'utf8');
+          const anchor="    ['lollo-rossa',/^(?:салат )?лолло росс[ао](?: кг)?(?: стандарт)?$/],";
+          const alias="    ['frisee',/^(?:салат )?фризе(?: кг| желтый| желтое)?(?: стандарт)?$/],";
+          assert.ok(js.includes(anchor));const before=require('./price-control/purchase-history-widget');
+          const baseBefore=before.baseDeliveries(originalPeriod,invoice);
+          const allBefore=before.combinedHistoryDeliveries(full,history,produce,mixData);
+          assert.equal(baseBefore.length,23);
+          const originalCounts=baseBefore.map(b=>({name:b.name,count:before.previousForProduct(allBefore,b).length}));
+          assert.equal(originalCounts.filter(x=>x.count===0).length,1);assert.ok(originalCounts.find(x=>x.name.includes('Фризе')&&x.count===0));
+          assert.ok(!js.includes(alias));js=js.replace(anchor,anchor+'\n'+alias);fs.writeFileSync(Hpath,js);
+          delete require.cache[require.resolve('./price-control/purchase-history-widget')];
+          const H=require('./price-control/purchase-history-widget');
+          const id=(n,u,s)=>H.productIdentity(n,u,s).key;
+          const fr='Салат Фризе кг.,кг. (00000002650)';
+          assert.equal(id(fr,'кг.','Айш Гарден'),id('Фризе желтый Стандарт,кг (00-00009453)','кг','Парадис Экзотика'));
+          assert.equal(id(fr,'кг.','Айш Гарден'),id('Салат Фризе желтое,кг (00-00000220)','кг','Интерфуд'));
+          for(const [n,u] of [['Салат Фризе зеленый,кг','кг'],['Салат Фризе 125 г,шт','шт'],['Салат Лолло Россо,кг','кг'],['Салат Фризе,шт','шт']])assert.notEqual(id(fr,'кг','Айш Гарден'),id(n,u,'Парадис Экзотика'));
+          const base=H.baseDeliveries(period,invoice),all=H.combinedHistoryDeliveries(full,history,produce,mixData);
+          const counts=base.map(b=>({name:b.name,count:H.previousForProduct(all,b).length}));
+          assert.equal(base.length,23);assert.ok(counts.every(x=>x.name.includes('Фризе')?x.count===4:x.count===5),JSON.stringify(counts));
+          const frisee=H.previousForProduct(all,base.find(b=>b.name.includes('Фризе'))).map(d=>({date:d.date,invoice:d.invoice,supplier:d.supplier,name:d.name,price:round(d.price),unit:d.unit}));
+          assert.deepEqual(frisee.map(d=>d.date),['04.10.2026','09.07.2026','05.07.2026','17.05.2026']);
+          assert.ok(frisee.every(d=>d.unit==='кг'));
+          const beforeOther=baseBefore.filter(b=>!b.name.includes('Фризе')).map(b=>before.previousForProduct(allBefore,b));
+          const afterOther=base.filter(b=>!b.name.includes('Фризе')).map(b=>H.previousForProduct(all,b));
+          assert.deepEqual(afterOther,beforeOther,'Unrelated history changed');
+          const pview=P.buildHistory(history,full,produce),recent=pview.products.flatMap(p=>p.deliveries.filter(r=>r.date===date));
+          assert.equal(recent.length,22);
+          for(const d of docs)for(const r of d.items){
+           if(r.produce){assert.ok(recent.some(x=>x.invoice===d.invoice&&x.name===r.name&&x.qty===r.qty&&x.sum===r.sum),'Produce missing '+r.name);}
+           else if(r.mix){assert.ok(mixData.products.find(p=>p.id===r.mix)?.deliveries.some(x=>x.date===date&&x.invoice===d.invoice&&x.name===r.name&&x.sum===r.sum),'Mix missing '+r.name);}
+           else {assert.ok(mixData.otherProducts.some(p=>p.deliveries.some(x=>x.date===date&&x.invoice===d.invoice&&x.name===r.name&&x.sum===r.sum)),'Other missing '+r.name);}
+          }
+          // Persist the focused history regression test, without changing any prior tests.
+          const tests=root+'purchase_history_test.js';
+          const test=String.raw`
+          // December 17: exact history identity for Frisee and completeness of the selected invoice.
+          {
+           const date='2026-12-17',inv='УТАГ0003669';
+           const day=full.periods.find(p=>p.key===date);
+           if(day){
+            const fr='Салат Фризе кг.,кг. (00000002650)';
+            assert.equal(id(fr,'кг.','Айш Гарден'),id('Фризе желтый Стандарт,кг (00-00009453)','кг','Парадис Экзотика'));
+            assert.equal(id(fr,'кг.','Айш Гарден'),id('Салат Фризе желтое,кг (00-00000220)','кг','Интерфуд'));
+            assert.notEqual(id(fr,'кг','Айш Гарден'),id('Салат Фризе зеленый,кг','кг','Парадис Экзотика'));
+            assert.notEqual(id(fr,'кг','Айш Гарден'),id('Салат Фризе,шт','шт','Парадис Экзотика'));
+            const base=H.baseDeliveries(day,inv),frisee=base.find(b=>b.name.includes('Фризе'));
+            assert.equal(base.length,23);assert.ok(frisee);
+            assert.deepEqual(H.previousForProduct(all,frisee).map(d=>d.date),['04.10.2026','09.07.2026','05.07.2026','17.05.2026']);
+            assert.ok(base.every(b=>H.previousForProduct(all,b).length===(b===frisee?4:5)));
+            assert.equal(day.overpay,24.51);assert.ok(day.rowsData.filter(r=>r[9]==='EQUAL').every(r=>r[8]===0));
+           }
+          }
+          `;
+          fs.appendFileSync(tests,test);
+          const oldSummary=read('receipt_audit_20261217_summary.json');assert.equal(oldSummary.accepted,32);assert.equal(oldSummary.price.overpay,24.52);
+          oldSummary.price.overpay=period.overpay;oldSummary.recheck={sourceRunId:runId,generatedAt:raw.generatedAt,exactAcceptanceRows:32,exactAcceptancePriceRows:32,history:counts,frisee,closedPeriodsUnchanged:true,overpayMethod:'positive accepted unit price difference times actual quantity'};
+          write('full.json',full);write('current.json',{...current,week:period});write('receipt_audit_20261217_summary.json',oldSummary);
+          console.log('RECHECK_17_VERIFIED '+JSON.stringify(oldSummary));
+          NODE
+      - name: Verify unchanged historical receipts and index and test all widgets
+        run: |
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+          node price-control/other_products.test.js
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          git diff --exit-code -- price-control/mix_receipts.json price-control/produce_receipts.json price-control/mix_data.json price-control/purchase_history.json price-control/invoice_price_slices.json price-control/mix_index_frozen_receipts.json price-control/weekly_produce_index_receipts.json price-control/mix_catalog.js price-control/produce-core.js
+      - name: Commit only independently verified changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/full.json price-control/current.json price-control/purchase-history-widget.js price-control/purchase_history_test.js price-control/receipt_audit_20261217_summary.json
+          git diff --cached --stat
+          git commit -m "Restore Frisee purchase history and correct December 17 overpayment"
+          git push origin HEAD:main
