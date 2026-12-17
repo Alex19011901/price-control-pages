@@ -14,7 +14,7 @@
       "below": 0,
       "equal": 21,
       "unmatched": 0,
-      "overpay": 24.52,
+      "overpay": 24.51,
       "priceDocumentDate": "15.12.2026",
       "indexGroup": "aish_garden",
       "rowsData": [
@@ -147,7 +147,7 @@
           1164.5,
           1164.5,
           0,
-          0.01,
+          0,
           "EQUAL"
         ],
         [
@@ -195,7 +195,7 @@
           75.35,
           75.35,
           0,
-          0.01,
+          0,
           "EQUAL"
         ],
         [

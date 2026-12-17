@@ -107,3 +107,21 @@ console.log('DECEMBER_ALL_HISTORY_VERIFIED '+JSON.stringify(decRows));
 process.env.PC_MIX_VERIFY_PUBLISHED='1';
 require('./mix_index_price_test.js');
 delete process.env.PC_MIX_VERIFY_PUBLISHED;
+
+// December 17: exact history identity for Frisee and completeness of the selected invoice.
+{
+ const date='2026-12-17',inv='УТАГ0003669';
+ const day=full.periods.find(p=>p.key===date);
+ if(day){
+  const fr='Салат Фризе кг.,кг. (00000002650)';
+  assert.equal(id(fr,'кг.','Айш Гарден'),id('Фризе желтый Стандарт,кг (00-00009453)','кг','Парадис Экзотика'));
+  assert.equal(id(fr,'кг.','Айш Гарден'),id('Салат Фризе желтое,кг (00-00000220)','кг','Интерфуд'));
+  assert.notEqual(id(fr,'кг','Айш Гарден'),id('Салат Фризе зеленый,кг','кг','Парадис Экзотика'));
+  assert.notEqual(id(fr,'кг','Айш Гарден'),id('Салат Фризе,шт','шт','Парадис Экзотика'));
+  const base=H.baseDeliveries(day,inv),frisee=base.find(b=>b.name.includes('Фризе'));
+  assert.equal(base.length,23);assert.ok(frisee);
+  assert.deepEqual(H.previousForProduct(all,frisee).map(d=>d.date),['04.10.2026','09.07.2026','05.07.2026','17.05.2026']);
+  assert.ok(base.every(b=>H.previousForProduct(all,b).length===(b===frisee?4:5)));
+  assert.equal(day.overpay,24.51);assert.ok(day.rowsData.filter(r=>r[9]==='EQUAL').every(r=>r[8]===0));
+ }
+}
