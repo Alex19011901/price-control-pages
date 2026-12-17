@@ -1,0 +1,117 @@
+name: Price Control Household Filter Repair and Tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-fix-household-filter-20261217.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  verify-and-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download verified actual receipt fixture
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-range-20261217-recheck-actual
+          run-id: 50033105132
+          github-token: ${{ github.token }}
+          path: /tmp/verified-receipts
+      - name: Repair household predicate and validate all verified rows
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const root='price-control/',target=root+'food_scope.js',test=root+'invoice_registry.test.js';
+          const old=require('./price-control/food_scope'),original=fs.readFileSync(target,'utf8');
+          const read=n=>JSON.parse(fs.readFileSync(root+n,'utf8'));
+          const raw=JSON.parse(fs.readFileSync('/tmp/verified-receipts/price-control-range-actual.json','utf8'));
+          assert.equal(raw.from,'2026-12-17');assert.equal(raw.to,'2026-12-17');
+          assert.equal(raw.errors.length,0);assert.equal(raw.docs.length,4);assert.equal(raw.verification.registryRead,4);assert.equal(raw.betaEgais.length,1);
+          const leader=raw.docs.find(d=>d.invoice==='УТЛ00119734');
+          assert.equal(leader.items.length,14);
+          assert.deepEqual(leader.items.map(r=>r.name.match(/\(([^()]*)\)\s*$/)?.[1]),['59-02024','60-08009','58-02031','59-04041','40-06009','32-13032','20-05080','53-04020','41-03074','61-05046','20-12016','60-12010','58-04004','61-07027']);
+          const a=original.indexOf('function isHouseholdSupply(name){'),b=original.indexOf('function isAlcoholOnly',a);
+          assert.ok(a>=0&&b>a);
+          let next=original.slice(0,a)+"function isHouseholdSupply(name){\n const n=clean(name).replace(/^[~!*+/\\s]*(?:\\d+(?:[.,]\\d+)?\\s*(?:шт|кг|гр|г|мл|л)\\s*)?/,'');\n // Match explicit household goods, never the supplier or a bare food word\n // in a label (for example \"ягодное мороженое\" in an air freshener).\n return /^(?:бумажн[а-я]*\\s+полотенц|салфетк|перчатк|пакет[а-я]*\\s+мусорн|меш[окк][а-я]*\\s+для мусор|моющ[а-я]*\\s+средств|туалетн[а-я]*\\s+бумаг)/.test(n)\n  ||/^(?:бумага\\s+(?:офисная|протирочная|туалетная|чековая)|лента\\s+чековая|т\\/б\\s|газ\\s+универсальный|освежител[ьяи]|пакет[а-я]*\\s+вак(?:\\.|\\s|уум)|(?:ср-во|средство)\\s+моющ|топливо\\s+для\\s+мармит|фонтан[- ]фейерверк)/.test(n)\n  ||/^миска\\s+(?:с-\\d+(?=\\s|,|$)|одноразов)/.test(n)\n  ||/^миска\\s.*(?:^|[\\s,(])(?:пп|пэт|полипропилен|одноразов[а-я]*)(?=$|[\\s,/)])/.test(n);\n}\nfunction isFoodRow(row){\n return !isAlcohol(row.name)&&!isJuice(row.name)&&!isHouseholdSupply(row.name);\n}\n"+original.slice(b);
+          const from='detail.rows.filter(r=>!isAlcohol(r.name)&&!isJuice(r.name)&&!isHouseholdSupply(r.name))';
+          assert.equal(next.split(from).length,2);
+          next=next.replace(from,'detail.rows.filter(isFoodRow)');
+          assert.ok(next.includes('isDryPepper,isJuice,isHouseholdSupply};'));
+          next=next.replace('isDryPepper,isJuice,isHouseholdSupply};','isDryPepper,isJuice,isHouseholdSupply,isFoodRow};');
+          fs.writeFileSync(target,next);
+          delete require.cache[require.resolve('./price-control/food_scope')];
+          const F=require('./price-control/food_scope');
+          assert.equal(leader.items.filter(r=>old.isHouseholdSupply(r.name)).length,3);
+          assert.equal(leader.items.filter(r=>F.isHouseholdSupply(r.name)).length,14);
+          assert.equal(leader.items.filter(F.isFoodRow).length,0);
+          const accepted=raw.docs.flatMap(d=>d.items.map(r=>({...r,invoice:d.invoice,date:d.date,supplier:d.supplier}))).filter(F.isFoodRow);
+          assert.equal(accepted.length,32);
+          assert.equal(Math.round(accepted.reduce((s,r)=>s+r.sum,0)*100),4964292);
+          assert.equal(accepted.filter(r=>r.invoice==='УТАГ0003669').length,23);
+          assert.equal(accepted.filter(r=>r.invoice==='9611017930199').length,9);
+          assert.equal(raw.docs.find(d=>d.invoice==='SL11126723272').items.length,0);
+          assert.ok(accepted.every(r=>!F.isHouseholdSupply(r.name)));
+          const negatives=['Ягодное мороженое 300 г','Рисовая бумага','Молоко 950 г','Лимон','Апельсины для сока','Паприка ARO красная молотая','Сыр моцарелла','Какао натуральный','Тыквенные семечки очищенные','Крабовые палочки','Салат Фризе','Мука для пиццы','Перец красный','Горошек зеленый замороженный','Говядина рибай','Сыр с ромом','Винный уксус'];
+          for(const name of negatives){assert.equal(F.isHouseholdSupply(name),false,name);assert.equal(F.isFoodRow({name}),true,name);}
+          const archiveCounts={};
+          for(const name of ['mix_receipts.json','produce_receipts.json','purchase_history.json','full.json']){
+           const d=read(name),rows=d.periods?d.periods.flatMap(p=>p.rowsData.map(r=>({name:r[0]}))):[...(d.invoices||[]),...(d.otherReceipts||[])].flatMap(d=>d.items);
+           const newlyExcluded=rows.filter(r=>F.isHouseholdSupply(r.name)&&!old.isHouseholdSupply(r.name));
+           assert.equal(newlyExcluded.length,0,JSON.stringify({name,newlyExcluded}));archiveCounts[name]=rows.length;
+          }
+          const stored=[...read('mix_receipts.json').invoices,...read('mix_receipts.json').otherReceipts,...read('produce_receipts.json').invoices].filter(d=>d.date==='17.12.2026');
+          const sig=(d,r)=>JSON.stringify([d.date,d.supplier,d.invoice,r.line,r.name,r.unit,r.qty,r.sum]);
+          assert.deepEqual(stored.flatMap(d=>d.items.map(r=>sig(d,r))).sort(),accepted.map(r=>sig(r,r)).sort());
+          const {buildOtherProducts}=require('./price-control/other_products');
+          for(const row of leader.items)assert.throws(()=>buildOtherProducts([{date:leader.date,supplier:leader.supplier,invoice:leader.invoice,version:leader.version,items:[row]}]),/OTHER_OUT_OF_SCOPE/);
+          // Add actual receipt regression examples to tests run before both scanners.
+          const persistent=[
+           '',
+           '// December 17: real household receipt must never be treated as food.',
+           'const household20261217='+JSON.stringify(leader.items.map(r=>r.name))+';',
+           'for(const name of household20261217){assert.equal(food.isHouseholdSupply(name),true,name);assert.equal(food.isFoodRow({name}),false,name);}',
+           'const acceptedFood20261217='+JSON.stringify([...new Set([...accepted.map(r=>r.name),...negatives])])+';',
+           'for(const name of acceptedFood20261217){assert.equal(food.isHouseholdSupply(name),false,name);assert.equal(food.isFoodRow({name}),true,name);}',
+           'assert.equal(food.isFoodRow({name:"Вино красное сухое"}),false);',
+           'assert.equal(food.isFoodRow({name:"Сок яблочный,шт"}),false);',
+           'console.log("HOUSEHOLD_SCOPE_20261217_VERIFIED");',
+           ''
+          ].join('\n');
+          assert.ok(!fs.readFileSync(test,'utf8').includes('household20261217'));
+          fs.appendFileSync(test,persistent);
+          const rules='AGENTS.md',doc=fs.readFileSync(rules,'utf8');
+          const marker='### Реализация и запрет обхода';
+          assert.equal(doc.split(marker).length,2);
+          fs.writeFileSync(rules,doc.replace(marker,'- С 17.12.2026 исключать хозяйственные товары по явному типу номенклатуры (бумага, чековые ленты, газ, одноразовая посуда, вакуумные пакеты, освежители, моющие средства, туалетная бумага, топливо для мармитов, фейерверки и другие подтверждённые категории), независимо от поставщика. Общий фильтр `food_scope.js` применяется перед классификацией во всех новых импортах: использовать `foodRows` из `readFoodActual`, а не необработанные `detail.rows`. Сохранять полную контрольную сверку исходной приёмки, включая исключённые строки; не исключать пищевые товары по совпадению отдельных слов, не менять закрытые данные. Контрольный пример УТЛ00119734: 14 из 14 хозяйственных строк исключены; обе продуктовые накладные — 32 из 32 строк сохранены.\n\n'+marker));
+          console.log('HOUSEHOLD_FIX_VERIFIED '+JSON.stringify({sourceRunId:50033105132,previousExcluded:3,excluded:14,foodRows:32,foodSum:49642.92,archiveCounts,newlyExcludedArchiveRows:0}));
+          NODE
+      - name: Run existing and new regression tests
+        run: |
+          node --check price-control/food_scope.js
+          node price-control/invoice_registry.test.js
+          node price-control/actual_invoice_rows.js
+          node price-control/other_products.test.js
+          node price-control/produce_test.js
+          node price-control/purchase_history_test.js
+          python -m unittest discover -s price-control -p test_weekly_produce_index.py
+          git diff --exit-code -- price-control/mix_receipts.json price-control/produce_receipts.json price-control/mix_data.json price-control/purchase_history.json price-control/full.json price-control/current.json price-control/invoice_price_slices.json price-control/mix_index_frozen_receipts.json price-control/weekly_produce_index_receipts.json
+      - name: Commit only tested filter, regression tests and rule
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add price-control/food_scope.js price-control/invoice_registry.test.js AGENTS.md
+          git diff --cached --stat
+          git commit -m "Exclude explicit household supplies in all new food receipt imports"
+          git push origin HEAD:main
