@@ -7007,6 +7007,268 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003669",
+      "supplyDate": "17.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+      "sourceValidDate": "15.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 117,
+          "sourceUnit": "кг",
+          "sourcePrice": 411,
+          "matchMethod": "same explicit cultivar and kg",
+          "factor": 1
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 753.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "sourcePrice": 753.5,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Лимоны",
+          "unit": "кг.",
+          "price": 260.3,
+          "priceSourceName": "Лимоны",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "sourcePrice": 260.3,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Вешенки",
+          "unit": "кг.",
+          "price": 750,
+          "priceSourceName": "Грибы вешенки",
+          "sourceRow": 11,
+          "sourceUnit": "кг",
+          "sourcePrice": 750,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 520.6,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "sourcePrice": 520.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 43,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Перец сладкий (желтый)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Перец желтый",
+          "sourceRow": 42,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Руккола 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат руккола  125 гр",
+          "sourceRow": 71,
+          "sourceUnit": "кг",
+          "sourcePrice": 2055,
+          "matchMethod": "previously verified explicit package weight",
+          "factor": 0.125
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 66,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "verified exact alias in aish_price_aliases.json",
+          "factor": 1
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 220,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 67,
+          "sourceUnit": "шт",
+          "sourcePrice": 220,
+          "matchMethod": "verified identical 125 g packaging and unit",
+          "factor": 1
+        },
+        {
+          "name": "Салат Фризе кг.",
+          "unit": "кг.",
+          "price": 2740,
+          "priceSourceName": "Салат Фризе",
+          "sourceRow": 72,
+          "sourceUnit": "кг",
+          "sourcePrice": 2740,
+          "matchMethod": "exact product and kg, redundant kg descriptor",
+          "factor": 1
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 356.2,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 47,
+          "sourceUnit": "кг",
+          "sourcePrice": 356.2,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Тыква круглая",
+          "unit": "кг.",
+          "price": 75.35,
+          "priceSourceName": "Тыква (круглая)",
+          "sourceRow": 7,
+          "sourceUnit": "кг",
+          "sourcePrice": 75.35,
+          "matchMethod": "exact named variety and kg",
+          "factor": 1
+        },
+        {
+          "name": "Тыквенные семечки очищенные",
+          "unit": "кг.",
+          "price": 616.5,
+          "priceSourceName": "Семечки тыквы очищенные",
+          "sourceRow": 598,
+          "sourceUnit": "кг",
+          "sourcePrice": 616.5,
+          "matchMethod": "verified supplier alias",
+          "factor": 1
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Шампиньоны",
+          "unit": "кг.",
+          "price": 315.1,
+          "priceSourceName": "Грибы шампиньоны",
+          "sourceRow": 10,
+          "sourceUnit": "кг",
+          "sourcePrice": 315.1,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Голубика свежая, кг",
+          "unit": "кг.",
+          "price": 2329,
+          "priceSourceName": "Голубика",
+          "sourceRow": 118,
+          "sourceUnit": "кг",
+          "sourcePrice": 2329,
+          "matchMethod": "exact fresh berry and kg, separate frozen products",
+          "factor": 1
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2055,
+          "priceSourceName": "Клубника",
+          "sourceRow": 119,
+          "sourceUnit": "кг",
+          "sourcePrice": 2055,
+          "matchMethod": "exact fresh berry and kg, separate frozen products",
+          "factor": 1
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 137,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 51,
+          "sourceUnit": "кг",
+          "sourcePrice": 548,
+          "matchMethod": "previously verified explicit package weight",
+          "factor": 0.25
+        },
+        {
+          "name": "Петрушка кудрявая",
+          "unit": "кг.",
+          "price": 900,
+          "priceSourceName": "Петрушка",
+          "sourceRow": 16,
+          "sourceUnit": "кг",
+          "sourcePrice": 900,
+          "matchMethod": "user-confirmed 27.11.2026",
+          "factor": 1
+        },
+        {
+          "name": "Мята свежая",
+          "unit": "кг.",
+          "price": 1849.5,
+          "priceSourceName": "Мята",
+          "sourceRow": 88,
+          "sourceUnit": "кг",
+          "sourcePrice": 1849.5,
+          "matchMethod": "verified exact alias in aish_price_aliases.json",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

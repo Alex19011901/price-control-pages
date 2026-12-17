@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-16T19:56:35.684Z",
+  "generatedAt": "2026-12-17T09:52:19.045Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-16",
+  "lastSupplyIso": "2026-12-17",
   "products": 101,
   "suppliesScanned": 23,
   "invoicesScanned": 24,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 552,
+  "matchedInvoices": 553,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18441,6 +18441,62 @@
           "sum": 11666.11
         }
       ]
+    },
+    {
+      "date": "17.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611017930199",
+      "version": 1,
+      "items": [
+        {
+          "line": 4,
+          "productId": "aro_crystal_sugar",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 1460
+        },
+        {
+          "line": 5,
+          "productId": "wheat_flour",
+          "name": "10КГ МУКА METRO CHEF ДЛЯ ПИЦЦЫ В/C,ШТ (223479)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 499
+        },
+        {
+          "line": 6,
+          "productId": "egg_yolk_500",
+          "name": "500Г ЖЕЛТОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗОВАННЫЙ БУТ ОХЛ,ШТ (253395)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 747
+        },
+        {
+          "line": 7,
+          "productId": "milk",
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 1078.8
+        },
+        {
+          "line": 8,
+          "productId": "butter_450",
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5628
+        },
+        {
+          "line": 9,
+          "productId": "frozen_peas",
+          "name": "2,5КГ ГОРОШЕК METRO CHEF ЗЕЛЕНЫЙ ЗАМОРОЖЕННЫЙ,ШТ (557900)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1342
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18652,6 +18708,62 @@
           "sum": 1072.44
         }
       ]
+    },
+    {
+      "date": "17.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003669",
+      "version": 1,
+      "items": [
+        {
+          "line": 16,
+          "name": "Тыквенные семечки очищенные,кг. (00000003817)",
+          "unit": "кг.",
+          "qty": 0.44,
+          "sum": 271.26
+        }
+      ]
+    },
+    {
+      "date": "17.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611017930199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+          "unit": "КГ",
+          "qty": 2,
+          "sum": 1458
+        },
+        {
+          "line": 2,
+          "name": "100Г КАКАО RIOBA НАТУРАЛЬНЫЙ,ШТ (131815)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 158
+        },
+        {
+          "line": 3,
+          "name": "1КГ ПАПРИКА ARO КРАСНАЯ МОЛОТАЯ,ШТ (136252)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 479
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "17.12.2026",
+    "generatedAt": "2026-12-17T09:52:19.045Z",
+    "sourceRunId": 50024786033,
+    "registry": {
+      "registryRead": 4,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 4
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

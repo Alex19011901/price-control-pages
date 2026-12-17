@@ -1,0 +1,244 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт)",
+      "name": "Баклажаны",
+      "sourceRow": 19,
+      "price": 383.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002500",
+      "receiptName": "Кинза",
+      "name": "Кинза",
+      "sourceRow": 13,
+      "price": 753.5,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002515",
+      "receiptName": "Лимоны",
+      "name": "Лимоны",
+      "sourceRow": 106,
+      "price": 260.3,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002437",
+      "receiptName": "Вешенки",
+      "name": "Грибы вешенки",
+      "sourceRow": 11,
+      "price": 750,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002571",
+      "receiptName": "Огурцы миринда",
+      "name": "Огурцы Миринда",
+      "sourceRow": 40,
+      "price": 520.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002587",
+      "receiptName": "Перец сладкий (красный)",
+      "name": "Перец красный",
+      "sourceRow": 43,
+      "price": 383.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002585",
+      "receiptName": "Перец сладкий (желтый)",
+      "name": "Перец желтый",
+      "sourceRow": 42,
+      "price": 383.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002597",
+      "receiptName": "Петрушка листовая",
+      "name": "Петрушка листовая",
+      "sourceRow": 15,
+      "price": 383.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002618",
+      "receiptName": "Руккола 125 гр.",
+      "name": "Салат руккола  125 гр",
+      "sourceRow": 71,
+      "price": 2055,
+      "factor": 0.125,
+      "unit": "кг",
+      "matchMethod": "previously verified explicit package weight"
+    },
+    {
+      "sku": "00000002644",
+      "receiptName": "Салат Лолло Россо кг.",
+      "name": "Салат Лолло Росса",
+      "sourceRow": 66,
+      "price": 1164.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified exact alias in aish_price_aliases.json"
+    },
+    {
+      "sku": "00000002645",
+      "receiptName": "Салат микс 125 гр.",
+      "name": "Салат микс 125 гр",
+      "sourceRow": 67,
+      "price": 220,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "verified identical 125 g packaging and unit"
+    },
+    {
+      "sku": "00000002682",
+      "receiptName": "Томаты розовые",
+      "name": "Помидоры Розовые",
+      "sourceRow": 47,
+      "price": 356.2,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002698",
+      "receiptName": "Укроп свежий",
+      "name": "Укроп",
+      "sourceRow": 17,
+      "price": 383.6,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002726",
+      "receiptName": "Шампиньоны",
+      "name": "Грибы шампиньоны",
+      "sourceRow": 10,
+      "price": 315.1,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002689",
+      "receiptName": "Томаты черри (красные) 250 гр.",
+      "name": "Помидоры Черри красные 250 гр",
+      "sourceRow": 51,
+      "price": 548,
+      "factor": 0.25,
+      "unit": "кг",
+      "matchMethod": "previously verified explicit package weight"
+    },
+    {
+      "sku": "00000002596",
+      "receiptName": "Петрушка кудрявая",
+      "name": "Петрушка",
+      "sourceRow": 16,
+      "price": 900,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "user-confirmed 27.11.2026"
+    },
+    {
+      "sku": "00000002563",
+      "receiptName": "Мята свежая",
+      "name": "Мята",
+      "sourceRow": 88,
+      "price": 1849.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified exact alias in aish_price_aliases.json"
+    },
+    {
+      "sku": "00000002443",
+      "receiptName": "Виноград красный <Ред Глоб>",
+      "name": "Виноград Ред Глоб",
+      "sourceRow": 117,
+      "price": 411,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "same explicit cultivar and kg"
+    },
+    {
+      "sku": "00000002650",
+      "receiptName": "Салат Фризе кг.",
+      "name": "Салат Фризе",
+      "sourceRow": 72,
+      "price": 2740,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact product and kg, redundant kg descriptor"
+    },
+    {
+      "sku": "00000002694",
+      "receiptName": "Тыква круглая",
+      "name": "Тыква (круглая)",
+      "sourceRow": 7,
+      "price": 75.35,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact named variety and kg"
+    },
+    {
+      "sku": "00000003817",
+      "receiptName": "Тыквенные семечки очищенные",
+      "name": "Семечки тыквы очищенные",
+      "sourceRow": 598,
+      "price": 616.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified supplier alias"
+    },
+    {
+      "sku": "00000002448",
+      "receiptName": "Голубика свежая, кг",
+      "name": "Голубика",
+      "sourceRow": 118,
+      "price": 2329,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact fresh berry and kg, separate frozen products"
+    },
+    {
+      "sku": "00000002502",
+      "receiptName": "Клубника свежая",
+      "name": "Клубника",
+      "sourceRow": 119,
+      "price": 2055,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact fresh berry and kg, separate frozen products"
+    }
+  ],
+  "unmatched": [],
+  "receiptAuditRunId": 50024786033
+}

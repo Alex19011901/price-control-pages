@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-17T09:52:19.045Z",
+  "sourceRunId": 50024786033,
+  "registry": {
+    "registryRead": 4,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 4
+  },
+  "dates": [
+    {
+      "date": "17.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003669",
+      "accepted": 23,
+      "mix": 0,
+      "produce": 22,
+      "other": 1,
+      "sum": 36793.12
+    },
+    {
+      "date": "17.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611017930199",
+      "accepted": 9,
+      "mix": 6,
+      "produce": 0,
+      "other": 3,
+      "sum": 12849.8
+    }
+  ],
+  "accepted": 32,
+  "amount": 49642.92,
+  "counts": {
+    "mix": 6,
+    "produce": 22,
+    "other": 4
+  },
+  "excludedNonFood": 14,
+  "excludedAlcohol": 3,
+  "excludedEgais": 1,
+  "price": {
+    "period": "2026-12-17",
+    "supplier": "Айш Гарден",
+    "rows": 23,
+    "above": 2,
+    "below": 0,
+    "equal": 21,
+    "unmatched": 0,
+    "overpay": 24.52
+  },
+  "sourcePriceDate": "15.12.2026",
+  "closedPeriodsUnchanged": true,
+  "historyBaseRows": 23,
+  "produceWidgetRows": 22,
+  "otherWidgetRows": 4
+}

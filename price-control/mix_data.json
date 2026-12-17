@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T19:56:35.684Z",
+  "generatedAt": "2026-12-17T09:52:19.045Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -11223,6 +11223,23 @@
       "deliveries": [
         {
           "productId": "milk",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 12,
+          "sum": 1078.8,
+          "unit": "шт",
+          "fact": 89.9,
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 11.4
+        },
+        {
+          "productId": "milk",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -12463,7 +12480,7 @@
           "indexQty": 24
         }
       ],
-      "count": 73,
+      "count": 74,
       "indexedDeliveries": 63
     },
     {
@@ -12472,6 +12489,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "butter_450",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 12,
+          "sum": 5628,
+          "unit": "шт",
+          "fact": 469,
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5.4
+        },
         {
           "productId": "butter_450",
           "date": "08.12.2026",
@@ -12813,8 +12847,8 @@
           "indexQty": 5.4
         }
       ],
-      "count": 20,
-      "indexedDeliveries": 20
+      "count": 21,
+      "indexedDeliveries": 21
     },
     {
       "id": "butter_330",
@@ -19451,6 +19485,23 @@
       "deliveries": [
         {
           "productId": "aro_crystal_sugar",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 4,
+          "sum": 1460,
+          "unit": "шт",
+          "fact": 365,
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "displayFact": 73,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20
+        },
+        {
+          "productId": "aro_crystal_sugar",
           "date": "10.12.2026",
           "dateIso": "2026-12-10",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -19960,7 +20011,7 @@
           "indexQty": 10
         }
       ],
-      "count": 30,
+      "count": 31,
       "indexedDeliveries": 0
     },
     {
@@ -20824,6 +20875,23 @@
       "deliveries": [
         {
           "productId": "frozen_peas",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 2,
+          "sum": 1342,
+          "unit": "шт",
+          "fact": 671,
+          "name": "2,5КГ ГОРОШЕК METRO CHEF ЗЕЛЕНЫЙ ЗАМОРОЖЕННЫЙ,ШТ (557900)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5
+        },
+        {
+          "productId": "frozen_peas",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -21231,8 +21299,8 @@
           "indexQty": 2
         }
       ],
-      "count": 24,
-      "indexedDeliveries": 24
+      "count": 25,
+      "indexedDeliveries": 25
     },
     {
       "id": "semola",
@@ -21471,6 +21539,23 @@
       "group": "grocery",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "wheat_flour",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 1,
+          "sum": 499,
+          "unit": "шт",
+          "fact": 499,
+          "name": "10КГ МУКА METRO CHEF ДЛЯ ПИЦЦЫ В/C,ШТ (223479)",
+          "displayFact": 49.9,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
         {
           "productId": "wheat_flour",
           "date": "09.12.2026",
@@ -21982,8 +22067,8 @@
           "indexQty": 60
         }
       ],
-      "count": 30,
-      "indexedDeliveries": 30
+      "count": 31,
+      "indexedDeliveries": 31
     },
     {
       "id": "almond_flakes",
@@ -25921,6 +26006,23 @@
       "deliveries": [
         {
           "productId": "egg_yolk_500",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "qty": 3,
+          "sum": 747,
+          "unit": "шт",
+          "fact": 249,
+          "name": "500Г ЖЕЛТОК ЯИЧНЫЙ METRO CHEF ПАСТЕРИЗОВАННЫЙ БУТ ОХЛ,ШТ (253395)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.5
+        },
+        {
+          "productId": "egg_yolk_500",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -25937,7 +26039,7 @@
           "indexQty": 0.5
         }
       ],
-      "count": 1,
+      "count": 2,
       "indexedDeliveries": 0
     },
     {
@@ -30433,14 +30535,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1727,
-    "matchedInvoices": 552,
-    "rawMatchedInvoices": 552,
+    "matchedDeliveries": 1733,
+    "matchedInvoices": 553,
+    "rawMatchedInvoices": 553,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-16",
+    "lastSupplyIso": "2026-12-17",
     "scanStart": "2026-12-11",
-    "otherProducts": 23,
-    "otherReceiptRows": 23
+    "otherProducts": 27,
+    "otherReceiptRows": 27
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -33170,10 +33272,48 @@
         "newProducts": 0,
         "newSkus": 3,
         "totalProducts": 67
+      },
+      {
+        "date": "17.12.2026",
+        "dateIso": "2026-12-17",
+        "value": 109.73,
+        "coverage": 66,
+        "compared": 1,
+        "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 2,
+        "totalProducts": 67
       }
     ]
   },
   "otherProducts": [
+    {
+      "id": "other_fc78f316f1cc58ad53be6191",
+      "label": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+      "deliveries": [
+        {
+          "productId": "other_fc78f316f1cc58ad53be6191",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "name": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+          "unit": "кг",
+          "qty": 2,
+          "sum": 1458,
+          "sourceLines": [
+            1
+          ],
+          "fact": 729
+        }
+      ],
+      "count": 1
+    },
     {
       "id": "other_a8e58c27e55164e1e4b69d01",
       "label": "~400Г САЛО ВЕЛКОМ С ЧЕРНЫМ ПЕРЦЕМ И ЧЕСНОКОМ В/У",
@@ -33224,6 +33364,33 @@
             10
           ],
           "fact": 219
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_8e5e9d1a04659d682a2103dd",
+      "label": "100Г КАКАО RIOBA НАТУРАЛЬНЫЙ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "100Г КАКАО RIOBA НАТУРАЛЬНЫЙ,ШТ (131815)",
+      "deliveries": [
+        {
+          "productId": "other_8e5e9d1a04659d682a2103dd",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "name": "100Г КАКАО RIOBA НАТУРАЛЬНЫЙ,ШТ (131815)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 158,
+          "sourceLines": [
+            2
+          ],
+          "fact": 79
         }
       ],
       "count": 1
@@ -33305,6 +33472,33 @@
             10
           ],
           "fact": 299
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_8f6c11a37b16e9a7a9eea19e",
+      "label": "1КГ ПАПРИКА ARO КРАСНАЯ МОЛОТАЯ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "1КГ ПАПРИКА ARO КРАСНАЯ МОЛОТАЯ,ШТ (136252)",
+      "deliveries": [
+        {
+          "productId": "other_8f6c11a37b16e9a7a9eea19e",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611017930199",
+          "name": "1КГ ПАПРИКА ARO КРАСНАЯ МОЛОТАЯ,ШТ (136252)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 479,
+          "sourceLines": [
+            3
+          ],
+          "fact": 479
         }
       ],
       "count": 1
@@ -33764,6 +33958,33 @@
             13
           ],
           "fact": 275
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_c68a78eea083277b5700a0f8",
+      "label": "Тыквенные семечки очищенные",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Тыквенные семечки очищенные,кг. (00000003817)",
+      "deliveries": [
+        {
+          "productId": "other_c68a78eea083277b5700a0f8",
+          "date": "17.12.2026",
+          "dateIso": "2026-12-17",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003669",
+          "name": "Тыквенные семечки очищенные,кг. (00000003817)",
+          "unit": "кг",
+          "qty": 0.44,
+          "sum": 271.26,
+          "sourceLines": [
+            16
+          ],
+          "fact": 616.5
         }
       ],
       "count": 1
