@@ -1,31 +1,31 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-18T13:33:53.541Z",
+  "generatedAt": "2026-12-18T16:16:48.648Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
   "lastSupplyIso": "2026-12-18",
   "products": 101,
-  "suppliesScanned": 27,
-  "invoicesScanned": 30,
+  "suppliesScanned": 31,
+  "invoicesScanned": 34,
   "registryVerification": {
-    "registryRead": 30,
+    "registryRead": 34,
     "betaOnly": 0,
     "duplicatesRemoved": 0,
-    "activeRegistry": 30,
+    "activeRegistry": 34,
     "pages": 2,
     "total": 344,
-    "from": "2026-09-18",
-    "to": "2026-12-24",
+    "from": "2026-09-19",
+    "to": "2026-12-25",
     "requestedFrom": "2026-12-11",
-    "active": 30,
+    "active": 34,
     "supplementInvoices": 9
   },
   "quantitySource": "Приёмка: Кол. факт",
   "foodScope": {
     "excludedEgaisBeta": 6,
     "excludedEgaisRegistry": 0,
-    "excludedAlcoholOnlyDocuments": 5
+    "excludedAlcoholOnlyDocuments": 6
   },
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
@@ -18841,17 +18841,5 @@
         }
       ]
     }
-  ],
-  "lastManualAudit": {
-    "date": "18.12.2026",
-    "generatedAt": "2026-12-18T13:33:53.541Z",
-    "sourceRunId": 50305725676,
-    "registry": {
-      "registryRead": 4,
-      "betaOnly": 0,
-      "duplicatesRemoved": 0,
-      "activeRegistry": 4
-    },
-    "quantitySource": "Приёмка: Кол. факт"
-  }
+  ]
 }
