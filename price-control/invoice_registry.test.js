@@ -57,3 +57,12 @@ for(const name of acceptedFood20261217){assert.equal(food.isHouseholdSupply(name
 assert.equal(food.isFoodRow({name:"Вино красное сухое"}),false);
 assert.equal(food.isFoodRow({name:"Сок яблочный,шт"}),false);
 console.log("HOUSEHOLD_SCOPE_20261217_VERIFIED");
+
+// Actual EGAIS-linked receipt 17.12.2026: drink metadata overrides flavor words.
+const alcohol20261217=["i Код вида алкогольной продукции: 21214 Объём: 0.7 л Крепость: 25.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Ликер десертный \"Кофе\",бут (0.7 л) (0300004290750008062)","i Код вида алкогольной продукции: 21214 Объём: 0.7 л Крепость: 25.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Ликер десертный \"Амаретто\",бут (0.7 л) (0300004290750008070)","i Код вида алкогольной продукции: 440 Объём: 0.75 л Крепость: 10.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино игристое брют белое \"Бруни Просекко\",бут (0.75 л) (0300004290750007991)","Ликёр десертный \"Кофе\"","Ликер десертный \"Амаретто\"","Ликер шоколадный 0.7 л","0,7 л Ликёр сливочный","Вино игристое"];
+for(const name of alcohol20261217){assert.equal(food.isAlcohol(name),true,name);assert.equal(food.isFoodRow({name}),false,name);}
+const foodAlcoholWords20261217=["Шоколадные конфеты с ликером","Десерт с ликером","Винный уксус","Сыр с ромом","Пивные дрожжи","Соус с вином","Кофе натуральный","Ликерный сироп для кофе","Конфеты с ликером","Ликерные конфеты"];
+for(const name of foodAlcoholWords20261217){assert.equal(food.isAlcohol(name),false,name);assert.equal(food.isFoodRow({name}),true,name);}
+assert.equal(food.isAlcoholOnly({items:alcohol20261217.map(name=>({name}))},{egais:"TTN-0991716267"}),true);
+assert.equal(food.isAlcoholOnly({items:[{name:alcohol20261217[0]},{name:"Сыр моцарелла"}]},{egais:"TTN-0991716267"}),false);
+console.log("ALCOHOL_SCOPE_20261217_VERIFIED");

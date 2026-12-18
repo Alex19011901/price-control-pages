@@ -9,6 +9,13 @@ const isEgaisRepresentation=n=>/^ttn[-\s]/i.test(clean(n));
 // food such as wine vinegar, beer yeast, cooking sauces and rum-flavoured food.
 function isAlcohol(name){
  const n=clean(name);
+ // An explicit EGAIS alcohol type code is decisive, regardless of flavor
+ // words such as "десертный", "шоколадный" or "кофе" in the product name.
+ if(/(?:^|[^а-яa-z])код\s+вида\s+алкогольной\s+продукции\s*:\s*\d+(?=$|[^\d])/.test(n))return true;
+ // A named liqueur is a beverage, not a dessert. Do not match adjectives
+ // such as "ликерный" or food names such as "конфеты с ликером".
+ const head=n.replace(/^[~!*+/\s]*(?:\d+(?:[.,]\d+)?\s*(?:л|мл)\s*)?/,'');
+ if(/^ликер(?=$|[\s,("<«])/.test(head))return true;
  if(/(?:уксус|дрожжи|маринад|соус|конфет|шоколад|десерт|печенье|торт|пирожн|ароматизатор|экстракт|сыр|мороженое|приправа)/.test(n))return false;
  return /(?:^|[^а-яa-z])(?:вино|вина|водка|коньяк|виски|ром|текила|джин|пиво|сидр|шампанское|ликер|вермут|бренди|кальвадос|саке|настойка|наливка|абсент|алкогольная продукция|алкогольный напиток|винный напиток)(?=$|[^а-яa-z])/i.test(n);
 }

@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-18T06:04:49.543Z",
+  "sourceRunId": 50236908055,
+  "removed": 2,
+  "removedAmount": 5388,
+  "accepted": 32,
+  "amount": 49642.92,
+  "counts": {
+    "mix": 6,
+    "produce": 22,
+    "other": 4
+  },
+  "excludedAlcohol": 3,
+  "excludedHousehold": 14,
+  "excludedEgais": 1,
+  "archiveCounts": {
+    "mix_receipts.json": 1784,
+    "produce_receipts.json": 4510,
+    "purchase_history.json": 2441,
+    "full.json": 1936
+  },
+  "otherNewAlcoholRows": 0,
+  "indicesUnchanged": true,
+  "closedPeriodsUnchanged": true
+}
