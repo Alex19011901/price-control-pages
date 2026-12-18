@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-17T16:36:34.552Z",
+  "generatedAt": "2026-12-18T13:33:53.541Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-17",
+  "lastSupplyIso": "2026-12-18",
   "products": 96,
   "suppliesScanned": 27,
   "invoicesScanned": 30,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 333,
+  "matchedInvoices": 334,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38775,6 +38775,146 @@
           "sum": 369.9
         }
       ]
+    },
+    {
+      "date": "18.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003679",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "green:базилик зеленый",
+          "name": "Базилик зеленый,кг. (00000002426)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 760.35
+        },
+        {
+          "line": 2,
+          "productId": "fruit:виноград ред глоб",
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 4.55,
+          "sum": 1870.05
+        },
+        {
+          "line": 3,
+          "productId": "fruit:груша конференц",
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 1918
+        },
+        {
+          "line": 4,
+          "productId": "berry:голубика",
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 2329
+        },
+        {
+          "line": 5,
+          "productId": "berry:клубника",
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 1.15,
+          "sum": 2363.25
+        },
+        {
+          "line": 6,
+          "productId": "veg:огурцы",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 9.4,
+          "sum": 4893.64
+        },
+        {
+          "line": 7,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.84,
+          "sum": 322.22
+        },
+        {
+          "line": 8,
+          "productId": "veg:редис красный",
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 861.73
+        },
+        {
+          "line": 9,
+          "productId": "green:розмарин",
+          "name": "Розмарин,кг. (00000002611)",
+          "unit": "кг.",
+          "qty": 0.17,
+          "sum": 256.19
+        },
+        {
+          "line": 10,
+          "productId": "salad:романо",
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 4452.5
+        },
+        {
+          "line": 11,
+          "productId": "green:тимьян",
+          "name": "Тимьян свежий,кг. (00000002676)",
+          "unit": "кг.",
+          "qty": 0.28,
+          "sum": 421.96
+        },
+        {
+          "line": 12,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 613.76
+        },
+        {
+          "line": 13,
+          "productId": "salad:шпинат",
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "unit": "кг.",
+          "qty": 2.04,
+          "sum": 2375.58
+        },
+        {
+          "line": 14,
+          "productId": "fruit:яблоки гольден",
+          "name": "Яблоки голден, сорт 1,кг. (00000002733)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8
+        },
+        {
+          "line": 15,
+          "productId": "veg:спаржа зеленая",
+          "name": "Спаржа зеленая кг.,кг. (00000002671)",
+          "unit": "кг.",
+          "qty": 0.605,
+          "sum": 2835.94
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "18.12.2026",
+    "generatedAt": "2026-12-18T13:33:53.541Z",
+    "sourceRunId": 50305725676,
+    "registry": {
+      "registryRead": 4,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 4
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

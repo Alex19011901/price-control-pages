@@ -7269,6 +7269,169 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003679",
+      "supplyDate": "18.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+      "sourceValidDate": "15.12.2026",
+      "rows": [
+        {
+          "name": "Базилик зеленый",
+          "unit": "кг.",
+          "price": 2534.5,
+          "priceSourceName": "Базилик зеленый",
+          "sourceRow": 84,
+          "sourceUnit": "кг",
+          "sourcePrice": 2534.5,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 117,
+          "sourceUnit": "кг",
+          "sourcePrice": 411,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 103,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Голубика свежая, кг",
+          "unit": "кг.",
+          "price": 2329,
+          "priceSourceName": "Голубика",
+          "sourceRow": 118,
+          "sourceUnit": "кг",
+          "sourcePrice": 2329,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2055,
+          "priceSourceName": "Клубника",
+          "sourceRow": 119,
+          "sourceUnit": "кг",
+          "sourcePrice": 2055,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 520.6,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "sourcePrice": 520.6,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Редис красный",
+          "unit": "кг.",
+          "price": 232.9,
+          "priceSourceName": "Редис красный",
+          "sourceRow": 53,
+          "sourceUnit": "кг",
+          "sourcePrice": 232.9,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Розмарин",
+          "unit": "кг.",
+          "price": 1507,
+          "priceSourceName": "Розмарин",
+          "sourceRow": 89,
+          "sourceUnit": "кг",
+          "sourcePrice": 1507,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 890.5,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 70,
+          "sourceUnit": "кг",
+          "sourcePrice": 890.5,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Тимьян свежий",
+          "unit": "кг.",
+          "price": 1507,
+          "priceSourceName": "Тимьян",
+          "sourceRow": 93,
+          "sourceUnit": "кг",
+          "sourcePrice": 1507,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 73,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Яблоки голден, сорт 1",
+          "unit": "кг.",
+          "price": 246.6,
+          "priceSourceName": "Яблоки голден",
+          "sourceRow": 110,
+          "sourceUnit": "кг",
+          "sourcePrice": 246.6,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

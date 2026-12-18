@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-17T16:34:43.619Z",
+  "generatedAt": "2026-12-18T13:33:53.541Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-17",
+  "lastSupplyIso": "2026-12-18",
   "products": 101,
   "suppliesScanned": 27,
   "invoicesScanned": 30,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 553,
+  "matchedInvoices": 556,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18497,6 +18497,94 @@
           "sum": 1342
         }
       ]
+    },
+    {
+      "date": "18.12.2026",
+      "supplier": "ООО \"Айсберг\"",
+      "invoice": "0000-013354",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "dorado",
+          "name": "Дорадо 400-600 н/р 1/5 Турция,кг (00-00000180)",
+          "unit": "кг",
+          "qty": 10,
+          "sum": 9160
+        },
+        {
+          "line": 2,
+          "productId": "chicken_fillet",
+          "name": "Филе грудки куриное монолит Halal 1/12 Ганна Витебская бройлерная ПФ Беларусь,кг (00-00000245)",
+          "unit": "кг",
+          "qty": 24,
+          "sum": 13584
+        }
+      ]
+    },
+    {
+      "date": "18.12.2026",
+      "supplier": "ООО \"ПТК ЭКОР\"",
+      "invoice": "ЭКУТ-069821",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veal_cheeks",
+          "name": "Щека говяжья ТУ (20-23кг) Флагман,кг (УТ-0012961)",
+          "unit": "кг",
+          "qty": 39.9,
+          "sum": 32989.72
+        },
+        {
+          "line": 2,
+          "productId": "tiger_shrimp",
+          "name": "Креветки Ванамей б/г 16/20 (во льду) 1,81кг 1/18,1кг Эквадор,кг (УТ-0014093)",
+          "unit": "кг",
+          "qty": 36.2,
+          "sum": 41087
+        },
+        {
+          "line": 3,
+          "productId": "salmon_fillet",
+          "name": "Филе Семги (Лосось Атлантический) н/шк 1,3-1,8кг (3-4lb) ТРИМ Д Премиум в/у 1/10кг Чили,кг (УТ-00004354)",
+          "unit": "кг",
+          "qty": 30,
+          "sum": 62376
+        }
+      ]
+    },
+    {
+      "date": "18.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611019130199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "dorblu",
+          "name": "~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)",
+          "unit": "КГ",
+          "qty": 4.605,
+          "sum": 7823.94
+        },
+        {
+          "line": 2,
+          "productId": "powdered_sugar_1kg",
+          "name": "1КГ САХАРНАЯ ПУДРА METRO CHEF,шт (202876)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 795.05
+        },
+        {
+          "line": 3,
+          "productId": "brie_camembert",
+          "name": "1КГ СЫР БРИ 50% METRO CHEF БЗМЖ,ШТ (208847)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 7495
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18753,5 +18841,17 @@
         }
       ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "18.12.2026",
+    "generatedAt": "2026-12-18T13:33:53.541Z",
+    "sourceRunId": 50305725676,
+    "registry": {
+      "registryRead": 4,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 4
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

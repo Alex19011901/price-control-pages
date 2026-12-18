@@ -130,6 +130,8 @@ function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(
 function classify(name){
   const n=norm(name);
   let found=PRODUCTS.filter(p=>p.re.test(n)&&!(p.exclude&&p.exclude.test(n))&&(!p.require||p.require.test(n)));
+  // Confirmed exact PTK Ekor supplier SKU spelling: Ванамей, 18.12.2026.
+  if(!found.length&&n===norm("Креветки Ванамей б/г 16/20 (во льду) 1,81кг 1/18,1кг Эквадор,кг (УТ-0014093)"))found=PRODUCTS.filter(p=>p.id==="tiger_shrimp");
   // Preserve the established index for thigh fillets; their visible history is split in Mix.
   if(found.some(p=>p.id==='chicken_fillet')&&found.some(p=>p.id==='chicken_thigh'))found=found.filter(p=>p.id!=='chicken_thigh');
   if(found.length>1)throw new Error('MIX_AMBIGUOUS_PRODUCT: '+name+' => '+found.map(p=>p.id).join(','));
@@ -196,6 +198,7 @@ if(require.main===module){
     ['450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF,ШТ (347030)','butter_450'],
     ['330Г МАСЛО СЛИВОЧНОЕ 82,5% ЭКОМИЛК,ШТ (275109)','butter_330'],
     ['Креветки ваннамей б/г 16-20 блок, лед 1/10,8 (681) Эквадор,кг (00000011304)','tiger_shrimp'],
+    ["Креветки Ванамей б/г 16/20 (во льду) 1,81кг 1/18,1кг Эквадор,кг (УТ-0014093)","tiger_shrimp"],
     ['Креветка Ваннамей 16/20 в панцире б/г с/м блок,кг (00-00000024)','tiger_shrimp'],
     ['Креветки Ваннамей Королевские б/г 1,8кг/блок,шт (54154)','tiger_shrimp'],
     ['Куриные наггетсы,кг','chicken_nuggets'],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T16:34:43.619Z",
+  "generatedAt": "2026-12-18T13:33:53.541Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -798,6 +798,23 @@
       "deliveries": [
         {
           "productId": "chicken_fillet",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-013354",
+          "qty": 24,
+          "sum": 13584,
+          "unit": "кг",
+          "fact": 566,
+          "name": "Филе грудки куриное монолит Halal 1/12 Ганна Витебская бройлерная ПФ Беларусь,кг (00-00000245)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 24
+        },
+        {
+          "productId": "chicken_fillet",
           "date": "11.12.2026",
           "dateIso": "2026-12-11",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -1562,8 +1579,8 @@
           "indexQty": 20
         }
       ],
-      "count": 45,
-      "indexedDeliveries": 44
+      "count": 46,
+      "indexedDeliveries": 45
     },
     {
       "id": "chicken_thigh",
@@ -3972,6 +3989,23 @@
       "deliveries": [
         {
           "productId": "veal_cheeks",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-069821",
+          "qty": 39.9,
+          "sum": 32989.72,
+          "unit": "кг",
+          "fact": 826.81,
+          "name": "Щека говяжья ТУ (20-23кг) Флагман,кг (УТ-0012961)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 39.9
+        },
+        {
+          "productId": "veal_cheeks",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"ПТК ЭКОР\"",
@@ -4294,8 +4328,8 @@
           "indexQty": 22.28
         }
       ],
-      "count": 19,
-      "indexedDeliveries": 18
+      "count": 20,
+      "indexedDeliveries": 19
     },
     {
       "id": "duck_fillet_oz500",
@@ -5842,6 +5876,23 @@
       "deliveries": [
         {
           "productId": "tiger_shrimp",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-069821",
+          "qty": 36.2,
+          "sum": 41087,
+          "unit": "кг",
+          "fact": 1135,
+          "name": "Креветки Ванамей б/г 16/20 (во льду) 1,81кг 1/18,1кг Эквадор,кг (УТ-0014093)",
+          "displayFact": 1135,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 36.2
+        },
+        {
+          "productId": "tiger_shrimp",
           "date": "12.11.2026",
           "dateIso": "2026-11-12",
           "supplier": "ООО \"Арктика\"",
@@ -6028,8 +6079,8 @@
           "indexQty": 21.6
         }
       ],
-      "count": 11,
-      "indexedDeliveries": 11
+      "count": 12,
+      "indexedDeliveries": 12
     },
     {
       "id": "canned_tuna",
@@ -7112,6 +7163,23 @@
       "deliveries": [
         {
           "productId": "salmon_fillet",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-069821",
+          "qty": 30,
+          "sum": 62376,
+          "unit": "кг",
+          "fact": 2079.2,
+          "name": "Филе Семги (Лосось Атлантический) н/шк 1,3-1,8кг (3-4lb) ТРИМ Д Премиум в/у 1/10кг Чили,кг (УТ-00004354)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 30
+        },
+        {
+          "productId": "salmon_fillet",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ООО \"ПТК ЭКОР\"",
@@ -7247,8 +7315,8 @@
           "indexQty": 26.372
         }
       ],
-      "count": 8,
-      "indexedDeliveries": 8
+      "count": 9,
+      "indexedDeliveries": 9
     },
     {
       "id": "dorado",
@@ -7256,6 +7324,23 @@
       "group": "seafood",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "dorado",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ООО \"Айсберг\"",
+          "invoice": "0000-013354",
+          "qty": 10,
+          "sum": 9160,
+          "unit": "кг",
+          "fact": 916,
+          "name": "Дорадо 400-600 н/р 1/5 Турция,кг (00-00000180)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
         {
           "productId": "dorado",
           "date": "09.12.2026",
@@ -7478,8 +7563,8 @@
           "indexQty": 12
         }
       ],
-      "count": 13,
-      "indexedDeliveries": 8
+      "count": 14,
+      "indexedDeliveries": 9
     },
     {
       "id": "anchovies",
@@ -7876,6 +7961,23 @@
       "deliveries": [
         {
           "productId": "brie_camembert",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611019130199",
+          "qty": 5,
+          "sum": 7495,
+          "unit": "шт",
+          "fact": 1499,
+          "name": "1КГ СЫР БРИ 50% METRO CHEF БЗМЖ,ШТ (208847)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5
+        },
+        {
+          "productId": "brie_camembert",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -8215,8 +8317,8 @@
           "indexQty": 5.964
         }
       ],
-      "count": 20,
-      "indexedDeliveries": 20
+      "count": 21,
+      "indexedDeliveries": 21
     },
     {
       "id": "cheese_knyaz_igor",
@@ -8484,6 +8586,23 @@
       "deliveries": [
         {
           "productId": "dorblu",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611019130199",
+          "qty": 4.61,
+          "sum": 7823.94,
+          "unit": "кг",
+          "fact": 1699.01,
+          "name": "~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4.605
+        },
+        {
+          "productId": "dorblu",
           "date": "12.12.2026",
           "dateIso": "2026-12-12",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -8704,7 +8823,7 @@
           "indexQty": 2
         }
       ],
-      "count": 13,
+      "count": 14,
       "indexedDeliveries": 0
     },
     {
@@ -30337,6 +30456,23 @@
       "deliveries": [
         {
           "productId": "powdered_sugar_1kg",
+          "date": "18.12.2026",
+          "dateIso": "2026-12-18",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611019130199",
+          "qty": 5,
+          "sum": 795.05,
+          "unit": "шт",
+          "fact": 159.01,
+          "name": "1КГ САХАРНАЯ ПУДРА METRO CHEF,шт (202876)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5
+        },
+        {
+          "productId": "powdered_sugar_1kg",
           "date": "05.12.2026",
           "dateIso": "2026-12-05",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -30506,7 +30642,7 @@
           "indexQty": 1
         }
       ],
-      "count": 10,
+      "count": 11,
       "indexedDeliveries": 0
     }
   ],
@@ -30535,11 +30671,11 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1733,
-    "matchedInvoices": 553,
-    "rawMatchedInvoices": 553,
+    "matchedDeliveries": 1741,
+    "matchedInvoices": 556,
+    "rawMatchedInvoices": 556,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-17",
+    "lastSupplyIso": "2026-12-18",
     "scanStart": "2026-12-11",
     "otherProducts": 27,
     "otherReceiptRows": 27
@@ -30550,7 +30686,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 109.73,
+    "current": 109.77,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -33280,6 +33416,17 @@
         "coverage": 66,
         "compared": 1,
         "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 2,
+        "totalProducts": 67
+      },
+      {
+        "date": "18.12.2026",
+        "dateIso": "2026-12-18",
+        "value": 109.77,
+        "coverage": 66,
+        "compared": 4,
+        "comparedProducts": 4,
         "newProducts": 0,
         "newSkus": 2,
         "totalProducts": 67

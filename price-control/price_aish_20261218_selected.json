@@ -1,0 +1,163 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "sku": "00000002426",
+      "receiptName": "Базилик зеленый",
+      "name": "Базилик зеленый",
+      "sourceRow": 84,
+      "price": 2534.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002443",
+      "receiptName": "Виноград красный <Ред Глоб>",
+      "name": "Виноград Ред Глоб",
+      "sourceRow": 117,
+      "price": 411,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002464",
+      "receiptName": "Груши <Конференц>",
+      "name": "Груша конференц",
+      "sourceRow": 103,
+      "price": 383.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002448",
+      "receiptName": "Голубика свежая, кг",
+      "name": "Голубика",
+      "sourceRow": 118,
+      "price": 2329,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002502",
+      "receiptName": "Клубника свежая",
+      "name": "Клубника",
+      "sourceRow": 119,
+      "price": 2055,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002571",
+      "receiptName": "Огурцы миринда",
+      "name": "Огурцы Миринда",
+      "sourceRow": 40,
+      "price": 520.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002597",
+      "receiptName": "Петрушка листовая",
+      "name": "Петрушка листовая",
+      "sourceRow": 15,
+      "price": 383.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002605",
+      "receiptName": "Редис красный",
+      "name": "Редис красный",
+      "sourceRow": 53,
+      "price": 232.9,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002611",
+      "receiptName": "Розмарин",
+      "name": "Розмарин",
+      "sourceRow": 89,
+      "price": 1507,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002648",
+      "receiptName": "Салат Романо (импорт)",
+      "name": "Салат романо",
+      "sourceRow": 70,
+      "price": 890.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002676",
+      "receiptName": "Тимьян свежий",
+      "name": "Тимьян",
+      "sourceRow": 93,
+      "price": 1507,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002698",
+      "receiptName": "Укроп свежий",
+      "name": "Укроп",
+      "sourceRow": 17,
+      "price": 383.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002730",
+      "receiptName": "Шпинат свежий",
+      "name": "Шпинат",
+      "sourceRow": 73,
+      "price": 1164.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002733",
+      "receiptName": "Яблоки голден, сорт 1",
+      "name": "Яблоки голден",
+      "sourceRow": 110,
+      "price": 246.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    }
+  ],
+  "unmatched": [
+    {
+      "sku": "00000002671",
+      "name": "Спаржа зеленая кг.,кг. (00000002671)",
+      "qty": 0.605,
+      "unit": "кг.",
+      "actualPrice": 4687.5,
+      "reason": "В оригинальном прайсе от 15.12 нет свежей зеленой спаржи; замороженная АРДО и сушеная соевая спаржа не являются соответствием."
+    }
+  ],
+  "receiptAuditRunId": 50305725676
+}
