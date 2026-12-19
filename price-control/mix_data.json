@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T16:16:48.648Z",
+  "generatedAt": "2026-12-19T14:30:10.009Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -9561,6 +9561,23 @@
       "deliveries": [
         {
           "productId": "mozzarella_mini_150",
+          "date": "19.12.2026",
+          "dateIso": "2026-12-19",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003703",
+          "qty": 2,
+          "sum": 493.2,
+          "unit": "шт",
+          "fact": 246.6,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.3
+        },
+        {
+          "productId": "mozzarella_mini_150",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -10376,8 +10393,8 @@
           "indexQty": 0.75
         }
       ],
-      "count": 48,
-      "indexedDeliveries": 48
+      "count": 49,
+      "indexedDeliveries": 49
     },
     {
       "id": "cream_33",
@@ -30671,11 +30688,11 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1741,
-    "matchedInvoices": 556,
-    "rawMatchedInvoices": 556,
+    "matchedDeliveries": 1742,
+    "matchedInvoices": 557,
+    "rawMatchedInvoices": 557,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-18",
+    "lastSupplyIso": "2026-12-19",
     "scanStart": "2026-12-11",
     "otherProducts": 27,
     "otherReceiptRows": 27
@@ -30686,7 +30703,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 109.77,
+    "current": 109.9,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -33429,6 +33446,17 @@
         "comparedProducts": 4,
         "newProducts": 0,
         "newSkus": 2,
+        "totalProducts": 67
+      },
+      {
+        "date": "19.12.2026",
+        "dateIso": "2026-12-19",
+        "value": 109.9,
+        "coverage": 66,
+        "compared": 1,
+        "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 0,
         "totalProducts": 67
       }
     ]

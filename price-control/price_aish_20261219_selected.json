@@ -1,0 +1,123 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт)",
+      "name": "Баклажаны",
+      "sourceRow": 19,
+      "price": 383.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact supplier alias"
+    },
+    {
+      "sku": "00000002433",
+      "receiptName": "Брокколи свежие",
+      "name": "Капуста брокколи",
+      "sourceRow": 23,
+      "price": 342.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "same fresh broccoli; frozen entries excluded"
+    },
+    {
+      "sku": "00000002443",
+      "receiptName": "Виноград красный <Ред Глоб>",
+      "name": "Виноград Ред Глоб",
+      "sourceRow": 117,
+      "price": 411,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "explicit cultivar"
+    },
+    {
+      "sku": "00000002500",
+      "receiptName": "Кинза",
+      "name": "Кинза",
+      "sourceRow": 13,
+      "price": 753.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name"
+    },
+    {
+      "sku": "00000002587",
+      "receiptName": "Перец сладкий (красный)",
+      "name": "Перец красный",
+      "sourceRow": 43,
+      "price": 383.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "explicit sweet red pepper"
+    },
+    {
+      "sku": "00000002618",
+      "receiptName": "Руккола 125 гр.",
+      "name": "Салат руккола  125 гр",
+      "sourceRow": 71,
+      "price": 2055,
+      "unit": "кг",
+      "factor": 0.125,
+      "matchMethod": "confirmed exact 125 g pack"
+    },
+    {
+      "sku": "00000002648",
+      "receiptName": "Салат Романо (импорт)",
+      "name": "Салат романо",
+      "sourceRow": 70,
+      "price": 890.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified supplier alias"
+    },
+    {
+      "sku": "00000002644",
+      "receiptName": "Салат Лолло Россо кг.",
+      "name": "Салат Лолло Росса",
+      "sourceRow": 66,
+      "price": 1164.5,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "verified supplier alias"
+    },
+    {
+      "sku": "00000002681",
+      "receiptName": "Томаты на ветке",
+      "name": "Помидоры",
+      "sourceRow": 46,
+      "price": 246.6,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "user-confirmed 27.11.2026"
+    },
+    {
+      "sku": "00000001225",
+      "receiptName": "Сыр <Моцарелла мини> 150 гр.",
+      "name": "Сыр Моццарелла мини 150 г",
+      "sourceRow": 671,
+      "price": 246.6,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "explicit same mini mozzarella 150 g pack"
+    }
+  ],
+  "unmatched": [
+    {
+      "sku": "00000002419",
+      "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+      "qty": 2.115,
+      "unit": "кг.",
+      "actualPrice": 479.5,
+      "reason": "В оригинальном прайсе от 15.12 нет свежего ананаса Дель Монте; сорт Голд не сопоставляется."
+    }
+  ],
+  "receiptAuditRunId": 50498962195
+}

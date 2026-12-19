@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-18T16:18:55.500Z",
+  "generatedAt": "2026-12-19T14:30:10.009Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-18",
+  "lastSupplyIso": "2026-12-19",
   "products": 96,
   "suppliesScanned": 31,
   "invoicesScanned": 34,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 334,
+  "matchedInvoices": 335,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38903,6 +38903,106 @@
           "sum": 2835.94
         }
       ]
+    },
+    {
+      "date": "19.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003703",
+      "version": 2,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 10.9,
+          "sum": 4181.24
+        },
+        {
+          "line": 2,
+          "productId": "veg:брокколи",
+          "name": "Брокколи свежие,кг. (00000002433)",
+          "unit": "кг.",
+          "qty": 1.47,
+          "sum": 503.48
+        },
+        {
+          "line": 3,
+          "productId": "fruit:виноград ред глоб",
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2301.6
+        },
+        {
+          "line": 4,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 226.05
+        },
+        {
+          "line": 5,
+          "productId": "veg:перец сладкий красный",
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 1649.48
+        },
+        {
+          "line": 6,
+          "productId": "salad:руккола",
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04
+        },
+        {
+          "line": 7,
+          "productId": "salad:романо",
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 3829.15
+        },
+        {
+          "line": 8,
+          "productId": "salad:лолло росса",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 1164.5
+        },
+        {
+          "line": 9,
+          "productId": "veg:томаты на ветке",
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 5.8,
+          "sum": 1430.28
+        },
+        {
+          "line": 11,
+          "productId": "fruit:ананас del monte",
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 2.115,
+          "sum": 1014.14
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "19.12.2026",
+    "generatedAt": "2026-12-19T14:30:10.009Z",
+    "sourceRunId": 50498962195,
+    "registry": {
+      "registryRead": 6,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 6
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

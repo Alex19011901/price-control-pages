@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-18T16:16:48.648Z",
+  "generatedAt": "2026-12-19T14:30:10.009Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-18",
+  "lastSupplyIso": "2026-12-19",
   "products": 101,
   "suppliesScanned": 31,
   "invoicesScanned": 34,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 556,
+  "matchedInvoices": 557,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18585,6 +18585,22 @@
           "sum": 7495
         }
       ]
+    },
+    {
+      "date": "19.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003703",
+      "version": 2,
+      "items": [
+        {
+          "line": 10,
+          "productId": "mozzarella_mini_150",
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 493.2
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18841,5 +18857,17 @@
         }
       ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "19.12.2026",
+    "generatedAt": "2026-12-19T14:30:10.009Z",
+    "sourceRunId": 50498962195,
+    "registry": {
+      "registryRead": 6,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 6
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-19T14:30:10.009Z",
+  "sourceRunId": 50498962195,
+  "registry": {
+    "registryRead": 6,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 6
+  },
+  "dates": [
+    {
+      "date": "19.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003703",
+      "version": 2,
+      "accepted": 11,
+      "sum": 18848.16
+    }
+  ],
+  "accepted": 11,
+  "added": 11,
+  "amount": 18848.16,
+  "counts": {
+    "mix": 1,
+    "produce": 10,
+    "other": 0
+  },
+  "excludedNonFood": 0,
+  "excludedAlcohol": 0,
+  "excludedEgais": 0,
+  "revision": {
+    "invoice": "УТАГ0003703",
+    "retained": 2,
+    "superseded": 1,
+    "removed": "Мята свежая",
+    "removedAmount": 572
+  },
+  "priorDay": {
+    "date": "18.12.2026",
+    "rows": 23,
+    "amount": 202324.68,
+    "identical": true
+  },
+  "price": {
+    "period": "2026-12-19",
+    "supplier": "Айш Гарден",
+    "rows": 11,
+    "above": 0,
+    "below": 0,
+    "equal": 10,
+    "unmatched": 1,
+    "overpay": 0
+  },
+  "sourcePriceDate": "15.12.2026",
+  "closedPeriodsUnchanged": true,
+  "historyBaseRows": 11,
+  "historyCounts": [
+    {
+      "name": "Баклажаны (импорт),кг. (00000002428)",
+      "previous": 5
+    },
+    {
+      "name": "Брокколи свежие,кг. (00000002433)",
+      "previous": 4
+    },
+    {
+      "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+      "previous": 5
+    },
+    {
+      "name": "Кинза,кг. (00000002500)",
+      "previous": 5
+    },
+    {
+      "name": "Перец сладкий (красный),кг. (00000002587)",
+      "previous": 5
+    },
+    {
+      "name": "Руккола 125 гр.,шт. (00000002618)",
+      "previous": 5
+    },
+    {
+      "name": "Салат Романо (импорт),кг. (00000002648)",
+      "previous": 5
+    },
+    {
+      "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+      "previous": 5
+    },
+    {
+      "name": "Томаты на ветке,кг. (00000002681)",
+      "previous": 3
+    },
+    {
+      "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+      "previous": 1
+    },
+    {
+      "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+      "previous": 0
+    }
+  ],
+  "produceWidgetRows": 10,
+  "mixWidgetRows": 1,
+  "unmatched": [
+    {
+      "sku": "00000002419",
+      "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+      "qty": 2.115,
+      "unit": "кг.",
+      "actualPrice": 479.5,
+      "reason": "В оригинальном прайсе от 15.12 нет свежего ананаса Дель Монте; сорт Голд не сопоставляется."
+    }
+  ]
+}

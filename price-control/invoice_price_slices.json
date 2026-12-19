@@ -7432,6 +7432,125 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003703",
+      "supplyDate": "19.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+      "sourceValidDate": "15.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "exact supplier alias",
+          "factor": 1
+        },
+        {
+          "name": "Брокколи свежие",
+          "unit": "кг.",
+          "price": 342.5,
+          "priceSourceName": "Капуста брокколи",
+          "sourceRow": 23,
+          "sourceUnit": "кг",
+          "sourcePrice": 342.5,
+          "matchMethod": "same fresh broccoli; frozen entries excluded",
+          "factor": 1
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 117,
+          "sourceUnit": "кг",
+          "sourcePrice": 411,
+          "matchMethod": "explicit cultivar",
+          "factor": 1
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 753.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "sourcePrice": 753.5,
+          "matchMethod": "exact name",
+          "factor": 1
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 43,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "explicit sweet red pepper",
+          "factor": 1
+        },
+        {
+          "name": "Руккола 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат руккола  125 гр",
+          "sourceRow": 71,
+          "sourceUnit": "кг",
+          "sourcePrice": 2055,
+          "matchMethod": "confirmed exact 125 g pack",
+          "factor": 0.125
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 890.5,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 70,
+          "sourceUnit": "кг",
+          "sourcePrice": 890.5,
+          "matchMethod": "verified supplier alias",
+          "factor": 1
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 66,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "verified supplier alias",
+          "factor": 1
+        },
+        {
+          "name": "Томаты на ветке",
+          "unit": "кг.",
+          "price": 246.6,
+          "priceSourceName": "Помидоры",
+          "sourceRow": 46,
+          "sourceUnit": "кг",
+          "sourcePrice": 246.6,
+          "matchMethod": "user-confirmed 27.11.2026",
+          "factor": 1
+        },
+        {
+          "name": "Сыр <Моцарелла мини> 150 гр.",
+          "unit": "шт.",
+          "price": 246.6,
+          "priceSourceName": "Сыр Моццарелла мини 150 г",
+          "sourceRow": 671,
+          "sourceUnit": "шт",
+          "sourcePrice": 246.6,
+          "matchMethod": "explicit same mini mozzarella 150 g pack",
+          "factor": 1
+        }
+      ]
     }
   ]
 }
