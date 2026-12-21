@@ -205,7 +205,10 @@ jobs:
            }
            for(const t of tasks){try{await read(t);}catch(e){errors.push({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number,reason:String(e.message||e).split('\n')[0].slice(0,200)});}}
            for(const t of recon.missingTasks()){try{await read(t);}catch(e){errors.push({date:t.supply.date,supplier:t.supply.supplier,invoice:t.invoice.number,reason:String(e.message||e).split('\n')[0].slice(0,200)});}}
-           const verification=recon.verify();
+           const verification={registryRead:recon.seen.size,betaOnly:recon.betaOnly.size,duplicatesRemoved:recon.duplicates,activeRegistry:registryRows.filter(r=>norm(r.status)!=='аннулирована').length};
+           const diagnostic={complete:false,stage:'source_rows_before_deduplication',generatedAt:new Date().toISOString(),from:START,to:END,verification,registry:reg.diagnostics,beta:listing.diagnostics,excludedRegistry:excludedRegistry.length,betaEgais,nonFoodDocs,errors,docs,registryInventory,betaInventory,inventoryMissing,inventoryVersionChanged};
+           fs.writeFileSync('/tmp/price-control-range-actual.json',JSON.stringify(diagnostic,null,2));
+           recon.verify();
            assert.equal(errors.length,0,JSON.stringify(errors));
            // Reconcile distinct versions only for the exact same invoice.
            // Every source version was read independently and matched to its registry ID above.
@@ -232,10 +235,11 @@ jobs:
             revisions.push(info);
             console.log('VERIFIED_RECEIPT_REVISIONS '+JSON.stringify(info));
            }
+           fs.writeFileSync('/tmp/price-control-range-actual.json',JSON.stringify({...diagnostic,stage:'versions_verified_before_alias_deduplication',docs:canonical,rawDocs:docs,revisions},null,2));
            const sorted=dedupeExactGlobal(canonical);
            const keys=new Map();for(const d of sorted){const k=[d.date,norm(d.supplier),d.invoice].join('\0'),prev=keys.get(k);if(prev){assert.notEqual(d.version,prev.version,'DUPLICATE_ACTIVE_DOCUMENT');if(d.version<prev.version)continue;}keys.set(k,d);}
            const final=[...keys.values()].sort((a,b)=>day(a.date).localeCompare(day(b.date))||a.supplier.localeCompare(b.supplier)||a.invoice.localeCompare(b.invoice));
-           const result={generatedAt:new Date().toISOString(),from:START,to:END,verification,registry:reg.diagnostics,beta:listing.diagnostics,excludedRegistry:excludedRegistry.length,betaEgais,nonFoodDocs,errors,revisions,docs:final,registryInventory,betaInventory,inventoryMissing,inventoryVersionChanged};
+           const result={complete:true,generatedAt:new Date().toISOString(),from:START,to:END,verification,registry:reg.diagnostics,beta:listing.diagnostics,excludedRegistry:excludedRegistry.length,betaEgais,nonFoodDocs,errors,revisions,docs:final,registryInventory,betaInventory,inventoryMissing,inventoryVersionChanged};
            fs.writeFileSync('/tmp/price-control-range-actual.json',JSON.stringify(result,null,2));
            for(const d of final){console.log('RANGE_DOC '+JSON.stringify({date:d.date,supplier:d.supplier,invoice:d.invoice,version:d.version,originalCount:d.originalCount,accepted:d.items.length,excluded:d.excluded.length,partial:d.partial.length}));for(const r of d.items)console.log('RANGE_ROW '+JSON.stringify({date:d.date,supplier:d.supplier,invoice:d.invoice,...r}));}
            console.log('RANGE_VERIFIED '+JSON.stringify({generatedAt:result.generatedAt,verification,nonFoodDocs,docs:final.length,accepted:final.reduce((n,d)=>n+d.items.length,0),excluded:final.reduce((n,d)=>n+d.excluded.length,0),errors}));
@@ -243,8 +247,8 @@ jobs:
           })().catch(e=>{console.error('RANGE_ERROR '+String(e.message||e).slice(0,500));process.exit(1);});
           
           NODE
-      - name: Store verified source audit
-        if: success()
+      - name: Store source audit including unresolved conflicts for review
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: price-control-through-20261220-actual
