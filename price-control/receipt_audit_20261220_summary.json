@@ -160,7 +160,7 @@
           "acceptancePrice": 274,
           "mix": null,
           "produce": null,
-          "nonFood": false,
+          "nonFood": true,
           "scope": "excluded",
           "exclusionReason": "Хозяйственный товар: шпажки <Узелок 9 см>, упаковка 100 шт.; фактическая приёмка подтверждена отдельно."
         }

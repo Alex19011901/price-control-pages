@@ -296,6 +296,7 @@ tbody tr:hover{background:#ffffff05}
   function id(x){return document.getElementById(x)}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function fmt(v){if(v===null||v===undefined||v==='')return '—';return Number(v).toLocaleString('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:2})}
+  function fmtQty(v){if(v===null||v===undefined||v==='')return '—';return Number(v).toLocaleString('ru-RU',{minimumFractionDigits:0,maximumFractionDigits:3})}
   function money(v){return Number(v||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₽'}
   function signed(v){if(v===null||v===undefined)return '—';const n=Number(v);return (n>0?'+':'')+fmt(n)}
   function pct(v){if(v===null||v===undefined)return '—';const n=Number(v);return (n>0?'+':'')+n.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'}
@@ -346,7 +347,7 @@ tbody tr:hover{background:#ffffff05}
     const rows=(w.rowsData||[]).filter(r=>(!inv||r[2]===inv)&&(!st||r[9]===st)&&(!q||String(r[0]).toLowerCase().includes(q)));
     id('rowsBody').innerHTML=rows.map(r=>'<tr>'+
       '<td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td>'+
-      '<td>'+fmt(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+fmt(r[5])+'</td>'+
+      '<td>'+fmtQty(r[3])+'</td><td>'+esc(r[4])+'</td><td>'+fmt(r[5])+'</td>'+
       '<td>'+fmt(r[6])+'</td><td>'+signed(r[7])+'</td><td>'+signed(r[8])+'</td><td>'+badge(r[9])+'</td></tr>').join('');
     id('shownCount').textContent='Показано: '+rows.length;
     renderInvoiceOverpay(w);
