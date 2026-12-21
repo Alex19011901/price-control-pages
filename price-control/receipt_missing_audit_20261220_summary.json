@@ -1,0 +1,284 @@
+{
+  "schema": "price-control-missing-scope-final-summary-v3",
+  "status": "final",
+  "bounds": {
+    "from": "2026-01-01",
+    "to": "2026-12-20",
+    "excludedToday": "2026-12-21",
+    "otherScopeFrom": "2026-12-12"
+  },
+  "sources": {
+    "fullInventory": {
+      "runId": 50765345345,
+      "url": "https://github.com/Alex19011901/price-control-pages/actions/runs/50765345345",
+      "sourceJsonSha256": "3d72b9860d06d4f612ffaf88d86456a66f5191114e3b0f671699ef7e9a7f9be4",
+      "scopedRegistryRecords": 1245,
+      "activeRegistryRecords": 1180
+    },
+    "missingCandidateAudit": {
+      "runId": 50766951165,
+      "url": "https://github.com/Alex19011901/price-control-pages/actions/runs/50766951165",
+      "sourceCommit": "02b6db625af629458e3efd4891adde877c93fd8b",
+      "artifactZipSha256": "8b4d24e2e61baee30ba48ec418ced71ef84c8637047e45aae2e647fa65489e88",
+      "sourceJsonSha256": "73dfb114c5726c050c298fa0d515431c6eb0714f0916c5f192bf0ed7245f2192",
+      "routesRequested": 661,
+      "routesCompleted": 661,
+      "automaticSuccesses": 649,
+      "automaticFailuresPreserved": 12
+    },
+    "legacyAcceptanceVerification": {
+      "runId": 50771111095,
+      "url": "https://github.com/Alex19011901/price-control-pages/actions/runs/50771111095",
+      "sourceCommit": "fa557cc7d283f95d3de025a279e366a3df6cf8bb",
+      "artifactZipSha256": "92434bfa390be2350230900d9e76b80a750aeaad786bee6dda65889d72c18435",
+      "sourceJsonSha256": "b64e49bbc444bc7ed214aebb0ea0af2176edf75838326642a6365daa7e6fdbf0",
+      "verifiedScopeSha256": "85e9a1b0d3330af2d6122a2d1f66faa62ba28b04773f013d4411828d703f4735",
+      "repositoryPath": "price-control/receipt_legacy_scope_resolution_20261220.json"
+    },
+    "fullLocalLedger": {
+      "filename": "missing_scope_accounting_50766951165.json",
+      "sha256": "2f6747915679823682c548948d6ec31ee2b27014ff600317dd62e93d24e01fda"
+    },
+    "aliasResolution": {
+      "filename": "receipt_alias_resolution_20261220.json",
+      "sha256": "6a70266445f5e24b4ba2c6b84fc10ca1e4c47195677a9cd8360c64db99eda2c2",
+      "sourceRunId": 50766951165,
+      "repositoryPath": "price-control/receipt_alias_resolution_20261220.json"
+    }
+  },
+  "candidateGroups": 395,
+  "accountedGroups": 395,
+  "groupDispositions": {
+    "eligible_new_receipt": 2,
+    "explicit_household_skewers": 1,
+    "explicit_nonfood_or_juice": 13,
+    "explicit_alcohol_only": 173,
+    "explicit_zero_acceptance": 28,
+    "historical_unmapped_before_other_scope": 178
+  },
+  "acceptedNewDeliveries": {
+    "documents": [
+      {
+        "registryId": "83760676",
+        "date": "20.12.2026",
+        "supplier": "ООО \"АЙШ ГАРДЕН\"",
+        "invoice": "УТАГ0003714",
+        "version": 1,
+        "rows": 14,
+        "rowsBySection": {
+          "produce": 10,
+          "mix": 1,
+          "other": 3
+        },
+        "amount": 12289.68
+      },
+      {
+        "registryId": "83756354",
+        "date": "20.12.2026",
+        "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+        "invoice": "ОСУТ-025086",
+        "version": 1,
+        "rows": 2,
+        "rowsBySection": {
+          "produce": 2
+        },
+        "amount": 9590.0
+      }
+    ],
+    "documentsCount": 2,
+    "rows": 16,
+    "rowsBySection": {
+      "mix": 1,
+      "produce": 12,
+      "other": 3
+    },
+    "amount": 21879.68,
+    "exactStageRowMatches": 16,
+    "exactAcceptancePriceAuditMatches": 16,
+    "displayedPriceMatches": 16,
+    "stageMismatches": 0,
+    "additionalEligibleRowsBeforeDecember20": 0
+  },
+  "scopeAccounting": {
+    "latestSourceRepresentationCounts": {
+      "eligibleCatalogRows": 13,
+      "otherCandidateRows": 3,
+      "historicalUnknownRows": 522,
+      "excludedNonFoodRows": 384,
+      "scopeReviewRows": 0,
+      "zeroRows": 134
+    },
+    "annulledBetaRecordsExcluded": 6,
+    "multipleLatestSourceRecordGroupsRetained": 19,
+    "historicalUnknownRowsRawRoutes": 998,
+    "historicalUnknownRowsUniqueAutomaticRecords": 505,
+    "historicalUnknownRowsCurrentAutomaticRepresentations": 481,
+    "historicalOutsideCatalogueRowsFromManualResolution": 41,
+    "householdRowsFromManualResolution": 27,
+    "supplierWideExclusions": false
+  },
+  "errorResolutions": [
+    {
+      "registryId": "67223269",
+      "registryInner": "DX000942A",
+      "date": "17.03.2026",
+      "supplier": "ООО \"ИНТЕРФУД\"",
+      "invoice": "ЦБ-2935",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:67223269:1",
+        "beta:ada16e76-53d3-4f4c-8444-e74345781238:1"
+      ],
+      "acceptedRows": 1,
+      "acceptedAmount": 9000.0,
+      "disposition": "historical_unmapped_before_other_scope",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    },
+    {
+      "registryId": "67271550",
+      "registryInner": "DX000946A",
+      "date": "19.03.2026",
+      "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
+      "invoice": "61 017987 / 011",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:67271550:1",
+        "beta:ee302d52-881a-4bb2-acb9-913616d9f416:1"
+      ],
+      "acceptedRows": 31,
+      "acceptedAmount": 7020.84,
+      "disposition": "historical_unmapped_before_other_scope",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    },
+    {
+      "registryId": "65946476",
+      "registryInner": "DX000874A",
+      "date": "19.02.2026",
+      "supplier": "ООО \"Мултон Партнерс\"",
+      "invoice": "3654277835/3801",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:65946476:1",
+        "beta:f72be1d5-f8f0-4f22-90cd-701ca1387d76:1"
+      ],
+      "acceptedRows": 3,
+      "acceptedAmount": 6266.36,
+      "disposition": "historical_unmapped_before_other_scope",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    },
+    {
+      "registryId": "64737813",
+      "registryInner": "DX000804A",
+      "date": "23.01.2026",
+      "supplier": "ООО \"ЛИДЕР\"",
+      "invoice": "УТЛ00005319",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:64737813:1",
+        "beta:352a8f62-1454-40a7-97d8-56e5407e18b4:1"
+      ],
+      "acceptedRows": 13,
+      "acceptedAmount": 12166.27,
+      "disposition": "explicit_nonfood_or_juice",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    },
+    {
+      "registryId": "64632263",
+      "registryInner": "DX000795A",
+      "date": "21.01.2026",
+      "supplier": "ООО \"Мултон Партнерс\"",
+      "invoice": "3654134472/3801",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:64632263:1",
+        "beta:b68bbf54-144a-41e6-97d9-9534a31665a8:1"
+      ],
+      "acceptedRows": 6,
+      "acceptedAmount": 11634.87,
+      "disposition": "historical_unmapped_before_other_scope",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    },
+    {
+      "registryId": "64272448",
+      "registryInner": "DX000763A",
+      "date": "13.01.2026",
+      "supplier": "ООО \"ЛИДЕР\"",
+      "invoice": "УТЛ00002176",
+      "version": 1,
+      "status": "resolved_by_bounded_manual_actual_table_audit",
+      "sourceRunId": 50771111095,
+      "originalFailedTaskIds": [
+        "registry:64272448:1",
+        "beta:0724b28e-33a3-46b6-86f3-80300cfedd5e:1"
+      ],
+      "acceptedRows": 14,
+      "acceptedAmount": 26924.69,
+      "disposition": "explicit_nonfood_or_juice",
+      "standardReaderSucceeded": false,
+      "rootValidationPassed": true,
+      "independentReviewPassed": true,
+      "rowsImported": 0
+    }
+  ],
+  "manualResolutionTotals": {
+    "documents": 6,
+    "rows": 68,
+    "amount": 73013.03,
+    "resolvedAutomaticFailureRoutes": 12,
+    "unresolvedFacts": 0,
+    "currentCatalogueRows": 0,
+    "otherEligibleRows": 0,
+    "dashboardRowsWritten": 0
+  },
+  "verification": {
+    "routeIdentityConflicts": 0,
+    "sourceRowCoverageIssues": 0,
+    "unresolvedReadErrorsWithinApprovedScope": 0,
+    "allMissingWithinApprovedScopeResolved": true,
+    "wholeYearAcceptanceVerified": false,
+    "alreadyStoredGroupsRereadInMissingPhase": 0,
+    "existingGroupsNotReaudited": 608,
+    "existingReviewGroupsUnchanged": 69,
+    "genericReaderChanged": false,
+    "todayExcluded": true
+  },
+  "publicationDecision": {
+    "allowsPublication": true,
+    "scope": "Only the two independently verified December 20 deliveries, 16 rows, plus their validated derived views. No old rows are imported from the six legacy diagnostics."
+  },
+  "limitations": [
+    "The entire 2026 inventory through December 20 was compared with saved document keys, and all 395 missing candidate groups were accounted for.",
+    "608 already stored candidate groups were not reread in the missing phase; 69 pre-existing review groups remain outside this add-missing operation. This is not a new whole-year row-by-row acceptance audit.",
+    "Historical rows outside both active catalogues before December 12 are retained in the ledger and are not imported into Other.",
+    "All 12 automatic read failures remain in the audit history. Their six documents were resolved by bounded manual acceptance-table verification; generic readActual still does not recognize this legacy header layout.",
+    "The six legacy documents have two identical snapshots of each open page, not two independent document reopenings. Internal identifiers were corroborated by the registry and two earlier route observations.",
+    "No supplier-wide exclusion is used. Each exclusion retains record identity and source row evidence.",
+    "Nineteen groups with multiple latest registry records remain separate representations; none adds an eligible dashboard row."
+  ],
+  "repositoryPath": "price-control/receipt_missing_audit_20261220_summary.json"
+}

@@ -7551,6 +7551,158 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003714",
+      "supplyDate": "20.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+      "sourceValidDate": "15.12.2026",
+      "rows": [
+        {
+          "name": "Голубика свежая, кг",
+          "unit": "кг.",
+          "price": 2329,
+          "priceSourceName": "Голубика",
+          "sourceRow": 118,
+          "sourceUnit": "кг",
+          "sourcePrice": 2329,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2055,
+          "priceSourceName": "Клубника",
+          "sourceRow": 119,
+          "sourceUnit": "кг",
+          "sourcePrice": 2055,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Капуста цветная",
+          "unit": "кг.",
+          "price": 274,
+          "priceSourceName": "Капуста цветная",
+          "sourceRow": 25,
+          "sourceUnit": "кг",
+          "sourcePrice": 274,
+          "matchMethod": "exact name and unit",
+          "factor": 1
+        },
+        {
+          "name": "Картофель",
+          "unit": "кг.",
+          "price": 45.21,
+          "priceSourceName": "Картофель",
+          "sourceRow": 26,
+          "sourceUnit": "кг",
+          "sourcePrice": 45.21,
+          "matchMethod": "exact name and kilogram unit",
+          "factor": 1
+        },
+        {
+          "name": "Редис красный",
+          "unit": "кг.",
+          "price": 232.9,
+          "priceSourceName": "Редис красный",
+          "sourceRow": 53,
+          "sourceUnit": "кг",
+          "sourcePrice": 232.9,
+          "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only",
+          "factor": 1
+        },
+        {
+          "name": "Свекла",
+          "unit": "кг.",
+          "price": 49.32,
+          "priceSourceName": "Свекла",
+          "sourceRow": 56,
+          "sourceUnit": "кг",
+          "sourcePrice": 49.32,
+          "matchMethod": "exact name and kilogram unit",
+          "factor": 1
+        },
+        {
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка)",
+          "unit": "шт.",
+          "price": 411,
+          "priceSourceName": "Филе Сельди Матиас 400г",
+          "sourceRow": 582,
+          "sourceUnit": "шт",
+          "sourcePrice": 411,
+          "matchMethod": "explicit same Matias herring fillet and 400 g pack",
+          "factor": 1
+        },
+        {
+          "name": "Сыр <Моцарелла мини> 150 гр.",
+          "unit": "шт.",
+          "price": 246.6,
+          "priceSourceName": "Сыр Моццарелла мини 150 г",
+          "sourceRow": 671,
+          "sourceUnit": "шт",
+          "sourcePrice": 246.6,
+          "matchMethod": "explicit same mini mozzarella 150 g pack",
+          "factor": 1
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 356.2,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 47,
+          "sourceUnit": "кг",
+          "sourcePrice": 356.2,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 137,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 51,
+          "sourceUnit": "кг",
+          "sourcePrice": 548,
+          "matchMethod": "previously verified explicit package weight",
+          "factor": 0.25
+        },
+        {
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.",
+          "unit": "шт.",
+          "price": 150.7,
+          "priceSourceName": "Хлеб Американский Сэндвич пшен. 470 г",
+          "sourceRow": 325,
+          "sourceUnit": "шт",
+          "sourcePrice": 150.7,
+          "matchMethod": "explicit same wheat American Sandwich bread and 470 g pack",
+          "factor": 1
+        },
+        {
+          "name": "Шампиньоны",
+          "unit": "кг.",
+          "price": 315.1,
+          "priceSourceName": "Грибы шампиньоны",
+          "sourceRow": 10,
+          "sourceUnit": "кг",
+          "sourcePrice": 315.1,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        },
+        {
+          "name": "Вешенки",
+          "unit": "кг.",
+          "price": 750,
+          "priceSourceName": "Грибы вешенки",
+          "sourceRow": 11,
+          "sourceUnit": "кг",
+          "sourcePrice": 750,
+          "matchMethod": "exact normalized name or documented explicit alias",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

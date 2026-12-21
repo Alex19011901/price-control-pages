@@ -1,0 +1,799 @@
+{
+  "schema": "verified-legacy-acceptance-scope-v1",
+  "sourceRunId": 50771111095,
+  "sourceArtifactZipSha256": "92434bfa390be2350230900d9e76b80a750aeaad786bee6dda65889d72c18435",
+  "sourceJsonSha256": "b64e49bbc444bc7ed214aebb0ea0af2176edf75838326642a6365daa7e6fdbf0",
+  "records": [
+    {
+      "registry": {
+        "id": "67223269",
+        "inner": "DX000942A",
+        "date": "17.03.2026",
+        "iso": "2026-03-17",
+        "number": "ЦБ-2935",
+        "egais": "",
+        "supplier": "ООО \"ИНТЕРФУД\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "67223269",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № ЦБ-2935 от 17.03.2026 (вер.01) (поставщик: ООО \"ИНТЕРФУД\" (9728100335 / 772801001))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "Грибы Белые целые 6-10 с/м,кг (00-00000732)",
+          "unit": "кг",
+          "qty": 5,
+          "price": 1800,
+          "sum": 9000
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "historical_outside_catalogues_before_20261212",
+      "reason": "All observed names are outside both approved catalogues and the invoice predates the approved Other scope."
+    },
+    {
+      "registry": {
+        "id": "67271550",
+        "inner": "DX000946A",
+        "date": "19.03.2026",
+        "iso": "2026-03-19",
+        "number": "61 017987 / 011",
+        "egais": "",
+        "supplier": "ООО \"МЕТРО Кэш энд Керри\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "67271550",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № 61 017987 / 011 от 19.03.2026 (вер.01) (поставщик: ООО \"МЕТРО Кэш энд Керри\" (7704218694 / 771645001 / ТЦ11))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,шт (200971)",
+          "unit": "шт",
+          "qty": 12,
+          "price": 61.39,
+          "sum": 736.68
+        },
+        {
+          "line": 2,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,шт (200971)",
+          "unit": "шт",
+          "qty": 12,
+          "price": 61.39,
+          "sum": 736.68
+        },
+        {
+          "line": 3,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,шт (200971)",
+          "unit": "шт",
+          "qty": 12,
+          "price": 61.39,
+          "sum": 736.68
+        },
+        {
+          "line": 4,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,шт (200971)",
+          "unit": "шт",
+          "qty": 12,
+          "price": 61.39,
+          "sum": 736.68
+        },
+        {
+          "line": 5,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,шт (200971)",
+          "unit": "шт",
+          "qty": 12,
+          "price": 61.39,
+          "sum": 736.68
+        },
+        {
+          "line": 6,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 7,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 8,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 9,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 10,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 11,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 12,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 13,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 14,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 15,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 16,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 17,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 18,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 19,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 20,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 21,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 22,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 23,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 24,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 25,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 26,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 27,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 28,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 29,
+          "name": "0,33Л ПИВО CLAUSTHALER ОРИДЖИНАЛ Б/A СТ,ШТ (215520)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 110.81,
+          "sum": 110.81
+        },
+        {
+          "line": 30,
+          "name": "100ШТХ1,8Г ЧАЙ ЗЕЛЁНЫЙ GREENFIELD FLYING DRAGON,ШТ (393865)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 339,
+          "sum": 339
+        },
+        {
+          "line": 31,
+          "name": "100ШТХ2Г ЧАЙ ЧЕРНЫЙ GREENFIELD CLASSIC BREAKFAST,ШТ (494566)",
+          "unit": "ШТ",
+          "qty": 1,
+          "price": 339,
+          "sum": 339
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "historical_outside_catalogues_before_20261212",
+      "reason": "All observed names are outside both approved catalogues and the invoice predates the approved Other scope."
+    },
+    {
+      "registry": {
+        "id": "65946476",
+        "inner": "DX000874A",
+        "date": "19.02.2026",
+        "iso": "2026-02-19",
+        "number": "3654277835/3801",
+        "egais": "",
+        "supplier": "ООО \"Мултон Партнерс\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "65946476",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № 3654277835/3801 от 19.02.2026 (вер.01) (поставщик: ООО \"Мултон Партнерс\" (7701215046 / 772901001))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "1.0Х12 ПЭТ БОНА АКВА СИЛЬНОГАЗИРОВАННАЯ,упак (X620773807)",
+          "unit": "упак",
+          "qty": 4,
+          "price": 652.92,
+          "sum": 2611.68
+        },
+        {
+          "line": 2,
+          "name": "1.0Х12 ПЭТ БОНА АКВА НЕГАЗИРОВАННАЯ,упак ()",
+          "unit": "упак",
+          "qty": 2,
+          "price": 652.92,
+          "sum": 1305.84
+        },
+        {
+          "line": 3,
+          "name": "0.33Х12 ЖБ РИЧ ИНДИАН ТОНИК СС,упак ()",
+          "unit": "упак",
+          "qty": 3,
+          "price": 782.95,
+          "sum": 2348.84
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "historical_outside_catalogues_before_20261212",
+      "reason": "All observed names are outside both approved catalogues and the invoice predates the approved Other scope."
+    },
+    {
+      "registry": {
+        "id": "64737813",
+        "inner": "DX000804A",
+        "date": "23.01.2026",
+        "iso": "2026-01-23",
+        "number": "УТЛ00005319",
+        "egais": "",
+        "supplier": "ООО \"ЛИДЕР\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "64737813",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № УТЛ00005319 от 23.01.2026 (вер.01) (поставщик: ООО \"ЛИДЕР\" (7724421380))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "Блокнот А7 40л на пружине 1/140,шт.. (59-02008)",
+          "unit": "шт..",
+          "qty": 10,
+          "price": 10.12,
+          "sum": 101.2
+        },
+        {
+          "line": 2,
+          "name": "Губка ГРИПП 1шт профильная 2-х сторон. большая (14x9x4,3см) 1/385,шт (40-05017)",
+          "unit": "шт",
+          "qty": 3,
+          "price": 22.3,
+          "sum": 66.9
+        },
+        {
+          "line": 3,
+          "name": "Мешки для мусора ПНД 30л / 12мкм 50шт/рулон 1/20,упак (40-06013)",
+          "unit": "упак",
+          "qty": 3,
+          "price": 50.73,
+          "sum": 152.19
+        },
+        {
+          "line": 4,
+          "name": "Миска С-144 375мл (d144хh55мм) черный ПП СПК 1/50/300 ,шт (32-13032)",
+          "unit": "шт",
+          "qty": 600,
+          "price": 6.08,
+          "sum": 3648
+        },
+        {
+          "line": 5,
+          "name": "Миска С-144К КРЫШКА прозрачная ПП СПК 1/50/300 ,шт (32-13035)",
+          "unit": "шт",
+          "qty": 600,
+          "price": 3.86,
+          "sum": 2316
+        },
+        {
+          "line": 6,
+          "name": "Перчатки нитриловые ЧЕРНЫЕ M 100шт 1/10 (НДС 20%),упак (41-03067)",
+          "unit": "упак",
+          "qty": 1,
+          "price": 300,
+          "sum": 300
+        },
+        {
+          "line": 7,
+          "name": "Порошок стир. БЫТ. TAMIZ Автомат 6кг 1/3,шт (20-17044)",
+          "unit": "шт",
+          "qty": 1,
+          "price": 432.05,
+          "sum": 432.05
+        },
+        {
+          "line": 8,
+          "name": "Порошок чистящий БЫТ. ПЕМОЛЮКС в ассортименте 480гр 1/16,шт.. (20-20012)",
+          "unit": "шт..",
+          "qty": 4,
+          "price": 86.61,
+          "sum": 346.44
+        },
+        {
+          "line": 9,
+          "name": "Салфетки Новинка 24х24 1-сл БЕЛЫЕ 85шт 1/60 ,упак.. (61-05028)",
+          "unit": "упак..",
+          "qty": 60,
+          "price": 20.16,
+          "sum": 1209.6
+        },
+        {
+          "line": 10,
+          "name": "Свеча д/торта Весёлая затея 12шт 1/6,упак (61-07035)",
+          "unit": "упак",
+          "qty": 5,
+          "price": 78.2,
+          "sum": 391
+        },
+        {
+          "line": 11,
+          "name": "Ср-во моющ. БЫТ. ЗОЛУШКА д/мытья посуды Лимон 5л ПЭТ 1/4,шт.. (20-12016)",
+          "unit": "шт..",
+          "qty": 4,
+          "price": 240,
+          "sum": 960
+        },
+        {
+          "line": 12,
+          "name": "Ср-во моющ. БЫТ. ПРОГРЕСС универсальное концентрат 5л ПЭТ 1/4,шт.. (20-11033)",
+          "unit": "шт..",
+          "qty": 4,
+          "price": 240,
+          "sum": 960
+        },
+        {
+          "line": 13,
+          "name": "Т/б PAPIA PROFESSIONAL 3-сл 8рул 16,8м белая 1/7,упак.. (60-12010)",
+          "unit": "упак..",
+          "qty": 7,
+          "price": 183.27,
+          "sum": 1282.89
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "explicit_household",
+      "reason": "Every observed item is an explicit household consumable; no supplier-wide exclusion."
+    },
+    {
+      "registry": {
+        "id": "64632263",
+        "inner": "DX000795A",
+        "date": "21.01.2026",
+        "iso": "2026-01-21",
+        "number": "3654134472/3801",
+        "egais": "",
+        "supplier": "ООО \"Мултон Партнерс\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "64632263",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № 3654134472/3801 от 21.01.2026 (вер.01) (поставщик: ООО \"Мултон Партнерс\" (7701215046 / 772901001))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "0.33Х12 СТН РИЧ КОЛА СС,упак ()",
+          "unit": "упак",
+          "qty": 5,
+          "price": 721.04,
+          "sum": 3605.22
+        },
+        {
+          "line": 2,
+          "name": "0.2Х12 СТН РИЧ ЯБЛОЧНЫЙ СОК,упак ()",
+          "unit": "упак",
+          "qty": 3,
+          "price": 703.92,
+          "sum": 2111.77
+        },
+        {
+          "line": 3,
+          "name": "0.2Х12 СТН РИЧ ВИШНЕВЫЙ НЕКТ,упак ()",
+          "unit": "упак",
+          "qty": 1,
+          "price": 756.23,
+          "sum": 756.23
+        },
+        {
+          "line": 4,
+          "name": "0.2Х12 СТН РИЧ АПЕЛЬСИНОВЫЙ СОК,упак ()",
+          "unit": "упак",
+          "qty": 1,
+          "price": 992.99,
+          "sum": 992.99
+        },
+        {
+          "line": 5,
+          "name": "0.33Х12 СТН РИЧ КОЛА БЕЗ САХАРА НФ,упак ()",
+          "unit": "упак",
+          "qty": 2,
+          "price": 721.06,
+          "sum": 1442.11
+        },
+        {
+          "line": 6,
+          "name": "1.0Х12 ПЭТ БОНА АКВА СИЛЬНОГАЗИРОВАННАЯ,упак (X620773807)",
+          "unit": "упак",
+          "qty": 4,
+          "price": 681.64,
+          "sum": 2726.55
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "historical_outside_catalogues_before_20261212",
+      "reason": "All observed names are outside both approved catalogues and the invoice predates the approved Other scope."
+    },
+    {
+      "registry": {
+        "id": "64272448",
+        "inner": "DX000763A",
+        "date": "13.01.2026",
+        "iso": "2026-01-13",
+        "number": "УТЛ00002176",
+        "egais": "",
+        "supplier": "ООО \"ЛИДЕР\"",
+        "version": 1,
+        "status": "Обработана калькулятором"
+      },
+      "identity": {
+        "id": "64272448",
+        "inner": ""
+      },
+      "internalIdSource": "Registry and two earlier route observations; not returned by the direct ID helper",
+      "title": "Накладная № УТЛ00002176 от 13.01.2026 (вер.01) (поставщик: ООО \"ЛИДЕР\" (7724421380))",
+      "sourceHeaders": [
+        "Номер",
+        "Номенклатура",
+        "Ед. изм.",
+        "Кол. до приемки",
+        "Кол. факт",
+        "Цена",
+        "Сумма"
+      ],
+      "quantitySource": "Приёмка: Кол. факт (visible text, unique column)",
+      "priceSource": "Приёмка: Цена",
+      "sumSource": "Приёмка: Сумма",
+      "twoSnapshotsOfOneOpenPageIdentical": true,
+      "sharedQuantityPriceIdentityValidation": true,
+      "acceptedRows": [
+        {
+          "line": 1,
+          "name": "Бумага протирочная Protissue 2-сл 350м 1000л (35х35см) синий 1/2 ,шт (60-08009)",
+          "unit": "шт",
+          "qty": 2,
+          "price": 1108.9,
+          "sum": 2217.8
+        },
+        {
+          "line": 2,
+          "name": "Мешки для мусора ПВД 200л / 80мкм (100х120см) 50шт усиленные 1/2,упак.. (40-06007)",
+          "unit": "упак..",
+          "qty": 1,
+          "price": 972,
+          "sum": 972
+        },
+        {
+          "line": 3,
+          "name": "Миска С-144 375мл (d144хh55мм) черный ПП СПК 1/50/300 ,шт (32-13032)",
+          "unit": "шт",
+          "qty": 50,
+          "price": 6.08,
+          "sum": 304
+        },
+        {
+          "line": 4,
+          "name": "Миска С-144К КРЫШКА прозрачная ПП СПК 1/50/300 ,шт (32-13035)",
+          "unit": "шт",
+          "qty": 50,
+          "price": 3.86,
+          "sum": 193
+        },
+        {
+          "line": 5,
+          "name": "Перчатки нитриловые ЧЕРНЫЕ L 100шт 1/10 (НДС 20%),упак (41-03065)",
+          "unit": "упак",
+          "qty": 20,
+          "price": 260,
+          "sum": 5200
+        },
+        {
+          "line": 6,
+          "name": "Перчатки нитриловые ЧЕРНЫЕ M 100шт 1/10 (НДС 20%),упак (41-03067)",
+          "unit": "упак",
+          "qty": 10,
+          "price": 260,
+          "sum": 2600
+        },
+        {
+          "line": 7,
+          "name": "Перчатки резиновые 90 гр Textop MasterSafe L с длинной манжетой, опудренные 1/72,пара.. (41-06096)",
+          "unit": "пара..",
+          "qty": 10,
+          "price": 102.06,
+          "sum": 1020.6
+        },
+        {
+          "line": 8,
+          "name": "Перчатки резиновые 90 гр Textop MasterSafe L с длинной манжетой, опудренные 1/72,пара.. (41-06096)",
+          "unit": "пара..",
+          "qty": 1,
+          "price": 102.06,
+          "sum": 102.06
+        },
+        {
+          "line": 9,
+          "name": "Плёнка пищевая 8 мкм (45х200) белая 1/6,шт.. (31-03012)",
+          "unit": "шт..",
+          "qty": 6,
+          "price": 202.27,
+          "sum": 1213.62
+        },
+        {
+          "line": 10,
+          "name": "Полотно вафельное 40см 50м (100-110 г/м.кв) 1/50/300,м.. (40-02010)",
+          "unit": "м..",
+          "qty": 200,
+          "price": 24.5,
+          "sum": 4900
+        },
+        {
+          "line": 11,
+          "name": "Ср-во чист. БЫТ. DOMESTOS д/сантехники Лимонная свежесть 1л 1/12,шт (20-18070)",
+          "unit": "шт",
+          "qty": 6,
+          "price": 203.24,
+          "sum": 1219.44
+        },
+        {
+          "line": 12,
+          "name": "Т/б PAPIA PROFESSIONAL 3-сл 8рул 16,8м белая 1/7,упак.. (60-12010)",
+          "unit": "упак..",
+          "qty": 7,
+          "price": 183.27,
+          "sum": 1282.89
+        },
+        {
+          "line": 13,
+          "name": "Т/б Мягкий знак 1-сл 54м на втулке белая с перф. 1/72,шт.. (60-12003)",
+          "unit": "шт..",
+          "qty": 72,
+          "price": 23.49,
+          "sum": 1691.28
+        },
+        {
+          "line": 14,
+          "name": "Фольга пищевая 45см 9мкм 80м СТАНДАРТ 1/8,шт.. (31-09004)",
+          "unit": "шт..",
+          "qty": 8,
+          "price": 501,
+          "sum": 4008
+        }
+      ],
+      "catalogCandidateRows": 0,
+      "otherEligibleRows": 0,
+      "disposition": "explicit_household",
+      "reason": "Every observed item is an explicit household consumable; no supplier-wide exclusion."
+    }
+  ],
+  "summary": {
+    "documents": 6,
+    "rows": 68,
+    "unresolvedFacts": 0,
+    "catalogRows": 0,
+    "otherEligibleRows": 0,
+    "dashboardRowsWritten": 0
+  },
+  "limitations": [
+    "Legacy acceptance tables were verified from two snapshots of each open page. These are not two independent document rereads.",
+    "The generic readActual parser remains unchanged and still does not recognize this historical header layout.",
+    "The before-acceptance column is used only to validate supplier identity and original quantity; accepted quantities are read exclusively from the unique Кол. факт column."
+  ]
+}

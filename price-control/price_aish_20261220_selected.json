@@ -1,0 +1,156 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 15.12.2026.xlsx",
+  "sourceValidDate": "15.12.2026",
+  "originalSha256": "b0a8332b9b0989e74175fc7c4247730b7d05e0a6af9967b32517b993b41ecc24",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "sku": "00000002448",
+      "receiptName": "Голубика свежая, кг",
+      "name": "Голубика",
+      "sourceRow": 118,
+      "price": 2329,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002502",
+      "receiptName": "Клубника свежая",
+      "name": "Клубника",
+      "sourceRow": 119,
+      "price": 2055,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002487",
+      "receiptName": "Капуста цветная",
+      "name": "Капуста цветная",
+      "sourceRow": 25,
+      "price": 274,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name and unit"
+    },
+    {
+      "sku": "00000002489",
+      "receiptName": "Картофель",
+      "name": "Картофель",
+      "sourceRow": 26,
+      "price": 45.21,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name and kilogram unit"
+    },
+    {
+      "sku": "00000002605",
+      "receiptName": "Редис красный",
+      "name": "Редис красный",
+      "sourceRow": 53,
+      "price": 232.9,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+    },
+    {
+      "sku": "00000002653",
+      "receiptName": "Свекла",
+      "name": "Свекла",
+      "sourceRow": 56,
+      "price": 49.32,
+      "unit": "кг",
+      "factor": 1,
+      "matchMethod": "exact name and kilogram unit"
+    },
+    {
+      "sku": "УТ000001275",
+      "receiptName": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка)",
+      "name": "Филе Сельди Матиас 400г",
+      "sourceRow": 582,
+      "price": 411,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "explicit same Matias herring fillet and 400 g pack"
+    },
+    {
+      "sku": "00000001225",
+      "receiptName": "Сыр <Моцарелла мини> 150 гр.",
+      "name": "Сыр Моццарелла мини 150 г",
+      "sourceRow": 671,
+      "price": 246.6,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "explicit same mini mozzarella 150 g pack"
+    },
+    {
+      "sku": "00000002682",
+      "receiptName": "Томаты розовые",
+      "name": "Помидоры Розовые",
+      "sourceRow": 47,
+      "price": 356.2,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002689",
+      "receiptName": "Томаты черри (красные) 250 гр.",
+      "name": "Помидоры Черри красные 250 гр",
+      "sourceRow": 51,
+      "price": 548,
+      "factor": 0.25,
+      "unit": "кг",
+      "matchMethod": "previously verified explicit package weight",
+      "receiptUnit": "шт",
+      "conversionEvidence": "Томаты черри (красные), точная упаковка 250 г в приёмке и исходной строке прайса 51; 548 ₽/кг × 0,25 кг = 137 ₽/уп."
+    },
+    {
+      "sku": "00000003415",
+      "receiptName": "Хлеб пшеничный <Американский сэндвич> 470 гр.",
+      "name": "Хлеб Американский Сэндвич пшен. 470 г",
+      "sourceRow": 325,
+      "price": 150.7,
+      "unit": "шт",
+      "factor": 1,
+      "matchMethod": "explicit same wheat American Sandwich bread and 470 g pack"
+    },
+    {
+      "sku": "00000002726",
+      "receiptName": "Шампиньоны",
+      "name": "Грибы шампиньоны",
+      "sourceRow": 10,
+      "price": 315.1,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    },
+    {
+      "sku": "00000002437",
+      "receiptName": "Вешенки",
+      "name": "Грибы вешенки",
+      "sourceRow": 11,
+      "price": 750,
+      "factor": 1,
+      "unit": "кг",
+      "matchMethod": "exact normalized name or documented explicit alias"
+    }
+  ],
+  "unmatched": [
+    {
+      "sku": "УТ000001327",
+      "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+      "invoice": "УТАГ0003714",
+      "qty": 3,
+      "unit": "шт.",
+      "actualPrice": 170,
+      "reason": "В исходном прайсе Айш от 15.12.2026 нет имитированной лососевой икры 230 г. Цена не подставляется из факта или другого товара."
+    }
+  ],
+  "receiptAuditRunId": 50766951165
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-19T15:32:18.706Z",
+  "generatedAt": "2026-12-21T09:12:05.784Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-19",
+  "lastSupplyIso": "2026-12-20",
   "products": 96,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 335,
+  "matchedInvoices": 337,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -38991,6 +38991,130 @@
           "sum": 1014.14
         }
       ]
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003714",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "berry:голубика",
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 0.125,
+          "sum": 291.13
+        },
+        {
+          "line": 2,
+          "productId": "berry:клубника",
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 616.5
+        },
+        {
+          "line": 3,
+          "productId": "veg:капуста цветная",
+          "name": "Капуста цветная,кг. (00000002487)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 438.4
+        },
+        {
+          "line": 4,
+          "productId": "veg:картофель",
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 30,
+          "sum": 1356.3
+        },
+        {
+          "line": 5,
+          "productId": "veg:редис красный",
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 815.15
+        },
+        {
+          "line": 6,
+          "productId": "veg:свекла",
+          "name": "Свекла,кг. (00000002653)",
+          "unit": "кг.",
+          "qty": 3.3,
+          "sum": 162.76
+        },
+        {
+          "line": 9,
+          "productId": "veg:томаты розовые",
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2386.54
+        },
+        {
+          "line": 10,
+          "productId": "veg:томаты черри красные",
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 1096
+        },
+        {
+          "line": 12,
+          "productId": "mushroom:шампиньоны",
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 945.3
+        },
+        {
+          "line": 13,
+          "productId": "mushroom:вешенки",
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 2.4,
+          "sum": 1808.4
+        }
+      ]
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+      "invoice": "ОСУТ-025086",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "fruit:ананас",
+          "name": "ананас желтый 5* (CRI),кг (УТ-00001368)",
+          "unit": "кг",
+          "qty": 23.3,
+          "sum": 6990
+        },
+        {
+          "line": 2,
+          "productId": "fruit:авокадо хасс",
+          "name": "авокадо хасс 12-16*,кг (УТ-00001158)",
+          "unit": "кг",
+          "qty": 5,
+          "sum": 2600
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "20.12.2026",
+    "generatedAt": "2026-12-21T09:12:05.784Z",
+    "sourceRunId": 50766951165,
+    "registry": {
+      "registryRead": 13,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 13
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }

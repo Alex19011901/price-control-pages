@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:29:46.224Z",
+  "generatedAt": "2026-12-21T09:12:05.784Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -9561,6 +9561,23 @@
       "deliveries": [
         {
           "productId": "mozzarella_mini_150",
+          "date": "20.12.2026",
+          "dateIso": "2026-12-20",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003714",
+          "qty": 3,
+          "sum": 739.8,
+          "unit": "шт",
+          "fact": 246.6,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.45
+        },
+        {
+          "productId": "mozzarella_mini_150",
           "date": "19.12.2026",
           "dateIso": "2026-12-19",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -10393,8 +10410,8 @@
           "indexQty": 0.75
         }
       ],
-      "count": 49,
-      "indexedDeliveries": 49
+      "count": 50,
+      "indexedDeliveries": 50
     },
     {
       "id": "cream_33",
@@ -30688,14 +30705,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1742,
-    "matchedInvoices": 557,
-    "rawMatchedInvoices": 557,
+    "matchedDeliveries": 1743,
+    "matchedInvoices": 558,
+    "rawMatchedInvoices": 558,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-19",
+    "lastSupplyIso": "2026-12-20",
     "scanStart": "2026-12-11",
-    "otherProducts": 27,
-    "otherReceiptRows": 27
+    "otherProducts": 30,
+    "otherReceiptRows": 30
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -33458,6 +33475,17 @@
         "newProducts": 0,
         "newSkus": 0,
         "totalProducts": 67
+      },
+      {
+        "date": "20.12.2026",
+        "dateIso": "2026-12-20",
+        "value": 109.9,
+        "coverage": 66,
+        "compared": 1,
+        "comparedProducts": 1,
+        "newProducts": 0,
+        "newSkus": 0,
+        "totalProducts": 67
       }
     ]
   },
@@ -34003,6 +34031,33 @@
       "count": 1
     },
     {
+      "id": "other_73cc6b4659d51c1d2232ba73",
+      "label": "Икра <Лососевая> имитированная 230 гр.",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+      "deliveries": [
+        {
+          "productId": "other_73cc6b4659d51c1d2232ba73",
+          "date": "20.12.2026",
+          "dateIso": "2026-12-20",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003714",
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 510,
+          "sourceLines": [
+            14
+          ],
+          "fact": 170
+        }
+      ],
+      "count": 1
+    },
+    {
       "id": "other_a8d67d01f88cbfe7832ae51c",
       "label": "Крабовые палочки (имитация) 200 гр.",
       "group": "other_food",
@@ -34111,6 +34166,33 @@
       "count": 1
     },
     {
+      "id": "other_14d46747aa0a627f5fe2db42",
+      "label": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка)",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+      "deliveries": [
+        {
+          "productId": "other_14d46747aa0a627f5fe2db42",
+          "date": "20.12.2026",
+          "dateIso": "2026-12-20",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003714",
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 822,
+          "sourceLines": [
+            7
+          ],
+          "fact": 411
+        }
+      ],
+      "count": 1
+    },
+    {
       "id": "other_8cfd8d088ec2f0b67849397a",
       "label": "ТУШКА ЦБ METRO CHEF ПАКЕТ",
       "group": "other_food",
@@ -34160,6 +34242,33 @@
             16
           ],
           "fact": 616.5
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_438ef53aded8faf26cdef528",
+      "label": "Хлеб пшеничный <Американский сэндвич> 470 гр.",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+      "deliveries": [
+        {
+          "productId": "other_438ef53aded8faf26cdef528",
+          "date": "20.12.2026",
+          "dateIso": "2026-12-20",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003714",
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 301.4,
+          "sourceLines": [
+            11
+          ],
+          "fact": 150.7
         }
       ],
       "count": 1

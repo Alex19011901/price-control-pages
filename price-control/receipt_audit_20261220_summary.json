@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-12-21T09:12:05.784Z",
+  "sourceRunId": 50766951165,
+  "registry": {
+    "registryRead": 13,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "activeRegistry": 13
+  },
+  "range": {
+    "from": "2026-12-18",
+    "to": "2026-12-20"
+  },
+  "dates": [
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003710",
+      "version": 1,
+      "originalCount": 1,
+      "accepted": 0,
+      "excludedNonFood": 1,
+      "excludedZero": 0,
+      "amount": 0
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003714",
+      "version": 1,
+      "originalCount": 14,
+      "accepted": 14,
+      "excludedNonFood": 0,
+      "excludedZero": 0,
+      "amount": 12289.68
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+      "invoice": "ОСУТ-025086",
+      "version": 1,
+      "originalCount": 2,
+      "accepted": 2,
+      "excludedNonFood": 0,
+      "excludedZero": 0,
+      "amount": 9590
+    }
+  ],
+  "accepted": 16,
+  "amount": 21879.68,
+  "counts": {
+    "mix": 1,
+    "produce": 12,
+    "other": 3
+  },
+  "excludedNonFood": 1,
+  "excludedZero": 0,
+  "excludedEgais": 0,
+  "sourcePriceDate": "15.12.2026",
+  "closedPeriodsUnchanged": true,
+  "todayExcluded": true,
+  "receiptMergeIdempotent": true,
+  "price": {
+    "period": "2026-12-20",
+    "supplier": "Айш Гарден",
+    "rows": 14,
+    "above": 2,
+    "below": 0,
+    "equal": 11,
+    "unmatched": 1,
+    "overpay": 8.41
+  },
+  "historyBaseRows": 14,
+  "historyCounts": [
+    {
+      "name": "Голубика свежая, кг,кг. (00000002448)",
+      "previous": 5
+    },
+    {
+      "name": "Клубника свежая,кг. (00000002502)",
+      "previous": 5
+    },
+    {
+      "name": "Капуста цветная,кг. (00000002487)",
+      "previous": 5
+    },
+    {
+      "name": "Картофель,кг. (00000002489)",
+      "previous": 5
+    },
+    {
+      "name": "Редис красный,кг. (00000002605)",
+      "previous": 5
+    },
+    {
+      "name": "Свекла,кг. (00000002653)",
+      "previous": 5
+    },
+    {
+      "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+      "previous": 1
+    },
+    {
+      "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+      "previous": 2
+    },
+    {
+      "name": "Томаты розовые,кг. (00000002682)",
+      "previous": 5
+    },
+    {
+      "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+      "previous": 5
+    },
+    {
+      "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+      "previous": 1
+    },
+    {
+      "name": "Шампиньоны,кг. (00000002726)",
+      "previous": 5
+    },
+    {
+      "name": "Вешенки,кг. (00000002437)",
+      "previous": 5
+    },
+    {
+      "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+      "previous": 0
+    }
+  ],
+  "produceWidgetRows": 12,
+  "mixWidgetRows": 1,
+  "otherWidgetRows": 3,
+  "unmatched": [
+    {
+      "sku": "УТ000001327",
+      "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+      "invoice": "УТАГ0003714",
+      "qty": 3,
+      "unit": "шт.",
+      "actualPrice": 170,
+      "reason": "В исходном прайсе Айш от 15.12.2026 нет имитированной лососевой икры 230 г. Цена не подставляется из факта или другого товара."
+    }
+  ],
+  "auditDocuments": [
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003710",
+      "version": 1,
+      "originalCount": 1,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Шпажки <Узелок 9 см> 100 шт.,шт. (00000002370)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 1370,
+          "acceptancePrice": 274,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "excluded",
+          "exclusionReason": "Хозяйственный товар: шпажки <Узелок 9 см>, упаковка 100 шт.; фактическая приёмка подтверждена отдельно."
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003714",
+      "version": 1,
+      "originalCount": 14,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 0.125,
+          "sum": 291.13,
+          "acceptancePrice": 2329.04,
+          "mix": null,
+          "produce": "berry:голубика",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 616.5,
+          "acceptancePrice": 2055,
+          "mix": null,
+          "produce": "berry:клубника",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 3,
+          "name": "Капуста цветная,кг. (00000002487)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 438.4,
+          "acceptancePrice": 274,
+          "mix": null,
+          "produce": "veg:капуста цветная",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 4,
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 30,
+          "sum": 1356.3,
+          "acceptancePrice": 45.21,
+          "mix": null,
+          "produce": "veg:картофель",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 5,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 815.15,
+          "acceptancePrice": 232.9,
+          "mix": null,
+          "produce": "veg:редис красный",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 6,
+          "name": "Свекла,кг. (00000002653)",
+          "unit": "кг.",
+          "qty": 3.3,
+          "sum": 162.76,
+          "acceptancePrice": 49.32,
+          "mix": null,
+          "produce": "veg:свекла",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 7,
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 822,
+          "acceptancePrice": 411,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 8,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6,
+          "mix": "mozzarella_mini_150",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 9,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2386.54,
+          "acceptancePrice": 356.2,
+          "mix": null,
+          "produce": "veg:томаты розовые",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 10,
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 1096,
+          "acceptancePrice": 137,
+          "mix": null,
+          "produce": "veg:томаты черри красные",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 11,
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 301.4,
+          "acceptancePrice": 150.7,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 12,
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 945.3,
+          "acceptancePrice": 315.1,
+          "mix": null,
+          "produce": "mushroom:шампиньоны",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 13,
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 2.4,
+          "sum": 1808.4,
+          "acceptancePrice": 753.5,
+          "mix": null,
+          "produce": "mushroom:вешенки",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 510,
+          "acceptancePrice": 170,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"ОРГАНИК СТАНДАРТ\"",
+      "invoice": "ОСУТ-025086",
+      "version": 1,
+      "originalCount": 2,
+      "rows": [
+        {
+          "line": 1,
+          "name": "ананас желтый 5* (CRI),кг (УТ-00001368)",
+          "unit": "кг",
+          "qty": 23.3,
+          "sum": 6990,
+          "acceptancePrice": 300,
+          "mix": null,
+          "produce": "fruit:ананас",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "авокадо хасс 12-16*,кг (УТ-00001158)",
+          "unit": "кг",
+          "qty": 5,
+          "sum": 2600,
+          "acceptancePrice": 520,
+          "mix": null,
+          "produce": "fruit:авокадо хасс",
+          "nonFood": false,
+          "scope": "produce",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    }
+  ],
+  "weeklyIndex": {
+    "method": "weekly_docs_equal_prices_v2",
+    "through": "2026-12-20",
+    "newWeek": "2026-12-14",
+    "value": 321.1,
+    "change": 7.9,
+    "previousClosedPointsUnchanged": true
+  }
+}

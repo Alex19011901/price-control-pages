@@ -1,0 +1,813 @@
+{
+  "schema": "price-control-exact-alias-resolution-v1",
+  "diagnosticRunId": 50765345345,
+  "diagnosticSemanticSha256": "ba77a8e2c324b79423060f7f0057f3e736e6b697b61625f149c78b738c69b8fb",
+  "directReadRunId": 50766951165,
+  "directProofSemanticSha256": "04744516c514e687990c124beca74564e03803fbdbd11deb35e617690dd71588",
+  "sourceRange": {
+    "from": "2026-12-18",
+    "to": "2026-12-20"
+  },
+  "decisionScope": "Only the four named date/registry-ID pairs and the named superseded revision. No general deduplication rule is changed.",
+  "retainedRegistryIds": [
+    "83704367",
+    "83670759",
+    "83671583",
+    "83649955",
+    "83742917",
+    "83754716",
+    "83760676",
+    "83756354"
+  ],
+  "cases": [
+    {
+      "date": "18.12.2026",
+      "canonicalInvoice": "УТАГ0003679",
+      "canonicalRegistryId": "83670759",
+      "canonicalVersion": 1,
+      "discardedInvoice": "3679",
+      "discardedRegistryId": "83755917",
+      "discardedVersion": 1,
+      "reason": "Retain the complete invoice acceptance after two independent direct reads of both exact records; no quantity or price is inferred.",
+      "differences": [
+        {
+          "line": 15,
+          "sku": "00000002671",
+          "fullQty": 0.605,
+          "aliasQty": 0.61,
+          "fullPrice": 4687.5,
+          "aliasPrice": 4649.08,
+          "sum": 2835.94
+        }
+      ],
+      "canonicalFacts": [
+        {
+          "line": 1,
+          "name": "Базилик зеленый,кг. (00000002426)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 760.35,
+          "acceptancePrice": 2534.5
+        },
+        {
+          "line": 2,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 4.55,
+          "sum": 1870.05,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 3,
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 1918,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 4,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 2329,
+          "acceptancePrice": 2329
+        },
+        {
+          "line": 5,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 1.15,
+          "sum": 2363.25,
+          "acceptancePrice": 2055
+        },
+        {
+          "line": 6,
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 9.4,
+          "sum": 4893.64,
+          "acceptancePrice": 520.6
+        },
+        {
+          "line": 7,
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.84,
+          "sum": 322.22,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 8,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 861.73,
+          "acceptancePrice": 232.9
+        },
+        {
+          "line": 9,
+          "name": "Розмарин,кг. (00000002611)",
+          "unit": "кг.",
+          "qty": 0.17,
+          "sum": 256.19,
+          "acceptancePrice": 1507
+        },
+        {
+          "line": 10,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 4452.5,
+          "acceptancePrice": 890.5
+        },
+        {
+          "line": 11,
+          "name": "Тимьян свежий,кг. (00000002676)",
+          "unit": "кг.",
+          "qty": 0.28,
+          "sum": 421.96,
+          "acceptancePrice": 1507
+        },
+        {
+          "line": 12,
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 613.76,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 13,
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "unit": "кг.",
+          "qty": 2.04,
+          "sum": 2375.58,
+          "acceptancePrice": 1164.5
+        },
+        {
+          "line": 14,
+          "name": "Яблоки голден, сорт 1,кг. (00000002733)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 15,
+          "name": "Спаржа зеленая кг.,кг. (00000002671)",
+          "unit": "кг.",
+          "qty": 0.605,
+          "sum": 2835.94,
+          "acceptancePrice": 4687.5
+        }
+      ],
+      "aliasFacts": [
+        {
+          "line": 1,
+          "name": "Базилик зеленый,кг. (00000002426)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 760.35,
+          "acceptancePrice": 2534.5
+        },
+        {
+          "line": 2,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 4.55,
+          "sum": 1870.05,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 3,
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 1918,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 4,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 2329,
+          "acceptancePrice": 2329
+        },
+        {
+          "line": 5,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 1.15,
+          "sum": 2363.25,
+          "acceptancePrice": 2055
+        },
+        {
+          "line": 6,
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 9.4,
+          "sum": 4893.64,
+          "acceptancePrice": 520.6
+        },
+        {
+          "line": 7,
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 0.84,
+          "sum": 322.22,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 8,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 861.73,
+          "acceptancePrice": 232.9
+        },
+        {
+          "line": 9,
+          "name": "Розмарин,кг. (00000002611)",
+          "unit": "кг.",
+          "qty": 0.17,
+          "sum": 256.19,
+          "acceptancePrice": 1507
+        },
+        {
+          "line": 10,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 4452.5,
+          "acceptancePrice": 890.5
+        },
+        {
+          "line": 11,
+          "name": "Тимьян свежий,кг. (00000002676)",
+          "unit": "кг.",
+          "qty": 0.28,
+          "sum": 421.96,
+          "acceptancePrice": 1507
+        },
+        {
+          "line": 12,
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 613.76,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 13,
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "unit": "кг.",
+          "qty": 2.04,
+          "sum": 2375.58,
+          "acceptancePrice": 1164.5
+        },
+        {
+          "line": 14,
+          "name": "Яблоки голден, сорт 1,кг. (00000002733)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 15,
+          "name": "Спаржа зеленая кг.,кг. (00000002671)",
+          "unit": "кг.",
+          "qty": 0.61,
+          "sum": 2835.94,
+          "acceptancePrice": 4649.08
+        }
+      ],
+      "priorStoredProof": {
+        "date": "18.12.2026",
+        "invoice": "УТАГ0003679",
+        "version": 1,
+        "rows": 15,
+        "amount": 27013.97,
+        "identical": true
+      }
+    },
+    {
+      "date": "19.12.2026",
+      "canonicalInvoice": "УТАГ0003703",
+      "canonicalRegistryId": "83742917",
+      "canonicalVersion": 2,
+      "discardedInvoice": "3703",
+      "discardedRegistryId": "83755913",
+      "discardedVersion": 1,
+      "reason": "Retain the complete invoice acceptance after two independent direct reads of both exact records; no quantity or price is inferred.",
+      "differences": [
+        {
+          "line": 11,
+          "sku": "00000002419",
+          "fullQty": 2.115,
+          "aliasQty": 2.12,
+          "fullPrice": 479.5,
+          "aliasPrice": 478.37,
+          "sum": 1014.14
+        }
+      ],
+      "canonicalFacts": [
+        {
+          "line": 1,
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 10.9,
+          "sum": 4181.24,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 2,
+          "name": "Брокколи свежие,кг. (00000002433)",
+          "unit": "кг.",
+          "qty": 1.47,
+          "sum": 503.48,
+          "acceptancePrice": 342.5
+        },
+        {
+          "line": 3,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2301.6,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 4,
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 226.05,
+          "acceptancePrice": 753.5
+        },
+        {
+          "line": 5,
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 1649.48,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 6,
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04,
+          "acceptancePrice": 256.88
+        },
+        {
+          "line": 7,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 3829.15,
+          "acceptancePrice": 890.5
+        },
+        {
+          "line": 8,
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 1164.5,
+          "acceptancePrice": 1164.5
+        },
+        {
+          "line": 9,
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 5.8,
+          "sum": 1430.28,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 10,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 493.2,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 11,
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 2.115,
+          "sum": 1014.14,
+          "acceptancePrice": 479.5
+        }
+      ],
+      "aliasFacts": [
+        {
+          "line": 1,
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 10.9,
+          "sum": 4181.24,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 2,
+          "name": "Брокколи свежие,кг. (00000002433)",
+          "unit": "кг.",
+          "qty": 1.47,
+          "sum": 503.48,
+          "acceptancePrice": 342.5
+        },
+        {
+          "line": 3,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2301.6,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 4,
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 226.05,
+          "acceptancePrice": 753.5
+        },
+        {
+          "line": 5,
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 1649.48,
+          "acceptancePrice": 383.6
+        },
+        {
+          "line": 6,
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04,
+          "acceptancePrice": 256.88
+        },
+        {
+          "line": 7,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 4.3,
+          "sum": 3829.15,
+          "acceptancePrice": 890.5
+        },
+        {
+          "line": 8,
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 1164.5,
+          "acceptancePrice": 1164.5
+        },
+        {
+          "line": 9,
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 5.8,
+          "sum": 1430.28,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 10,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 493.2,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 11,
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 2.12,
+          "sum": 1014.14,
+          "acceptancePrice": 478.37
+        }
+      ],
+      "priorStoredProof": {
+        "date": "19.12.2026",
+        "invoice": "УТАГ0003703",
+        "version": 2,
+        "rows": 11,
+        "amount": 18848.16,
+        "identical": true
+      }
+    },
+    {
+      "date": "20.12.2026",
+      "canonicalInvoice": "УТАГ0003710",
+      "canonicalRegistryId": "83754716",
+      "canonicalVersion": 1,
+      "discardedInvoice": "3710",
+      "discardedRegistryId": "83801065",
+      "discardedVersion": 1,
+      "reason": "All acceptance fields are identical in two independent direct reads of both exact records.",
+      "differences": [],
+      "canonicalFacts": [
+        {
+          "line": 1,
+          "name": "Шпажки <Узелок 9 см> 100 шт.,шт. (00000002370)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 1370,
+          "acceptancePrice": 274
+        }
+      ],
+      "aliasFacts": [
+        {
+          "line": 1,
+          "name": "Шпажки <Узелок 9 см> 100 шт.,шт. (00000002370)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 1370,
+          "acceptancePrice": 274
+        }
+      ],
+      "priorStoredProof": null
+    },
+    {
+      "date": "20.12.2026",
+      "canonicalInvoice": "УТАГ0003714",
+      "canonicalRegistryId": "83760676",
+      "canonicalVersion": 1,
+      "discardedInvoice": "3714",
+      "discardedRegistryId": "83801062",
+      "discardedVersion": 1,
+      "reason": "Retain the complete invoice acceptance after two independent direct reads of both exact records; no quantity or price is inferred.",
+      "differences": [
+        {
+          "line": 1,
+          "sku": "00000002448",
+          "fullQty": 0.125,
+          "aliasQty": 0.13,
+          "fullPrice": 2329.04,
+          "aliasPrice": 2239.46,
+          "sum": 291.13
+        }
+      ],
+      "canonicalFacts": [
+        {
+          "line": 1,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 0.125,
+          "sum": 291.13,
+          "acceptancePrice": 2329.04
+        },
+        {
+          "line": 2,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 616.5,
+          "acceptancePrice": 2055
+        },
+        {
+          "line": 3,
+          "name": "Капуста цветная,кг. (00000002487)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 438.4,
+          "acceptancePrice": 274
+        },
+        {
+          "line": 4,
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 30,
+          "sum": 1356.3,
+          "acceptancePrice": 45.21
+        },
+        {
+          "line": 5,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 815.15,
+          "acceptancePrice": 232.9
+        },
+        {
+          "line": 6,
+          "name": "Свекла,кг. (00000002653)",
+          "unit": "кг.",
+          "qty": 3.3,
+          "sum": 162.76,
+          "acceptancePrice": 49.32
+        },
+        {
+          "line": 7,
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 822,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 8,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 9,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2386.54,
+          "acceptancePrice": 356.2
+        },
+        {
+          "line": 10,
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 1096,
+          "acceptancePrice": 137
+        },
+        {
+          "line": 11,
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 301.4,
+          "acceptancePrice": 150.7
+        },
+        {
+          "line": 12,
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 945.3,
+          "acceptancePrice": 315.1
+        },
+        {
+          "line": 13,
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 2.4,
+          "sum": 1808.4,
+          "acceptancePrice": 753.5
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 510,
+          "acceptancePrice": 170
+        }
+      ],
+      "aliasFacts": [
+        {
+          "line": 1,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 0.13,
+          "sum": 291.13,
+          "acceptancePrice": 2239.46
+        },
+        {
+          "line": 2,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 616.5,
+          "acceptancePrice": 2055
+        },
+        {
+          "line": 3,
+          "name": "Капуста цветная,кг. (00000002487)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 438.4,
+          "acceptancePrice": 274
+        },
+        {
+          "line": 4,
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 30,
+          "sum": 1356.3,
+          "acceptancePrice": 45.21
+        },
+        {
+          "line": 5,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 815.15,
+          "acceptancePrice": 232.9
+        },
+        {
+          "line": 6,
+          "name": "Свекла,кг. (00000002653)",
+          "unit": "кг.",
+          "qty": 3.3,
+          "sum": 162.76,
+          "acceptancePrice": 49.32
+        },
+        {
+          "line": 7,
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 822,
+          "acceptancePrice": 411
+        },
+        {
+          "line": 8,
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6
+        },
+        {
+          "line": 9,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.7,
+          "sum": 2386.54,
+          "acceptancePrice": 356.2
+        },
+        {
+          "line": 10,
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 1096,
+          "acceptancePrice": 137
+        },
+        {
+          "line": 11,
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 301.4,
+          "acceptancePrice": 150.7
+        },
+        {
+          "line": 12,
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 945.3,
+          "acceptancePrice": 315.1
+        },
+        {
+          "line": 13,
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 2.4,
+          "sum": 1808.4,
+          "acceptancePrice": 753.5
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 510,
+          "acceptancePrice": 170
+        }
+      ],
+      "priorStoredProof": null
+    }
+  ],
+  "revision": {
+    "invoice": "УТАГ0003703",
+    "date": "19.12.2026",
+    "retainedId": "83742917",
+    "retainedVersion": 2,
+    "supersededId": "83734055",
+    "supersededVersion": 1,
+    "removedRow": {
+      "line": 12,
+      "name": "Мята свежая,кг. (00000002563)",
+      "unit": "кг.",
+      "qty": 0.2,
+      "sum": 572,
+      "acceptancePrice": 2860,
+      "mix": null,
+      "produce": "green:мята",
+      "nonFood": false
+    }
+  },
+  "directReadCoverage": {
+    "registry": 18,
+    "beta": 10,
+    "errors": 0,
+    "allRepeatedDirectFactsIdentical": true
+  }
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-19T15:29:46.224Z",
+  "generatedAt": "2026-12-21T09:12:05.784Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-19",
+  "lastSupplyIso": "2026-12-20",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 557,
+  "matchedInvoices": 558,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18601,6 +18601,22 @@
           "sum": 493.2
         }
       ]
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003714",
+      "version": 1,
+      "items": [
+        {
+          "line": 8,
+          "productId": "mozzarella_mini_150",
+          "name": "Сыр <Моцарелла мини> 150 гр.,шт. (00000001225)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 739.8
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18856,6 +18872,47 @@
           "sum": 479
         }
       ]
+    },
+    {
+      "date": "20.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003714",
+      "version": 1,
+      "items": [
+        {
+          "line": 7,
+          "name": "Сельдь филе <Матиас>, 400 гр. (синяя упаковка),шт. (УТ000001275)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 822
+        },
+        {
+          "line": 11,
+          "name": "Хлеб пшеничный <Американский сэндвич> 470 гр.,шт. (00000003415)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 301.4
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 510
+        }
+      ]
     }
-  ]
+  ],
+  "lastManualAudit": {
+    "date": "20.12.2026",
+    "generatedAt": "2026-12-21T09:12:05.784Z",
+    "sourceRunId": 50766951165,
+    "registry": {
+      "registryRead": 13,
+      "betaOnly": 0,
+      "duplicatesRemoved": 0,
+      "activeRegistry": 13
+    },
+    "quantitySource": "Приёмка: Кол. факт"
+  }
 }
