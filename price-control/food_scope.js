@@ -30,6 +30,7 @@ function isHouseholdSupply(name){
  // in a label (for example "ягодное мороженое" in an air freshener).
  return /^(?:бумажн[а-я]*\s+полотенц|салфетк|перчатк|пакет[а-я]*\s+мусорн|меш[окк][а-я]*\s+для мусор|моющ[а-я]*\s+средств|туалетн[а-я]*\s+бумаг)/.test(n)
   ||/^(?:бумага\s+(?:офисная|протирочная|туалетная|чековая)|лента\s+чековая|т\/б\s|газ\s+универсальный|освежител[ьяи]|пакет[а-я]*\s+вак(?:\.|\s|уум)|(?:ср-во|средство)\s+моющ|топливо\s+для\s+мармит|фонтан[- ]фейерверк)/.test(n)
+  ||/^шпажки\s+<узелок\s+9\s*см>\s+100\s*шт\.(?=,|\s|$)/.test(n)
   ||/^миска\s+(?:с-\d+(?=\s|,|$)|одноразов)/.test(n)
   ||/^миска\s.*(?:^|[\s,(])(?:пп|пэт|полипропилен|одноразов[а-я]*)(?=$|[\s,/)])/.test(n);
 }
@@ -64,3 +65,4 @@ async function readFoodActual(page,task,identity,reconciliation){
 // not fresh produce. This does not change catalog or historical index inputs.
 const isDryPepper=name=>/^перец (?:черный|белый)\s*\(горошек\)/i.test(clean(name));
 module.exports={isEgaisRepresentation,isAlcohol,isAlcoholOnly,selectRegistry,lookupRegistryRow,readFoodActual,isDryPepper,isJuice,isHouseholdSupply,isFoodRow};
+
