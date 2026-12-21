@@ -1,0 +1,76 @@
+name: Price Control Six Historical Acceptance Tables Diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-diagnose-six-20261220.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download complete source inventory
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-through-20261220-actual
+          run-id: 50765345345
+          github-token: ${{ github.token }}
+          path: /tmp/source-inventory
+      - name: Download missing invoice diagnostic
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-missing-through-20261220-proof
+          run-id: 50766951165
+          github-token: ${{ github.token }}
+          path: /tmp/missing-source
+      - name: Validate diagnostic syntax
+        run: node --check .github/price-control-audit/diagnose_six_20261220.js
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/six-diagnostic-auth.json
+      - name: Read six original invoices and visible acceptance tables without fallback parsing
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/six-diagnostic-auth.json
+          SOURCE_INVENTORY_FILE: /tmp/source-inventory/price-control-range-actual.json
+          MISSING_AUDIT_FILE: /tmp/missing-source/missing-audit.json
+          AUDIT_RESULT_FILE: /tmp/six-diagnostic/targeted-six-diagnostic.json
+        run: node .github/price-control-audit/diagnose_six_20261220.js
+      - name: Preserve diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-targeted-six-diagnostic
+          path: /tmp/six-diagnostic/targeted-six-diagnostic.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Protect dashboard files
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/six-diagnostic-auth.json /tmp/six-diagnostic-auth.json.*.tmp
