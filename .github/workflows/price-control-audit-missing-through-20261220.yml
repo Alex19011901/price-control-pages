@@ -1,0 +1,89 @@
+name: Price Control Missing Receipts Through December 20 Audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-audit-missing-through-20261220.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download verified complete registry inventory and unresolved receipt observations
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-through-20261220-actual
+          run-id: 50765345345
+          github-token: ${{ github.token }}
+          path: /tmp/source-inventory
+      - name: Validate read-only scripts
+        run: |
+          node --check .github/price-control-audit/audit_missing_20261220.js
+          node --check .github/price-control-audit/inventory_matcher_20261220.js
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        id: auth
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/targeted-audit-auth.json
+      - name: Independently read all four Aish pairs twice through registry and Beta
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/targeted-audit-auth.json
+          SOURCE_INVENTORY_FILE: /tmp/source-inventory/price-control-range-actual.json
+          AUDIT_RESULT_FILE: /tmp/targeted-missing/alias-proof.json
+        run: node .github/price-control-audit/audit_missing_20261220.js aliases
+      - name: Publish alias evidence before the broad missing receipt audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-alias-20261218-20-proof
+          path: /tmp/targeted-missing/alias-proof.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Read every missing ordinary invoice separately using three read-only pages
+        if: always() && steps.auth.outcome == 'success'
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/targeted-audit-auth.json
+          SOURCE_INVENTORY_FILE: /tmp/source-inventory/price-control-range-actual.json
+          AUDIT_RESULT_FILE: /tmp/targeted-missing/missing-audit.json
+        run: node .github/price-control-audit/audit_missing_20261220.js missing
+      - name: Publish complete or partial missing invoice evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-missing-through-20261220-proof
+          path: /tmp/targeted-missing/missing-audit.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Verify that all dashboard files remained unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/targeted-audit-auth.json /tmp/targeted-audit-auth.json.*.tmp
+
