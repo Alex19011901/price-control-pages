@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-21T09:12:05.784Z",
+  "generatedAt": "2026-12-22T07:37:41.073Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-20",
+  "lastSupplyIso": "2026-12-21",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 558,
+  "matchedInvoices": 562,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18617,6 +18617,150 @@
           "sum": 739.8
         }
       ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003721",
+      "version": 1,
+      "items": [
+        {
+          "line": 3,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> 400 гр.,шт. (00000003254)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 205.5
+        },
+        {
+          "line": 25,
+          "productId": "sliced_loaf_400",
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 10,
+          "sum": 675
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2461",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "mozzarella_125",
+          "name": "Сыр Моцарелла 125 г (Mozzarella) уп.3кг,шт (УН-00000249)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 11220
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2462",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "cheese_knyaz_igor",
+          "name": "Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",
+          "unit": "кг",
+          "qty": 8.125,
+          "sum": 8775
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611030590199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "dorblu",
+          "name": "~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)",
+          "unit": "КГ",
+          "qty": 2.34,
+          "sum": 3975.68
+        },
+        {
+          "line": 2,
+          "productId": "mayonnaise",
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1998.99
+        },
+        {
+          "line": 4,
+          "productId": "chicken_egg",
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 4298
+        },
+        {
+          "line": 5,
+          "productId": "canned_tuna",
+          "name": "1КГ ТУНЕЦ METRO CHEF В СОБСТВЕННОМ СОКУ ПАУЧ,ШТ (141912)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1498
+        },
+        {
+          "line": 6,
+          "productId": "cranberry_frozen",
+          "name": "10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 6998
+        },
+        {
+          "line": 13,
+          "productId": "herring_matias_1kg",
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 2356
+        },
+        {
+          "line": 14,
+          "productId": "milk",
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "unit": "ШТ",
+          "qty": 24,
+          "sum": 2157.6
+        },
+        {
+          "line": 15,
+          "productId": "cream_33",
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5388
+        },
+        {
+          "line": 16,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 1.232,
+          "sum": 1538.77
+        },
+        {
+          "line": 17,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 0.61,
+          "sum": 761.89
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -18901,17 +19045,88 @@
           "sum": 510
         }
       ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2461",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "name": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+          "unit": "кг",
+          "qty": 2.78,
+          "sum": 5059.6
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611030590199",
+      "version": 1,
+      "items": [
+        {
+          "line": 3,
+          "name": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+          "unit": "КГ",
+          "qty": 2,
+          "sum": 1458
+        },
+        {
+          "line": 9,
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАЛИНА ЗАМ,ШТ (203314)",
+          "unit": "ШТ",
+          "qty": 7,
+          "sum": 5173
+        },
+        {
+          "line": 10,
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАРАКУЙЯ ЗАМ,ШТ (203335)",
+          "unit": "ШТ",
+          "qty": 7,
+          "sum": 6783
+        },
+        {
+          "line": 11,
+          "name": "10КГ ЧЕРНИКА БЫСТРОЗАМОРОЖЕННАЯ КОРОБ,ШТ (234928)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 7779.98
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "20.12.2026",
-    "generatedAt": "2026-12-21T09:12:05.784Z",
-    "sourceRunId": 50766951165,
+    "date": "21.12.2026",
+    "generatedAt": "2026-12-22T07:37:41.073Z",
+    "sourceRunId": 51001561732,
     "registry": {
-      "registryRead": 13,
+      "registryRead": 19,
+      "activeRegistry": 19,
       "betaOnly": 0,
       "duplicatesRemoved": 0,
-      "activeRegistry": 13
+      "selectedReadTasks": 37,
+      "selectedReadTasksSuccessful": 37,
+      "selectedReadErrors": 0,
+      "inventoryFrom": "2026-01-01",
+      "inventoryThrough": "2026-12-21",
+      "inventoryRows": 1259,
+      "inventoryUniqueIds": 1259,
+      "inventoryUniqueInner": 1259,
+      "inventoryResponses": 1,
+      "betaInventorySupplies": 1048,
+      "actualFactsFrom": "2026-12-20",
+      "actualFactsThrough": "2026-12-21",
+      "wholeYearAcceptanceVerified": false,
+      "olderFactsReread": false,
+      "olderNewOrVersionChangedCandidates": 0,
+      "overlapFoodRowsVerified": 16,
+      "overlapFoodAmountVerified": 21879.68,
+      "nonfoodConflictsResolved": 1,
+      "unresolvedFoodConflicts": 0,
+      "excludedToday": "2026-12-22"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

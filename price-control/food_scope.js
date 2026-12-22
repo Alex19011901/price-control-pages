@@ -31,11 +31,15 @@ function isHouseholdSupply(name){
  return /^(?:бумажн[а-я]*\s+полотенц|салфетк|перчатк|пакет[а-я]*\s+мусорн|меш[окк][а-я]*\s+для мусор|моющ[а-я]*\s+средств|туалетн[а-я]*\s+бумаг)/.test(n)
   ||/^(?:бумага\s+(?:офисная|протирочная|туалетная|чековая)|лента\s+чековая|т\/б\s|газ\s+универсальный|освежител[ьяи]|пакет[а-я]*\s+вак(?:\.|\s|уум)|(?:ср-во|средство)\s+моющ|топливо\s+для\s+мармит|фонтан[- ]фейерверк)/.test(n)
   ||/^шпажки\s+<узелок\s+9\s*см>\s+100\s*шт\.(?=,|\s|$)/.test(n)
+  ||/^пика\s+континентпак\s+узелок\s+9\s*см\s+бамбук(?=,|\s|$)/.test(n)
   ||/^миска\s+(?:с-\d+(?=\s|,|$)|одноразов)/.test(n)
   ||/^миска\s.*(?:^|[\s,(])(?:пп|пэт|полипропилен|одноразов[а-я]*)(?=$|[\s,/)])/.test(n);
 }
+function isNonFoodService(name){
+ return /^(?:дезинсекция|дератизация)(?=$|[\s,])/.test(clean(name));
+}
 function isFoodRow(row){
- return !isAlcohol(row.name)&&!isJuice(row.name)&&!isHouseholdSupply(row.name);
+ return !isAlcohol(row.name)&&!isJuice(row.name)&&!isHouseholdSupply(row.name)&&!isNonFoodService(row.name);
 }
 function isAlcoholOnly(original,registryRow){
  return Boolean(registryRow?.egais)&&original.items.length>0&&original.items.every(r=>isAlcohol(r.name));
@@ -64,5 +68,5 @@ async function readFoodActual(page,task,identity,reconciliation){
 // Preserve the previously verified scope: dry peppercorns are a spice,
 // not fresh produce. This does not change catalog or historical index inputs.
 const isDryPepper=name=>/^перец (?:черный|белый)\s*\(горошек\)/i.test(clean(name));
-module.exports={isEgaisRepresentation,isAlcohol,isAlcoholOnly,selectRegistry,lookupRegistryRow,readFoodActual,isDryPepper,isJuice,isHouseholdSupply,isFoodRow};
+module.exports={isEgaisRepresentation,isAlcohol,isAlcoholOnly,selectRegistry,lookupRegistryRow,readFoodActual,isDryPepper,isJuice,isHouseholdSupply,isNonFoodService,isFoodRow};
 

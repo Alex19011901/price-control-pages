@@ -185,7 +185,9 @@ const entries=[...grouped.values()].map(x=>{
  const displayKg=displayKgQuantity(x,name,n);
  const entry={
    productId:x.productId,date:x.date,dateIso:x.dateIso,supplier:x.supplier,
-   invoice:x.invoice,qty:round2(x.qty),sum:round2(x.sum),unit:x.unit,
+   // Preserve accepted quantity precision for newly imported receipts. Closed
+   // historical display records and the independent price index stay unchanged.
+   invoice:x.invoice,qty:x.dateIso>='2026-12-21'?Number(x.qty.toFixed(9)):round2(x.qty),sum:round2(x.sum),unit:x.unit,
    fact:round2(x.sum/x.qty),name,
    // Actual price per egg; shrimp as before; flour/sugar per confirmed kg.
    displayFact:displayKg!==null?round2(x.sum/displayKg):peaPacks?round2(x.sum/peaPacks.pieces):mozzaTotalPieces?round2(x.sum/mozzaTotalPieces):normalizedDisplay?round2(x.sum/n.qty):null,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T09:12:05.784Z",
+  "generatedAt": "2026-12-22T07:37:41.073Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -6090,6 +6090,23 @@
       "deliveries": [
         {
           "productId": "canned_tuna",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 2,
+          "sum": 1498,
+          "unit": "шт",
+          "fact": 749,
+          "name": "1КГ ТУНЕЦ METRO CHEF В СОБСТВЕННОМ СОКУ ПАУЧ,ШТ (141912)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        },
+        {
+          "productId": "canned_tuna",
           "date": "18.11.2026",
           "dateIso": "2026-11-18",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -6327,7 +6344,7 @@
           "indexQty": 0.925
         }
       ],
-      "count": 14,
+      "count": 15,
       "indexedDeliveries": 9
     },
     {
@@ -8328,6 +8345,23 @@
       "deliveries": [
         {
           "productId": "cheese_knyaz_igor",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2462",
+          "qty": 8.125,
+          "sum": 8775,
+          "unit": "кг",
+          "fact": 1080,
+          "name": "Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 8.125
+        },
+        {
+          "productId": "cheese_knyaz_igor",
           "date": "03.12.2026",
           "dateIso": "2026-12-03",
           "supplier": "ООО \"КАРТАРИ\"",
@@ -8344,7 +8378,7 @@
           "indexQty": 16.074
         }
       ],
-      "count": 1,
+      "count": 2,
       "indexedDeliveries": 0
     },
     {
@@ -8586,6 +8620,23 @@
       "deliveries": [
         {
           "productId": "dorblu",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 2.34,
+          "sum": 3975.68,
+          "unit": "кг",
+          "fact": 1699.01,
+          "name": "~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.34
+        },
+        {
+          "productId": "dorblu",
           "date": "18.12.2026",
           "dateIso": "2026-12-18",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -8823,7 +8874,7 @@
           "indexQty": 2
         }
       ],
-      "count": 14,
+      "count": 15,
       "indexedDeliveries": 0
     },
     {
@@ -9175,6 +9226,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "mozzarella_125",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2461",
+          "qty": 4,
+          "sum": 11220,
+          "unit": "шт",
+          "fact": 2805,
+          "name": "Сыр Моцарелла 125 г (Mozzarella) уп.3кг,шт (УН-00000249)",
+          "displayFact": 116.88,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 4
+        },
         {
           "productId": "mozzarella_125",
           "date": "05.11.2026",
@@ -9550,7 +9618,7 @@
           "indexQty": 3.25
         }
       ],
-      "count": 22,
+      "count": 23,
       "indexedDeliveries": 13
     },
     {
@@ -10421,6 +10489,23 @@
       "deliveries": [
         {
           "productId": "cream_33",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 12,
+          "sum": 5388,
+          "unit": "шт",
+          "fact": 449,
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 12
+        },
+        {
+          "productId": "cream_33",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -11066,8 +11151,8 @@
           "indexQty": 12
         }
       ],
-      "count": 38,
-      "indexedDeliveries": 34
+      "count": 39,
+      "indexedDeliveries": 35
     },
     {
       "id": "cream_10",
@@ -11374,6 +11459,23 @@
       "group": "dairy",
       "indexUnit": "л",
       "deliveries": [
+        {
+          "productId": "milk",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 24,
+          "sum": 2157.6,
+          "unit": "шт",
+          "fact": 89.9,
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 22.8
+        },
         {
           "productId": "milk",
           "date": "17.12.2026",
@@ -12633,7 +12735,7 @@
           "indexQty": 24
         }
       ],
-      "count": 74,
+      "count": 75,
       "indexedDeliveries": 63
     },
     {
@@ -13490,6 +13592,23 @@
       "deliveries": [
         {
           "productId": "suluguni",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 1.842,
+          "sum": 2300.66,
+          "unit": "кг",
+          "fact": 1249,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.842
+        },
+        {
+          "productId": "suluguni",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -13710,8 +13829,8 @@
           "indexQty": 2.386
         }
       ],
-      "count": 13,
-      "indexedDeliveries": 13
+      "count": 14,
+      "indexedDeliveries": 14
     },
     {
       "id": "cremette",
@@ -14633,6 +14752,23 @@
       "group": "eggs",
       "indexUnit": "шт",
       "deliveries": [
+        {
+          "productId": "chicken_egg",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 2,
+          "sum": 4298,
+          "unit": "шт",
+          "fact": 2149,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "displayFact": 11.94,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 360
+        },
         {
           "productId": "chicken_egg",
           "date": "15.12.2026",
@@ -15705,8 +15841,8 @@
           "indexQty": 180
         }
       ],
-      "count": 63,
-      "indexedDeliveries": 63
+      "count": 64,
+      "indexedDeliveries": 64
     },
     {
       "id": "quail_egg",
@@ -18459,6 +18595,23 @@
       "deliveries": [
         {
           "productId": "mayonnaise",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 1,
+          "sum": 1998.99,
+          "unit": "шт",
+          "fact": 1998.99,
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 10
+        },
+        {
+          "productId": "mayonnaise",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -18985,8 +19138,8 @@
           "indexQty": 20
         }
       ],
-      "count": 31,
-      "indexedDeliveries": 29
+      "count": 32,
+      "indexedDeliveries": 30
     },
     {
       "id": "soy_sauce",
@@ -26570,6 +26723,23 @@
       "deliveries": [
         {
           "productId": "cranberry_frozen",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 2,
+          "sum": 6998,
+          "unit": "шт",
+          "fact": 3499,
+          "name": "10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)",
+          "displayFact": 349.9,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20
+        },
+        {
+          "productId": "cranberry_frozen",
           "date": "12.12.2026",
           "dateIso": "2026-12-12",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -27130,7 +27300,7 @@
           "indexQty": 10
         }
       ],
-      "count": 33,
+      "count": 34,
       "indexedDeliveries": 0
     },
     {
@@ -27523,6 +27693,40 @@
       "group": "grocery",
       "indexUnit": null,
       "deliveries": [
+        {
+          "productId": "sliced_loaf_400",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003721",
+          "qty": 10,
+          "sum": 675,
+          "unit": "шт",
+          "fact": 67.5,
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4
+        },
+        {
+          "productId": "sliced_loaf_400",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003721",
+          "qty": 5,
+          "sum": 205.5,
+          "unit": "шт",
+          "fact": 41.1,
+          "name": "Батон <Нарезной> 400 гр.,шт. (00000003254)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2
+        },
         {
           "productId": "sliced_loaf_400",
           "date": "10.12.2026",
@@ -28102,7 +28306,7 @@
           "indexQty": 4
         }
       ],
-      "count": 34,
+      "count": 36,
       "indexedDeliveries": 0
     },
     {
@@ -30402,6 +30606,23 @@
       "deliveries": [
         {
           "productId": "herring_matias_1kg",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "qty": 4,
+          "sum": 2356,
+          "unit": "шт",
+          "fact": 589,
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4
+        },
+        {
+          "productId": "herring_matias_1kg",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -30435,7 +30656,7 @@
           "indexQty": 4
         }
       ],
-      "count": 2,
+      "count": 3,
       "indexedDeliveries": 0
     },
     {
@@ -30705,14 +30926,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1743,
-    "matchedInvoices": 558,
-    "rawMatchedInvoices": 558,
+    "matchedDeliveries": 1756,
+    "matchedInvoices": 562,
+    "rawMatchedInvoices": 562,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-20",
+    "lastSupplyIso": "2026-12-21",
     "scanStart": "2026-12-11",
-    "otherProducts": 30,
-    "otherReceiptRows": 30
+    "otherProducts": 31,
+    "otherReceiptRows": 35
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -30720,7 +30941,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 109.9,
+    "current": 110.06,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -33486,6 +33707,17 @@
         "newProducts": 0,
         "newSkus": 0,
         "totalProducts": 67
+      },
+      {
+        "date": "21.12.2026",
+        "dateIso": "2026-12-21",
+        "value": 110.06,
+        "coverage": 66,
+        "compared": 4,
+        "comparedProducts": 4,
+        "newProducts": 0,
+        "newSkus": 0,
+        "totalProducts": 67
       }
     ]
   },
@@ -33499,6 +33731,21 @@
       "indexedDeliveries": 0,
       "searchLabels": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
       "deliveries": [
+        {
+          "productId": "other_fc78f316f1cc58ad53be6191",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "name": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+          "unit": "кг",
+          "qty": 2,
+          "sum": 1458,
+          "sourceLines": [
+            3
+          ],
+          "fact": 729
+        },
         {
           "productId": "other_fc78f316f1cc58ad53be6191",
           "date": "17.12.2026",
@@ -33515,7 +33762,7 @@
           "fact": 729
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_a8e58c27e55164e1e4b69d01",
@@ -33609,6 +33856,21 @@
       "deliveries": [
         {
           "productId": "other_b525a764dcc2b6e4d28da73b",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "name": "10КГ ЧЕРНИКА БЫСТРОЗАМОРОЖЕННАЯ КОРОБ,ШТ (234928)",
+          "unit": "шт",
+          "qty": 2,
+          "sum": 7779.98,
+          "sourceLines": [
+            11
+          ],
+          "fact": 3889.99
+        },
+        {
+          "productId": "other_b525a764dcc2b6e4d28da73b",
           "date": "12.12.2026",
           "dateIso": "2026-12-12",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -33623,7 +33885,7 @@
           "fact": 3889.99
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_a58cf6b7b7884b014f7c0cdd",
@@ -33744,6 +34006,21 @@
       "deliveries": [
         {
           "productId": "other_6e07cd066245934d4ed5f84f",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАЛИНА ЗАМ,ШТ (203314)",
+          "unit": "шт",
+          "qty": 7,
+          "sum": 5173,
+          "sourceLines": [
+            9
+          ],
+          "fact": 739
+        },
+        {
+          "productId": "other_6e07cd066245934d4ed5f84f",
           "date": "13.12.2026",
           "dateIso": "2026-12-13",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -33758,7 +34035,7 @@
           "fact": 739
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_20f23bff9a21941ad9303d26",
@@ -33769,6 +34046,21 @@
       "indexedDeliveries": 0,
       "searchLabels": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАРАКУЙЯ ЗАМ,ШТ (203335)",
       "deliveries": [
+        {
+          "productId": "other_20f23bff9a21941ad9303d26",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611030590199",
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАРАКУЙЯ ЗАМ,ШТ (203335)",
+          "unit": "шт",
+          "qty": 7,
+          "sum": 6783,
+          "sourceLines": [
+            10
+          ],
+          "fact": 969
+        },
         {
           "productId": "other_20f23bff9a21941ad9303d26",
           "date": "13.12.2026",
@@ -33785,7 +34077,7 @@
           "fact": 969
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_aa66727a7a7ccaa2eb3c5a6d",
@@ -34188,6 +34480,33 @@
             7
           ],
           "fact": 411
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_71d3a6fd00a14bc6076cc554",
+      "label": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+      "deliveries": [
+        {
+          "productId": "other_71d3a6fd00a14bc6076cc554",
+          "date": "21.12.2026",
+          "dateIso": "2026-12-21",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2461",
+          "name": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+          "unit": "кг",
+          "qty": 2.78,
+          "sum": 5059.6,
+          "sourceLines": [
+            2
+          ],
+          "fact": 1820
         }
       ],
       "count": 1

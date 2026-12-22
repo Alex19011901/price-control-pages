@@ -1,0 +1,1450 @@
+{
+  "generatedAt": "2026-12-22T07:37:41.073Z",
+  "sourceRunId": 51001561732,
+  "sourceAuditSha256": "4f25e64170850298cd955b05604f2c036d35c641bd126b93a0bbc8aa591448c6",
+  "registry": {
+    "registryRead": 19,
+    "activeRegistry": 19,
+    "betaOnly": 0,
+    "duplicatesRemoved": 0,
+    "selectedReadTasks": 37,
+    "selectedReadTasksSuccessful": 37,
+    "selectedReadErrors": 0,
+    "inventoryFrom": "2026-01-01",
+    "inventoryThrough": "2026-12-21",
+    "inventoryRows": 1259,
+    "inventoryUniqueIds": 1259,
+    "inventoryUniqueInner": 1259,
+    "inventoryResponses": 1,
+    "betaInventorySupplies": 1048,
+    "actualFactsFrom": "2026-12-20",
+    "actualFactsThrough": "2026-12-21",
+    "wholeYearAcceptanceVerified": false,
+    "olderFactsReread": false,
+    "olderNewOrVersionChangedCandidates": 0,
+    "overlapFoodRowsVerified": 16,
+    "overlapFoodAmountVerified": 21879.68,
+    "nonfoodConflictsResolved": 1,
+    "unresolvedFoodConflicts": 0,
+    "excludedToday": "2026-12-22"
+  },
+  "range": {
+    "from": "2026-12-20",
+    "to": "2026-12-21"
+  },
+  "dates": [
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003721",
+      "registryId": "83790783",
+      "version": 1,
+      "originalCount": 28,
+      "accepted": 28,
+      "excludedNonFood": 0,
+      "excludedZero": 0,
+      "amount": 50141.44
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "Акционерное общество \"Московский городской центр дезинфекции\"",
+      "invoice": "14636/4",
+      "registryId": "83815622",
+      "version": 1,
+      "originalCount": 2,
+      "accepted": 0,
+      "excludedNonFood": 2,
+      "excludedZero": 0,
+      "amount": 0
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2462",
+      "registryId": "83842968",
+      "version": 1,
+      "originalCount": 1,
+      "accepted": 1,
+      "excludedNonFood": 0,
+      "excludedZero": 0,
+      "amount": 8775
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2461",
+      "registryId": "83843592",
+      "version": 1,
+      "originalCount": 2,
+      "accepted": 2,
+      "excludedNonFood": 0,
+      "excludedZero": 0,
+      "amount": 16279.6
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"ФЕНИКС ТМТ\"",
+      "invoice": "1996",
+      "registryId": "83814717",
+      "version": 1,
+      "originalCount": 1,
+      "accepted": 0,
+      "excludedNonFood": 0,
+      "excludedZero": 1,
+      "amount": 0
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611030590199",
+      "registryId": "83797401",
+      "version": 1,
+      "originalCount": 17,
+      "accepted": 14,
+      "excludedNonFood": 1,
+      "excludedZero": 2,
+      "amount": 52164.91
+    }
+  ],
+  "accepted": 45,
+  "amount": 127360.95,
+  "counts": {
+    "mix": 14,
+    "produce": 26,
+    "other": 5
+  },
+  "approvedWidgetCopies": [],
+  "excludedNonFood": 3,
+  "excludedZero": 3,
+  "excludedEgais": 7,
+  "excludedAlcoholOnlyDocuments": [
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"ЛУДИНГ\"",
+      "invoice": "0000193452",
+      "registryId": "83764129",
+      "identity": {
+        "id": "83764129",
+        "inner": "DX001924A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 1,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 21213 Объём: 0.7 л Крепость: 40.0% Импортер: Общество с ограниченной ответственностью \"Коломенский Винно-Коньячный Завод\" Ликер крепкий \"ГАМБИНИ ТРИПЛ СЕК\",бут (0.7 л) (0100606981900000264)",
+          "unit": "бут (0.7 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"ЛУДИНГ\"",
+      "invoice": "0000193451",
+      "registryId": "83764128",
+      "identity": {
+        "id": "83764128",
+        "inner": "DX001923A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 1,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 252 Объём: 0.7 л Крепость: 40.0% Импортер: Общество с ограниченной ответственностью \"Группа ЛАДОГА\" Кальвадос «Пэр Маглуар Фин ВС»,бут (0.7 л) (0100540025230003312)",
+          "unit": "бут (0.7 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126736397",
+      "registryId": "83767134",
+      "identity": {
+        "id": "83767134",
+        "inner": "DX001926A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 2,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 440 Объём: 0.75 л Крепость: 0.6% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино игристое выдержанное брют белое \"Коллексьон\",бут (0.75 л) (0300004290750006338)",
+          "unit": "бут (0.75 л)"
+        },
+        {
+          "line": 2,
+          "name": "i Код вида алкогольной продукции: 4011 Объём: 0.75 л Крепость: 7.5% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино ординарное сухое белое \"Сансер д'Антан\",бут (0.75 л) (0300004290750002635)",
+          "unit": "бут (0.75 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126739370",
+      "registryId": "83767194",
+      "identity": {
+        "id": "83767194",
+        "inner": "DX001927A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 3,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 4061 Объём: 0.75 л Крепость: 13.5% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино выдержанное сухое красное \"Матсу \"Эль Ресио\"\",бут (0.75 л) (0300004290750005478)",
+          "unit": "бут (0.75 л)"
+        },
+        {
+          "line": 2,
+          "name": "i Код вида алкогольной продукции: 4061 Объём: 0.75 л Крепость: 13.5% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино выдержанное сухое красное \"Пенфолдс Бин 28 Шираз\",бут (0.75 л) (0300004290750005938)",
+          "unit": "бут (0.75 л)"
+        },
+        {
+          "line": 3,
+          "name": "i Код вида алкогольной продукции: 237 Объём: 1.0 л Крепость: 40.0% Импортер: Общество с ограниченной ответственностью \"Ритейл Логистик\" Виски ирландский купажированный «ДЖЕМЕСОН»,бут (1 л) (0300009559610000040)",
+          "unit": "бут (1 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126739128",
+      "registryId": "83767195",
+      "identity": {
+        "id": "83767195",
+        "inner": "DX001928A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 1,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 440 Объём: 0.75 л Крепость: 0.6% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино игристое выдержанное брют белое \"Коллексьон\",бут (0.75 л) (0300004290750006338)",
+          "unit": "бут (0.75 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126734010",
+      "registryId": "83767133",
+      "identity": {
+        "id": "83767133",
+        "inner": "DX001925A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 1,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 440 Объём: 0.75 л Крепость: 10.0% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино игристое брют белое \"Бруни Просекко\",бут (0.75 л) (0300004290750007991)",
+          "unit": "бут (0.75 л)"
+        }
+      ]
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611028400199",
+      "registryIds": [
+        "83772813",
+        "83773003"
+      ],
+      "selectedRegistryId": null,
+      "alcoholOnly": true,
+      "disposition": "excluded_alcohol_all_representations",
+      "representations": [
+        {
+          "date": "21.12.2026",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611028400199",
+          "registryId": "83772813",
+          "identity": {
+            "id": "83772813",
+            "inner": "DX001929A"
+          },
+          "version": 1,
+          "originalCount": 1,
+          "disposition": "excluded_alcohol_all_names_explicit",
+          "namesOnlyEvidence": [
+            {
+              "line": 1,
+              "name": "i Код вида алкогольной продукции: 4011 Объём: 1.0 л Крепость: 10.0% Производитель: Общество с ограниченной ответственностью \"Винзавод Юровский\" Вино сухое красное «Мерло»,бут (1 л) (0100606997860000453)",
+              "unit": "бут (1 л)"
+            }
+          ],
+          "acceptedQuantityKnown": false,
+          "acceptedAmountKnown": false,
+          "sourceReadTaskIds": [
+            "registry:83772813:1"
+          ]
+        },
+        {
+          "registryId": "83773003",
+          "identity": {
+            "id": "83773003",
+            "inner": "DX001930A"
+          },
+          "invoice": "9611028400199",
+          "version": 1,
+          "originalCount": 1,
+          "rows": [
+            {
+              "line": 1,
+              "name": "1л Вино сухое красное «Мерло», 11.2% / 1л Вино сухое красное \"Мерло\" 1л, 11%,шт (211691)",
+              "unit": "шт",
+              "qty": 3,
+              "sum": 717,
+              "acceptancePrice": 239,
+              "mix": null,
+              "produce": null,
+              "nonFood": true
+            }
+          ],
+          "sourceReadTaskIds": [
+            "registry:83773003:1",
+            "beta:3f546082-714f-43f3-9db9-0382f364caab:1"
+          ]
+        }
+      ]
+    }
+  ],
+  "closedPeriodsUnchanged": true,
+  "todayExcluded": true,
+  "excludedToday": "2026-12-22",
+  "receiptMergeIdempotent": true,
+  "pricePeriods": [
+    {
+      "period": "2026-12-21",
+      "supplier": "Айш Гарден",
+      "rows": 28,
+      "above": 0,
+      "below": 0,
+      "equal": 26,
+      "unmatched": 2,
+      "overpay": 0
+    }
+  ],
+  "price": {
+    "period": "2026-12-21",
+    "supplier": "Айш Гарден",
+    "rows": 28,
+    "above": 0,
+    "below": 0,
+    "equal": 26,
+    "unmatched": 2,
+    "overpay": 0
+  },
+  "historyCounts": [
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Апельсины,кг. (00000002421)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Баклажаны (импорт),кг. (00000002428)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Батон <Нарезной> 400 гр.,шт. (00000003254)",
+      "previous": 0
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Вешенки,кг. (00000002437)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Капуста белокочанная,кг. (00000002478)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Картофель мини,кг. (00000002493)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Кинза,кг. (00000002500)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Лук красный,кг. (00000002526)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Мандарины,кг. (00000002545)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Огурцы миринда,кг. (00000002571)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Перец сладкий (красный),кг. (00000002587)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Перец сладкий (желтый),кг. (00000002585)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Петрушка листовая,кг. (00000002597)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Руккола 125 гр.,шт. (00000002618)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Салат микс 125 гр.,шт. (00000002645)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Салат Радичио,кг. (00000002647)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Салат Романо (импорт),кг. (00000002648)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Сельдерей стебель,кг. (00000002665)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Томаты на ветке,кг. (00000002681)",
+      "previous": 4
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Томаты розовые,кг. (00000002682)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Укроп свежий,кг. (00000002698)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Шампиньоны,кг. (00000002726)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+      "previous": 4
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Петрушка кудрявая,кг. (00000002596)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+      "previous": 5
+    },
+    {
+      "supplier": "Айш Гарден",
+      "invoice": "УТАГ0003721",
+      "name": "Груши <Конференц>,кг. (00000002464)",
+      "previous": 5
+    }
+  ],
+  "unmatched": [
+    {
+      "registryId": "83790783",
+      "line": 3,
+      "name": "Батон <Нарезной> 400 гр.,шт. (00000003254)",
+      "invoice": "УТАГ0003721",
+      "qty": 5,
+      "unit": "шт.",
+      "actualPrice": 41.1,
+      "reason": "Нет точного совпадения названия и подтверждённого supplier alias для этого SKU. Кандидат в прайсе: строка 326, «Хлеб белый батон 400 г», шт. Совпадение массы, единицы и цены не использовано как доказательство идентичности. Оба SKU батонов сохранены раздельно; фактическая поставка полностью учитывается.",
+      "supplier": "Айш Гарден"
+    },
+    {
+      "registryId": "83790783",
+      "line": 25,
+      "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+      "invoice": "УТАГ0003721",
+      "qty": 10,
+      "unit": "шт.",
+      "actualPrice": 67.5,
+      "reason": "Нет точного совпадения названия и подтверждённого supplier alias для этого SKU. Кандидат в прайсе: строка 327, «Хлеб \"Нарезанный\" 400 г», шт. Совпадение массы, единицы и цены не использовано как доказательство идентичности. Оба SKU батонов сохранены раздельно; фактическая поставка полностью учитывается.",
+      "supplier": "Айш Гарден"
+    }
+  ],
+  "auditDocuments": [
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003721",
+      "registryId": "83790783",
+      "version": 1,
+      "originalCount": 28,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Апельсины,кг. (00000002421)",
+          "unit": "кг.",
+          "qty": 5.4,
+          "sum": 1035.72,
+          "acceptancePrice": 191.8,
+          "mix": null,
+          "produce": "fruit:апельсины",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 12,
+          "sum": 4603.2,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "veg:баклажаны",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 3,
+          "name": "Батон <Нарезной> 400 гр.,шт. (00000003254)",
+          "unit": "шт.",
+          "qty": 5,
+          "sum": 205.5,
+          "acceptancePrice": 41.1,
+          "mix": "sliced_loaf_400",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 4,
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 1.6,
+          "sum": 1200,
+          "acceptancePrice": 750,
+          "mix": null,
+          "produce": "mushroom:вешенки",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 5,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 6.4,
+          "sum": 2630.4,
+          "acceptancePrice": 411,
+          "mix": null,
+          "produce": "fruit:виноград ред глоб",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 6,
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "unit": "кг.",
+          "qty": 3.6,
+          "sum": 157.82,
+          "acceptancePrice": 43.84,
+          "mix": null,
+          "produce": "veg:капуста белокочанная",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 7,
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 5.2,
+          "sum": 569.92,
+          "acceptancePrice": 109.6,
+          "mix": null,
+          "produce": "veg:картофель мини",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 8,
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 226.05,
+          "acceptancePrice": 753.5,
+          "mix": null,
+          "produce": "green:кинза",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 9,
+          "name": "Лук красный,кг. (00000002526)",
+          "unit": "кг.",
+          "qty": 3.2,
+          "sum": 197.28,
+          "acceptancePrice": 61.65,
+          "mix": null,
+          "produce": "veg:лук красный",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 10,
+          "name": "Мандарины,кг. (00000002545)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 1644,
+          "acceptancePrice": 328.8,
+          "mix": null,
+          "produce": "fruit:мандарины",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 11,
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 10.2,
+          "sum": 5310.12,
+          "acceptancePrice": 520.6,
+          "mix": null,
+          "produce": "veg:огурцы",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 12,
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 13.3,
+          "sum": 5101.88,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "veg:перец сладкий красный",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 13,
+          "name": "Перец сладкий (желтый),кг. (00000002585)",
+          "unit": "кг.",
+          "qty": 12.5,
+          "sum": 4795,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "veg:перец сладкий желтый",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 14,
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 383.6,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "green:петрушка листовая",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 15,
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2055.04,
+          "acceptancePrice": 256.88,
+          "mix": null,
+          "produce": "salad:руккола",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 16,
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 1760,
+          "acceptancePrice": 220,
+          "mix": null,
+          "produce": "salad:салат листовой",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 17,
+          "name": "Салат Радичио,кг. (00000002647)",
+          "unit": "кг.",
+          "qty": 0.94,
+          "sum": 837.07,
+          "acceptancePrice": 890.5,
+          "mix": null,
+          "produce": "salad:радиччо",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 18,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 4,
+          "sum": 3562,
+          "acceptancePrice": 890.5,
+          "mix": null,
+          "produce": "salad:романо",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 19,
+          "name": "Сельдерей стебель,кг. (00000002665)",
+          "unit": "кг.",
+          "qty": 2.2,
+          "sum": 512.38,
+          "acceptancePrice": 232.9,
+          "mix": null,
+          "produce": "veg:сельдерей стебель",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 20,
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 3.4,
+          "sum": 838.44,
+          "acceptancePrice": 246.6,
+          "mix": null,
+          "produce": "veg:томаты на ветке",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 21,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 12.3,
+          "sum": 4381.26,
+          "acceptancePrice": 356.2,
+          "mix": null,
+          "produce": "veg:томаты розовые",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 22,
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 20,
+          "sum": 2740,
+          "acceptancePrice": 137,
+          "mix": null,
+          "produce": "veg:томаты черри красные",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 23,
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.1,
+          "sum": 421.96,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "green:укроп",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 24,
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 945.3,
+          "acceptancePrice": 315.1,
+          "mix": null,
+          "produce": "mushroom:шампиньоны",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 25,
+          "name": "Батон <Нарезной> нарезанный 400 гр.,шт. (00000003255)",
+          "unit": "шт.",
+          "qty": 10,
+          "sum": 675,
+          "acceptancePrice": 67.5,
+          "mix": "sliced_loaf_400",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 26,
+          "name": "Петрушка кудрявая,кг. (00000002596)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 270,
+          "acceptancePrice": 900,
+          "mix": null,
+          "produce": "green:петрушка кудрявая",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 27,
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 1164.5,
+          "acceptancePrice": 1164.5,
+          "mix": null,
+          "produce": "salad:лолло росса",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        },
+        {
+          "line": 28,
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 5,
+          "sum": 1918,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "fruit:груша конференц",
+          "nonFood": false,
+          "widgets": [
+            "produce"
+          ],
+          "scope": "produce",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "Акционерное общество \"Московский городской центр дезинфекции\"",
+      "invoice": "14636/4",
+      "registryId": "83815622",
+      "version": 1,
+      "originalCount": 2,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Дезинсекция объектов против тараканов по адресу: Москва г, ул.Садовая-Черногрязская, д.8, стр.7 в декабре 2026 г.,м2 (УТ-00000003)",
+          "unit": "м2",
+          "qty": 877.3,
+          "sum": 6386.16,
+          "acceptancePrice": 7.28,
+          "mix": null,
+          "produce": null,
+          "nonFood": true,
+          "widgets": [],
+          "scope": "excluded",
+          "exclusionReason": "service"
+        },
+        {
+          "line": 2,
+          "name": "Дератизация здания по адресу: Москва г, ул.Садовая-Черногрязская, д.8, стр.7 в декабре 2026 г.,м2 (УТ-00000002)",
+          "unit": "м2",
+          "qty": 877.3,
+          "sum": 5842.09,
+          "acceptancePrice": 6.66,
+          "mix": null,
+          "produce": null,
+          "nonFood": true,
+          "widgets": [],
+          "scope": "excluded",
+          "exclusionReason": "service"
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2462",
+      "registryId": "83842968",
+      "version": 1,
+      "originalCount": 1,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Сыр Князь Игорь со вкусом топлёного молока массовая доля жира в сухом веществе 45%, квадрат 14*14, п,кг (УН-00000676)",
+          "unit": "кг",
+          "qty": 8.125,
+          "sum": 8775,
+          "acceptancePrice": 1080,
+          "mix": "cheese_knyaz_igor",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2461",
+      "registryId": "83843592",
+      "version": 1,
+      "originalCount": 2,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Сыр Моцарелла 125 г (Mozzarella) уп.3кг,шт (УН-00000249)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 11220,
+          "acceptancePrice": 2805,
+          "mix": "mozzarella_125",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+          "unit": "кг",
+          "qty": 2.78,
+          "sum": 5059.6,
+          "acceptancePrice": 1820,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "other"
+          ],
+          "scope": "other",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": []
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ООО \"ФЕНИКС ТМТ\"",
+      "invoice": "1996",
+      "registryId": "83814717",
+      "version": 1,
+      "originalCount": 1,
+      "rows": [],
+      "zeroRows": [
+        {
+          "line": 1,
+          "name": "Кофе в зернах \"NIMEX Gran Selezione\",1кг,кг ()",
+          "ordered": 8,
+          "unit": "кг",
+          "orderedSum": 18000,
+          "accepted": 0
+        }
+      ],
+      "partial": []
+    },
+    {
+      "date": "21.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611030590199",
+      "registryId": "83797401",
+      "version": 1,
+      "originalCount": 17,
+      "rows": [
+        {
+          "line": 1,
+          "name": "~2,5КГ СЫР 60% METRO CHEF ГОЛУБАЯ ПЛЕСЕНЬ БЗМЖ,КГ (94129)",
+          "unit": "КГ",
+          "qty": 2.34,
+          "sum": 3975.68,
+          "acceptancePrice": 1699.01,
+          "mix": "dorblu",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1998.99,
+          "acceptancePrice": 1998.99,
+          "mix": "mayonnaise",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 3,
+          "name": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ,КГ (122602)",
+          "unit": "КГ",
+          "qty": 2,
+          "sum": 1458,
+          "acceptancePrice": 729,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "other"
+          ],
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 4,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 4298,
+          "acceptancePrice": 2149,
+          "mix": "chicken_egg",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 5,
+          "name": "1КГ ТУНЕЦ METRO CHEF В СОБСТВЕННОМ СОКУ ПАУЧ,ШТ (141912)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1498,
+          "acceptancePrice": 749,
+          "mix": "canned_tuna",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 6,
+          "name": "10КГ КЛЮКВА САДОВАЯ БЫСТРОЗАМОРОЖЕННАЯ,ШТ (141920)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 6998,
+          "acceptancePrice": 3499,
+          "mix": "cranberry_frozen",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 9,
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАЛИНА ЗАМ,ШТ (203314)",
+          "unit": "ШТ",
+          "qty": 7,
+          "sum": 5173,
+          "acceptancePrice": 739,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "other"
+          ],
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 10,
+          "name": "1КГ ПЮРЕ ФРУКТОВОЕ AGROBAR МАРАКУЙЯ ЗАМ,ШТ (203335)",
+          "unit": "ШТ",
+          "qty": 7,
+          "sum": 6783,
+          "acceptancePrice": 969,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "other"
+          ],
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 11,
+          "name": "10КГ ЧЕРНИКА БЫСТРОЗАМОРОЖЕННАЯ КОРОБ,ШТ (234928)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 7779.98,
+          "acceptancePrice": 3889.99,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "other"
+          ],
+          "scope": "other",
+          "exclusionReason": null
+        },
+        {
+          "line": 12,
+          "name": "100ШТ ПИКА КОНТИНЕНТПАК УЗЕЛОК 9СМ БАМБУК,шт (247713)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 1368,
+          "acceptancePrice": 114,
+          "mix": null,
+          "produce": null,
+          "nonFood": true,
+          "widgets": [],
+          "scope": "excluded",
+          "exclusionReason": "household"
+        },
+        {
+          "line": 13,
+          "name": "1КГ СЕЛЬДЬ ФИЛЕ МАТИАС ОРИГИНАЛ,ШТ (309723)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 2356,
+          "acceptancePrice": 589,
+          "mix": "herring_matias_1kg",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 14,
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "unit": "ШТ",
+          "qty": 24,
+          "sum": 2157.6,
+          "acceptancePrice": 89.9,
+          "mix": "milk",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 15,
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5388,
+          "acceptancePrice": 449,
+          "mix": "cream_33",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 16,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 1.232,
+          "sum": 1538.77,
+          "acceptancePrice": 1249,
+          "mix": "suluguni",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        },
+        {
+          "line": 17,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 0.61,
+          "sum": 761.89,
+          "acceptancePrice": 1249,
+          "mix": "suluguni",
+          "produce": null,
+          "nonFood": false,
+          "widgets": [
+            "mix"
+          ],
+          "scope": "mix",
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [
+        {
+          "line": 7,
+          "name": "1Л ВОДА BONA AQUA Б/Г ПЭТ,ШТ (200961)",
+          "ordered": 12,
+          "unit": "ШТ",
+          "orderedSum": 672,
+          "accepted": 0
+        },
+        {
+          "line": 8,
+          "name": "1Л ВОДА BONA AQUA ГАЗ ПЭТ,ШТ (200971)",
+          "ordered": 36,
+          "unit": "ШТ",
+          "orderedSum": 2016,
+          "accepted": 0
+        }
+      ],
+      "partial": []
+    }
+  ],
+  "weeklyIndex": {
+    "method": "weekly_docs_equal_prices_v2",
+    "through": "2026-12-20",
+    "unchanged": true
+  },
+  "dailyMix": {
+    "method": "mix_daily_equal_prices_v2",
+    "newPoints": [
+      {
+        "date": "21.12.2026",
+        "dateIso": "2026-12-21",
+        "value": 110.06,
+        "coverage": 66,
+        "compared": 4,
+        "comparedProducts": 4,
+        "newProducts": 0,
+        "newSkus": 0,
+        "totalProducts": 67
+      }
+    ],
+    "previousPointsUnchanged": true
+  }
+}
