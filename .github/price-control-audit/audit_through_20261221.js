@@ -11,7 +11,7 @@ const origin='https://dxbx.ru',ORIGIN=origin,FROM='2026-01-01',START='2026-12-20
 const previousTo='2026-12-20',MAX_TASKS=240;
 const egais=d=>/^TTN[-\s]/i.test(String(d.invoice??d.number??''));
 const annulled=r=>I.norm(r.status)==='аннулирована';
-const safeError=e=>String(e?.message||e).split('\n').slice(0,2).join(' ').slice(0,450);
+const safeError=e=>String(e?.message||e).replace(/\s+/g,' ').slice(0,1200)+' '+(String(e?.stack||'').split('\n').find(x=>x.includes('audit_through_20261221.js'))||'').trim();
 const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const cleanFacts=rows=>(rows||[]).map(r=>[r.line,I.clean(r.name),I.norm(r.unit).replace(/\./g,''),r.qty,r.sum,r.acceptancePrice??null]).sort((a,b)=>a[0]-b[0]);
 const factsEqual=(a,b)=>JSON.stringify(cleanFacts(a))===JSON.stringify(cleanFacts(b));

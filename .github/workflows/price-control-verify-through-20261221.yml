@@ -1,4 +1,5 @@
 name: Price Control Acceptance Through December 21 Audit
+# Preserve full bounded-reader assertion diagnostics for source review.
 on:
   push:
     branches: [main]
