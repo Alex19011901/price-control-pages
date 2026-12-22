@@ -16,6 +16,7 @@ const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
 const cleanFacts=rows=>(rows||[]).map(r=>[r.line,I.clean(r.name),I.norm(r.unit).replace(/\./g,''),r.qty,r.sum,r.acceptancePrice??null]).sort((a,b)=>a[0]-b[0]);
 const factsEqual=(a,b)=>JSON.stringify(cleanFacts(a))===JSON.stringify(cleanFacts(b));
 let lookup;
+const registryTrace=[];
 function capturePrices(detail,view){
  const prices=unitPrices(view),h=view.headers.map(I.norm),ni=h.indexOf('номенклатура'),ui=h.indexOf('ед. изм.'),li=h.indexOf('номер');
  assert.ok(ni>=0&&ui>=0&&li>=0,'EXPLICIT_PRICE_IDENTITY_COLUMNS_MISSING');
@@ -54,7 +55,7 @@ async function fullRegistry(context,desired){
   const period=async()=>{const v=await p.evaluate(()=>[...document.querySelectorAll('input')].filter(e=>e.getBoundingClientRect().width>0&&/^\d{2}\.\d{2}\.\d{4}\s*[-–—]\s*\d{2}\.\d{2}\.\d{4}$/.test(e.value)).map(e=>e.value));assert.equal(new Set(v).size,1,'AUDIT_REGISTRY_AMBIGUOUS_PERIOD');return v[0].split(/\s*[-–—]\s*/).map(day);};
   await p.waitForFunction(()=>[...document.querySelectorAll('input')].some(e=>e.getBoundingClientRect().width>0&&/^\d{2}\.\d{2}\.\d{4}\s*[-–—]\s*\d{2}\.\d{2}\.\d{4}$/.test(e.value)),undefined,{timeout:15000});
   let [from,to]=await period(),extensionError=null;
-  if(from>desired){
+  if(from>desired||to!==TO){
    const initialFrom=from,initialTo=to;
    try{
     // Diagnostic 48989707331 identified the actual dateRangePicker plugin
@@ -69,7 +70,7 @@ async function fullRegistry(context,desired){
      picker.setDateRange(fmt(from),fmt(to));
      if(typeof picker.close==='function')picker.close();
      return true;
-    },{from:desired,to});
+    },{from:desired,to:TO});
     if(!applied)throw Error('REGISTRY_RANGE_WIDGET_UNSUPPORTED');
     let next=await changed;
     if(!next){
@@ -78,20 +79,31 @@ async function fullRegistry(context,desired){
      next=await pending;
     }
     assert.ok(next&&next.ok(),'REGISTRY_RANGE_REQUEST_NOT_CONFIRMED');
-    const updated=await period();assert.ok(updated[0]<=desired&&updated[1]>=initialTo,'REGISTRY_RANGE_NOT_EXTENDED');
+    const updated=await period();assert.ok(updated[0]<=desired&&updated[1]===TO,'REGISTRY_RANGE_NOT_BOUNDED_TO_CUTOFF');
     response=next;[from,to]=updated;
    }catch(e){extensionError=String(e.message||e).split('\n')[0].slice(0,200);from=initialFrom;to=initialTo;console.log('AUDIT_REGISTRY_RANGE_LIMITATION '+JSON.stringify({requestedFrom:desired,coveredFrom:from,coveredTo:to,reason:extensionError}));}
   }
-  const req=response.request(),ct=req.headers()['content-type']||'',body=req.postData(),url=new URL(req.url());
-  assert.equal(url.origin,origin);assert.equal(url.pathname,pathName);assert.ok(body&&ct);
-  const query=/application\/json/i.test(ct)?JSON.parse(body):Object.fromEntries(new URLSearchParams(body));
+  const req=response.request(),ct=req.headers()['content-type']||'',observedBody=req.postData(),url=new URL(req.url());
+  assert.equal(url.origin,origin);assert.equal(url.pathname,pathName);assert.ok(observedBody&&ct);
+  const isJson=/application\/json/i.test(ct),query=isJson?JSON.parse(observedBody):Object.fromEntries(new URLSearchParams(observedBody));
   const size=Number(query.length),start=Number(query.start),draw=Number(query.draw);assert.ok(Number.isInteger(size)&&size>0&&size<=2000&&start===0&&Number.isInteger(draw));
-  assert.equal(String(query.search?.value??query['search[value]']??'').trim(),'');
-  const json=await response.json(),total=validateRows(json);assert.equal(json.data.length,Math.min(size,total));assert.ok(total<=50000);
+  assert.equal(String(query.search?.value??query['search[value]']??'').trim(),'','REGISTRY_SEARCH_FILTER_ACTIVE');
+  const columns=Array.isArray(query.columns)?query.columns.map((c,index)=>({index,data:c.data,name:c.name,orderable:c.orderable})):Object.keys(query).filter(k=>/^columns\[\d+\]\[data\]$/.test(k)).map(k=>{const index=Number(k.match(/^columns\[(\d+)\]/)[1]);return {index,data:query[k],name:query['columns['+index+'][name]'],orderable:query['columns['+index+'][orderable]']};});
+  const innerColumns=columns.filter(c=>c.data==='innerNumber'||c.name==='innerNumber');
+  registryTrace.push({stage:'observed_sort_columns',from,to,size,columns});
+  assert.equal(innerColumns.length,1,'REGISTRY_UNIQUE_INNER_NUMBER_SORT_COLUMN_UNAVAILABLE');
+  const chosen=innerColumns[0];assert.ok(chosen.orderable===true||chosen.orderable==='true','REGISTRY_INNER_NUMBER_COLUMN_NOT_ORDERABLE');
+  let body;
+  if(isJson){const ordered=structuredClone(query);ordered.order=[{column:String(chosen.index),dir:'asc'}];body=JSON.stringify(ordered);}
+  else{const ordered=new URLSearchParams(observedBody);for(const k of [...ordered.keys()])if(/^order\[\d+\]\[/.test(k))ordered.delete(k);ordered.set('order[0][column]',String(chosen.index));ordered.set('order[0][dir]','asc');body=ordered.toString();}
   const headers={'content-type':ct,accept:'application/json',origin,referer:origin+'/index'};for(const k of ['x-requested-with','x-csrf-token','x-xsrf-token'])if(req.headers()[k])headers[k]=req.headers()[k];
+  const firstOrdered=await context.request.post(url.href,{data:paginationBody(body,ct,0,size,draw+1),headers,timeout:30000,maxRedirects:0});
+  let json,total;
+  try{assert.equal(firstOrdered.status(),200,'REGISTRY_STABLE_FIRST_PAGE_HTTP_ERROR');json=await firstOrdered.json();total=validateRows(json);assert.equal(json.data.length,Math.min(size,total),'REGISTRY_STABLE_FIRST_PAGE_INCOMPLETE');assert.ok(total<=50000);}finally{await firstOrdered.dispose();}
   const all=json.data.slice();let pages=1;
-  for(let offset=size;offset<total;offset+=size){const r=await context.request.post(url.href,{data:paginationBody(body,ct,offset,size,draw+pages),headers,timeout:30000,maxRedirects:0});try{assert.equal(r.status(),200);const j=await r.json();validateRows(j,total,Math.min(size,total-offset));all.push(...j.data);pages++;}finally{await r.dispose();}}
-  assert.equal(all.length,total);const rows=all.map(normalizeRow);assert.equal(new Set(rows.map(r=>r.id)).size,total);assert.ok(rows.every(r=>r.iso>=from&&r.iso<=to),'REGISTRY_DATE_FILTER_NOT_VERIFIED');
+  registryTrace.push({stage:'stable_page',offset:0,size,total,received:json.data.length,sortColumn:chosen.data||chosen.name,direction:'asc'});
+  for(let offset=size;offset<total;offset+=size){const r=await context.request.post(url.href,{data:paginationBody(body,ct,offset,size,draw+pages+1),headers,timeout:30000,maxRedirects:0});try{assert.equal(r.status(),200,'REGISTRY_STABLE_PAGE_HTTP_ERROR');const j=await r.json();validateRows(j,total,Math.min(size,total-offset));all.push(...j.data);pages++;registryTrace.push({stage:'stable_page',offset,size,total,received:j.data.length});}finally{await r.dispose();}}
+  assert.equal(all.length,total);const rows=all.map(normalizeRow);assert.equal(new Set(rows.map(r=>r.id)).size,total,'REGISTRY_DUPLICATE_OR_REPEATED_PAGE');assert.equal(new Set(rows.map(r=>r.inner)).size,total,'REGISTRY_DUPLICATE_INTERNAL_NUMBER');assert.ok(rows.every(r=>r.iso>=from&&r.iso<=to),'REGISTRY_DATE_FILTER_NOT_VERIFIED');assert.ok(rows.every((r,i)=>i===0||rows[i-1].inner<r.inner),'REGISTRY_STABLE_INNER_ORDER_NOT_EXECUTED');
   const diagnostics={requestedFrom:desired,from,to,total,pages,complete:from<=desired&&!extensionError,extensionError};
   console.log('AUDIT_REGISTRY_LIST '+JSON.stringify(diagnostics));return {rows,diagnostics};
  }finally{await p.close();}
@@ -310,7 +322,7 @@ async function run(){
  const output=process.env.AUDIT_RESULT_FILE||'/tmp/price-control-through-20261221/price-control-range-actual.json';
  const input=process.env.SOURCE_INVENTORY_FILE||'/tmp/source-inventory/price-control-range-actual.json';
  const state={schema:'price-control-bounded-actual-audit-v1',complete:false,allowsPublication:false,wholeYearAcceptanceVerified:false,sourceCommit:process.env.GITHUB_SHA||null,from:START,to:TO,inventoryFrom:FROM,excludedToday:'2026-12-22',startedAt:new Date().toISOString(),stage:'starting',readings:[],errors:[],fatalErrors:[],docs:[],rawDocs:[],registryInventory:[],betaInventory:[],aliasComparisons:[]};
- fs.mkdirSync(path.dirname(output),{recursive:true});const checkpoint=()=>{state.updatedAt=new Date().toISOString();state.aliasComparisons=aliasComparisons(state.readings);state.selectedTaskCoverage={expected:state.plan?.tasks.length||0,completed:state.readings.length+state.errors.length,successful:state.readings.length,failed:state.errors.length};fs.writeFileSync(output+'.tmp',JSON.stringify(state,null,2)+'\n');fs.renameSync(output+'.tmp',output);};
+ fs.mkdirSync(path.dirname(output),{recursive:true});const checkpoint=()=>{state.registryTrace=registryTrace;state.updatedAt=new Date().toISOString();state.aliasComparisons=aliasComparisons(state.readings);state.selectedTaskCoverage={expected:state.plan?.tasks.length||0,completed:state.readings.length+state.errors.length,successful:state.readings.length,failed:state.errors.length};fs.writeFileSync(output+'.tmp',JSON.stringify(state,null,2)+'\n');fs.renameSync(output+'.tmp',output);};
  let browser,context;
  try{
   checkpoint();const previousText=fs.readFileSync(input,'utf8'),previous=JSON.parse(previousText),saved=baseline(pc);state.previousInventory={runId:50765345345,jsonSha256:hash(previousText),registryRows:previous.registryInventory.length,betaSupplies:previous.betaInventory.length};
