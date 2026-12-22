@@ -1,5 +1,5 @@
 name: Price Control Acceptance Through December 21 Audit
-# Use the observed unique inner-number sort and a strict December21 registry cutoff.
+# Read all declared <=2000 registry records atomically, retaining exact unique-ID coverage.
 on:
   push:
     branches: [main]

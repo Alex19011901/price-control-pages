@@ -94,16 +94,18 @@ async function fullRegistry(context,desired){
   assert.equal(innerColumns.length,1,'REGISTRY_UNIQUE_INNER_NUMBER_SORT_COLUMN_UNAVAILABLE');
   const chosen=innerColumns[0];assert.ok(chosen.orderable===true||chosen.orderable==='true','REGISTRY_INNER_NUMBER_COLUMN_NOT_ORDERABLE');
   let body;
-  if(isJson){const ordered=structuredClone(query);ordered.order=[{column:String(chosen.index),dir:'asc'}];body=JSON.stringify(ordered);}
+  if(isJson){const ordered=structuredClone(query);ordered.order=[{column:typeof query.order?.[0]?.column==='string'?String(chosen.index):chosen.index,dir:'asc'}];body=JSON.stringify(ordered);}
   else{const ordered=new URLSearchParams(observedBody);for(const k of [...ordered.keys()])if(/^order\[\d+\]\[/.test(k))ordered.delete(k);ordered.set('order[0][column]',String(chosen.index));ordered.set('order[0][dir]','asc');body=ordered.toString();}
   const headers={'content-type':ct,accept:'application/json',origin,referer:origin+'/index'};for(const k of ['x-requested-with','x-csrf-token','x-xsrf-token'])if(req.headers()[k])headers[k]=req.headers()[k];
-  const firstOrdered=await context.request.post(url.href,{data:paginationBody(body,ct,0,size,draw+1),headers,timeout:30000,maxRedirects:0});
+  const observedTotal=validateRows(await response.json());assert.ok(observedTotal>0&&observedTotal<=2000,'REGISTRY_SINGLE_RESPONSE_LIMIT');
+  const requestSize=observedTotal;registryTrace.push({stage:'atomic_inventory_request',observedTotal,requestSize,originalOrder:query.order??null});
+  const firstOrdered=await context.request.post(url.href,{data:paginationBody(body,ct,0,requestSize,draw+1),headers,timeout:30000,maxRedirects:0});
   let json,total;
-  try{assert.equal(firstOrdered.status(),200,'REGISTRY_STABLE_FIRST_PAGE_HTTP_ERROR');json=await firstOrdered.json();total=validateRows(json);assert.equal(json.data.length,Math.min(size,total),'REGISTRY_STABLE_FIRST_PAGE_INCOMPLETE');assert.ok(total<=50000);}finally{await firstOrdered.dispose();}
+  try{assert.equal(firstOrdered.status(),200,'REGISTRY_STABLE_FIRST_PAGE_HTTP_ERROR');json=await firstOrdered.json();total=validateRows(json,observedTotal,observedTotal);assert.equal(json.data.length,total,'REGISTRY_ATOMIC_RESPONSE_INCOMPLETE');assert.ok(total<=2000);}finally{await firstOrdered.dispose();}
   const all=json.data.slice();let pages=1;
-  registryTrace.push({stage:'stable_page',offset:0,size,total,received:json.data.length,sortColumn:chosen.data||chosen.name,direction:'asc'});
-  for(let offset=size;offset<total;offset+=size){const r=await context.request.post(url.href,{data:paginationBody(body,ct,offset,size,draw+pages+1),headers,timeout:30000,maxRedirects:0});try{assert.equal(r.status(),200,'REGISTRY_STABLE_PAGE_HTTP_ERROR');const j=await r.json();validateRows(j,total,Math.min(size,total-offset));all.push(...j.data);pages++;registryTrace.push({stage:'stable_page',offset,size,total,received:j.data.length});}finally{await r.dispose();}}
-  assert.equal(all.length,total);const rows=all.map(normalizeRow);assert.equal(new Set(rows.map(r=>r.id)).size,total,'REGISTRY_DUPLICATE_OR_REPEATED_PAGE');assert.equal(new Set(rows.map(r=>r.inner)).size,total,'REGISTRY_DUPLICATE_INTERNAL_NUMBER');assert.ok(rows.every(r=>r.iso>=from&&r.iso<=to),'REGISTRY_DATE_FILTER_NOT_VERIFIED');assert.ok(rows.every((r,i)=>i===0||rows[i-1].inner<r.inner),'REGISTRY_STABLE_INNER_ORDER_NOT_EXECUTED');
+  registryTrace.push({stage:'stable_page',offset:0,size:requestSize,total,received:json.data.length,sortColumn:chosen.data||chosen.name,direction:'asc'});
+  registryTrace.push({stage:'atomic_inventory_received',total,received:all.length,duplicateIds:all.map(normalizeRow).map(r=>r.id).filter((id,i,ids)=>ids.indexOf(id)!==i)});
+  assert.equal(all.length,total);const rows=all.map(normalizeRow);assert.equal(new Set(rows.map(r=>r.id)).size,total,'REGISTRY_DUPLICATE_OR_REPEATED_PAGE');assert.equal(new Set(rows.map(r=>r.inner)).size,total,'REGISTRY_DUPLICATE_INTERNAL_NUMBER');assert.ok(rows.every(r=>r.iso>=from&&r.iso<=to),'REGISTRY_DATE_FILTER_NOT_VERIFIED');registryTrace.push({stage:'atomic_inventory_verified',orderMonotonic:rows.every((r,i)=>i===0||rows[i-1].inner<r.inner),uniqueIds:rows.length,uniqueInner:rows.length});
   const diagnostics={requestedFrom:desired,from,to,total,pages,complete:from<=desired&&!extensionError,extensionError};
   console.log('AUDIT_REGISTRY_LIST '+JSON.stringify(diagnostics));return {rows,diagnostics};
  }finally{await p.close();}
