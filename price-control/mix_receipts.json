@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-22T07:37:41.073Z",
+  "generatedAt": "2026-12-22T12:10:02.947Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-21",
+  "lastSupplyIso": "2026-12-22",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 562,
+  "matchedInvoices": 565,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18761,6 +18761,102 @@
           "sum": 761.89
         }
       ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"ПТК ЭКОР\"",
+      "invoice": "ЭКУТ-070523",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "productId": "salmon_fillet",
+          "name": "Филе Семги (Лосось Атлантический) н/шк 1,3-1,8кг (3-4lb) ТРИМ Д Премиум в/у 1/10кг Чили,кг (УТ-00004354)",
+          "unit": "кг",
+          "qty": 20,
+          "sum": 41584
+        },
+        {
+          "line": 3,
+          "productId": "duck_legs",
+          "name": "Окорочок утиный н/к (на подложке) (6-8кг) Озерка Новые утиные фермы,кг (УТ-0014443)",
+          "unit": "кг",
+          "qty": 19.41,
+          "sum": 10931.52
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД2212/1125",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "beef_eye",
+          "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+          "unit": "кг",
+          "qty": 32.203,
+          "sum": 29806.58
+        },
+        {
+          "line": 2,
+          "productId": "beef_shoulder",
+          "name": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК (КОД 73699) (-18°С),кг (73699)",
+          "unit": "кг",
+          "qty": 20.887,
+          "sum": 18380.56
+        },
+        {
+          "line": 3,
+          "productId": "tuna_saku_aaa",
+          "name": "Тунец филе \"Yellowfin\" Saku 500-800гр в/у AAA IQF Вьетнам (ПУ) (GS) (КОД 54793) (-18°С),кг (54793)",
+          "unit": "кг",
+          "qty": 5.74,
+          "sum": 7087.91
+        },
+        {
+          "line": 9,
+          "productId": "beef_tenderloin",
+          "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+          "unit": "кг",
+          "qty": 30.48,
+          "sum": 69982.19
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611036570199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "ciabatta_frozen",
+          "name": "30Х150Г ХЛЕБ ЕВРОХЛЕБ ЧИАБАТТА КОРОБ ЗАМОРОЗКА,ШТ (140813)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 1299
+        },
+        {
+          "line": 3,
+          "productId": "milk",
+          "name": "975МЛ МОЛОКО У/ПАСТ 1,8% БРЯНСКИЙ МК Б/ЛАКТОЗЫ БЗМЖ,ШТ (248728)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 714
+        },
+        {
+          "line": 4,
+          "productId": "milk",
+          "name": "1Л МОЛОКО У/ПАСТ 3,2% БРЯНСКИЙ МК ГОСТ БЗМЖ,ШТ (668806)",
+          "unit": "ШТ",
+          "qty": 60,
+          "sum": 6540
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -19096,37 +19192,127 @@
           "sum": 7779.98
         }
       ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003738",
+      "version": 1,
+      "items": [
+        {
+          "line": 18,
+          "name": "Физалис 100 гр.,шт. (00000002706)",
+          "unit": "шт.",
+          "qty": 3,
+          "sum": 698.7
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"ПТК ЭКОР\"",
+      "invoice": "ЭКУТ-070523",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "Филе Форели х/к Трим А в/у (10-13кг) ИП Руднева ,кг (УТ-0011525)",
+          "unit": "кг",
+          "qty": 11.115,
+          "sum": 15103.06
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД2212/1125",
+      "version": 1,
+      "items": [
+        {
+          "line": 4,
+          "name": "Какао-порошок с сахаром 1кг Callebaut Франция (CHP-20SICHP-760) (НМ) (КОД 78568) (+18°С),шт (78568)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 1091.57
+        },
+        {
+          "line": 5,
+          "name": "Крахмал кукурузный 1кг/пакет Val'de™ Ок-Групп Россия (КОД 58577) (+18°С),шт (58577)",
+          "unit": "шт",
+          "qty": 5,
+          "sum": 564.37
+        },
+        {
+          "line": 6,
+          "name": "Мороженое Пломбир Ваниль 14% 2,4л/1,27кг БЗМЖ MONTERRA (31022746) (КОД 56478) (-18°С),шт (56478)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 1535.11
+        },
+        {
+          "line": 7,
+          "name": "Мороженое сливочное шоколадное с бельг шок и шок соусом 10,5% 2,4л/1,39кг БЗМЖ Monterra (КОД 56540) (-18°С),шт (56540)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 1814.42
+        },
+        {
+          "line": 8,
+          "name": "Мороженое Сорбет Лимон-лайм Премиум 3кг Айсберри (ВМ-1109) (КОД 11197) (-18°С),шт (11197)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 2434.03
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611036570199",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "name": "470Г ХЛЕБ Д/ТОСТ HARRY'S AMERICAN SANDWICH ПШЕНИЧНЫЙ,ШТ (229047)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 752
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "21.12.2026",
-    "generatedAt": "2026-12-22T07:37:41.073Z",
-    "sourceRunId": 51001561732,
+    "date": "22.12.2026",
+    "generatedAt": "2026-12-22T12:10:02.947Z",
+    "sourceRunId": 51053329091,
     "registry": {
-      "registryRead": 19,
-      "activeRegistry": 19,
+      "registryRead": 20,
+      "activeRegistry": 20,
       "betaOnly": 0,
-      "duplicatesRemoved": 0,
-      "selectedReadTasks": 37,
-      "selectedReadTasksSuccessful": 37,
+      "duplicatesRemoved": 1,
+      "selectedReadTasks": 36,
+      "selectedReadTasksSuccessful": 36,
       "selectedReadErrors": 0,
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-21",
-      "inventoryRows": 1259,
-      "inventoryUniqueIds": 1259,
-      "inventoryUniqueInner": 1259,
+      "inventoryThrough": "2026-12-22",
+      "inventoryRows": 1265,
+      "inventoryUniqueIds": 1265,
+      "inventoryUniqueInner": 1265,
       "inventoryResponses": 1,
-      "betaInventorySupplies": 1048,
-      "actualFactsFrom": "2026-12-20",
-      "actualFactsThrough": "2026-12-21",
+      "betaInventorySupplies": 1054,
+      "actualFactsFrom": "2026-12-21",
+      "actualFactsThrough": "2026-12-22",
       "wholeYearAcceptanceVerified": false,
       "olderFactsReread": false,
       "olderNewOrVersionChangedCandidates": 0,
-      "overlapFoodRowsVerified": 16,
-      "overlapFoodAmountVerified": 21879.68,
-      "nonfoodConflictsResolved": 1,
+      "overlapFoodRowsVerified": 45,
+      "overlapFoodAmountVerified": 127360.95,
+      "previousExactNonfoodResolutionReconfirmed": 1,
+      "exactFoodDuplicateResolution": 1,
       "unresolvedFoodConflicts": 0,
-      "excludedToday": "2026-12-22"
+      "todayIncluded": true,
+      "excludedFrom": "2026-12-23"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

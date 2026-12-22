@@ -1,0 +1,352 @@
+{
+  "schema": "price-control-exact-global-representation-resolution-v1",
+  "sourceRunId": 51053329091,
+  "sourceJsonSha256": "11ca876bf873396201cc9c14cf6c235b994457a1f57bf9857c26543a4bd8caf1",
+  "originalConflict": {
+    "type": "same_version_conflicting_representations",
+    "key": "2026-12-22\u0000known:global\u0000ТД2212/1125",
+    "registryIds": [
+      "83865429",
+      "83886626"
+    ]
+  },
+  "supplierInn": "7721583376",
+  "date": "22.12.2026",
+  "invoice": "ТД2212/1125",
+  "version": 1,
+  "canonicalRegistryId": "83865429",
+  "discardedRegistryId": "83886626",
+  "canonicalIdentity": {
+    "id": "83865429",
+    "inner": "DX001940A"
+  },
+  "discardedIdentity": {
+    "id": "83886626",
+    "inner": "DX001941A"
+  },
+  "canonicalSupplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+  "discardedSupplier": "ООО \"ТД \"ГЛОБАЛ ФУДС\"",
+  "reason": "Same supplier INN, invoice, date, version and all nine exact line/SKU/unit/quantity/sum/acceptance-price tuples. Each ID is independently read through Registry and Beta. Names differ only by repeated SKU labels, explicit storage-temperature suffixes and letter case. Use the existing dedupeExactGlobal preference for the detailed supplier/name representation; do not combine quantities.",
+  "sourceReadTaskIds": [
+    "registry:83865429:1",
+    "registry:83886626:1",
+    "beta:bab511b9-5713-45b1-a64a-08d39a2ac208:1",
+    "beta:759d2d8f-bc2c-4844-828c-3f9a898c1f8c:1"
+  ],
+  "rowProof": [
+    {
+      "line": 1,
+      "sku": "80809",
+      "fullName": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+      "shortName": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР),кг (80809)",
+      "removedExplicitCode": "(КОД 80809)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "кг",
+      "qty": 32.203,
+      "sum": 29806.58,
+      "acceptancePrice": 925.58
+    },
+    {
+      "line": 2,
+      "sku": "73699",
+      "fullName": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК (КОД 73699) (-18°С),кг (73699)",
+      "shortName": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК,кг (73699)",
+      "removedExplicitCode": "(КОД 73699)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "кг",
+      "qty": 20.887,
+      "sum": 18380.56,
+      "acceptancePrice": 880
+    },
+    {
+      "line": 3,
+      "sku": "54793",
+      "fullName": "Тунец филе \"Yellowfin\" Saku 500-800гр в/у AAA IQF Вьетнам (ПУ) (GS) (КОД 54793) (-18°С),кг (54793)",
+      "shortName": "Тунец филе \"Yellowfin\" Saku 500-800гр в/у AAA IQF Вьетнам (ПУ) (GS),кг (54793)",
+      "removedExplicitCode": "(КОД 54793)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "кг",
+      "qty": 5.74,
+      "sum": 7087.91,
+      "acceptancePrice": 1234.83
+    },
+    {
+      "line": 4,
+      "sku": "78568",
+      "fullName": "Какао-порошок с сахаром 1кг Callebaut Франция (CHP-20SICHP-760) (НМ) (КОД 78568) (+18°С),шт (78568)",
+      "shortName": "Какао-порошок с сахаром 1кг Callebaut Франция (CHP-20SICHP-760) (НМ),шт (78568)",
+      "removedExplicitCode": "(КОД 78568)",
+      "removedStorageLabel": "(+18°С)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1091.57,
+      "acceptancePrice": 1091.57
+    },
+    {
+      "line": 5,
+      "sku": "58577",
+      "fullName": "Крахмал кукурузный 1кг/пакет Val'de™ Ок-Групп Россия (КОД 58577) (+18°С),шт (58577)",
+      "shortName": "Крахмал кукурузный 1кг/пакет Val'de™ Ок-Групп Россия,шт (58577)",
+      "removedExplicitCode": "(КОД 58577)",
+      "removedStorageLabel": "(+18°С)",
+      "unit": "шт",
+      "qty": 5,
+      "sum": 564.37,
+      "acceptancePrice": 112.87
+    },
+    {
+      "line": 6,
+      "sku": "56478",
+      "fullName": "Мороженое Пломбир Ваниль 14% 2,4л/1,27кг БЗМЖ MONTERRA (31022746) (КОД 56478) (-18°С),шт (56478)",
+      "shortName": "Мороженое Пломбир Ваниль 14% 2,4л/1,27кг БЗМЖ Monterra (31022746),шт (56478)",
+      "removedExplicitCode": "(КОД 56478)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1535.11,
+      "acceptancePrice": 1535.11
+    },
+    {
+      "line": 7,
+      "sku": "56540",
+      "fullName": "Мороженое сливочное шоколадное с бельг шок и шок соусом 10,5% 2,4л/1,39кг БЗМЖ Monterra (КОД 56540) (-18°С),шт (56540)",
+      "shortName": "Мороженое сливочное шоколадное с бельг шок и шок соусом 10,5% 2,4л/1,39кг БЗМЖ Monterra,шт (56540)",
+      "removedExplicitCode": "(КОД 56540)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1814.42,
+      "acceptancePrice": 1814.42
+    },
+    {
+      "line": 8,
+      "sku": "11197",
+      "fullName": "Мороженое Сорбет Лимон-лайм Премиум 3кг Айсберри (ВМ-1109) (КОД 11197) (-18°С),шт (11197)",
+      "shortName": "Мороженое Сорбет Лимон-лайм Премиум 3кг Айсберри (ВМ-1109),шт (11197)",
+      "removedExplicitCode": "(КОД 11197)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 2434.03,
+      "acceptancePrice": 2434.03
+    },
+    {
+      "line": 9,
+      "sku": "39613",
+      "fullName": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+      "shortName": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР),кг (39613)",
+      "removedExplicitCode": "(КОД 39613)",
+      "removedStorageLabel": "(-18°С)",
+      "unit": "кг",
+      "qty": 30.48,
+      "sum": 69982.19,
+      "acceptancePrice": 2296
+    }
+  ],
+  "canonicalFacts": [
+    {
+      "line": 1,
+      "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР)(КОД 80809) (-18°С),кг (80809)",
+      "unit": "кг",
+      "qty": 32.203,
+      "sum": 29806.58,
+      "acceptancePrice": 925.58,
+      "mix": "beef_eye",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 2,
+      "name": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК (КОД 73699) (-18°С),кг (73699)",
+      "unit": "кг",
+      "qty": 20.887,
+      "sum": 18380.56,
+      "acceptancePrice": 880,
+      "mix": "beef_shoulder",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 3,
+      "name": "Тунец филе \"Yellowfin\" Saku 500-800гр в/у AAA IQF Вьетнам (ПУ) (GS) (КОД 54793) (-18°С),кг (54793)",
+      "unit": "кг",
+      "qty": 5.74,
+      "sum": 7087.91,
+      "acceptancePrice": 1234.83,
+      "mix": "tuna_saku_aaa",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 4,
+      "name": "Какао-порошок с сахаром 1кг Callebaut Франция (CHP-20SICHP-760) (НМ) (КОД 78568) (+18°С),шт (78568)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1091.57,
+      "acceptancePrice": 1091.57,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 5,
+      "name": "Крахмал кукурузный 1кг/пакет Val'de™ Ок-Групп Россия (КОД 58577) (+18°С),шт (58577)",
+      "unit": "шт",
+      "qty": 5,
+      "sum": 564.37,
+      "acceptancePrice": 112.87,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 6,
+      "name": "Мороженое Пломбир Ваниль 14% 2,4л/1,27кг БЗМЖ MONTERRA (31022746) (КОД 56478) (-18°С),шт (56478)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1535.11,
+      "acceptancePrice": 1535.11,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 7,
+      "name": "Мороженое сливочное шоколадное с бельг шок и шок соусом 10,5% 2,4л/1,39кг БЗМЖ Monterra (КОД 56540) (-18°С),шт (56540)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1814.42,
+      "acceptancePrice": 1814.42,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 8,
+      "name": "Мороженое Сорбет Лимон-лайм Премиум 3кг Айсберри (ВМ-1109) (КОД 11197) (-18°С),шт (11197)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 2434.03,
+      "acceptancePrice": 2434.03,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 9,
+      "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+      "unit": "кг",
+      "qty": 30.48,
+      "sum": 69982.19,
+      "acceptancePrice": 2296,
+      "mix": "beef_tenderloin",
+      "produce": null,
+      "nonFood": false
+    }
+  ],
+  "aliasFacts": [
+    {
+      "line": 1,
+      "name": "Говядина глазной мускул нар/ч бедра б/к ~25кг/кор Quality Beef™ №4413 Бразилия (КОР),кг (80809)",
+      "unit": "кг",
+      "qty": 32.203,
+      "sum": 29806.58,
+      "acceptancePrice": 925.58,
+      "mix": "beef_eye",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 2,
+      "name": "Говядина лопатка б/к ~6кг в/у кат А Фермерский бычок™ Мираторг Брянская МК,кг (73699)",
+      "unit": "кг",
+      "qty": 20.887,
+      "sum": 18380.56,
+      "acceptancePrice": 880,
+      "mix": "beef_shoulder",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 3,
+      "name": "Тунец филе \"Yellowfin\" Saku 500-800гр в/у AAA IQF Вьетнам (ПУ) (GS),кг (54793)",
+      "unit": "кг",
+      "qty": 5.74,
+      "sum": 7087.91,
+      "acceptancePrice": 1234.83,
+      "mix": "tuna_saku_aaa",
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 4,
+      "name": "Какао-порошок с сахаром 1кг Callebaut Франция (CHP-20SICHP-760) (НМ),шт (78568)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1091.57,
+      "acceptancePrice": 1091.57,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 5,
+      "name": "Крахмал кукурузный 1кг/пакет Val'de™ Ок-Групп Россия,шт (58577)",
+      "unit": "шт",
+      "qty": 5,
+      "sum": 564.37,
+      "acceptancePrice": 112.87,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 6,
+      "name": "Мороженое Пломбир Ваниль 14% 2,4л/1,27кг БЗМЖ Monterra (31022746),шт (56478)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1535.11,
+      "acceptancePrice": 1535.11,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 7,
+      "name": "Мороженое сливочное шоколадное с бельг шок и шок соусом 10,5% 2,4л/1,39кг БЗМЖ Monterra,шт (56540)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 1814.42,
+      "acceptancePrice": 1814.42,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 8,
+      "name": "Мороженое Сорбет Лимон-лайм Премиум 3кг Айсберри (ВМ-1109),шт (11197)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 2434.03,
+      "acceptancePrice": 2434.03,
+      "mix": null,
+      "produce": null,
+      "nonFood": false
+    },
+    {
+      "line": 9,
+      "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР),кг (39613)",
+      "unit": "кг",
+      "qty": 30.48,
+      "sum": 69982.19,
+      "acceptancePrice": 2296,
+      "mix": "beef_tenderloin",
+      "produce": null,
+      "nonFood": false
+    }
+  ],
+  "originalSourceUnmodified": true,
+  "sourceWorkflowConclusion": "failure",
+  "genericToleranceAdded": false,
+  "normalizedSourceSha256": "477f6dfd3539b1b8b018fb9ec28747c5f1f1e133981d48449347e9c80d3496d2"
+}

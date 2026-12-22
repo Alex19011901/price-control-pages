@@ -7998,6 +7998,235 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003738",
+      "supplyDate": "22.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+      "sourceValidDate": "22.12.2026",
+      "rows": [
+        {
+          "name": "Базилик зеленый",
+          "unit": "кг.",
+          "price": 2740,
+          "priceSourceName": "Базилик зеленый",
+          "sourceRow": 86,
+          "sourceUnit": "кг",
+          "sourcePrice": 2740,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 435,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "sourcePrice": 435,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Имбирь (корень)",
+          "unit": "кг.",
+          "price": 452.1,
+          "priceSourceName": "Имбирь",
+          "sourceRow": 20,
+          "sourceUnit": "кг",
+          "sourcePrice": 452.1,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 452.1,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "sourcePrice": 452.1,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Картофель мини",
+          "unit": "кг.",
+          "price": 102.75,
+          "priceSourceName": "Картофель мини",
+          "sourceRow": 27,
+          "sourceUnit": "кг",
+          "sourcePrice": 102.75000000000001,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Лимоны",
+          "unit": "кг.",
+          "price": 301.4,
+          "priceSourceName": "Лимоны",
+          "sourceRow": 109,
+          "sourceUnit": "кг",
+          "sourcePrice": 301.40000000000003,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Морковь",
+          "unit": "кг.",
+          "price": 54.8,
+          "priceSourceName": "Морковь",
+          "sourceRow": 36,
+          "sourceUnit": "кг",
+          "sourcePrice": 54.800000000000004,
+          "matchMethod": "exact_name_and_unit",
+          "factor": 1
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 616.5,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "sourcePrice": 616.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Редис красный",
+          "unit": "кг.",
+          "price": 232.9,
+          "priceSourceName": "Редис красный",
+          "sourceRow": 53,
+          "sourceUnit": "кг",
+          "sourcePrice": 232.9,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Руккола 125 гр.",
+          "unit": "шт.",
+          "price": 291.13,
+          "priceSourceName": "Салат руккола 125 гр",
+          "sourceRow": 73,
+          "sourceUnit": "кг",
+          "sourcePrice": 2329,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 0.125
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 70,
+          "sourceUnit": "шт",
+          "sourcePrice": 256.88,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 356.2,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 47,
+          "sourceUnit": "кг",
+          "sourcePrice": 356.20000000000005,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Шпинат свежий",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Шпинат",
+          "sourceRow": 75,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Голубика свежая, кг",
+          "unit": "кг.",
+          "price": 2740,
+          "priceSourceName": "Голубика",
+          "sourceRow": 121,
+          "sourceUnit": "кг",
+          "sourcePrice": 2740,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2466,
+          "priceSourceName": "Клубника",
+          "sourceRow": 122,
+          "sourceUnit": "кг",
+          "sourcePrice": 2466,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Физалис 100 гр.",
+          "unit": "шт.",
+          "price": 232.9,
+          "priceSourceName": "Физалис (100г)",
+          "sourceRow": 58,
+          "sourceUnit": "кг",
+          "sourcePrice": 2329,
+          "matchMethod": "verified_explicit_identical_100g_pack_kg_to_piece",
+          "factor": 0.1
+        },
+        {
+          "name": "Салат Лолло Россо кг.",
+          "unit": "кг.",
+          "price": 1918,
+          "priceSourceName": "Салат Лолло Росса",
+          "sourceRow": 68,
+          "sourceUnit": "кг",
+          "sourcePrice": 1918.0000000000002,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Фенхель",
+          "unit": "кг.",
+          "price": 950,
+          "priceSourceName": "Фенхель",
+          "sourceRow": 60,
+          "sourceUnit": "кг",
+          "sourcePrice": 950,
+          "matchMethod": "exact_name_and_unit",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

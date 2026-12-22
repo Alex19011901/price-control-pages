@@ -1,0 +1,669 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+  "sourceValidDate": "22.12.2026",
+  "originalSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "rows": [
+    {
+      "registryId": "83920410",
+      "line": 1,
+      "sku": "00000002426",
+      "receiptName": "Базилик зеленый,кг. (00000002426)",
+      "receiptUnit": "кг.",
+      "sourceRow": 86,
+      "name": "Базилик зеленый",
+      "unit": "кг",
+      "price": 2740,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002426, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002426",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A86",
+        "unit": "Лист_1!M86",
+        "price": "Лист_1!N86"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 2,
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт),кг. (00000002428)",
+      "receiptUnit": "кг.",
+      "sourceRow": 19,
+      "name": "Баклажаны",
+      "unit": "кг",
+      "price": 383.6,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002428, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002428",
+          "priorMatchMethod": "exact supplier alias"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002428",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A19",
+        "unit": "Лист_1!M19",
+        "price": "Лист_1!N19"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 3,
+      "sku": "00000002464",
+      "receiptName": "Груши <Конференц>,кг. (00000002464)",
+      "receiptUnit": "кг.",
+      "sourceRow": 106,
+      "name": "Груша конференц",
+      "unit": "кг",
+      "price": 435,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002464, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002464",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002464",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A106",
+        "unit": "Лист_1!M106",
+        "price": "Лист_1!N106"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 4,
+      "sku": "00000002472",
+      "receiptName": "Имбирь (корень),кг. (00000002472)",
+      "receiptUnit": "кг.",
+      "sourceRow": 20,
+      "name": "Имбирь",
+      "unit": "кг",
+      "price": 452.1,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002472, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002472",
+          "priorMatchMethod": "exact normalized name or documented explicit alias"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A20",
+        "unit": "Лист_1!M20",
+        "price": "Лист_1!N20"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 5,
+      "sku": "00000002477",
+      "receiptName": "Кабачки,кг. (00000002477)",
+      "receiptUnit": "кг.",
+      "sourceRow": 21,
+      "name": "Кабачки",
+      "unit": "кг",
+      "price": 452.1,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002477, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002477",
+          "priorMatchMethod": "exact name and unit"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A21",
+        "unit": "Лист_1!M21",
+        "price": "Лист_1!N21"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 6,
+      "sku": "00000002493",
+      "receiptName": "Картофель мини,кг. (00000002493)",
+      "receiptUnit": "кг.",
+      "sourceRow": 27,
+      "name": "Картофель мини",
+      "unit": "кг",
+      "price": 102.75000000000001,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002493, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002493",
+          "priorMatchMethod": "exact normalized name or documented explicit alias"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002493",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A27",
+        "unit": "Лист_1!M27",
+        "price": "Лист_1!N27"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 7,
+      "sku": "00000002500",
+      "receiptName": "Кинза,кг. (00000002500)",
+      "receiptUnit": "кг.",
+      "sourceRow": 13,
+      "name": "Кинза",
+      "unit": "кг",
+      "price": 1164.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002500, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002500",
+          "priorMatchMethod": "exact name"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002500",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A13",
+        "unit": "Лист_1!M13",
+        "price": "Лист_1!N13"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 8,
+      "sku": "00000002515",
+      "receiptName": "Лимоны,кг. (00000002515)",
+      "receiptUnit": "кг.",
+      "sourceRow": 109,
+      "name": "Лимоны",
+      "unit": "кг",
+      "price": 301.40000000000003,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002515, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002515",
+          "priorMatchMethod": "exact normalized name or documented explicit alias"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A109",
+        "unit": "Лист_1!M109",
+        "price": "Лист_1!N109"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 9,
+      "sku": "00000002551",
+      "receiptName": "Морковь,кг. (00000002551)",
+      "receiptUnit": "кг.",
+      "sourceRow": 36,
+      "name": "Морковь",
+      "unit": "кг",
+      "price": 54.800000000000004,
+      "factor": 1,
+      "matchMethod": "exact_name_and_unit",
+      "identityEvidence": "Точные название товара и единица после NFC, выравнивания регистра/пробелов и точки единицы. Слова, марка, сорт, фасовка и пунктуация наименования не заменялись. Цена не использовалась для выбора.",
+      "approvalProvenance": [],
+      "sourceCellRefs": {
+        "name": "Лист_1!A36",
+        "unit": "Лист_1!M36",
+        "price": "Лист_1!N36"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 10,
+      "sku": "00000002571",
+      "receiptName": "Огурцы миринда,кг. (00000002571)",
+      "receiptUnit": "кг.",
+      "sourceRow": 40,
+      "name": "Огурцы Миринда",
+      "unit": "кг",
+      "price": 616.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002571, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002571",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002571",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A40",
+        "unit": "Лист_1!M40",
+        "price": "Лист_1!N40"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 11,
+      "sku": "00000002605",
+      "receiptName": "Редис красный,кг. (00000002605)",
+      "receiptUnit": "кг.",
+      "sourceRow": 53,
+      "name": "Редис красный",
+      "unit": "кг",
+      "price": 232.9,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002605, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002605",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261220_selected.json",
+          "sha256": "11a828bcf70b0a69758b7e1faae2d65884c334cab6627d621da57953634f63c9",
+          "sku": "00000002605",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A53",
+        "unit": "Лист_1!M53",
+        "price": "Лист_1!N53"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 12,
+      "sku": "00000002618",
+      "receiptName": "Руккола 125 гр.,шт. (00000002618)",
+      "receiptUnit": "шт.",
+      "sourceRow": 73,
+      "name": "Салат руккола 125 гр",
+      "unit": "кг",
+      "price": 2329,
+      "factor": 0.125,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002618, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002618",
+          "priorMatchMethod": "confirmed exact 125 g pack"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002618",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A73",
+        "unit": "Лист_1!M73",
+        "price": "Лист_1!N73"
+      },
+      "conversionEvidence": {
+        "receipt": "Руккола 125 гр.,шт. (00000002618)",
+        "source": "Салат руккола 125 гр",
+        "explanation": "Сохранено ранее подтверждённое преобразование именно этих наименований/фасовок и единиц: цена за кг умножается на 0.125 для сравнения с ценой за шт.. Обе идентичности и единицы перепроверены в новой Приёмке и новом прайсе; фактическое количество не меняется. Старые цена и количество в расчёт не переносились."
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 13,
+      "sku": "00000002645",
+      "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
+      "receiptUnit": "шт.",
+      "sourceRow": 70,
+      "name": "Салат микс 125 гр",
+      "unit": "шт",
+      "price": 256.88,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002645, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002645",
+          "priorMatchMethod": "verified identical 125 g packaging and unit"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002645",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A70",
+        "unit": "Лист_1!M70",
+        "price": "Лист_1!N70"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 14,
+      "sku": "00000002682",
+      "receiptName": "Томаты розовые,кг. (00000002682)",
+      "receiptUnit": "кг.",
+      "sourceRow": 47,
+      "name": "Помидоры Розовые",
+      "unit": "кг",
+      "price": 356.20000000000005,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002682, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002682",
+          "priorMatchMethod": "exact normalized name or documented explicit alias"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261220_selected.json",
+          "sha256": "11a828bcf70b0a69758b7e1faae2d65884c334cab6627d621da57953634f63c9",
+          "sku": "00000002682",
+          "priorMatchMethod": "exact normalized name or documented explicit alias"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002682",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A47",
+        "unit": "Лист_1!M47",
+        "price": "Лист_1!N47"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 15,
+      "sku": "00000002730",
+      "receiptName": "Шпинат свежий,кг. (00000002730)",
+      "receiptUnit": "кг.",
+      "sourceRow": 75,
+      "name": "Шпинат",
+      "unit": "кг",
+      "price": 1164.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002730, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002730",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A75",
+        "unit": "Лист_1!M75",
+        "price": "Лист_1!N75"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 16,
+      "sku": "00000002448",
+      "receiptName": "Голубика свежая, кг,кг. (00000002448)",
+      "receiptUnit": "кг.",
+      "sourceRow": 121,
+      "name": "Голубика",
+      "unit": "кг",
+      "price": 2740,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002448, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002448",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261220_selected.json",
+          "sha256": "11a828bcf70b0a69758b7e1faae2d65884c334cab6627d621da57953634f63c9",
+          "sku": "00000002448",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A121",
+        "unit": "Лист_1!M121",
+        "price": "Лист_1!N121"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 17,
+      "sku": "00000002502",
+      "receiptName": "Клубника свежая,кг. (00000002502)",
+      "receiptUnit": "кг.",
+      "sourceRow": 122,
+      "name": "Клубника",
+      "unit": "кг",
+      "price": 2466,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002502, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002502",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261220_selected.json",
+          "sha256": "11a828bcf70b0a69758b7e1faae2d65884c334cab6627d621da57953634f63c9",
+          "sku": "00000002502",
+          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A122",
+        "unit": "Лист_1!M122",
+        "price": "Лист_1!N122"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 18,
+      "sku": "00000002706",
+      "receiptName": "Физалис 100 гр.,шт. (00000002706)",
+      "receiptUnit": "шт.",
+      "sourceRow": 58,
+      "name": "Физалис (100г)",
+      "unit": "кг",
+      "price": 2329,
+      "factor": 0.1,
+      "matchMethod": "verified_explicit_identical_100g_pack_kg_to_piece",
+      "identityEvidence": "Физалис указан в обоих названиях без отличающегося сорта или бренда; оба названия явно содержат 100 г. В новом прайсе одна строка физалиса: A58, упаковка 100 г, M58 — кг. Это точная единица той же фасовки. Цена Приёмки не использовалась для выбора исходной строки.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+          "sha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+          "cells": [
+            "Лист_1!A58",
+            "Лист_1!M58",
+            "Лист_1!N58"
+          ],
+          "directOpenpyxlVerified": true
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
+          "sha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
+          "sourceRow": 58
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261222_work/audit_actual_51053329091.json",
+          "sha256": "11ca876bf873396201cc9c14cf6c235b994457a1f57bf9857c26543a4bd8caf1",
+          "registryId": "83920410",
+          "line": 18,
+          "identicalReadingTaskIds": [
+            "registry:83920410:1",
+            "registry:83920410:2",
+            "beta:490491b5-3090-4dee-92d1-4ade720d53f4:1",
+            "beta:490491b5-3090-4dee-92d1-4ade720d53f4:2"
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A58",
+        "unit": "Лист_1!M58",
+        "price": "Лист_1!N58"
+      },
+      "conversionEvidence": {
+        "receipt": "Физалис 100 гр.,шт. (00000002706)",
+        "source": "Физалис (100г)",
+        "explanation": "В Приёмке «Физалис 100 гр.» принят штуками, а исходная строка прайса «Физалис (100г)» указана за килограмм. Одинаковая явно указанная фасовка 100 г = 0.1 кг: 2329 ₽/кг × 0.1 кг/шт = 232.90 ₽/шт. Фактическое количество 3 шт. и сумма 698.70 ₽ сохраняются без пересчёта; коэффициент применяется только к цене прайса."
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 19,
+      "sku": "00000002644",
+      "receiptName": "Салат Лолло Россо кг.,кг. (00000002644)",
+      "receiptUnit": "кг.",
+      "sourceRow": 68,
+      "name": "Салат Лолло Росса",
+      "unit": "кг",
+      "price": 1918.0000000000002,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+      "identityEvidence": "Тот же подтверждённый SKU 00000002644, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
+          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
+          "sku": "00000002644",
+          "priorMatchMethod": "verified supplier alias"
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261221_work/stage/price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002644",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A68",
+        "unit": "Лист_1!M68",
+        "price": "Лист_1!N68"
+      },
+      "invoice": "УТАГ0003738"
+    },
+    {
+      "registryId": "83920410",
+      "line": 20,
+      "sku": "00000002704",
+      "receiptName": "Фенхель,кг. (00000002704)",
+      "receiptUnit": "кг.",
+      "sourceRow": 60,
+      "name": "Фенхель",
+      "unit": "кг",
+      "price": 950,
+      "factor": 1,
+      "matchMethod": "exact_name_and_unit",
+      "identityEvidence": "Точные название товара и единица после NFC, выравнивания регистра/пробелов и точки единицы. Слова, марка, сорт, фасовка и пунктуация наименования не заменялись. Цена не использовалась для выбора.",
+      "approvalProvenance": [],
+      "sourceCellRefs": {
+        "name": "Лист_1!A60",
+        "unit": "Лист_1!M60",
+        "price": "Лист_1!N60"
+      },
+      "invoice": "УТАГ0003738"
+    }
+  ],
+  "unmatched": [],
+  "receiptAuditRunId": 51053329091
+}

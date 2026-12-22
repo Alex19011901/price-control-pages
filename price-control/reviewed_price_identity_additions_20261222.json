@@ -1,0 +1,93 @@
+{
+  "schema": "price-control-price-identity-additions-20261222-v1",
+  "targetDateIso": "2026-12-22",
+  "reviewed": true,
+  "reviewScope": "One exact acceptance row and one explicitly identical 100g source pack; no generic fuzzy or SKU-normalization rule is added.",
+  "sourceActualAudit": {
+    "path": "/workspace/scratch/79ff59fd8c17/import_20261222_work/audit_actual_51053329091.json",
+    "sha256": "11ca876bf873396201cc9c14cf6c235b994457a1f57bf9857c26543a4bd8caf1",
+    "runId": 51053329091,
+    "complete": false,
+    "unresolvedConflictOutsideThisInvoice": true
+  },
+  "sourcePrice": {
+    "supplier": "Айш Гарден",
+    "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+    "sourceValidDate": "22.12.2026",
+    "originalSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+    "originalPath": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+    "tablePath": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
+    "tableSha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
+    "sheet": "Лист_1",
+    "sourceNameColumn": "A",
+    "sourceUnitColumn": "M",
+    "sourcePriceColumn": "N"
+  },
+  "sourceWorkbookChanged": false,
+  "independentReviewerConfirmed": true,
+  "rules": [
+    {
+      "family": "aish",
+      "date": "22.12.2026",
+      "registryId": "83920410",
+      "invoice": "УТАГ0003738",
+      "version": 1,
+      "line": 18,
+      "sku": "00000002706",
+      "receiptName": "Физалис 100 гр.,шт. (00000002706)",
+      "actualFacts": {
+        "unit": "шт.",
+        "qty": 3,
+        "sum": 698.7,
+        "acceptancePrice": 232.9
+      },
+      "sourceRow": 58,
+      "sourceName": "Физалис (100г)",
+      "sourceNameRaw": "Физалис  (100г)",
+      "sourceUnit": "кг",
+      "sourcePrice": 2329.0,
+      "factor": 0.1,
+      "matchMethod": "verified_explicit_identical_100g_pack_kg_to_piece",
+      "identityEvidence": "Физалис указан в обоих названиях без отличающегося сорта или бренда; оба названия явно содержат 100 г. В новом прайсе одна строка физалиса: A58, упаковка 100 г, M58 — кг. Это точная единица той же фасовки. Цена Приёмки не использовалась для выбора исходной строки.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+          "sha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+          "cells": [
+            "Лист_1!A58",
+            "Лист_1!M58",
+            "Лист_1!N58"
+          ],
+          "directOpenpyxlVerified": true
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
+          "sha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
+          "sourceRow": 58
+        },
+        {
+          "path": "/workspace/scratch/79ff59fd8c17/import_20261222_work/audit_actual_51053329091.json",
+          "sha256": "11ca876bf873396201cc9c14cf6c235b994457a1f57bf9857c26543a4bd8caf1",
+          "registryId": "83920410",
+          "line": 18,
+          "identicalReadingTaskIds": [
+            "registry:83920410:1",
+            "registry:83920410:2",
+            "beta:490491b5-3090-4dee-92d1-4ade720d53f4:1",
+            "beta:490491b5-3090-4dee-92d1-4ade720d53f4:2"
+          ]
+        }
+      ],
+      "conversionEvidence": {
+        "receipt": "Физалис 100 гр.,шт. (00000002706)",
+        "source": "Физалис (100г)",
+        "explanation": "В Приёмке «Физалис 100 гр.» принят штуками, а исходная строка прайса «Физалис (100г)» указана за килограмм. Одинаковая явно указанная фасовка 100 г = 0.1 кг: 2329 ₽/кг × 0.1 кг/шт = 232.90 ₽/шт. Фактическое количество 3 шт. и сумма 698.70 ₽ сохраняются без пересчёта; коэффициент применяется только к цене прайса."
+      }
+    }
+  ],
+  "parentConfirmedExactScopedConversion": true,
+  "reviewConfirmations": {
+    "parent": "Confirmed the exact A58/M58/N58 mapping,100g pack and factor0.1 for canonical line18; preserve accepted3pcs/698.70.",
+    "independentReviewer": "price_identity_check directly read original XLSX and all four acceptance readings; confirmed exact pack identity and independent Decimal arithmetic."
+  }
+}
