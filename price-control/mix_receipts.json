@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-22T12:10:02.947Z",
+  "generatedAt": "2026-12-23T12:10:22.430Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-22",
+  "lastSupplyIso": "2026-12-23",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 565,
+  "matchedInvoices": 567,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18764,6 +18764,22 @@
     },
     {
       "date": "22.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2486",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "brie_camembert",
+          "name": "Сыр бри мягкий с белой плесенью 1 кг,кг (УН-00000630)",
+          "unit": "кг",
+          "qty": 4.618,
+          "sum": 8312.4
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
       "supplier": "ООО \"ПТК ЭКОР\"",
       "invoice": "ЭКУТ-070523",
       "version": 1,
@@ -18855,6 +18871,38 @@
           "unit": "ШТ",
           "qty": 60,
           "sum": 6540
+        }
+      ]
+    },
+    {
+      "date": "23.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611040170199",
+      "version": 1,
+      "items": [
+        {
+          "line": 3,
+          "productId": "black_olives",
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 890
+        },
+        {
+          "line": 4,
+          "productId": "green_olives",
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "unit": "ШТ",
+          "qty": 10,
+          "sum": 890
+        },
+        {
+          "line": 5,
+          "productId": "mozzarella_mini_150",
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1134
         }
       ]
     }
@@ -19197,14 +19245,29 @@
       "date": "22.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003738",
-      "version": 1,
+      "version": 2,
       "items": [
         {
-          "line": 18,
+          "line": 17,
           "name": "Физалис 100 гр.,шт. (00000002706)",
           "unit": "шт.",
           "qty": 3,
           "sum": 698.7
+        }
+      ]
+    },
+    {
+      "date": "22.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2485",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+          "unit": "кг",
+          "qty": 10.021,
+          "sum": 9519.95
         }
       ]
     },
@@ -19283,36 +19346,42 @@
     }
   ],
   "lastManualAudit": {
-    "date": "22.12.2026",
-    "generatedAt": "2026-12-22T12:10:02.947Z",
-    "sourceRunId": 51053329091,
+    "date": "23.12.2026",
+    "generatedAt": "2026-12-23T12:10:22.430Z",
+    "sourceRunId": 51328298993,
     "registry": {
-      "registryRead": 20,
-      "activeRegistry": 20,
+      "registryRead": 14,
+      "activeRegistry": 14,
       "betaOnly": 0,
-      "duplicatesRemoved": 1,
-      "selectedReadTasks": 36,
-      "selectedReadTasksSuccessful": 36,
+      "selectedReadTasks": 35,
+      "selectedReadTasksSuccessful": 35,
       "selectedReadErrors": 0,
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-22",
-      "inventoryRows": 1265,
-      "inventoryUniqueIds": 1265,
-      "inventoryUniqueInner": 1265,
+      "inventoryThrough": "2026-12-23",
+      "inventoryRows": 1272,
+      "inventoryUniqueIds": 1272,
+      "inventoryUniqueInner": 1272,
       "inventoryResponses": 1,
-      "betaInventorySupplies": 1054,
-      "actualFactsFrom": "2026-12-21",
-      "actualFactsThrough": "2026-12-22",
+      "betaInventorySupplies": 1058,
+      "actualFactsFrom": "2026-12-22",
+      "actualFactsThrough": "2026-12-23",
       "wholeYearAcceptanceVerified": false,
-      "olderFactsReread": false,
-      "olderNewOrVersionChangedCandidates": 0,
-      "overlapFoodRowsVerified": 45,
-      "overlapFoodAmountVerified": 127360.95,
-      "previousExactNonfoodResolutionReconfirmed": 1,
-      "exactFoodDuplicateResolution": 1,
+      "olderFactsReread": true,
+      "olderFactsReadScope": "Only the new 21 December alias and its published canonical counterpart",
+      "olderNewOrVersionChangedCandidates": 1,
+      "historicalReadTasksAccounted": 6,
+      "historicalDeltaRetained": true,
+      "sourceConflictsReviewed": 3,
       "unresolvedFoodConflicts": 0,
+      "knownGlobalAliasReconfirmed": 1,
+      "exactHistoricalNameAliasAccounted": 1,
+      "openVersionReplacements": 1,
+      "lateOverlapDocumentsAdded": 2,
+      "overlapFoodRowsVerified": 37,
+      "overlapFoodAmountVerified": 263684.09,
+      "classificationOverrides": 1,
       "todayIncluded": true,
-      "excludedFrom": "2026-12-23"
+      "excludedFrom": "2026-12-24"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

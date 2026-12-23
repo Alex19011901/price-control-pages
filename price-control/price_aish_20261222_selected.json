@@ -9,7 +9,7 @@
   "sourcePriceColumn": "N",
   "rows": [
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 1,
       "sku": "00000002426",
       "receiptName": "Базилик зеленый,кг. (00000002426)",
@@ -34,10 +34,16 @@
         "unit": "Лист_1!M86",
         "price": "Лист_1!N86"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 1,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 2,
       "sku": "00000002428",
       "receiptName": "Баклажаны (импорт),кг. (00000002428)",
@@ -68,10 +74,16 @@
         "unit": "Лист_1!M19",
         "price": "Лист_1!N19"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 2,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 3,
       "sku": "00000002464",
       "receiptName": "Груши <Конференц>,кг. (00000002464)",
@@ -102,10 +114,16 @@
         "unit": "Лист_1!M106",
         "price": "Лист_1!N106"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 3,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 4,
       "sku": "00000002472",
       "receiptName": "Имбирь (корень),кг. (00000002472)",
@@ -130,10 +148,16 @@
         "unit": "Лист_1!M20",
         "price": "Лист_1!N20"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 4,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 5,
       "sku": "00000002477",
       "receiptName": "Кабачки,кг. (00000002477)",
@@ -158,10 +182,16 @@
         "unit": "Лист_1!M21",
         "price": "Лист_1!N21"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 5,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 6,
       "sku": "00000002493",
       "receiptName": "Картофель мини,кг. (00000002493)",
@@ -192,10 +222,16 @@
         "unit": "Лист_1!M27",
         "price": "Лист_1!N27"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 6,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 7,
       "sku": "00000002500",
       "receiptName": "Кинза,кг. (00000002500)",
@@ -226,10 +262,16 @@
         "unit": "Лист_1!M13",
         "price": "Лист_1!N13"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 7,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 8,
       "sku": "00000002515",
       "receiptName": "Лимоны,кг. (00000002515)",
@@ -254,10 +296,16 @@
         "unit": "Лист_1!M109",
         "price": "Лист_1!N109"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 8,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 9,
       "sku": "00000002551",
       "receiptName": "Морковь,кг. (00000002551)",
@@ -275,10 +323,16 @@
         "unit": "Лист_1!M36",
         "price": "Лист_1!N36"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 9,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 10,
       "sku": "00000002571",
       "receiptName": "Огурцы миринда,кг. (00000002571)",
@@ -309,10 +363,16 @@
         "unit": "Лист_1!M40",
         "price": "Лист_1!N40"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 10,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 11,
       "sku": "00000002605",
       "receiptName": "Редис красный,кг. (00000002605)",
@@ -343,10 +403,16 @@
         "unit": "Лист_1!M53",
         "price": "Лист_1!N53"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 11,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 12,
       "sku": "00000002618",
       "receiptName": "Руккола 125 гр.,шт. (00000002618)",
@@ -382,10 +448,16 @@
         "source": "Салат руккола 125 гр",
         "explanation": "Сохранено ранее подтверждённое преобразование именно этих наименований/фасовок и единиц: цена за кг умножается на 0.125 для сравнения с ценой за шт.. Обе идентичности и единицы перепроверены в новой Приёмке и новом прайсе; фактическое количество не меняется. Старые цена и количество в расчёт не переносились."
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 12,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 13,
       "sku": "00000002645",
       "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
@@ -416,10 +488,16 @@
         "unit": "Лист_1!M70",
         "price": "Лист_1!N70"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 13,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 14,
       "sku": "00000002682",
       "receiptName": "Томаты розовые,кг. (00000002682)",
@@ -456,39 +534,17 @@
         "unit": "Лист_1!M47",
         "price": "Лист_1!N47"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 14,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
+      "registryId": "84005902",
       "line": 15,
-      "sku": "00000002730",
-      "receiptName": "Шпинат свежий,кг. (00000002730)",
-      "receiptUnit": "кг.",
-      "sourceRow": 75,
-      "name": "Шпинат",
-      "unit": "кг",
-      "price": 1164.5,
-      "factor": 1,
-      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
-      "identityEvidence": "Тот же подтверждённый SKU 00000002730, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
-      "approvalProvenance": [
-        {
-          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
-          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
-          "sku": "00000002730",
-          "priorMatchMethod": "Exact product/variant and kg in original 15.12 workbook; explicit name variant only"
-        }
-      ],
-      "sourceCellRefs": {
-        "name": "Лист_1!A75",
-        "unit": "Лист_1!M75",
-        "price": "Лист_1!N75"
-      },
-      "invoice": "УТАГ0003738"
-    },
-    {
-      "registryId": "83920410",
-      "line": 16,
       "sku": "00000002448",
       "receiptName": "Голубика свежая, кг,кг. (00000002448)",
       "receiptUnit": "кг.",
@@ -518,11 +574,17 @@
         "unit": "Лист_1!M121",
         "price": "Лист_1!N121"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 16,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
-      "line": 17,
+      "registryId": "84005902",
+      "line": 16,
       "sku": "00000002502",
       "receiptName": "Клубника свежая,кг. (00000002502)",
       "receiptUnit": "кг.",
@@ -552,11 +614,17 @@
         "unit": "Лист_1!M122",
         "price": "Лист_1!N122"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 17,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
-      "line": 18,
+      "registryId": "84005902",
+      "line": 17,
       "sku": "00000002706",
       "receiptName": "Физалис 100 гр.,шт. (00000002706)",
       "receiptUnit": "шт.",
@@ -606,11 +674,17 @@
         "source": "Физалис (100г)",
         "explanation": "В Приёмке «Физалис 100 гр.» принят штуками, а исходная строка прайса «Физалис (100г)» указана за килограмм. Одинаковая явно указанная фасовка 100 г = 0.1 кг: 2329 ₽/кг × 0.1 кг/шт = 232.90 ₽/шт. Фактическое количество 3 шт. и сумма 698.70 ₽ сохраняются без пересчёта; коэффициент применяется только к цене прайса."
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 18,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
-      "line": 19,
+      "registryId": "84005902",
+      "line": 18,
       "sku": "00000002644",
       "receiptName": "Салат Лолло Россо кг.,кг. (00000002644)",
       "receiptUnit": "кг.",
@@ -640,11 +714,17 @@
         "unit": "Лист_1!M68",
         "price": "Лист_1!N68"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 19,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     },
     {
-      "registryId": "83920410",
-      "line": 20,
+      "registryId": "84005902",
+      "line": 19,
       "sku": "00000002704",
       "receiptName": "Фенхель,кг. (00000002704)",
       "receiptUnit": "кг.",
@@ -661,9 +741,23 @@
         "unit": "Лист_1!M60",
         "price": "Лист_1!N60"
       },
-      "invoice": "УТАГ0003738"
+      "invoice": "УТАГ0003738",
+      "preservedIdentityProofFrom": {
+        "sourceRunId": 51053329091,
+        "registryId": "83920410",
+        "line": 20,
+        "selectedFileSha256": "60f75c0587739511f6e438a4dc6042a599bce16d7d133014405730ebc8bcdee6"
+      }
     }
   ],
   "unmatched": [],
-  "receiptAuditRunId": 51053329091
+  "receiptAuditRunId": 51328298993,
+  "receiptDate": "22.12.2026",
+  "receiptVersions": [
+    {
+      "registryId": "84005902",
+      "invoice": "УТАГ0003738",
+      "version": 2
+    }
+  ]
 }

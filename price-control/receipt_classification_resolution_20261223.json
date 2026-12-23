@@ -1,0 +1,30 @@
+{
+  "schema": "price-control-exact-food-classification-review-v1",
+  "sourceRunId": 51328298993,
+  "sourceAuditSha256": "cb18be127ef2527f79ab6a24143cadf8ce5e4c399a00227f97df3e5d6aea479b",
+  "sourceEvidenceSha256": "b790fdec4121ac08703a0cbe9f3de740ad5807dddae71b022257c0405ea5a746",
+  "reviewed": true,
+  "registryId": "83945022",
+  "date": "22.12.2026",
+  "supplier": "ООО \"КАРТАРИ\"",
+  "invoice": "УН-2485",
+  "version": 1,
+  "line": 1,
+  "name": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+  "unit": "кг",
+  "qty": 10.021,
+  "sum": 9519.95,
+  "acceptancePrice": 950,
+  "observedDerivedClass": {
+    "mix": "milk",
+    "produce": null
+  },
+  "reviewedClass": {
+    "mix": null,
+    "produce": null,
+    "scope": "other"
+  },
+  "reason": "Source does not establish an exact catalog identity. Apply the approved Other products fallback; preserve every actual field and include factual price history. No milk/cheese type is asserted.",
+  "catalogChanged": false,
+  "indexMethodChanged": false
+}

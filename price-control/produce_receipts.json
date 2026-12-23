@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-22T12:10:02.947Z",
+  "generatedAt": "2026-12-23T12:10:22.430Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-22",
+  "lastSupplyIso": "2026-12-23",
   "products": 96,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 339,
+  "matchedInvoices": 340,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -39324,7 +39324,7 @@
       "date": "22.12.2026",
       "supplier": "ООО \"АЙШ ГАРДЕН\"",
       "invoice": "УТАГ0003738",
-      "version": 1,
+      "version": 2,
       "items": [
         {
           "line": 1,
@@ -39440,14 +39440,6 @@
         },
         {
           "line": 15,
-          "productId": "salad:шпинат",
-          "name": "Шпинат свежий,кг. (00000002730)",
-          "unit": "кг.",
-          "qty": 2.6,
-          "sum": 3027.7
-        },
-        {
-          "line": 16,
           "productId": "berry:голубика",
           "name": "Голубика свежая, кг,кг. (00000002448)",
           "unit": "кг.",
@@ -39455,7 +39447,7 @@
           "sum": 1712.5
         },
         {
-          "line": 17,
+          "line": 16,
           "productId": "berry:клубника",
           "name": "Клубника свежая,кг. (00000002502)",
           "unit": "кг.",
@@ -39463,7 +39455,7 @@
           "sum": 1479.6
         },
         {
-          "line": 19,
+          "line": 18,
           "productId": "salad:лолло росса",
           "name": "Салат Лолло Россо кг.,кг. (00000002644)",
           "unit": "кг.",
@@ -39471,7 +39463,7 @@
           "sum": 1918
         },
         {
-          "line": 20,
+          "line": 19,
           "productId": "veg:фенхель",
           "name": "Фенхель,кг. (00000002704)",
           "unit": "кг.",
@@ -39479,39 +39471,165 @@
           "sum": 475
         }
       ]
+    },
+    {
+      "date": "23.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003753",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "fruit:ананас голд",
+          "name": "Ананас, сорт <Голд>,кг. (00000002418)",
+          "unit": "кг.",
+          "qty": 12.3,
+          "sum": 4381.26
+        },
+        {
+          "line": 2,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 12,
+          "sum": 4603.2
+        },
+        {
+          "line": 3,
+          "productId": "fruit:виноград ред глоб",
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 6.5,
+          "sum": 2671.5
+        },
+        {
+          "line": 4,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.3,
+          "sum": 349.35
+        },
+        {
+          "line": 5,
+          "productId": "green:петрушка листовая",
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 460.32
+        },
+        {
+          "line": 6,
+          "productId": "veg:огурцы",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 10.7,
+          "sum": 6596.55
+        },
+        {
+          "line": 7,
+          "productId": "salad:руккола",
+          "name": "Руккола 125 гр.,шт. (00000002618)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2329.04
+        },
+        {
+          "line": 8,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2329.04
+        },
+        {
+          "line": 9,
+          "productId": "salad:лолло росса",
+          "name": "Салат Лолло Россо кг.,кг. (00000002644)",
+          "unit": "кг.",
+          "qty": 1.66,
+          "sum": 3183.88
+        },
+        {
+          "line": 10,
+          "productId": "veg:свекла",
+          "name": "Свекла,кг. (00000002653)",
+          "unit": "кг.",
+          "qty": 7.6,
+          "sum": 374.83
+        },
+        {
+          "line": 11,
+          "productId": "veg:томаты черри красные",
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 1972.8
+        },
+        {
+          "line": 12,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1.2,
+          "sum": 460.32
+        },
+        {
+          "line": 13,
+          "productId": "salad:шпинат",
+          "name": "Шпинат свежий,кг. (00000002730)",
+          "unit": "кг.",
+          "qty": 2.7,
+          "sum": 3144.15
+        },
+        {
+          "line": 14,
+          "productId": "fruit:яблоки гольден",
+          "name": "Яблоки голден, сорт 1,кг. (00000002733)",
+          "unit": "кг.",
+          "qty": 7,
+          "sum": 1726.2
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "22.12.2026",
-    "generatedAt": "2026-12-22T12:10:02.947Z",
-    "sourceRunId": 51053329091,
+    "date": "23.12.2026",
+    "generatedAt": "2026-12-23T12:10:22.430Z",
+    "sourceRunId": 51328298993,
     "registry": {
-      "registryRead": 20,
-      "activeRegistry": 20,
+      "registryRead": 14,
+      "activeRegistry": 14,
       "betaOnly": 0,
-      "duplicatesRemoved": 1,
-      "selectedReadTasks": 36,
-      "selectedReadTasksSuccessful": 36,
+      "selectedReadTasks": 35,
+      "selectedReadTasksSuccessful": 35,
       "selectedReadErrors": 0,
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-22",
-      "inventoryRows": 1265,
-      "inventoryUniqueIds": 1265,
-      "inventoryUniqueInner": 1265,
+      "inventoryThrough": "2026-12-23",
+      "inventoryRows": 1272,
+      "inventoryUniqueIds": 1272,
+      "inventoryUniqueInner": 1272,
       "inventoryResponses": 1,
-      "betaInventorySupplies": 1054,
-      "actualFactsFrom": "2026-12-21",
-      "actualFactsThrough": "2026-12-22",
+      "betaInventorySupplies": 1058,
+      "actualFactsFrom": "2026-12-22",
+      "actualFactsThrough": "2026-12-23",
       "wholeYearAcceptanceVerified": false,
-      "olderFactsReread": false,
-      "olderNewOrVersionChangedCandidates": 0,
-      "overlapFoodRowsVerified": 45,
-      "overlapFoodAmountVerified": 127360.95,
-      "previousExactNonfoodResolutionReconfirmed": 1,
-      "exactFoodDuplicateResolution": 1,
+      "olderFactsReread": true,
+      "olderFactsReadScope": "Only the new 21 December alias and its published canonical counterpart",
+      "olderNewOrVersionChangedCandidates": 1,
+      "historicalReadTasksAccounted": 6,
+      "historicalDeltaRetained": true,
+      "sourceConflictsReviewed": 3,
       "unresolvedFoodConflicts": 0,
+      "knownGlobalAliasReconfirmed": 1,
+      "exactHistoricalNameAliasAccounted": 1,
+      "openVersionReplacements": 1,
+      "lateOverlapDocumentsAdded": 2,
+      "overlapFoodRowsVerified": 37,
+      "overlapFoodAmountVerified": 263684.09,
+      "classificationOverrides": 1,
       "todayIncluded": true,
-      "excludedFrom": "2026-12-23"
+      "excludedFrom": "2026-12-24"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:10:02.947Z",
+  "generatedAt": "2026-12-23T12:10:22.430Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -8080,6 +8080,23 @@
       "deliveries": [
         {
           "productId": "brie_camembert",
+          "date": "22.12.2026",
+          "dateIso": "2026-12-22",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2486",
+          "qty": 4.618,
+          "sum": 8312.4,
+          "unit": "кг",
+          "fact": 1800,
+          "name": "Сыр бри мягкий с белой плесенью 1 кг,кг (УН-00000630)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4.618
+        },
+        {
+          "productId": "brie_camembert",
           "date": "18.12.2026",
           "dateIso": "2026-12-18",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -8436,8 +8453,8 @@
           "indexQty": 5.964
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "cheese_knyaz_igor",
@@ -9731,6 +9748,23 @@
       "deliveries": [
         {
           "productId": "mozzarella_mini_150",
+          "date": "23.12.2026",
+          "dateIso": "2026-12-23",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611040170199",
+          "qty": 6,
+          "sum": 1134,
+          "unit": "шт",
+          "fact": 189,
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.9
+        },
+        {
+          "productId": "mozzarella_mini_150",
           "date": "20.12.2026",
           "dateIso": "2026-12-20",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -10580,8 +10614,8 @@
           "indexQty": 0.75
         }
       ],
-      "count": 50,
-      "indexedDeliveries": 50
+      "count": 51,
+      "indexedDeliveries": 51
     },
     {
       "id": "cream_33",
@@ -23322,6 +23356,23 @@
       "deliveries": [
         {
           "productId": "black_olives",
+          "date": "23.12.2026",
+          "dateIso": "2026-12-23",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611040170199",
+          "qty": 10,
+          "sum": 890,
+          "unit": "шт",
+          "fact": 89,
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3
+        },
+        {
+          "productId": "black_olives",
           "date": "14.12.2026",
           "dateIso": "2026-12-14",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -23933,8 +23984,8 @@
           "indexQty": 3
         }
       ],
-      "count": 36,
-      "indexedDeliveries": 21
+      "count": 37,
+      "indexedDeliveries": 22
     },
     {
       "id": "green_olives",
@@ -23942,6 +23993,23 @@
       "group": "olives_green",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "green_olives",
+          "date": "23.12.2026",
+          "dateIso": "2026-12-23",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611040170199",
+          "qty": 10,
+          "sum": 890,
+          "unit": "шт",
+          "fact": 89,
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3
+        },
         {
           "productId": "green_olives",
           "date": "14.12.2026",
@@ -24521,8 +24589,8 @@
           "indexQty": 1.9
         }
       ],
-      "count": 34,
-      "indexedDeliveries": 23
+      "count": 35,
+      "indexedDeliveries": 24
     },
     {
       "id": "buckwheat",
@@ -31079,14 +31147,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1765,
-    "matchedInvoices": 565,
-    "rawMatchedInvoices": 565,
+    "matchedDeliveries": 1769,
+    "matchedInvoices": 567,
+    "rawMatchedInvoices": 567,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-22",
+    "lastSupplyIso": "2026-12-23",
     "scanStart": "2026-12-11",
-    "otherProducts": 38,
-    "otherReceiptRows": 43
+    "otherProducts": 39,
+    "otherReceiptRows": 44
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -31094,7 +31162,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 111.09,
+    "current": 110.92,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -33877,15 +33945,53 @@
         "dateIso": "2026-12-22",
         "value": 111.09,
         "coverage": 66,
-        "compared": 6,
-        "comparedProducts": 6,
+        "compared": 7,
+        "comparedProducts": 7,
         "newProducts": 0,
         "newSkus": 2,
+        "totalProducts": 67
+      },
+      {
+        "date": "23.12.2026",
+        "dateIso": "2026-12-23",
+        "value": 110.92,
+        "coverage": 66,
+        "compared": 3,
+        "comparedProducts": 3,
+        "newProducts": 0,
+        "newSkus": 0,
         "totalProducts": 67
       }
     ]
   },
   "otherProducts": [
+    {
+      "id": "other_c767385d4f28bd4c7ed75e74",
+      "label": "\"Топленое молоко\"\"Златка \" 50%(брус)",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+      "deliveries": [
+        {
+          "productId": "other_c767385d4f28bd4c7ed75e74",
+          "date": "22.12.2026",
+          "dateIso": "2026-12-22",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2485",
+          "name": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+          "unit": "кг",
+          "qty": 10.021,
+          "sum": 9519.95,
+          "sourceLines": [
+            1
+          ],
+          "fact": 950
+        }
+      ],
+      "count": 1
+    },
     {
       "id": "other_fc78f316f1cc58ad53be6191",
       "label": "~2КГ СЫР МОЦАРЕЛЛА 40% ALTI GOURMET Д/ПИЦЦЫ БЗМЖ",
@@ -34899,7 +35005,7 @@
           "qty": 3,
           "sum": 698.7,
           "sourceLines": [
-            18
+            17
           ],
           "fact": 232.9
         }
