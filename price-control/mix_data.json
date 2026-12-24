@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T12:10:22.430Z",
+  "generatedAt": "2026-12-24T11:15:23.151Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -5594,6 +5594,23 @@
       "deliveries": [
         {
           "productId": "pizza_sausages",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 5.124,
+          "sum": 2300.68,
+          "unit": "кг",
+          "fact": 449,
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5.124
+        },
+        {
+          "productId": "pizza_sausages",
           "date": "15.12.2026",
           "dateIso": "2026-12-15",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -5933,8 +5950,8 @@
           "indexQty": 4.73
         }
       ],
-      "count": 20,
-      "indexedDeliveries": 20
+      "count": 21,
+      "indexedDeliveries": 21
     },
     {
       "id": "tiger_shrimp",
@@ -13762,6 +13779,23 @@
       "deliveries": [
         {
           "productId": "suluguni",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 1.772,
+          "sum": 2213.23,
+          "unit": "кг",
+          "fact": 1249,
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.772
+        },
+        {
+          "productId": "suluguni",
           "date": "21.12.2026",
           "dateIso": "2026-12-21",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -13999,8 +14033,8 @@
           "indexQty": 2.386
         }
       ],
-      "count": 14,
-      "indexedDeliveries": 14
+      "count": 15,
+      "indexedDeliveries": 15
     },
     {
       "id": "cremette",
@@ -19319,6 +19353,23 @@
       "deliveries": [
         {
           "productId": "soy_sauce",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 6,
+          "sum": 653.94,
+          "unit": "шт",
+          "fact": 108.99,
+          "name": "1Л СОЕВЫЙ СОУС ARO КЛАССИЧЕСКИЙ,ШТ (124589)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 6
+        },
+        {
+          "productId": "soy_sauce",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -19675,8 +19726,8 @@
           "indexQty": 4
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "teriyaki",
@@ -19959,6 +20010,23 @@
       "group": "grocery",
       "indexUnit": null,
       "deliveries": [
+        {
+          "productId": "aro_crystal_sugar",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 4,
+          "sum": 1460,
+          "unit": "шт",
+          "fact": 365,
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "displayFact": 73,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 20
+        },
         {
           "productId": "aro_crystal_sugar",
           "date": "17.12.2026",
@@ -20487,7 +20555,7 @@
           "indexQty": 10
         }
       ],
-      "count": 31,
+      "count": 32,
       "indexedDeliveries": 0
     },
     {
@@ -24984,6 +25052,23 @@
       "deliveries": [
         {
           "productId": "walnut",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 1,
+          "sum": 999,
+          "unit": "шт",
+          "fact": 999,
+          "name": "1КГ ГРЕЦКИЙ ОРЕХ METRO CHEF ОЧИЩЕННЫЙ,ШТ (325479)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1
+        },
+        {
+          "productId": "walnut",
           "date": "08.12.2026",
           "dateIso": "2026-12-08",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -25527,8 +25612,8 @@
           "indexQty": 1.06
         }
       ],
-      "count": 32,
-      "indexedDeliveries": 32
+      "count": 33,
+      "indexedDeliveries": 33
     },
     {
       "id": "artichokes",
@@ -29346,6 +29431,23 @@
       "deliveries": [
         {
           "productId": "pistachio_peeled",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "qty": 4,
+          "sum": 2475.96,
+          "unit": "шт",
+          "fact": 618.99,
+          "name": "150Г ЯДРО ФИСТАШКИ METRO CHEF ОЧИЩЕННОЕ,ШТ (249710)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.6
+        },
+        {
+          "productId": "pistachio_peeled",
           "date": "11.12.2026",
           "dateIso": "2026-12-11",
           "supplier": "ООО \"Парадис Экзотика\"",
@@ -29600,7 +29702,7 @@
           "indexQty": 0.65
         }
       ],
-      "count": 15,
+      "count": 16,
       "indexedDeliveries": 0
     },
     {
@@ -31147,14 +31249,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1769,
-    "matchedInvoices": 567,
-    "rawMatchedInvoices": 567,
+    "matchedDeliveries": 1775,
+    "matchedInvoices": 568,
+    "rawMatchedInvoices": 568,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-23",
+    "lastSupplyIso": "2026-12-24",
     "scanStart": "2026-12-11",
-    "otherProducts": 39,
-    "otherReceiptRows": 44
+    "otherProducts": 40,
+    "otherReceiptRows": 50
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -31162,7 +31264,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 110.92,
+    "current": 110.84,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -33961,6 +34063,17 @@
         "newProducts": 0,
         "newSkus": 0,
         "totalProducts": 67
+      },
+      {
+        "date": "24.12.2026",
+        "dateIso": "2026-12-24",
+        "value": 110.84,
+        "coverage": 66,
+        "compared": 4,
+        "comparedProducts": 4,
+        "newProducts": 0,
+        "newSkus": 0,
+        "totalProducts": 67
       }
     ]
   },
@@ -33974,6 +34087,21 @@
       "indexedDeliveries": 0,
       "searchLabels": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
       "deliveries": [
+        {
+          "productId": "other_c767385d4f28bd4c7ed75e74",
+          "date": "23.12.2026",
+          "dateIso": "2026-12-23",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2509",
+          "name": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+          "unit": "кг",
+          "qty": 19.055,
+          "sum": 18102.25,
+          "sourceLines": [
+            1
+          ],
+          "fact": 950
+        },
         {
           "productId": "other_c767385d4f28bd4c7ed75e74",
           "date": "22.12.2026",
@@ -33990,7 +34118,7 @@
           "fact": 950
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_fc78f316f1cc58ad53be6191",
@@ -34084,6 +34212,33 @@
             10
           ],
           "fact": 219
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_9bf87fc4c90b79f4ba59e3d3",
+      "label": "1,6КГ ТОМАТЫ СУШЕНЫЕ IPOSEA В МАСЛЕ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "1,6КГ ТОМАТЫ СУШЕНЫЕ IPOSEA В МАСЛЕ,ШТ (228735)",
+      "deliveries": [
+        {
+          "productId": "other_9bf87fc4c90b79f4ba59e3d3",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "name": "1,6КГ ТОМАТЫ СУШЕНЫЕ IPOSEA В МАСЛЕ,ШТ (228735)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 3996,
+          "sourceLines": [
+            5
+          ],
+          "fact": 999
         }
       ],
       "count": 1
@@ -34360,6 +34515,21 @@
       "deliveries": [
         {
           "productId": "other_aa66727a7a7ccaa2eb3c5a6d",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "name": "1КГ СОЛЬ МОРСКАЯ METRO CHEF МЕЛКАЯ,ШТ (14358)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 327,
+          "sourceLines": [
+            1
+          ],
+          "fact": 109
+        },
+        {
+          "productId": "other_aa66727a7a7ccaa2eb3c5a6d",
           "date": "14.12.2026",
           "dateIso": "2026-12-14",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -34374,7 +34544,7 @@
           "fact": 109
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_bf3502a46bb4f97836d93ae7",
@@ -34385,6 +34555,21 @@
       "indexedDeliveries": 0,
       "searchLabels": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
       "deliveries": [
+        {
+          "productId": "other_bf3502a46bb4f97836d93ae7",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+          "unit": "шт",
+          "qty": 5,
+          "sum": 245.05,
+          "sourceLines": [
+            3
+          ],
+          "fact": 49.01
+        },
         {
           "productId": "other_bf3502a46bb4f97836d93ae7",
           "date": "14.12.2026",
@@ -34401,7 +34586,7 @@
           "fact": 49.01
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_771434af459f91d767b5f41b",
@@ -34549,6 +34734,21 @@
       "deliveries": [
         {
           "productId": "other_7a3750da481d9e41b19b2b89",
+          "date": "24.12.2026",
+          "dateIso": "2026-12-24",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611042160199",
+          "name": "470Г ХЛЕБ Д/ТОСТ HARRY'S AMERICAN SANDWICH ПШЕНИЧНЫЙ,ШТ (229047)",
+          "unit": "шт",
+          "qty": 6,
+          "sum": 564,
+          "sourceLines": [
+            6
+          ],
+          "fact": 94
+        },
+        {
+          "productId": "other_7a3750da481d9e41b19b2b89",
           "date": "22.12.2026",
           "dateIso": "2026-12-22",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -34578,7 +34778,7 @@
           "fact": 94
         }
       ],
-      "count": 2
+      "count": 3
     },
     {
       "id": "other_93d2b4eff64801ea7bf66af5",
@@ -34915,6 +35115,21 @@
       "deliveries": [
         {
           "productId": "other_71d3a6fd00a14bc6076cc554",
+          "date": "23.12.2026",
+          "dateIso": "2026-12-23",
+          "supplier": "ООО \"КАРТАРИ\"",
+          "invoice": "УН-2508",
+          "name": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+          "unit": "кг",
+          "qty": 4.746,
+          "sum": 8637.72,
+          "sourceLines": [
+            1
+          ],
+          "fact": 1820
+        },
+        {
+          "productId": "other_71d3a6fd00a14bc6076cc554",
           "date": "21.12.2026",
           "dateIso": "2026-12-21",
           "supplier": "ООО \"КАРТАРИ\"",
@@ -34929,7 +35144,7 @@
           "fact": 1820
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_8cfd8d088ec2f0b67849397a",

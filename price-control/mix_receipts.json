@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-23T12:10:22.430Z",
+  "generatedAt": "2026-12-24T11:15:23.151Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-23",
+  "lastSupplyIso": "2026-12-24",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 567,
+  "matchedInvoices": 568,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18905,6 +18905,62 @@
           "sum": 1134
         }
       ]
+    },
+    {
+      "date": "24.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611042160199",
+      "version": 1,
+      "items": [
+        {
+          "line": 2,
+          "productId": "soy_sauce",
+          "name": "1Л СОЕВЫЙ СОУС ARO КЛАССИЧЕСКИЙ,ШТ (124589)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 653.94
+        },
+        {
+          "line": 4,
+          "productId": "aro_crystal_sugar",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 1460
+        },
+        {
+          "line": 7,
+          "productId": "pistachio_peeled",
+          "name": "150Г ЯДРО ФИСТАШКИ METRO CHEF ОЧИЩЕННОЕ,ШТ (249710)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 2475.96
+        },
+        {
+          "line": 8,
+          "productId": "pizza_sausages",
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "unit": "КГ",
+          "qty": 5.124,
+          "sum": 2300.68
+        },
+        {
+          "line": 9,
+          "productId": "walnut",
+          "name": "1КГ ГРЕЦКИЙ ОРЕХ METRO CHEF ОЧИЩЕННЫЙ,ШТ (325479)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 999
+        },
+        {
+          "line": 11,
+          "productId": "suluguni",
+          "name": "~600Г СЫР СУЛУГУНИ 45% METRO CHEF БЗМЖ,КГ (653646)",
+          "unit": "КГ",
+          "qty": 1.772,
+          "sum": 2213.23
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -19343,45 +19399,109 @@
           "sum": 752
         }
       ]
+    },
+    {
+      "date": "23.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2508",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "Сыр твердый Endorf Tulyere мдж в св50% 2-3кг,кг (УН-00000468)",
+          "unit": "кг",
+          "qty": 4.746,
+          "sum": 8637.72
+        }
+      ]
+    },
+    {
+      "date": "23.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2509",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "\"Топленое молоко\"\"Златка \" 50%(брус),кг (УН-00000985)",
+          "unit": "кг",
+          "qty": 19.055,
+          "sum": 18102.25
+        }
+      ]
+    },
+    {
+      "date": "24.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611042160199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "name": "1КГ СОЛЬ МОРСКАЯ METRO CHEF МЕЛКАЯ,ШТ (14358)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 327
+        },
+        {
+          "line": 3,
+          "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 245.05
+        },
+        {
+          "line": 5,
+          "name": "1,6КГ ТОМАТЫ СУШЕНЫЕ IPOSEA В МАСЛЕ,ШТ (228735)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 3996
+        },
+        {
+          "line": 6,
+          "name": "470Г ХЛЕБ Д/ТОСТ HARRY'S AMERICAN SANDWICH ПШЕНИЧНЫЙ,ШТ (229047)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 564
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "23.12.2026",
-    "generatedAt": "2026-12-23T12:10:22.430Z",
-    "sourceRunId": 51328298993,
+    "date": "24.12.2026",
+    "generatedAt": "2026-12-24T11:15:23.151Z",
+    "sourceRunId": 51572967343,
     "registry": {
-      "registryRead": 14,
-      "activeRegistry": 14,
+      "registryRead": 10,
+      "activeRegistry": 10,
       "betaOnly": 0,
-      "selectedReadTasks": 35,
-      "selectedReadTasksSuccessful": 35,
+      "selectedReadTasks": 24,
+      "selectedReadTasksSuccessful": 24,
       "selectedReadErrors": 0,
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-23",
-      "inventoryRows": 1272,
-      "inventoryUniqueIds": 1272,
-      "inventoryUniqueInner": 1272,
+      "inventoryThrough": "2026-12-24",
+      "inventoryRows": 1280,
+      "inventoryUniqueIds": 1280,
+      "inventoryUniqueInner": 1280,
       "inventoryResponses": 1,
-      "betaInventorySupplies": 1058,
-      "actualFactsFrom": "2026-12-22",
-      "actualFactsThrough": "2026-12-23",
+      "betaInventorySupplies": 1064,
+      "actualFactsFrom": "2026-12-23",
+      "actualFactsThrough": "2026-12-24",
       "wholeYearAcceptanceVerified": false,
-      "olderFactsReread": true,
-      "olderFactsReadScope": "Only the new 21 December alias and its published canonical counterpart",
-      "olderNewOrVersionChangedCandidates": 1,
-      "historicalReadTasksAccounted": 6,
+      "olderFactsReread": false,
+      "olderNewOrVersionChangedCandidates": 0,
+      "historicalReadTasksAccounted": 0,
       "historicalDeltaRetained": true,
-      "sourceConflictsReviewed": 3,
+      "sourceConflictsReviewed": 1,
       "unresolvedFoodConflicts": 0,
-      "knownGlobalAliasReconfirmed": 1,
-      "exactHistoricalNameAliasAccounted": 1,
+      "exactFullShortAliasAccounted": 1,
       "openVersionReplacements": 1,
       "lateOverlapDocumentsAdded": 2,
-      "overlapFoodRowsVerified": 37,
-      "overlapFoodAmountVerified": 263684.09,
+      "overlapFoodRowsVerified": 18,
+      "overlapFoodAmountVerified": 63887.06,
       "classificationOverrides": 1,
       "todayIncluded": true,
-      "excludedFrom": "2026-12-24"
+      "excludedFrom": "2026-12-25"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

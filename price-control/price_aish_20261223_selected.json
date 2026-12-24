@@ -9,7 +9,7 @@
   "sourcePriceColumn": "N",
   "rows": [
     {
-      "registryId": "83980255",
+      "registryId": "84087282",
       "line": 1,
       "sku": "00000002418",
       "receiptName": "Ананас, сорт <Голд>,кг. (00000002418)",
@@ -59,7 +59,7 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
+      "registryId": "84087282",
       "line": 2,
       "sku": "00000002428",
       "receiptName": "Баклажаны (импорт),кг. (00000002428)",
@@ -93,7 +93,7 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
+      "registryId": "84087282",
       "line": 3,
       "sku": "00000002443",
       "receiptName": "Виноград красный <Ред Глоб>,кг. (00000002443)",
@@ -127,42 +127,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
+      "registryId": "84087282",
       "line": 4,
-      "sku": "00000002500",
-      "receiptName": "Кинза,кг. (00000002500)",
-      "receiptUnit": "кг.",
-      "sourceRow": 13,
-      "name": "Кинза",
-      "unit": "кг",
-      "price": 1164.5,
-      "factor": 1,
-      "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
-      "identityEvidence": "Тот же подтверждённый SKU 00000002500, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
-      "approvalProvenance": [
-        {
-          "path": "/workspace/scratch/79ff59fd8c17/source_prices/approved_aish_rules.json",
-          "sha256": "8c0e375daa9e376591eed51a35dc770efd8b93d08fd7140d91ba8422aeacbc75",
-          "sku": "00000002500",
-          "priorMatchMethod": "exact name"
-        },
-        {
-          "path": "/workspace/scratch/79ff59fd8c17/import_20261222_work/stage/price-control/price_aish_20261221_selected.json",
-          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
-          "sku": "00000002500",
-          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant"
-        }
-      ],
-      "sourceCellRefs": {
-        "name": "Лист_1!A13",
-        "unit": "Лист_1!M13",
-        "price": "Лист_1!N13"
-      },
-      "invoice": "УТАГ0003753"
-    },
-    {
-      "registryId": "83980255",
-      "line": 5,
       "sku": "00000002597",
       "receiptName": "Петрушка листовая,кг. (00000002597)",
       "receiptUnit": "кг.",
@@ -195,8 +161,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 6,
+      "registryId": "84087282",
+      "line": 5,
       "sku": "00000002571",
       "receiptName": "Огурцы миринда,кг. (00000002571)",
       "receiptUnit": "кг.",
@@ -229,8 +195,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 7,
+      "registryId": "84087282",
+      "line": 6,
       "sku": "00000002618",
       "receiptName": "Руккола 125 гр.,шт. (00000002618)",
       "receiptUnit": "шт.",
@@ -268,8 +234,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 8,
+      "registryId": "84087282",
+      "line": 7,
       "sku": "00000002645",
       "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
       "receiptUnit": "шт.",
@@ -302,8 +268,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 9,
+      "registryId": "84087282",
+      "line": 8,
       "sku": "00000002644",
       "receiptName": "Салат Лолло Россо кг.,кг. (00000002644)",
       "receiptUnit": "кг.",
@@ -336,8 +302,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 10,
+      "registryId": "84087282",
+      "line": 9,
       "sku": "00000002653",
       "receiptName": "Свекла,кг. (00000002653)",
       "receiptUnit": "кг.",
@@ -364,8 +330,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 11,
+      "registryId": "84087282",
+      "line": 10,
       "sku": "00000002689",
       "receiptName": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
       "receiptUnit": "шт.",
@@ -409,8 +375,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 12,
+      "registryId": "84087282",
+      "line": 11,
       "sku": "00000002698",
       "receiptName": "Укроп свежий,кг. (00000002698)",
       "receiptUnit": "кг.",
@@ -443,8 +409,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 13,
+      "registryId": "84087282",
+      "line": 12,
       "sku": "00000002730",
       "receiptName": "Шпинат свежий,кг. (00000002730)",
       "receiptUnit": "кг.",
@@ -471,8 +437,8 @@
       "invoice": "УТАГ0003753"
     },
     {
-      "registryId": "83980255",
-      "line": 14,
+      "registryId": "84087282",
+      "line": 13,
       "sku": "00000002733",
       "receiptName": "Яблоки голден, сорт 1,кг. (00000002733)",
       "receiptUnit": "кг.",
@@ -500,13 +466,13 @@
     }
   ],
   "unmatched": [],
-  "receiptAuditRunId": 51328298993,
+  "receiptAuditRunId": 51572967343,
   "receiptDate": "23.12.2026",
   "receiptVersions": [
     {
-      "registryId": "83980255",
+      "registryId": "84087282",
       "invoice": "УТАГ0003753",
-      "version": 1
+      "version": 2
     }
   ]
 }
