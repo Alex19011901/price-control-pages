@@ -97,7 +97,21 @@ function boxWeightKg(row){
  const weight=Number(matches[0][1].replace(',','.'));
  return Number.isFinite(weight)&&weight>0?weight:null;
 }
+// This exact Metro SKU declares a 150 g pack in the acceptance row.
+// Convert its visible price only; receipt quantities, sums and index stay intact.
+function metroPistachio150g(row){
+ const name=String(row.name||'').replace(/\s+/g,' ').trim().toUpperCase();
+ const supplier=String(row.supplier||'').replace(/\s+/g,' ').trim().toUpperCase();
+ const unit=String(row.unit||'').replace(/\./g,'').trim().toLowerCase();
+ if(row.productId!=='pistachio_peeled'||
+    name!=='150Г ЯДРО ФИСТАШКИ METRO CHEF ОЧИЩЕННОЕ,ШТ (249710)'||
+    supplier!=='ТЦ№ 19, ООО "МЕТРО КЭШ ЭНД КЕРРИ"'||unit!=='шт'||
+    !Number.isFinite(row.qty)||row.qty<=0||!Number.isFinite(row.sum)||row.sum<0)return null;
+ return {fact:row.sum/(row.qty*0.15),unit:'кг',boxKg:null,
+   packFact:row.sum/row.qty,packGrams:150};
+}
 function visiblePrice(row){
+ const pistachio=metroPistachio150g(row);if(pistachio)return pistachio;
  // Display all frozen-pea purchases per kg using the already verified index
  // weight; preserve the source receipt, confirmed packaging and index.
  if(row.productId==='frozen_peas'&&row.indexUnit==='кг'&&Number(row.indexQty)>0&&row.sum!=null&&Number.isFinite(Number(row.sum)))
@@ -127,6 +141,7 @@ function install(){
  '.mix-table td:first-child,.mix-table th:first-child{text-align:left;width:220px}',
  '.mix-group-row td{background:#182838;color:#dce8f5;font-weight:800;text-align:left!important}',
  '.mix-prod{font-weight:700}.mix-price{font-weight:700}',
+ '.mix-pack{font-size:10px;color:var(--muted);line-height:1.35;margin-top:3px}',
  '.mix-date,.mix-supplier{font-size:10px;color:var(--muted)}',
  '.mix-date.mix-date-today,.mix-date.mix-date-yesterday,.mix-date.mix-date-before-yesterday{display:inline-block;padding:2px 5px;border-radius:4px;font-weight:800}',
  '.mix-date.mix-date-today{background:#2bd673;color:#082016}',
@@ -183,14 +198,17 @@ function recentDateClass(iso,today){
 function cell(row,isLatest=false,today=''){
  if(!row)return '<td class="mix-empty">—</td>';
  const shown=visiblePrice(row);
- const info=shown.boxKg!=null?'Вес коробки: '+fmt(shown.boxKg)+' кг · Цена за кг: '+fmt(shown.fact)+' ₽':
+ const priceText=shown.packGrams!=null?Number(shown.fact).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}):fmt(shown.fact);
+ const info=shown.packGrams!=null?'Фасовка: '+fmt(shown.packGrams)+' г · Цена за упаковку: '+fmt(shown.packFact)+' ₽/уп. · Цена за кг: '+fmt(shown.fact)+' ₽':
+   shown.boxKg!=null?'Вес коробки: '+fmt(shown.boxKg)+' кг · Цена за кг: '+fmt(shown.fact)+' ₽':
    row.displayFact!=null?'Цена за '+shown.unit+': '+fmt(shown.fact)+' ₽':'';
  const title=[row.date,row.supplier,row.invoice,row.name,
    'В накладной: '+row.qty+' '+row.unit+' на '+fmt(row.sum)+' ₽',
    row.displayPack?'Подтверждено: '+row.displayPack:null,info].filter(Boolean).join(' · ');
  const dateClass=isLatest?recentDateClass(row.dateIso,today):'';
  return '<td title="'+esc(title)+'"><span class="mix-date'+(dateClass?' '+dateClass:'')+'">'+esc(row.date.slice(0,5))+'</span>'+
- '<div class="mix-price">'+fmt(shown.fact)+' ₽/'+esc(shown.unit)+'</div>'+
+ '<div class="mix-price">'+priceText+' ₽/'+esc(shown.unit)+'</div>'+
+ (shown.packGrams!=null?'<div class="mix-pack">'+fmt(shown.packFact)+' ₽/уп. · '+fmt(shown.packGrams)+' г</div>':'')+
  '<span class="mix-supplier">'+esc(row.supplier)+'</span></td>';
 }
 function renderTable(){

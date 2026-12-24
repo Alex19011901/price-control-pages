@@ -42,6 +42,16 @@
     ['00-00009388','cucumber-kurazh'],['00-00000074','cucumber-kurazh'],['00-00001354','cucumber-kurazh'],
     ['00-00009422','red-radish']
   ]);
+  // Existing ProduceCore fresh-berry groups, restricted to reviewed source identities.
+  // History only: exact supplier, SKU and name; the kg guard is applied below.
+  const KG_BERRY_HISTORY_ALIASES=new Map([
+    ['aish:ут000000037',['ежевика свежая кг','blackberry-fresh']],
+    ['paradis:00-00000028',['ежевика','blackberry-fresh']],
+    ['paradis:00-00009337',['ежевика стандарт','blackberry-fresh']],
+    ['aish:00000002536',['малина свежая кг','raspberry-fresh']],
+    ['paradis:00-00000062',['малина','raspberry-fresh']],
+    ['paradis:00-00009377',['малина стандарт','raspberry-fresh']]
+  ]);
   function productCode(v){
     const m=String(v??'').match(/\(([а-яa-z]{0,3}-?\d[\d-]{4,})\)\s*$/i);
     return m?m[1].toLowerCase():'';
@@ -128,6 +138,8 @@
     let alias=null,compareUnit=u,factor=1;
     if(sk==='paradis')alias=HISTORY_CODE_ALIASES.get(code)||null;
     if(u==='кг'){
+      const berry=KG_BERRY_HISTORY_ALIASES.get(sk+':'+code);
+      if(berry&&n===berry[0])alias=berry[1];
       if(sk==='aish'&&code==='00000002421'&&n==='апельсины')alias='orange-juice';
       if(sk==='aish'&&code==='00000002596'&&(n==='петрушка'||n==='петрушка кудрявая'))alias='petrushka-kudryavaya';
       if(!alias){

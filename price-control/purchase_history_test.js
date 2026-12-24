@@ -125,3 +125,58 @@ delete process.env.PC_MIX_VERIFY_PUBLISHED;
   assert.equal(day.overpay,24.51);assert.ok(day.rowsData.filter(r=>r[9]==='EQUAL').every(r=>r[8]===0));
  }
 }
+
+// December 24: fresh berries retain known earlier purchases across suppliers.
+// This joins factual history only; missing Aish quotations remain unmatched.
+{
+ const day=full.periods.find(p=>p.key==='2026-12-24');
+ assert.ok(day,'Missing verified 24 December receipt');
+ const base=H.baseDeliveries(day,'УТАГ0003760');
+ for(const [sku,price] of [['УТ000000037',7983.04],['00000002536',5174.16]]){
+  const row=base.find(r=>r.name.endsWith('('+sku+')'));
+  assert.ok(row,'Missing fresh berry '+sku);
+  const previous=H.previousForProduct(all,row);
+  assert.ok(previous.length>0,'Missing known berry history '+sku);
+  assert.equal(previous[0].date,'11.12.2026');
+  assert.equal(previous[0].supplier,'Парадис Экзотика');
+  assert.equal(previous[0].invoice,'ПЭ-43686');
+  assert.equal(previous[0].unit,'кг');
+  assert.equal(Number(previous[0].price.toFixed(2)),price);
+  const quoted=day.rowsData.find(r=>r[0].endsWith('('+sku+')'));
+  assert.equal(quoted[5],null);assert.equal(quoted[7],null);
+  assert.equal(quoted[8],null);assert.equal(quoted[9],'UNMATCHED');
+ }
+ const raspberry=id('Малина свежая, кг,кг. (00000002536)','кг.','Айш Гарден');
+ const blackberry=id('Ежевика свежая, кг,кг. (УТ000000037)','кг.','Айш Гарден');
+ assert.notEqual(raspberry,blackberry);
+ for(const name of ['Малина (Класс 1) с/м','Пюре Малина Агробар 1 кг','Малина свежемороженая 300 гр.'])
+  assert.notEqual(raspberry,id(name,'кг','Айш Гарден'),name);
+ assert.notEqual(blackberry,id('Ежевика замороженная','кг','Парадис Экзотика'));
+ assert.notEqual(raspberry,id('Малина,шт (00-00000062)','шт','Парадис Экзотика'));
+ console.log('FRESH_BERRY_HISTORY_20261224_VERIFIED');
+}
+
+// Metro receipt: four 150 g packs cost 2475.96, not 618.99 per kg.
+// Only the confirmed pack has a kg display; source facts and other packs stay intact.
+{
+ const product=mix.products.find(p=>p.id==='pistachio_peeled');
+ const row=product.deliveries.find(r=>r.date==='24.12.2026'&&r.invoice==='9611042160199'&&r.name.endsWith('(249710)'));
+ assert.ok(row,'Missing verified Metro pistachio receipt');
+ assert.equal(row.qty,4);assert.equal(row.sum,2475.96);
+ assert.equal(row.fact,618.99);assert.equal(row.unit,'шт');
+ assert.equal(row.indexQty,.6);assert.equal(product.indexedDeliveries,0);
+ const shown=M.visiblePrice(row);
+ assert.equal(shown.unit,'кг');assert.ok(Math.abs(shown.fact-4126.6)<1e-8);
+ const previous=product.deliveries.find(r=>r.date==='11.12.2026');
+ assert.equal(M.visiblePrice(previous).unit,'кг');assert.equal(M.visiblePrice(previous).fact,4866.45);
+ for(const changed of [
+  {name:row.name.replace('150Г','200Г')},
+  {name:row.name.replace('(249710)','(999999)')},
+  {productId:'walnut'},
+  {supplier:'Другой поставщик'}
+ ]){
+  const unknown=M.visiblePrice({...row,...changed});
+  assert.equal(unknown.unit,'шт');assert.equal(unknown.fact,618.99);
+ }
+ console.log('PISTACHIO_150G_PRICE_DISPLAY_20261224_VERIFIED');
+}
