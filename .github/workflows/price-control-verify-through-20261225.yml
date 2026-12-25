@@ -1,0 +1,71 @@
+name: Price Control December 25 Acceptance Audit
+# Read all declared <=2000 registry records in one response; include December 25, exclude December 26+.
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/price-control-verify-through-20261225.yml"
+      - ".github/price-control-audit/audit_through_20261225.js"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: price-control-mix-refresh
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Download the previous complete registry inventory
+        uses: actions/download-artifact@v4
+        with:
+          name: price-control-through-20261224-before-publication-actual
+          run-id: 51572967343
+          github-token: ${{ github.token }}
+          path: /tmp/source-inventory
+      - name: Validate the approved readers and bounded script
+        run: |
+          node --check .github/price-control-audit/audit_through_20261225.js
+          node price-control/actual_invoice_rows.js
+          node price-control/invoice_registry.test.js
+      - name: Install browser
+        run: |
+          npm init -y >/dev/null 2>&1
+          npm install playwright@1.55.0 >/dev/null 2>&1
+          CHROME_BIN="$(command -v google-chrome || command -v google-chrome-stable || true)"
+          if [ -n "$CHROME_BIN" ]; then
+            echo "MIX_CHROME_EXECUTABLE=$CHROME_BIN" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium
+          fi
+      - name: Restore DocsInBox session
+        env:
+          DXBX_STORAGE_STATE: ${{ secrets.DXBX_STORAGE_STATE }}
+          DXBX_LOGIN: ${{ secrets.DXBX_LOGIN }}
+          DXBX_PASSWORD: ${{ secrets.DXBX_PASSWORD }}
+        run: node price-control/prepare_dxbx_auth.js /tmp/through-20261225-auth.json
+      - name: Read December 24-25 acceptance and all new historical inventory candidates
+        env:
+          DOCSINBOX_STORAGE_STATE: /tmp/through-20261225-auth.json
+          SOURCE_INVENTORY_FILE: /tmp/source-inventory/price-control-range-actual.json
+          AUDIT_RESULT_FILE: /tmp/price-control-through-20261225/price-control-range-actual.json
+        run: node .github/price-control-audit/audit_through_20261225.js
+      - name: Upload complete or partial actual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-control-through-20261225-actual
+          path: /tmp/price-control-through-20261225/price-control-range-actual.json
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Verify that all dashboard files remained unchanged
+        if: always()
+        run: git diff --exit-code -- price-control
+      - name: Cleanup session
+        if: always()
+        run: rm -f /tmp/through-20261225-auth.json /tmp/through-20261225-auth.json.*.tmp
