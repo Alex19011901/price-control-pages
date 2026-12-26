@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T09:28:14.594Z",
+  "generatedAt": "2026-12-26T09:54:22.351Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -3588,6 +3588,23 @@
       "deliveries": [
         {
           "productId": "beef_tenderloin",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД2612/0255",
+          "qty": 22.53,
+          "sum": 51728.95,
+          "unit": "кг",
+          "fact": 2296,
+          "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 22.53
+        },
+        {
+          "productId": "beef_tenderloin",
           "date": "22.12.2026",
           "dateIso": "2026-12-22",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -4012,8 +4029,8 @@
           "indexQty": 17.602
         }
       ],
-      "count": 25,
-      "indexedDeliveries": 25
+      "count": 26,
+      "indexedDeliveries": 26
     },
     {
       "id": "veal_cheeks",
@@ -5961,6 +5978,23 @@
       "deliveries": [
         {
           "productId": "tiger_shrimp",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-071555",
+          "qty": 32.4,
+          "sum": 38426.72,
+          "unit": "кг",
+          "fact": 1186.01,
+          "name": "Креветки Ванамей б/г 16/20 (во льду) 1,8кг 1/10,8кг Эквадор,кг (УТ-0012300)",
+          "displayFact": 1186.01,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 32.4
+        },
+        {
+          "productId": "tiger_shrimp",
           "date": "18.12.2026",
           "dateIso": "2026-12-18",
           "supplier": "ООО \"ПТК ЭКОР\"",
@@ -6164,8 +6198,8 @@
           "indexQty": 21.6
         }
       ],
-      "count": 12,
-      "indexedDeliveries": 12
+      "count": 13,
+      "indexedDeliveries": 13
     },
     {
       "id": "canned_tuna",
@@ -9038,6 +9072,23 @@
       "deliveries": [
         {
           "productId": "feta",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 15,
+          "sum": 2985,
+          "unit": "шт",
+          "fact": 199,
+          "name": "330Г СЫР РАССОЛЬНЫЙ 35% СИРТАКИ Д/ГРЕЧ САЛАТА CLASSIC БЗМЖ,ШТ (516326)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4.95
+        },
+        {
+          "productId": "feta",
           "date": "25.12.2026",
           "dateIso": "2026-12-25",
           "supplier": "ООО \"АЙШ ГАРДЕН\"",
@@ -9343,8 +9394,8 @@
           "indexQty": 4.95
         }
       ],
-      "count": 18,
-      "indexedDeliveries": 18
+      "count": 19,
+      "indexedDeliveries": 19
     },
     {
       "id": "mozzarella_tropolini_2kg",
@@ -9797,6 +9848,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "mozzarella_mini_150",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 6,
+          "sum": 1134,
+          "unit": "шт",
+          "fact": 189,
+          "name": "150Г СЫР МОЦАРЕЛЛА 45% GALBANI МИНИ БЗМЖ,ШТ (279224)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 0.9
+        },
         {
           "productId": "mozzarella_mini_150",
           "date": "23.12.2026",
@@ -10665,8 +10733,8 @@
           "indexQty": 0.75
         }
       ],
-      "count": 51,
-      "indexedDeliveries": 51
+      "count": 52,
+      "indexedDeliveries": 52
     },
     {
       "id": "cream_33",
@@ -10674,6 +10742,23 @@
       "group": "dairy",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "cream_33",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 1,
+          "sum": 449,
+          "unit": "шт",
+          "fact": 449,
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1
+        },
         {
           "productId": "cream_33",
           "date": "21.12.2026",
@@ -11338,8 +11423,8 @@
           "indexQty": 12
         }
       ],
-      "count": 39,
-      "indexedDeliveries": 35
+      "count": 40,
+      "indexedDeliveries": 36
     },
     {
       "id": "cream_10",
@@ -11646,6 +11731,23 @@
       "group": "dairy",
       "indexUnit": "л",
       "deliveries": [
+        {
+          "productId": "milk",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 12,
+          "sum": 1078.8,
+          "unit": "шт",
+          "fact": 89.9,
+          "name": "950Г МОЛОКО У/ПАСТ 3,2% ДОМИК В ДЕРЕВНЕ БЗМЖ,ШТ (317126)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 11.4
+        },
         {
           "productId": "milk",
           "date": "22.12.2026",
@@ -12956,7 +13058,7 @@
           "indexQty": 24
         }
       ],
-      "count": 77,
+      "count": 78,
       "indexedDeliveries": 65
     },
     {
@@ -14992,6 +15094,23 @@
       "deliveries": [
         {
           "productId": "chicken_egg",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 1,
+          "sum": 2149,
+          "unit": "шт",
+          "fact": 2149,
+          "name": "180ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF МЫТОЕ ДЕЗИНФИЦИР,ШТ (137836)",
+          "displayFact": 11.94,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 180
+        },
+        {
+          "productId": "chicken_egg",
           "date": "21.12.2026",
           "dateIso": "2026-12-21",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -16079,8 +16198,8 @@
           "indexQty": 180
         }
       ],
-      "count": 64,
-      "indexedDeliveries": 64
+      "count": 65,
+      "indexedDeliveries": 65
     },
     {
       "id": "quail_egg",
@@ -18833,6 +18952,23 @@
       "deliveries": [
         {
           "productId": "mayonnaise",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 1,
+          "sum": 1998.99,
+          "unit": "шт",
+          "fact": 1998.99,
+          "name": "10Л МАЙОНЕЗ 78% METRO CHEF ПРОВАНСАЛЬ,ШТ (121963)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "л",
+          "indexQty": 10
+        },
+        {
+          "productId": "mayonnaise",
           "date": "21.12.2026",
           "dateIso": "2026-12-21",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -19376,8 +19512,8 @@
           "indexQty": 20
         }
       ],
-      "count": 32,
-      "indexedDeliveries": 30
+      "count": 33,
+      "indexedDeliveries": 31
     },
     {
       "id": "soy_sauce",
@@ -24097,6 +24233,23 @@
       "deliveries": [
         {
           "productId": "green_olives",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 5,
+          "sum": 4145,
+          "unit": "шт",
+          "fact": 829,
+          "name": "835Г ОЛИВКИ METRO CHEF ГИГАНТСКИЕ БЕЗ КОСТОЧКИ,ШТ (120603)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 4.175
+        },
+        {
+          "productId": "green_olives",
           "date": "23.12.2026",
           "dateIso": "2026-12-23",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -24691,8 +24844,8 @@
           "indexQty": 1.9
         }
       ],
-      "count": 35,
-      "indexedDeliveries": 24
+      "count": 36,
+      "indexedDeliveries": 25
     },
     {
       "id": "buckwheat",
@@ -25932,6 +26085,23 @@
       "deliveries": [
         {
           "productId": "kamchatka_crab_meat",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ООО \"ПТК ЭКОР\"",
+          "invoice": "ЭКУТ-071555",
+          "qty": 6,
+          "sum": 27271.44,
+          "unit": "кг",
+          "fact": 4545.24,
+          "name": "Краб камчатский мясо розочки в/м 1кг 1/6кг Новая Аляска Волхвов,кг (УТ-0015416)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 6
+        },
+        {
+          "productId": "kamchatka_crab_meat",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -25948,7 +26118,7 @@
           "indexQty": 5
         }
       ],
-      "count": 1,
+      "count": 2,
       "indexedDeliveries": 0
     },
     {
@@ -25957,6 +26127,23 @@
       "group": "dairy",
       "indexUnit": null,
       "deliveries": [
+        {
+          "productId": "sour_cream_30_900",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611052260199",
+          "qty": 6,
+          "sum": 2634,
+          "unit": "шт",
+          "fact": 439,
+          "name": "900Г СМЕТАНА 30% METRO CHEF БЗМЖ,ШТ (211845)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5.4
+        },
         {
           "productId": "sour_cream_30_900",
           "date": "05.12.2026",
@@ -26366,7 +26553,7 @@
           "indexQty": 3.6
         }
       ],
-      "count": 24,
+      "count": 25,
       "indexedDeliveries": 0
     },
     {
@@ -31283,14 +31470,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1777,
-    "matchedInvoices": 570,
-    "rawMatchedInvoices": 570,
+    "matchedDeliveries": 1788,
+    "matchedInvoices": 573,
+    "rawMatchedInvoices": 573,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-25",
+    "lastSupplyIso": "2026-12-26",
     "scanStart": "2026-12-11",
-    "otherProducts": 41,
-    "otherReceiptRows": 51
+    "otherProducts": 42,
+    "otherReceiptRows": 52
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -31298,7 +31485,7 @@
     "familyAggregation": "geometric_mean_sku_ratios_equal_active_family_weight",
     "baseDate": "11.01.2026",
     "base": 100,
-    "current": 110.84,
+    "current": 110.36,
     "coverage": 66,
     "productsWithNoIndex": [
       "duck_fillet_other"
@@ -34119,6 +34306,17 @@
         "newProducts": 0,
         "newSkus": 1,
         "totalProducts": 67
+      },
+      {
+        "date": "26.12.2026",
+        "dateIso": "2026-12-26",
+        "value": 110.36,
+        "coverage": 66,
+        "compared": 6,
+        "comparedProducts": 6,
+        "newProducts": 0,
+        "newSkus": 2,
+        "totalProducts": 67
       }
     ]
   },
@@ -35217,6 +35415,33 @@
         }
       ],
       "count": 2
+    },
+    {
+      "id": "other_b672ed66eac5d284ea979b39",
+      "label": "Тесто <Фило> 500 гр.",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Тесто <Фило> 500 гр.,шт (00000000617)",
+      "deliveries": [
+        {
+          "productId": "other_b672ed66eac5d284ea979b39",
+          "date": "26.12.2026",
+          "dateIso": "2026-12-26",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003777",
+          "name": "Тесто <Фило> 500 гр.,шт (00000000617)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 986.4,
+          "sourceLines": [
+            15
+          ],
+          "fact": 246.6
+        }
+      ],
+      "count": 1
     },
     {
       "id": "other_8cfd8d088ec2f0b67849397a",

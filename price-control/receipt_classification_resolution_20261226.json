@@ -1,0 +1,47 @@
+{
+  "schema": "price-control-exact-classification-review-v1",
+  "sourceRunId": 51930778220,
+  "sourceArtifactId": 17905311744,
+  "sourceJsonSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
+  "reviewed": true,
+  "registryId": "84228942",
+  "date": "26.12.2026",
+  "invoice": "ЭКУТ-071555",
+  "version": 1,
+  "line": 1,
+  "originalRow": {
+    "line": 1,
+    "name": "Креветки Ванамей б/г 16/20 (во льду) 1,8кг 1/10,8кг Эквадор,кг (УТ-0012300)",
+    "unit": "кг",
+    "qty": 32.4,
+    "sum": 38426.72,
+    "acceptancePrice": 1186.01,
+    "mix": null,
+    "produce": null,
+    "nonFood": false
+  },
+  "reviewedClass": {
+    "mix": "tiger_shrimp",
+    "produce": null,
+    "scope": "mix"
+  },
+  "catalogProductId": "tiger_shrimp",
+  "catalogLabel": "Креветки тигровые / ваннамей",
+  "reason": "The explicit Ванамей species belongs to the existing approved category; the shared regex misses this single-н spelling. Only this exact invoice row is classified; source SKU, name, pack, units and numbers are retained.",
+  "catalogChanged": false,
+  "indexMethodChanged": false,
+  "genericRuleAdded": false,
+  "mergedWithOtherSku": false,
+  "readProof": {
+    "taskIds": [
+      "registry:84228942:1",
+      "beta:116568a5-3d63-4d3d-a9f9-c3bfc595948d:1"
+    ],
+    "identicalDetails": true,
+    "rawAcceptanceCellsVerified": true,
+    "surfaces": [
+      "beta",
+      "registry"
+    ]
+  }
+}

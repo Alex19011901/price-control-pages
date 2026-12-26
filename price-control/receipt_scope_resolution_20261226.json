@@ -1,0 +1,100 @@
+{
+  "schema": "price-control-exact-household-scope-review-v1",
+  "sourceRunId": 51930778220,
+  "sourceArtifactId": 17905311744,
+  "sourceJsonSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
+  "reviewed": true,
+  "document": {
+    "date": "26.12.2026",
+    "supplier": "ООО \"ПТК ЭКОР\"",
+    "invoice": "ЭКУТ-071555",
+    "registryId": "84228942",
+    "identity": {
+      "id": "84228942",
+      "inner": "DX001969A"
+    },
+    "version": 1,
+    "items": [
+      {
+        "line": 1,
+        "name": "Креветки Ванамей б/г 16/20 (во льду) 1,8кг 1/10,8кг Эквадор,кг (УТ-0012300)",
+        "unit": "кг",
+        "qty": 32.4,
+        "sum": 38426.72,
+        "acceptancePrice": 1186.01,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 2,
+        "name": "Краб камчатский мясо розочки в/м 1кг 1/6кг Новая Аляска Волхвов,кг (УТ-0015416)",
+        "unit": "кг",
+        "qty": 6,
+        "sum": 27271.44,
+        "acceptancePrice": 4545.24,
+        "mix": "kamchatka_crab_meat",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 3,
+        "name": "Подарочный набор (Фартук+доска),шт (УТ-0015381)",
+        "unit": "шт",
+        "qty": 1,
+        "sum": 0.9,
+        "acceptancePrice": 0.9,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      }
+    ],
+    "originalCount": 3,
+    "excluded": [],
+    "partial": [],
+    "factSignature": "[[1,\"УТ-0012300\",\"кг\",32.4,38426.72],[2,\"УТ-0015416\",\"кг\",6,27271.44],[3,\"УТ-0015381\",\"шт\",1,0.9]]",
+    "alcoholOnly": false
+  },
+  "excludedRows": [
+    {
+      "line": 3,
+      "name": "Подарочный набор (Фартук+доска),шт (УТ-0015381)",
+      "unit": "шт",
+      "qty": 1,
+      "sum": 0.9,
+      "acceptancePrice": 0.9,
+      "mix": null,
+      "produce": null,
+      "nonFood": false,
+      "reviewedScope": "household",
+      "reviewedReason": "Explicit apron and cutting-board gift set, not food"
+    }
+  ],
+  "acceptedFoodRows": 2,
+  "acceptedFoodAmount": 65698.16,
+  "originalRows": 3,
+  "originalAmount": 65699.06,
+  "excludedAmount": 0.9,
+  "generalFilterChanged": false,
+  "supplierWideExclusion": false,
+  "overlap25HouseholdProof": {
+    "registryId": "84175627",
+    "priorProofFile": "price-control/receipt_scope_resolution_20261225.json",
+    "priorProofSha256": "e6d3abd58ba9e983b5e244feddf8dcae99217a8e6b3392469fa2287595daa03a",
+    "allSourceFactsReconfirmedUnchanged": true,
+    "excludedRows": 15,
+    "excludedAmount": 31893.1,
+    "readProof": {
+      "taskIds": [
+        "registry:84175627:1",
+        "beta:35fd202e-ff5c-4192-a1d1-4c0de36a15e2:1"
+      ],
+      "identicalDetails": true,
+      "rawAcceptanceCellsVerified": true,
+      "surfaces": [
+        "beta",
+        "registry"
+      ]
+    }
+  }
+}

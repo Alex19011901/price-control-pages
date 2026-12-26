@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-26T09:28:14.594Z",
+  "generatedAt": "2026-12-26T09:54:22.351Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-25",
+  "lastSupplyIso": "2026-12-26",
   "products": 96,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 342,
+  "matchedInvoices": 343,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -39935,35 +39935,175 @@
           "sum": 2829.05
         }
       ]
+    },
+    {
+      "date": "26.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003777",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "veg:баклажаны",
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2148.16
+        },
+        {
+          "line": 2,
+          "productId": "fruit:виноград ред глоб",
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 4.5,
+          "sum": 1849.5
+        },
+        {
+          "line": 3,
+          "productId": "fruit:груша конференц",
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 4.8,
+          "sum": 1972.8
+        },
+        {
+          "line": 4,
+          "productId": "veg:капуста белокочанная",
+          "name": "Капуста белокочанная,кг. (00000002478)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 153.44
+        },
+        {
+          "line": 5,
+          "productId": "veg:картофель мини",
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 6.3,
+          "sum": 647.33
+        },
+        {
+          "line": 6,
+          "productId": "green:кинза",
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.5,
+          "sum": 582.25
+        },
+        {
+          "line": 7,
+          "productId": "veg:лук красный",
+          "name": "Лук красный,кг. (00000002526)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 215.78
+        },
+        {
+          "line": 8,
+          "productId": "veg:лук-шалот",
+          "name": "Лук шалот,кг. (00000002533)",
+          "unit": "кг.",
+          "qty": 2.6,
+          "sum": 1424.8
+        },
+        {
+          "line": 9,
+          "productId": "fruit:мандарины",
+          "name": "Мандарины,кг. (00000002545)",
+          "unit": "кг.",
+          "qty": 6,
+          "sum": 2301.6
+        },
+        {
+          "line": 10,
+          "productId": "veg:огурцы",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 3.4,
+          "sum": 2096.1
+        },
+        {
+          "line": 11,
+          "productId": "veg:перец сладкий красный",
+          "name": "Перец сладкий (красный),кг. (00000002587)",
+          "unit": "кг.",
+          "qty": 5.2,
+          "sum": 1994.72
+        },
+        {
+          "line": 12,
+          "productId": "veg:перец сладкий желтый",
+          "name": "Перец сладкий (желтый),кг. (00000002585)",
+          "unit": "кг.",
+          "qty": 4.4,
+          "sum": 1687.84
+        },
+        {
+          "line": 13,
+          "productId": "veg:томаты на ветке",
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 3.5,
+          "sum": 863.1
+        },
+        {
+          "line": 14,
+          "productId": "mushroom:шампиньоны",
+          "name": "Шампиньоны,кг. (00000002726)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 1027.5
+        },
+        {
+          "line": 16,
+          "productId": "fruit:ананас del monte",
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 7.3,
+          "sum": 3500.35
+        },
+        {
+          "line": 17,
+          "productId": "mushroom:вешенки",
+          "name": "Вешенки,кг. (00000002437)",
+          "unit": "кг.",
+          "qty": 2,
+          "sum": 1507
+        },
+        {
+          "line": 18,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 3493.56
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "25.12.2026",
-    "generatedAt": "2026-12-26T09:28:14.594Z",
-    "sourceRunId": 51783629453,
-    "sourceAttempt": 2,
-    "sourceAuditSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+    "date": "26.12.2026",
+    "generatedAt": "2026-12-26T09:54:22.351Z",
+    "sourceRunId": 51930778220,
+    "sourceAttempt": 1,
+    "sourceAuditSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
     "registry": {
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-25",
-      "inventoryRows": 1287,
-      "betaInventorySupplies": 1068,
-      "selectedReadTasks": 25,
-      "selectedReadTasksSuccessful": 25,
+      "inventoryThrough": "2026-12-26",
+      "inventoryRows": 1294,
+      "betaInventorySupplies": 1075,
+      "selectedReadTasks": 23,
+      "selectedReadTasksSuccessful": 23,
       "selectedReadErrors": 0,
-      "actualFactsFrom": "2026-12-24",
-      "actualFactsThrough": "2026-12-25",
+      "actualFactsFrom": "2026-12-25",
+      "actualFactsThrough": "2026-12-26",
       "sourceConflictsReviewed": 2,
       "unresolvedFoodConflicts": 0,
-      "openVersionReplacements": 1,
-      "rejectedShortRepresentations": 2,
-      "lateOverlapDocumentsAdded": 1,
-      "householdLinesExcluded": 15,
       "wholeYearAcceptanceVerified": false,
       "olderFactsReread": false,
       "olderNewOrVersionChangedCandidates": 0,
       "historicalReadTasksAccounted": 0,
-      "excludedFrom": "2026-12-26"
+      "excludedFrom": "2026-12-27"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

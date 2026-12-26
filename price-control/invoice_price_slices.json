@@ -8874,6 +8874,209 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003777",
+      "supplyDate": "26.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+      "sourceValidDate": "22.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411.0,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 120,
+          "sourceUnit": "кг",
+          "sourcePrice": 411.00000000000006,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 435.0,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "sourcePrice": 435.0,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Капуста белокочанная",
+          "unit": "кг.",
+          "price": 43.84,
+          "priceSourceName": "Капуста белокочанная",
+          "sourceRow": 22,
+          "sourceUnit": "кг",
+          "sourcePrice": 43.84,
+          "matchMethod": "exact_name_and_unit_new_current_source_binding",
+          "factor": 1
+        },
+        {
+          "name": "Картофель мини",
+          "unit": "кг.",
+          "price": 102.75,
+          "priceSourceName": "Картофель мини",
+          "sourceRow": 27,
+          "sourceUnit": "кг",
+          "sourcePrice": 102.75000000000001,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Лук красный",
+          "unit": "кг.",
+          "price": 61.65,
+          "priceSourceName": "Лук красный",
+          "sourceRow": 31,
+          "sourceUnit": "кг",
+          "sourcePrice": 61.650000000000006,
+          "matchMethod": "exact_name_and_unit_new_current_source_binding",
+          "factor": 1
+        },
+        {
+          "name": "Лук шалот",
+          "unit": "кг.",
+          "price": 548.0,
+          "priceSourceName": "Лук шалот",
+          "sourceRow": 34,
+          "sourceUnit": "кг",
+          "sourcePrice": 548.0,
+          "matchMethod": "exact_name_and_unit_new_current_source_binding",
+          "factor": 1
+        },
+        {
+          "name": "Мандарины",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Мандарин",
+          "sourceRow": 111,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 616.5,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "sourcePrice": 616.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Перец сладкий (красный)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Перец красный",
+          "sourceRow": 43,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+          "factor": 1
+        },
+        {
+          "name": "Перец сладкий (желтый)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Перец желтый",
+          "sourceRow": 42,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+          "factor": 1
+        },
+        {
+          "name": "Томаты на ветке",
+          "unit": "кг.",
+          "price": 246.6,
+          "priceSourceName": "Помидоры",
+          "sourceRow": 46,
+          "sourceUnit": "кг",
+          "sourcePrice": 246.60000000000002,
+          "matchMethod": "reviewed_user_confirmed_supplier_alias_rebound_to_current_original",
+          "factor": 1
+        },
+        {
+          "name": "Шампиньоны",
+          "unit": "кг.",
+          "price": 342.5,
+          "priceSourceName": "Грибы шампиньоны",
+          "sourceRow": 10,
+          "sourceUnit": "кг",
+          "sourcePrice": 342.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Тесто <Фило> 500 гр.",
+          "unit": "шт",
+          "price": null,
+          "matchMethod": "UNMATCHED",
+          "reason": "В Приёмке явно указано «Тесто <Фило> 500 гр.», а единственная строка Фило в исходном прайсе Айш 22.12 — «Тесто Фило 470 г» (строка 466). Разная фасовка 500 г и 470 г; утверждённого точного соответствия нет. Совпадение цен не является доказательством и не использовано для сопоставления."
+        },
+        {
+          "name": "Ананас, сорт <Дель Монте>",
+          "unit": "кг.",
+          "price": 479.5,
+          "priceSourceName": "            Ананас <Дель Монте>",
+          "sourceRow": 101,
+          "sourceUnit": "кг",
+          "sourcePrice": 479.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Вешенки",
+          "unit": "кг.",
+          "price": 750.0,
+          "priceSourceName": "Грибы вешенки",
+          "sourceRow": 11,
+          "sourceUnit": "кг",
+          "sourcePrice": 750.0,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 70,
+          "sourceUnit": "шт",
+          "sourcePrice": 256.88,
+          "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+          "factor": 1
+        }
+      ]
     }
   ]
 }

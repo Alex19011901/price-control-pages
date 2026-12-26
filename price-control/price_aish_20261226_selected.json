@@ -1,0 +1,1085 @@
+{
+  "supplier": "Айш Гарден",
+  "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+  "sourceValidDate": "22.12.2026",
+  "originalSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+  "sheet": "Лист_1",
+  "sourceNameColumn": "A",
+  "sourceUnitColumn": "M",
+  "sourcePriceColumn": "N",
+  "receiptDate": "26.12.2026",
+  "receiptVersions": [
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "version": 1
+    }
+  ],
+  "receiptAuditRunId": 51930778220,
+  "sourceRunId": 51930778220,
+  "sourceArtifactId": 17905311744,
+  "sourceCommit": "c764dce64731c4e46dc3cb972a6601fdc2bfbb34",
+  "boundSourceAuditSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
+  "identicalReceiptReadings": [
+    "registry:84228482:1",
+    "registry:84228482:2",
+    "beta:3c3de622-4c95-41fb-ac79-da71a27dfeee:1",
+    "beta:3c3de622-4c95-41fb-ac79-da71a27dfeee:2"
+  ],
+  "reviewStatus": "All 17 exact source identities reviewed against the original 22 December XLSX and fresh full acceptance; 500 g Filo remains unmatched to 470 g price entry.",
+  "newExactIdentities": [
+    {
+      "line": 4,
+      "sku": "00000002478",
+      "sourceRow": 22,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    },
+    {
+      "line": 7,
+      "sku": "00000002526",
+      "sourceRow": 31,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    },
+    {
+      "line": 8,
+      "sku": "00000002533",
+      "sourceRow": 34,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    },
+    {
+      "line": 11,
+      "sku": "00000002587",
+      "sourceRow": 43,
+      "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    },
+    {
+      "line": 12,
+      "sku": "00000002585",
+      "sourceRow": 42,
+      "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    },
+    {
+      "line": 13,
+      "sku": "00000002681",
+      "sourceRow": 46,
+      "matchMethod": "reviewed_user_confirmed_supplier_alias_rebound_to_current_original",
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true
+    }
+  ],
+  "sourceBoundLookup": {
+    "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+    "reusedExactRows": 11,
+    "sourceFiles": [
+      "price-control/price_aish_20261222_selected.json",
+      "price-control/price_aish_20261223_selected.json",
+      "price-control/price_aish_20261224_selected.json",
+      "price-control/price_aish_20261225_selected.json"
+    ]
+  },
+  "rows": [
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 1,
+      "sku": "00000002428",
+      "receiptName": "Баклажаны (импорт),кг. (00000002428)",
+      "receiptUnit": "кг.",
+      "sourceRow": 19,
+      "name": "Баклажаны",
+      "unit": "кг",
+      "price": 383.6,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002428",
+            "receiptName": "Баклажаны (импорт),кг. (00000002428)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 2,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002428, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Баклажаны",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261223_selected.json",
+              "path": "price-control/price_aish_20261223_selected.json",
+              "sha256": "ace32a998d694785badcc1167838b5f912583fbb57662291b2dcd8ec9dfa8fd9",
+              "receiptDate": "23.12.2026",
+              "registryId": "84087282",
+              "invoice": "УТАГ0003753",
+              "line": 2,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002428, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Баклажаны",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 4,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002428, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Баклажаны",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 1,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый поставщик Айш Гарден и точный SKU. Наименование, вариант/фасовка и единица Приёмки сохранены. Строка актуального исходного прайса найдена заново по точному source name + unit после только NFC/регистра/пробелов; номер строки и цена прежнего прайса не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Баклажаны",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A19",
+        "unit": "Лист_1!M19",
+        "price": "Лист_1!N19"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 2,
+      "sku": "00000002443",
+      "receiptName": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+      "receiptUnit": "кг.",
+      "sourceRow": 120,
+      "name": "Виноград Ред Глоб",
+      "unit": "кг",
+      "price": 411.00000000000006,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002443",
+            "receiptName": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261223_selected.json",
+              "path": "price-control/price_aish_20261223_selected.json",
+              "sha256": "ace32a998d694785badcc1167838b5f912583fbb57662291b2dcd8ec9dfa8fd9",
+              "receiptDate": "23.12.2026",
+              "registryId": "84087282",
+              "invoice": "УТАГ0003753",
+              "line": 3,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002443, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Виноград Ред Глоб",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 26,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002443, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Виноград Ред Глоб",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 12,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый поставщик Айш Гарден и точный SKU. Наименование, вариант/фасовка и единица Приёмки сохранены. Строка актуального исходного прайса найдена заново по точному source name + unit после только NFC/регистра/пробелов; номер строки и цена прежнего прайса не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Виноград Ред Глоб",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A120",
+        "unit": "Лист_1!M120",
+        "price": "Лист_1!N120"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 3,
+      "sku": "00000002464",
+      "receiptName": "Груши <Конференц>,кг. (00000002464)",
+      "receiptUnit": "кг.",
+      "sourceRow": 106,
+      "name": "Груша конференц",
+      "unit": "кг",
+      "price": 435.0,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002464",
+            "receiptName": "Груши <Конференц>,кг. (00000002464)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 3,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002464, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Груша конференц",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 19,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002464, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Груша конференц",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A106",
+        "unit": "Лист_1!M106",
+        "price": "Лист_1!N106"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 4,
+      "sku": "00000002478",
+      "receiptName": "Капуста белокочанная,кг. (00000002478)",
+      "receiptUnit": "кг.",
+      "sourceRow": 22,
+      "name": "Капуста белокочанная",
+      "unit": "кг",
+      "price": 43.84,
+      "factor": 1,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "identityEvidence": "Точное название «Капуста белокочанная» и единица кг; в Приёмке добавлен только стандартный суффикс единицы и SKU. Название и единица исходной строки прайса 22.12 совпадают без смысловых замен. Цена приёмки не использовалась для выбора.",
+      "approvalProvenance": [],
+      "sourceCellRefs": {
+        "name": "Лист_1!A22",
+        "unit": "Лист_1!M22",
+        "price": "Лист_1!N22"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 5,
+      "sku": "00000002493",
+      "receiptName": "Картофель мини,кг. (00000002493)",
+      "receiptUnit": "кг.",
+      "sourceRow": 27,
+      "name": "Картофель мини",
+      "unit": "кг",
+      "price": 102.75000000000001,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002493",
+            "receiptName": "Картофель мини,кг. (00000002493)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 6,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002493, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Картофель мини",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 5,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002493, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Картофель мини",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 4,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый поставщик Айш Гарден и точный SKU. Наименование, вариант/фасовка и единица Приёмки сохранены. Строка актуального исходного прайса найдена заново по точному source name + unit после только NFC/регистра/пробелов; номер строки и цена прежнего прайса не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Картофель мини",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A27",
+        "unit": "Лист_1!M27",
+        "price": "Лист_1!N27"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 6,
+      "sku": "00000002500",
+      "receiptName": "Кинза,кг. (00000002500)",
+      "receiptUnit": "кг.",
+      "sourceRow": 13,
+      "name": "Кинза",
+      "unit": "кг",
+      "price": 1164.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002500",
+            "receiptName": "Кинза,кг. (00000002500)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 7,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002500, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Кинза",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 6,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002500, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Кинза",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 5,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый поставщик Айш Гарден и точный SKU. Наименование, вариант/фасовка и единица Приёмки сохранены. Строка актуального исходного прайса найдена заново по точному source name + unit после только NFC/регистра/пробелов; номер строки и цена прежнего прайса не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Кинза",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A13",
+        "unit": "Лист_1!M13",
+        "price": "Лист_1!N13"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 7,
+      "sku": "00000002526",
+      "receiptName": "Лук красный,кг. (00000002526)",
+      "receiptUnit": "кг.",
+      "sourceRow": 31,
+      "name": "Лук красный",
+      "unit": "кг",
+      "price": 61.650000000000006,
+      "factor": 1,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "identityEvidence": "Точное название «Лук красный» и единица кг; в Приёмке добавлен только стандартный суффикс единицы и SKU. Прочие виды лука не используются. Цена приёмки не использовалась для выбора.",
+      "approvalProvenance": [],
+      "sourceCellRefs": {
+        "name": "Лист_1!A31",
+        "unit": "Лист_1!M31",
+        "price": "Лист_1!N31"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 8,
+      "sku": "00000002533",
+      "receiptName": "Лук шалот,кг. (00000002533)",
+      "receiptUnit": "кг.",
+      "sourceRow": 34,
+      "name": "Лук шалот",
+      "unit": "кг",
+      "price": 548.0,
+      "factor": 1,
+      "matchMethod": "exact_name_and_unit_new_current_source_binding",
+      "identityEvidence": "Точное название «Лук шалот» и единица кг; в Приёмке добавлен только стандартный суффикс единицы и SKU. Новое для текущего набора SKU соответствие основано на буквальном названии исходного прайса, а не на цене.",
+      "approvalProvenance": [],
+      "sourceCellRefs": {
+        "name": "Лист_1!A34",
+        "unit": "Лист_1!M34",
+        "price": "Лист_1!N34"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 9,
+      "sku": "00000002545",
+      "receiptName": "Мандарины,кг. (00000002545)",
+      "receiptUnit": "кг.",
+      "sourceRow": 111,
+      "name": "Мандарин",
+      "unit": "кг",
+      "price": 383.6,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002545",
+            "receiptName": "Мандарины,кг. (00000002545)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 9,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002545, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Мандарин",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A111",
+        "unit": "Лист_1!M111",
+        "price": "Лист_1!N111"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 10,
+      "sku": "00000002571",
+      "receiptName": "Огурцы миринда,кг. (00000002571)",
+      "receiptUnit": "кг.",
+      "sourceRow": 40,
+      "name": "Огурцы Миринда",
+      "unit": "кг",
+      "price": 616.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002571",
+            "receiptName": "Огурцы миринда,кг. (00000002571)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 10,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002571, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Огурцы Миринда",
+              "sourceUnitStored": "кг"
+            },
+            {
+              "file": "price_aish_20261223_selected.json",
+              "path": "price-control/price_aish_20261223_selected.json",
+              "sha256": "ace32a998d694785badcc1167838b5f912583fbb57662291b2dcd8ec9dfa8fd9",
+              "receiptDate": "23.12.2026",
+              "registryId": "84087282",
+              "invoice": "УТАГ0003753",
+              "line": 5,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002571, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Огурцы Миринда",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A40",
+        "unit": "Лист_1!M40",
+        "price": "Лист_1!N40"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 11,
+      "sku": "00000002587",
+      "receiptName": "Перец сладкий (красный),кг. (00000002587)",
+      "receiptUnit": "кг.",
+      "sourceRow": 43,
+      "name": "Перец красный",
+      "unit": "кг",
+      "price": 383.6,
+      "factor": 1,
+      "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+      "identityEvidence": "В price_aish_20261221_selected.json подтверждены те же поставщик Айш, SKU 00000002587, полное название «Перец сладкий (красный),кг. (00000002587)» и единица кг. Для 26.12 исходная строка прайса 22.12 заново найдена по точному target «Перец красный» + кг. Красный чили указан отдельно в строке 45; с/м и маринованные варианты также отдельны. Старые цена/строка не переносились. Требуется root review новой привязки к текущему прайсу.",
+      "approvalProvenance": [
+        {
+          "path": "price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002587",
+          "receiptName": "Перец сладкий (красный),кг. (00000002587)",
+          "receiptUnit": "кг.",
+          "sourceName": "Перец красный",
+          "sourceUnit": "кг",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "basis": "Prior exact supplier/SKU/variant/unit identity only; prior price original SHA differs and no prior price value is reused."
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A43",
+        "unit": "Лист_1!M43",
+        "price": "Лист_1!N43"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 12,
+      "sku": "00000002585",
+      "receiptName": "Перец сладкий (желтый),кг. (00000002585)",
+      "receiptUnit": "кг.",
+      "sourceRow": 42,
+      "name": "Перец желтый",
+      "unit": "кг",
+      "price": 383.6,
+      "factor": 1,
+      "matchMethod": "reviewed_previous_exact_supplier_sku_variant_rebound_to_current_original",
+      "identityEvidence": "В price_aish_20261221_selected.json подтверждены те же поставщик Айш, SKU 00000002585, полное название «Перец сладкий (желтый),кг. (00000002585)» и единица кг. Для 26.12 исходная строка прайса 22.12 заново найдена по точному target «Перец желтый» + кг. Цвет и свежий вид продукта сохранены; старые цена/строка не переносились. Требуется root review новой привязки к текущему прайсу.",
+      "approvalProvenance": [
+        {
+          "path": "price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002585",
+          "receiptName": "Перец сладкий (желтый),кг. (00000002585)",
+          "receiptUnit": "кг.",
+          "sourceName": "Перец желтый",
+          "sourceUnit": "кг",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "basis": "Prior exact supplier/SKU/variant/unit identity only; prior price original SHA differs and no prior price value is reused."
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A42",
+        "unit": "Лист_1!M42",
+        "price": "Лист_1!N42"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 13,
+      "sku": "00000002681",
+      "receiptName": "Томаты на ветке,кг. (00000002681)",
+      "receiptUnit": "кг.",
+      "sourceRow": 46,
+      "name": "Помидоры",
+      "unit": "кг",
+      "price": 246.60000000000002,
+      "factor": 1,
+      "matchMethod": "reviewed_user_confirmed_supplier_alias_rebound_to_current_original",
+      "identityEvidence": "aish_price_aliases.json содержит точный supplier-specific alias «Томаты на ветке», кг. → «Помидоры», кг, user-confirmed 27.11.2026. price_aish_20261221_selected.json дополнительно связывает этот alias с точным SKU 00000002681 и неизменным полным названием/единицей Приёмки. Строка актуального прайса 22.12 найдена заново по «Помидоры» + кг; цена приёмки не использовалась. Розовые, узбекские и черри не подменяют эту строку. Требуется root review текущей source binding.",
+      "approvalProvenance": [
+        {
+          "path": "price-control/price_aish_20261221_selected.json",
+          "sha256": "0d51518d975a3c73dae0e4a336366f9d2dac2d0ad7c7ee0be6f66bc287f999ba",
+          "sku": "00000002681",
+          "receiptName": "Томаты на ветке,кг. (00000002681)",
+          "receiptUnit": "кг.",
+          "sourceName": "Помидоры",
+          "sourceUnit": "кг",
+          "priorMatchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "basis": "Prior exact supplier/SKU/variant/unit identity only; prior price original SHA differs and no prior price value is reused."
+        },
+        {
+          "path": "price-control/aish_price_aliases.json",
+          "sha256": "dd45a257073a79d05d537be73feef8e6f01d5c990d43bb93a26dc9ac0e831156",
+          "alias": {
+            "receiptName": "Томаты на ветке",
+            "receiptUnit": "кг.",
+            "priceName": "Помидоры",
+            "priceUnit": "кг",
+            "confirmation": "user-confirmed 27.11.2026"
+          }
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A46",
+        "unit": "Лист_1!M46",
+        "price": "Лист_1!N46"
+      },
+      "newIdentityForCurrentPriceLookup": true,
+      "requiresRootIdentityReview": false,
+      "identityReviewed": true,
+      "rootReviewEvidence": "Original current XLSX name/unit/price cells independently re-read; exact name/unit or already approved supplier/SKU/variant identity retained. Receipt price was not used for source selection."
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 14,
+      "sku": "00000002726",
+      "receiptName": "Шампиньоны,кг. (00000002726)",
+      "receiptUnit": "кг.",
+      "sourceRow": 10,
+      "name": "Грибы шампиньоны",
+      "unit": "кг",
+      "price": 342.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002726",
+            "receiptName": "Шампиньоны,кг. (00000002726)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 17,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002726, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Грибы шампиньоны",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A10",
+        "unit": "Лист_1!M10",
+        "price": "Лист_1!N10"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 16,
+      "sku": "00000002419",
+      "receiptName": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+      "receiptUnit": "кг.",
+      "sourceRow": 101,
+      "name": "            Ананас <Дель Монте>",
+      "unit": "кг",
+      "price": 479.5,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002419",
+            "receiptName": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 18,
+              "matchMethod": "reviewed_explicit_identical_del_monte_variety_and_kg",
+              "identityEvidence": "В Приёмке и исходном прайсе явно указаны один продукт и сорт Дель Монте; обе единицы — кг. Ананас Голд (строка 100) отдельный сорт и исключён. В старом прайсе 15.12 этой строки не было (price_aish_20261219_selected.json: unmatched); это не мешает использовать документально присутствующую строку 101 прайса 22.12. Новая identity для selected-файлов; выбор не использует фактическую цену.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": "Original XLSX A/M/N cells independently re-read; explicit same product, brand/variety and unit or printed 450 g conversion. No price-based selection.",
+              "sourceNameStored": "            Ананас <Дель Монте>",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A101",
+        "unit": "Лист_1!M101",
+        "price": "Лист_1!N101"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 17,
+      "sku": "00000002437",
+      "receiptName": "Вешенки,кг. (00000002437)",
+      "receiptUnit": "кг.",
+      "sourceRow": 11,
+      "name": "Грибы вешенки",
+      "unit": "кг",
+      "price": 750.0,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002437",
+            "receiptName": "Вешенки,кг. (00000002437)",
+            "receiptUnit": "кг."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 18,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002437, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Грибы вешенки",
+              "sourceUnitStored": "кг"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A11",
+        "unit": "Лист_1!M11",
+        "price": "Лист_1!N11"
+      }
+    },
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 18,
+      "sku": "00000002645",
+      "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
+      "receiptUnit": "шт.",
+      "sourceRow": 70,
+      "name": "Салат микс 125 гр",
+      "unit": "шт",
+      "price": 256.88,
+      "factor": 1,
+      "matchMethod": "previously_verified_exact_supplier_sku_full_receipt_name_and_unit_same_original_sha",
+      "identityEvidence": "Полное буквальное совпадение supplier + SKU + receiptName + receiptUnit с подтверждённым lookup за 22–25.12 и тем же original SHA прайса 22.12. Исходная строка найдена заново по точному source name + unit; её цена прочитана непосредственно из XLSX. Ни цена Приёмки, ни похожесть названия не использовались для выбора.",
+      "approvalProvenance": [
+        {
+          "path": "/workspace/scratch/1c6ecb00bee2/price-20261226-work/price-review/aish_20261222_exact_lookup_for_20261226.json",
+          "sha256": "d451b2c46d47928e555a76a0da20fb3d462def2ba1da2f4f3295d0f7852478be",
+          "exactKey": {
+            "supplier": "Айш Гарден",
+            "sku": "00000002645",
+            "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
+            "receiptUnit": "шт."
+          },
+          "approvalReferences": [
+            {
+              "file": "price_aish_20261222_selected.json",
+              "path": "price-control/price_aish_20261222_selected.json",
+              "sha256": "74ff026310a516033fd69208776824be4f9b2fca9f1a62b41e16b607bc8bde63",
+              "receiptDate": "22.12.2026",
+              "registryId": "84005902",
+              "invoice": "УТАГ0003738",
+              "line": 13,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002645, точные название/вариант и единица Приёмки. Новая строка прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Салат микс 125 гр",
+              "sourceUnitStored": "шт"
+            },
+            {
+              "file": "price_aish_20261223_selected.json",
+              "path": "price-control/price_aish_20261223_selected.json",
+              "sha256": "ace32a998d694785badcc1167838b5f912583fbb57662291b2dcd8ec9dfa8fd9",
+              "receiptDate": "23.12.2026",
+              "registryId": "84087282",
+              "invoice": "УТАГ0003753",
+              "line": 7,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002645, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Салат микс 125 гр",
+              "sourceUnitStored": "шт"
+            },
+            {
+              "file": "price_aish_20261224_selected.json",
+              "path": "price-control/price_aish_20261224_selected.json",
+              "sha256": "fc7640380778783c3712a1e34172c9d4cd6d10e8c4cb6b6ed245f3a2435eb41d",
+              "receiptDate": "24.12.2026",
+              "registryId": "84186432",
+              "invoice": "УТАГ0003760",
+              "line": 25,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый SKU 00000002645, точные название/вариант и единица Приёмки. Строка используемого прайса найдена по точному sourceName+unit; прежний номер строки и прежняя цена не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Салат микс 125 гр",
+              "sourceUnitStored": "шт"
+            },
+            {
+              "file": "price_aish_20261225_selected.json",
+              "path": "price-control/price_aish_20261225_selected.json",
+              "sha256": "4f521435a594b082613213d86f714f0a3f5662874b1634477fec3447aef2bdd2",
+              "receiptDate": "25.12.2026",
+              "registryId": "84155467",
+              "invoice": "УТАГ0003766",
+              "line": 14,
+              "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+              "identityEvidence": "Тот же подтверждённый поставщик Айш Гарден и точный SKU. Наименование, вариант/фасовка и единица Приёмки сохранены. Строка актуального исходного прайса найдена заново по точному source name + unit после только NFC/регистра/пробелов; номер строки и цена прежнего прайса не переносились. Цена Приёмки не использовалась для выбора.",
+              "conversionEvidence": null,
+              "rootReviewEvidence": null,
+              "sourceNameStored": "Салат микс 125 гр",
+              "sourceUnitStored": "шт"
+            }
+          ]
+        }
+      ],
+      "sourceCellRefs": {
+        "name": "Лист_1!A70",
+        "unit": "Лист_1!M70",
+        "price": "Лист_1!N70"
+      }
+    }
+  ],
+  "unmatched": [
+    {
+      "registryId": "84228482",
+      "invoice": "УТАГ0003777",
+      "line": 15,
+      "sku": "00000000617",
+      "name": "Тесто <Фило> 500 гр.,шт (00000000617)",
+      "receiptName": "Тесто <Фило> 500 гр.,шт (00000000617)",
+      "unit": "шт",
+      "receiptUnit": "шт",
+      "qty": 4,
+      "sum": 986.4,
+      "actualPrice": 246.6,
+      "status": "UNMATCHED",
+      "reason": "В Приёмке явно указано «Тесто <Фило> 500 гр.», а единственная строка Фило в исходном прайсе Айш 22.12 — «Тесто Фило 470 г» (строка 466). Разная фасовка 500 г и 470 г; утверждённого точного соответствия нет. Совпадение цен не является доказательством и не использовано для сопоставления.",
+      "expectedPrice": null,
+      "expectedAmount": null,
+      "overpay": null,
+      "rejectedSourceCandidate": {
+        "sourceRow": 466,
+        "name": "Тесто Фило 470 г",
+        "unit": "шт",
+        "price": 246.60000000000002,
+        "sourceCellRefs": {
+          "name": "Лист_1!A466",
+          "unit": "Лист_1!M466",
+          "price": "Лист_1!N466"
+        },
+        "rejectionReason": "different_explicit_pack_weight_500g_vs_470g"
+      }
+    }
+  ],
+  "reviewTotals": {
+    "receiptRows": 18,
+    "matchedRows": 17,
+    "unmatchedRows": 1,
+    "reusedExactLookupRows": 11,
+    "newIdentitiesRequiringRootReview": 0,
+    "receiptAmount": 28452.23,
+    "matchedActualAmount": 27465.83,
+    "matchedExpectedAmount": 27163.03,
+    "knownPositiveOverpay": 418.0,
+    "unmatchedAmount": 986.4,
+    "matchedNegativeDeviations": 115.2,
+    "netMatchedDifference": 302.8
+  },
+  "sourceAttempt": 1
+}
