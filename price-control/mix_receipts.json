@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-24T11:15:23.151Z",
+  "generatedAt": "2026-12-26T09:28:14.594Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-24",
+  "lastSupplyIso": "2026-12-25",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 568,
+  "matchedInvoices": 570,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -18961,6 +18961,38 @@
           "sum": 2213.23
         }
       ]
+    },
+    {
+      "date": "24.12.2026",
+      "supplier": "ООО \"КАРТАРИ\"",
+      "invoice": "УН-2521",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "brie_camembert",
+          "name": "Сыр бри мягкий с белой плесенью 1 кг,кг (УН-00000630)",
+          "unit": "кг",
+          "qty": 4.86,
+          "sum": 8748
+        }
+      ]
+    },
+    {
+      "date": "25.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003766",
+      "version": 1,
+      "items": [
+        {
+          "line": 15,
+          "productId": "feta",
+          "name": "Сыр <Сиртаки> 35% 330 гр.,шт. (УТ000001021)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 5616
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -19465,43 +19497,50 @@
           "sum": 564
         }
       ]
+    },
+    {
+      "date": "25.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003766",
+      "version": 1,
+      "items": [
+        {
+          "line": 6,
+          "name": "Молоко сгущенное <Рогачев> 380 гр.,шт. (00000001103)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 342.5
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "24.12.2026",
-    "generatedAt": "2026-12-24T11:15:23.151Z",
-    "sourceRunId": 51572967343,
+    "date": "25.12.2026",
+    "generatedAt": "2026-12-26T09:28:14.594Z",
+    "sourceRunId": 51783629453,
+    "sourceAttempt": 2,
+    "sourceAuditSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
     "registry": {
-      "registryRead": 10,
-      "activeRegistry": 10,
-      "betaOnly": 0,
-      "selectedReadTasks": 24,
-      "selectedReadTasksSuccessful": 24,
-      "selectedReadErrors": 0,
       "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-24",
-      "inventoryRows": 1280,
-      "inventoryUniqueIds": 1280,
-      "inventoryUniqueInner": 1280,
-      "inventoryResponses": 1,
-      "betaInventorySupplies": 1064,
-      "actualFactsFrom": "2026-12-23",
-      "actualFactsThrough": "2026-12-24",
+      "inventoryThrough": "2026-12-25",
+      "inventoryRows": 1287,
+      "betaInventorySupplies": 1068,
+      "selectedReadTasks": 25,
+      "selectedReadTasksSuccessful": 25,
+      "selectedReadErrors": 0,
+      "actualFactsFrom": "2026-12-24",
+      "actualFactsThrough": "2026-12-25",
+      "sourceConflictsReviewed": 2,
+      "unresolvedFoodConflicts": 0,
+      "openVersionReplacements": 1,
+      "rejectedShortRepresentations": 2,
+      "lateOverlapDocumentsAdded": 1,
+      "householdLinesExcluded": 15,
       "wholeYearAcceptanceVerified": false,
       "olderFactsReread": false,
       "olderNewOrVersionChangedCandidates": 0,
       "historicalReadTasksAccounted": 0,
-      "historicalDeltaRetained": true,
-      "sourceConflictsReviewed": 1,
-      "unresolvedFoodConflicts": 0,
-      "exactFullShortAliasAccounted": 1,
-      "openVersionReplacements": 1,
-      "lateOverlapDocumentsAdded": 2,
-      "overlapFoodRowsVerified": 18,
-      "overlapFoodAmountVerified": 63887.06,
-      "classificationOverrides": 1,
-      "todayIncluded": true,
-      "excludedFrom": "2026-12-25"
+      "excludedFrom": "2026-12-26"
     },
     "quantitySource": "Приёмка: Кол. факт"
   }

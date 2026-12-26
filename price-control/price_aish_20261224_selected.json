@@ -9,7 +9,7 @@
   "sourcePriceColumn": "N",
   "rows": [
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 1,
       "sku": "00000002418",
       "receiptName": "Ананас, сорт <Голд>,кг. (00000002418)",
@@ -66,10 +66,23 @@
         "unit": "Лист_1!M100",
         "price": "Лист_1!N100"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 1,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 2,
       "sku": "00000002421",
       "receiptName": "Апельсины,кг. (00000002421)",
@@ -94,10 +107,23 @@
         "unit": "Лист_1!M102",
         "price": "Лист_1!N102"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 2,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 3,
       "sku": "00000002426",
       "receiptName": "Базилик зеленый,кг. (00000002426)",
@@ -122,10 +148,23 @@
         "unit": "Лист_1!M86",
         "price": "Лист_1!N86"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 3,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 4,
       "sku": "00000002428",
       "receiptName": "Баклажаны (импорт),кг. (00000002428)",
@@ -156,10 +195,23 @@
         "unit": "Лист_1!M19",
         "price": "Лист_1!N19"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 4,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 5,
       "sku": "00000002493",
       "receiptName": "Картофель мини,кг. (00000002493)",
@@ -190,32 +242,24 @@
         "unit": "Лист_1!M27",
         "price": "Лист_1!N27"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 5,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "line": 6,
-      "sku": "00000002498",
-      "receiptName": "Киви,кг. (00000002498)",
-      "receiptUnit": "кг.",
-      "sourceRow": 107,
-      "name": "Киви",
-      "unit": "кг",
-      "price": 383.6,
-      "factor": 1,
-      "matchMethod": "exact_name_and_unit",
-      "identityEvidence": "Точные название товара и единица после NFC, выравнивания регистра/пробелов и точки единицы. Слова, марка, сорт, фасовка и пунктуация наименования не заменялись. Цена не использовалась для выбора.",
-      "approvalProvenance": [],
-      "sourceCellRefs": {
-        "name": "Лист_1!A107",
-        "unit": "Лист_1!M107",
-        "price": "Лист_1!N107"
-      },
-      "invoice": "УТАГ0003760"
-    },
-    {
-      "registryId": "84062131",
-      "line": 7,
       "sku": "00000002500",
       "receiptName": "Кинза,кг. (00000002500)",
       "receiptUnit": "кг.",
@@ -245,11 +289,24 @@
         "unit": "Лист_1!M13",
         "price": "Лист_1!N13"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 6,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 8,
+      "registryId": "84186432",
+      "line": 7,
       "sku": "00000003510",
       "receiptName": "Лайм ,кг. (00000003510)",
       "receiptUnit": "кг.",
@@ -266,11 +323,24 @@
         "unit": "Лист_1!M108",
         "price": "Лист_1!N108"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 7,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 9,
+      "registryId": "84186432",
+      "line": 8,
       "sku": "00000002515",
       "receiptName": "Лимоны,кг. (00000002515)",
       "receiptUnit": "кг.",
@@ -294,11 +364,24 @@
         "unit": "Лист_1!M109",
         "price": "Лист_1!N109"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 8,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 10,
+      "registryId": "84186432",
+      "line": 9,
       "sku": "00000002545",
       "receiptName": "Мандарины,кг. (00000002545)",
       "receiptUnit": "кг.",
@@ -328,11 +411,24 @@
         "unit": "Лист_1!M111",
         "price": "Лист_1!N111"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 9,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 11,
+      "registryId": "84186432",
+      "line": 10,
       "sku": "00000002597",
       "receiptName": "Петрушка листовая,кг. (00000002597)",
       "receiptUnit": "кг.",
@@ -362,11 +458,24 @@
         "unit": "Лист_1!M15",
         "price": "Лист_1!N15"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 10,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 12,
+      "registryId": "84186432",
+      "line": 11,
       "sku": "00000002605",
       "receiptName": "Редис красный,кг. (00000002605)",
       "receiptUnit": "кг.",
@@ -396,11 +505,24 @@
         "unit": "Лист_1!M53",
         "price": "Лист_1!N53"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 11,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 13,
+      "registryId": "84186432",
+      "line": 12,
       "sku": "00000002611",
       "receiptName": "Розмарин,кг. (00000002611)",
       "receiptUnit": "кг.",
@@ -424,11 +546,24 @@
         "unit": "Лист_1!M91",
         "price": "Лист_1!N91"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 12,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 14,
+      "registryId": "84186432",
+      "line": 13,
       "sku": "00000002631",
       "receiptName": "Салат Айсберг,кг. (00000002631)",
       "receiptUnit": "кг.",
@@ -452,11 +587,24 @@
         "unit": "Лист_1!M64",
         "price": "Лист_1!N64"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 13,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 15,
+      "registryId": "84186432",
+      "line": 14,
       "sku": "00000002682",
       "receiptName": "Томаты розовые,кг. (00000002682)",
       "receiptUnit": "кг.",
@@ -492,11 +640,24 @@
         "unit": "Лист_1!M47",
         "price": "Лист_1!N47"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 14,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 16,
+      "registryId": "84186432",
+      "line": 15,
       "sku": "00000002689",
       "receiptName": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
       "receiptUnit": "шт.",
@@ -537,11 +698,24 @@
         "source": "Помидоры Черри красные 250 гр",
         "explanation": "Сохранено ранее подтверждённое преобразование именно этих наименований/фасовок и единиц: цена за кг умножается на 0.25 для сравнения с ценой за шт.. Обе идентичности и единицы перепроверены в новой Приёмке и используемом прайсе; фактическое количество не меняется. Старые цена и количество в расчёт не переносились."
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 15,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 17,
+      "registryId": "84186432",
+      "line": 16,
       "sku": "00000002698",
       "receiptName": "Укроп свежий,кг. (00000002698)",
       "receiptUnit": "кг.",
@@ -571,11 +745,24 @@
         "unit": "Лист_1!M17",
         "price": "Лист_1!N17"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 16,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 18,
+      "registryId": "84186432",
+      "line": 17,
       "sku": "00000002726",
       "receiptName": "Шампиньоны,кг. (00000002726)",
       "receiptUnit": "кг.",
@@ -611,11 +798,24 @@
         "unit": "Лист_1!M10",
         "price": "Лист_1!N10"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 17,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 19,
+      "registryId": "84186432",
+      "line": 18,
       "sku": "00000002437",
       "receiptName": "Вешенки,кг. (00000002437)",
       "receiptUnit": "кг.",
@@ -651,11 +851,24 @@
         "unit": "Лист_1!M11",
         "price": "Лист_1!N11"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 18,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 20,
+      "registryId": "84186432",
+      "line": 19,
       "sku": "00000002464",
       "receiptName": "Груши <Конференц>,кг. (00000002464)",
       "receiptUnit": "кг.",
@@ -685,11 +898,24 @@
         "unit": "Лист_1!M106",
         "price": "Лист_1!N106"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 19,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 21,
+      "registryId": "84186432",
+      "line": 20,
       "sku": "00000002448",
       "receiptName": "Голубика свежая, кг,кг. (00000002448)",
       "receiptUnit": "кг.",
@@ -719,11 +945,24 @@
         "unit": "Лист_1!M121",
         "price": "Лист_1!N121"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 20,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 23,
+      "registryId": "84186432",
+      "line": 22,
       "sku": "00000002502",
       "receiptName": "Клубника свежая,кг. (00000002502)",
       "receiptUnit": "кг.",
@@ -753,11 +992,24 @@
         "unit": "Лист_1!M122",
         "price": "Лист_1!N122"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 22,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 25,
+      "registryId": "84186432",
+      "line": 24,
       "sku": "00000002618",
       "receiptName": "Руккола 125 гр.,шт. (00000002618)",
       "receiptUnit": "шт.",
@@ -792,11 +1044,24 @@
         "source": "Салат руккола 125 гр",
         "explanation": "Сохранено ранее подтверждённое преобразование именно этих наименований/фасовок и единиц: цена за кг умножается на 0.125 для сравнения с ценой за шт.. Обе идентичности и единицы перепроверены в новой Приёмке и используемом прайсе; фактическое количество не меняется. Старые цена и количество в расчёт не переносились."
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 24,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 26,
+      "registryId": "84186432",
+      "line": 25,
       "sku": "00000002645",
       "receiptName": "Салат микс 125 гр.,шт. (00000002645)",
       "receiptUnit": "шт.",
@@ -826,11 +1091,24 @@
         "unit": "Лист_1!M70",
         "price": "Лист_1!N70"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 25,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 27,
+      "registryId": "84186432",
+      "line": 26,
       "sku": "00000002443",
       "receiptName": "Виноград красный <Ред Глоб>,кг. (00000002443)",
       "receiptUnit": "кг.",
@@ -860,177 +1138,241 @@
         "unit": "Лист_1!M120",
         "price": "Лист_1!N120"
       },
-      "invoice": "УТАГ0003760"
+      "invoice": "УТАГ0003760",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 26,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     }
   ],
   "unmatched": [
     {
-      "registryId": "84062131",
-      "line": 22,
+      "registryId": "84186432",
+      "line": 21,
       "name": "Ежевика свежая, кг,кг. (УТ000000037)",
       "invoice": "УТАГ0003760",
       "qty": 0.875,
       "unit": "кг.",
       "actualPrice": 6950,
-      "reason": "Нет точного name+unit или ранее подтверждённого SKU/alias в данном прайсе. Похожее название, масса, категория или совпадение цены не считаются доказательством."
+      "reason": "Нет точного name+unit или ранее подтверждённого SKU/alias в данном прайсе. Похожее название, масса, категория или совпадение цены не считаются доказательством.",
+      "receiptName": "Ежевика свежая, кг,кг. (УТ000000037)",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 21,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     },
     {
-      "registryId": "84062131",
-      "line": 24,
+      "registryId": "84186432",
+      "line": 23,
       "name": "Малина свежая, кг,кг. (00000002536)",
       "invoice": "УТАГ0003760",
       "qty": 0.875,
       "unit": "кг.",
       "actualPrice": 5950,
-      "reason": "Нет точного name+unit или ранее подтверждённого SKU/alias в данном прайсе. Похожее название, масса, категория или совпадение цены не считаются доказательством."
+      "reason": "Нет точного name+unit или ранее подтверждённого SKU/alias в данном прайсе. Похожее название, масса, категория или совпадение цены не считаются доказательством.",
+      "receiptName": "Малина свежая, кг,кг. (00000002536)",
+      "currentReceiptEvidence": {
+        "sourceRunId": 51783629453,
+        "sourceAttempt": 2,
+        "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+        "registryId": "84186432",
+        "version": 2,
+        "line": 23,
+        "taskIds": [
+          "registry:84186432:1",
+          "registry:84186432:2"
+        ],
+        "exactRetainedFactsConfirmed": true
+      }
     }
   ],
-  "receiptAuditRunId": 51572967343,
+  "receiptAuditRunId": 51783629453,
   "receiptDate": "24.12.2026",
   "receiptVersions": [
     {
-      "registryId": "84062131",
+      "registryId": "84186432",
       "invoice": "УТАГ0003760",
-      "version": 1
+      "version": 2
     }
   ],
-  "reviewedPriceIdentityAdditions": {
-    "sha256": "f4a30cd92db35981e579e2fff2d6a747d9ac7ee9eddc4acfb3929cc5dc822e13",
-    "evidence": {
-      "schema": "price-control-price-identity-additions-20261224-v1",
-      "targetDateIso": "2026-12-24",
-      "reviewed": true,
-      "requiresParentReview": false,
-      "reviewScope": "One exact 24 December pineapple Gold row. New source-bound review; no generic promotion or historical change.",
-      "sourceActualAudit": {
-        "path": "/workspace/scratch/3d2d3200e533/root_20261224_publish_work/audit_actual_51572967343.json",
-        "sha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
-        "runId": 51572967343,
-        "complete": false,
-        "unresolvedConflictsOutsideThisInvoice": true,
-        "originalConflictCount": 1,
-        "originalSourceConflicts": [
-          {
-            "type": "new_aish_alias_or_version_difference_requires_review",
-            "key": "2026-12-23\u0000known:aish\u00003753",
-            "registryIds": [
-              "84087282",
-              "83980255",
-              "84030959"
-            ]
-          }
-        ]
-      },
-      "sourcePrice": {
-        "supplier": "Айш Гарден",
-        "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
-        "sourceValidDate": "22.12.2026",
-        "originalSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
-        "originalPath": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
-        "tablePath": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
-        "tableSha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
-        "sheet": "Лист_1",
-        "sourceNameColumn": "A",
-        "sourceUnitColumn": "M",
-        "sourcePriceColumn": "N"
-      },
-      "sourceWorkbookChanged": false,
-      "independentDirectSourceAndAcceptanceCheckPassed": true,
-      "rules": [
-        {
-          "family": "aish",
-          "date": "24.12.2026",
-          "registryId": "84062131",
-          "invoice": "УТАГ0003760",
-          "version": 1,
-          "line": 1,
-          "sku": "00000002418",
-          "receiptName": "Ананас, сорт <Голд>,кг. (00000002418)",
-          "actualFacts": {
-            "unit": "кг.",
-            "qty": 12.3,
-            "sum": 4381.26,
-            "acceptancePrice": 356.2
-          },
-          "sourceRow": 100,
-          "sourceName": "Ананас голд",
-          "sourceNameRaw": "Ананас голд",
-          "sourceUnit": "кг",
-          "sourcePrice": 356.20000000000005,
-          "factor": 1,
-          "matchMethod": "reviewed_exact_explicit_same_gold_variety_and_kg",
-          "identityEvidence": "Одинаковый продукт и явно названный сорт: «Ананас, сорт <Голд>» в Приёмке и «Ананас голд» в единственной строке сорта Голд исходного прайса. Обе единицы — кг. Другой вариант «Дель Монте» представлен отдельно и исключён. Цена Приёмки не использовалась для выбора.",
-          "approvalProvenance": [
+  "priorReceiptEvidence": {
+    "receiptAuditRunId": 51572967343,
+    "receiptVersions": [
+      {
+        "registryId": "84062131",
+        "invoice": "УТАГ0003760",
+        "version": 1
+      }
+    ],
+    "selectionFileSha256": "19d0890c6cb189c5711fad8e1061cfc12bb98925a90b4b8080a065fc28aa7837",
+    "reviewedPriceIdentityAdditions": {
+      "sha256": "f4a30cd92db35981e579e2fff2d6a747d9ac7ee9eddc4acfb3929cc5dc822e13",
+      "evidence": {
+        "schema": "price-control-price-identity-additions-20261224-v1",
+        "targetDateIso": "2026-12-24",
+        "reviewed": true,
+        "requiresParentReview": false,
+        "reviewScope": "One exact 24 December pineapple Gold row. New source-bound review; no generic promotion or historical change.",
+        "sourceActualAudit": {
+          "path": "/workspace/scratch/3d2d3200e533/root_20261224_publish_work/audit_actual_51572967343.json",
+          "sha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
+          "runId": 51572967343,
+          "complete": false,
+          "unresolvedConflictsOutsideThisInvoice": true,
+          "originalConflictCount": 1,
+          "originalSourceConflicts": [
             {
-              "path": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
-              "sha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
-              "cells": [
-                "Лист_1!A100",
-                "Лист_1!M100",
-                "Лист_1!N100",
-                "Лист_1!A101"
-              ],
-              "directOpenpyxlVerified": true
-            },
-            {
-              "path": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
-              "sha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
-              "sourceRow": 100
-            },
-            {
-              "path": "/workspace/scratch/3d2d3200e533/root_20261224_publish_work/audit_actual_51572967343.json",
-              "sha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
-              "registryId": "84062131",
-              "line": 1,
-              "identicalReadingTaskIds": [
-                "registry:84062131:2",
-                "registry:84062131:1",
-                "beta:6f0b35c8-41c6-41aa-9ed8-ecb9a144ebfe:2",
-                "beta:6f0b35c8-41c6-41aa-9ed8-ecb9a144ebfe:1"
+              "type": "new_aish_alias_or_version_difference_requires_review",
+              "key": "2026-12-23\u0000known:aish\u00003753",
+              "registryIds": [
+                "84087282",
+                "83980255",
+                "84030959"
               ]
-            },
-            {
-              "path": "/workspace/scratch/3d2d3200e533/price_20261223_work/reviewed_price_identity_additions_20261223.json",
-              "sha256": "c3e1002bbc3d54d13f264acfb45d5cd9fd526585f022908a723a4c03ee83531b",
-              "basis": "Prior independently reviewed same supplier, same exact SKU, explicit Gold variety, unit kg and source identity; previous date-specific rule is not automatically reused."
-            },
-            {
-              "path": "/workspace/scratch/3d2d3200e533/price_20261224_work/reviewed_price_identity_additions_20261224_initial.json",
-              "sha256": "9333a397b5e1770a866a0b9e5ce0a86b3ecc65fb020cb3250ceeb7936e2eff3e",
-              "basis": "Root-approved exact24December Gold identity; all27 receipt facts unchanged on fresh run51572967343."
             }
-          ],
-          "conversionEvidence": {
-            "receipt": "Ананас, сорт <Голд>,кг. (00000002418)",
-            "source": "Ананас голд",
-            "explanation": "В обоих источниках явно указан ананас сорта Голд, цена за килограмм; коэффициент 1. В Приёмке сорт оформлен словами «сорт <Голд>», в прайсе — «голд». Это отдельный точный вариант; соседний «Дель Монте» не используется. Фактические количество и сумма не меняются."
+          ]
+        },
+        "sourcePrice": {
+          "supplier": "Айш Гарден",
+          "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+          "sourceValidDate": "22.12.2026",
+          "originalSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+          "originalPath": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+          "tablePath": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
+          "tableSha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
+          "sheet": "Лист_1",
+          "sourceNameColumn": "A",
+          "sourceUnitColumn": "M",
+          "sourcePriceColumn": "N"
+        },
+        "sourceWorkbookChanged": false,
+        "independentDirectSourceAndAcceptanceCheckPassed": true,
+        "rules": [
+          {
+            "family": "aish",
+            "date": "24.12.2026",
+            "registryId": "84062131",
+            "invoice": "УТАГ0003760",
+            "version": 1,
+            "line": 1,
+            "sku": "00000002418",
+            "receiptName": "Ананас, сорт <Голд>,кг. (00000002418)",
+            "actualFacts": {
+              "unit": "кг.",
+              "qty": 12.3,
+              "sum": 4381.26,
+              "acceptancePrice": 356.2
+            },
+            "sourceRow": 100,
+            "sourceName": "Ананас голд",
+            "sourceNameRaw": "Ананас голд",
+            "sourceUnit": "кг",
+            "sourcePrice": 356.20000000000005,
+            "factor": 1,
+            "matchMethod": "reviewed_exact_explicit_same_gold_variety_and_kg",
+            "identityEvidence": "Одинаковый продукт и явно названный сорт: «Ананас, сорт <Голд>» в Приёмке и «Ананас голд» в единственной строке сорта Голд исходного прайса. Обе единицы — кг. Другой вариант «Дель Монте» представлен отдельно и исключён. Цена Приёмки не использовалась для выбора.",
+            "approvalProvenance": [
+              {
+                "path": "/workspace/scratch/79ff59fd8c17/upload/ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+                "sha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+                "cells": [
+                  "Лист_1!A100",
+                  "Лист_1!M100",
+                  "Лист_1!N100",
+                  "Лист_1!A101"
+                ],
+                "directOpenpyxlVerified": true
+              },
+              {
+                "path": "/workspace/scratch/79ff59fd8c17/price_20261221_work/svetly_header_20261222_source_table.json",
+                "sha256": "6b0a1a7adcd99a4c15144b0b1f20e9dc0966bbd4144030d1f176e8b625e9c119",
+                "sourceRow": 100
+              },
+              {
+                "path": "/workspace/scratch/3d2d3200e533/root_20261224_publish_work/audit_actual_51572967343.json",
+                "sha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
+                "registryId": "84062131",
+                "line": 1,
+                "identicalReadingTaskIds": [
+                  "registry:84062131:2",
+                  "registry:84062131:1",
+                  "beta:6f0b35c8-41c6-41aa-9ed8-ecb9a144ebfe:2",
+                  "beta:6f0b35c8-41c6-41aa-9ed8-ecb9a144ebfe:1"
+                ]
+              },
+              {
+                "path": "/workspace/scratch/3d2d3200e533/price_20261223_work/reviewed_price_identity_additions_20261223.json",
+                "sha256": "c3e1002bbc3d54d13f264acfb45d5cd9fd526585f022908a723a4c03ee83531b",
+                "basis": "Prior independently reviewed same supplier, same exact SKU, explicit Gold variety, unit kg and source identity; previous date-specific rule is not automatically reused."
+              },
+              {
+                "path": "/workspace/scratch/3d2d3200e533/price_20261224_work/reviewed_price_identity_additions_20261224_initial.json",
+                "sha256": "9333a397b5e1770a866a0b9e5ce0a86b3ecc65fb020cb3250ceeb7936e2eff3e",
+                "basis": "Root-approved exact24December Gold identity; all27 receipt facts unchanged on fresh run51572967343."
+              }
+            ],
+            "conversionEvidence": {
+              "receipt": "Ананас, сорт <Голд>,кг. (00000002418)",
+              "source": "Ананас голд",
+              "explanation": "В обоих источниках явно указан ананас сорта Голд, цена за килограмм; коэффициент 1. В Приёмке сорт оформлен словами «сорт <Голд>», в прайсе — «голд». Это отдельный точный вариант; соседний «Дель Монте» не используется. Фактические количество и сумма не меняются."
+            }
           }
+        ],
+        "directSourceCells": {
+          "A1": "Прайс-лист на 22 декабря 2026 г.",
+          "A100": "Ананас голд",
+          "M100": "кг",
+          "N100": 356.20000000000005,
+          "A101": "            Ананас <Дель Монте>",
+          "M101": "кг",
+          "N101": 479.5
+        },
+        "parentReview": {
+          "reviewer": "root",
+          "method": "Root independently verified original source header and A100/M100/N100 against all four 24 December acceptance readings of registry84062131 version1 line1, exact explicitly named Gold variety and unit kg. Separate Del Monte A101 was excluded. Exact new row only, no generic alias.",
+          "rawAuditSha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
+          "originalWorkbookSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
+          "initialApprovedRawAuditSha256": "d73ad8e98784530ac3b7a088c8c58f09b91450aea07eea0272834152383e4b95",
+          "freshReconfirmation": "Parent authorized continued use only if all actual facts are unchanged. All27 canonical rows and all4 new direct readings match the initial reviewed source. The raw overall Aish23 version conflict is retained explicitly and not cleared."
+        },
+        "freshReconfirmation": {
+          "all27ActualRowsUnchanged": true,
+          "fourFreshReadingsExact": true,
+          "sourceFinishedAt": "2026-12-24T11:15:23.151Z",
+          "initialRawSha256": "d73ad8e98784530ac3b7a088c8c58f09b91450aea07eea0272834152383e4b95",
+          "freshRawSha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67"
         }
-      ],
-      "directSourceCells": {
-        "A1": "Прайс-лист на 22 декабря 2026 г.",
-        "A100": "Ананас голд",
-        "M100": "кг",
-        "N100": 356.20000000000005,
-        "A101": "            Ананас <Дель Монте>",
-        "M101": "кг",
-        "N101": 479.5
-      },
-      "parentReview": {
-        "reviewer": "root",
-        "method": "Root independently verified original source header and A100/M100/N100 against all four 24 December acceptance readings of registry84062131 version1 line1, exact explicitly named Gold variety and unit kg. Separate Del Monte A101 was excluded. Exact new row only, no generic alias.",
-        "rawAuditSha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67",
-        "originalWorkbookSha256": "8a1d5fb6084c56b786021166bd7db950902f058cefbaad75beef58150ac75c4d",
-        "initialApprovedRawAuditSha256": "d73ad8e98784530ac3b7a088c8c58f09b91450aea07eea0272834152383e4b95",
-        "freshReconfirmation": "Parent authorized continued use only if all actual facts are unchanged. All27 canonical rows and all4 new direct readings match the initial reviewed source. The raw overall Aish23 version conflict is retained explicitly and not cleared."
-      },
-      "freshReconfirmation": {
-        "all27ActualRowsUnchanged": true,
-        "fourFreshReadingsExact": true,
-        "sourceFinishedAt": "2026-12-24T11:15:23.151Z",
-        "initialRawSha256": "d73ad8e98784530ac3b7a088c8c58f09b91450aea07eea0272834152383e4b95",
-        "freshRawSha256": "8d988aaddee2c456882c9aef7bd6f3af97a37b5def34e7eb0b87a80da0d8cf67"
       }
     }
+  },
+  "receiptAuditAttempt": 2,
+  "receiptAuditSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+  "receiptVersionReview": {
+    "sourceRunId": 51783629453,
+    "sourceAttempt": 2,
+    "sourceJsonSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+    "registryId": "84186432",
+    "version": 2,
+    "previousRegistryId": "84062131",
+    "removedSku": "00000002498",
+    "remainingQuoteValuesUnchanged": true
   }
 }

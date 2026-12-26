@@ -1,0 +1,472 @@
+{
+  "generatedAt": "2026-12-26T09:28:14.594Z",
+  "sourceRunId": 51783629453,
+  "sourceAttempt": 2,
+  "sourceArtifactId": 17904496031,
+  "sourceAuditSha256": "0324c0df9dda221ad60d8415013a9c9c29299c7479d8993f4b3e620c0b27b746",
+  "sourceCommit": "b873dec0ab50f7b00a21e1f8c8a7478116ae1227",
+  "sourceWorkflowConclusion": "failure",
+  "sourceConflictsReviewed": 2,
+  "unresolvedFoodConflicts": 0,
+  "reconciliationFile": "receipt_reconciliation_20261225.json",
+  "range": {
+    "from": "2026-12-24",
+    "to": "2026-12-25"
+  },
+  "registry": {
+    "inventoryFrom": "2026-01-01",
+    "inventoryThrough": "2026-12-25",
+    "inventoryRows": 1287,
+    "betaInventorySupplies": 1068,
+    "selectedReadTasks": 25,
+    "selectedReadTasksSuccessful": 25,
+    "selectedReadErrors": 0,
+    "actualFactsFrom": "2026-12-24",
+    "actualFactsThrough": "2026-12-25",
+    "sourceConflictsReviewed": 2,
+    "unresolvedFoodConflicts": 0,
+    "openVersionReplacements": 1,
+    "rejectedShortRepresentations": 2,
+    "lateOverlapDocumentsAdded": 1,
+    "householdLinesExcluded": 15,
+    "wholeYearAcceptanceVerified": false,
+    "olderFactsReread": false,
+    "olderNewOrVersionChangedCandidates": 0,
+    "historicalReadTasksAccounted": 0,
+    "excludedFrom": "2026-12-26"
+  },
+  "auditExecutedOn": "2026-12-26",
+  "excludedFrom": "2026-12-26",
+  "dates": [
+    {
+      "date": "25.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003766",
+      "registryId": "84155467",
+      "version": 1,
+      "accepted": 18,
+      "amount": 43443.33
+    }
+  ],
+  "accepted": 18,
+  "amount": 43443.33,
+  "counts": {
+    "produce": 16,
+    "other": 1,
+    "mix": 1
+  },
+  "auditDocuments": [
+    {
+      "date": "25.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003766",
+      "registryId": "84155467",
+      "identity": {
+        "id": "84155467",
+        "inner": "DX001960A"
+      },
+      "version": 1,
+      "originalCount": 18,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Баклажаны (импорт),кг. (00000002428)",
+          "unit": "кг.",
+          "qty": 6.3,
+          "sum": 2416.68,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "veg:баклажаны",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 2,
+          "name": "Кабачки,кг. (00000002477)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2531.76,
+          "acceptancePrice": 452.1,
+          "mix": null,
+          "produce": "veg:кабачки",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 3,
+          "name": "Картофель,кг. (00000002489)",
+          "unit": "кг.",
+          "qty": 32,
+          "sum": 1446.72,
+          "acceptancePrice": 45.21,
+          "mix": null,
+          "produce": "veg:картофель",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 4,
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 9,
+          "sum": 924.75,
+          "acceptancePrice": 102.75,
+          "mix": null,
+          "produce": "veg:картофель мини",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 5,
+          "name": "Кинза,кг. (00000002500)",
+          "unit": "кг.",
+          "qty": 0.35,
+          "sum": 407.58,
+          "acceptancePrice": 1164.51,
+          "mix": null,
+          "produce": "green:кинза",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 6,
+          "name": "Молоко сгущенное <Рогачев> 380 гр.,шт. (00000001103)",
+          "unit": "шт.",
+          "qty": 2,
+          "sum": 342.5,
+          "acceptancePrice": 171.25,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other",
+          "widgets": [
+            "other"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 7,
+          "name": "Петрушка листовая,кг. (00000002597)",
+          "unit": "кг.",
+          "qty": 1.35,
+          "sum": 517.86,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "green:петрушка листовая",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 8,
+          "name": "Салат Романо (импорт),кг. (00000002648)",
+          "unit": "кг.",
+          "qty": 4.8,
+          "sum": 4274.4,
+          "acceptancePrice": 890.5,
+          "mix": null,
+          "produce": "salad:романо",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 9,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 14.7,
+          "sum": 5236.14,
+          "acceptancePrice": 356.2,
+          "mix": null,
+          "produce": "veg:томаты розовые",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 10,
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 1,
+          "sum": 383.6,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "green:укроп",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 11,
+          "name": "Петрушка кудрявая,кг. (00000002596)",
+          "unit": "кг.",
+          "qty": 0.37,
+          "sum": 666,
+          "acceptancePrice": 1800,
+          "mix": null,
+          "produce": "green:петрушка кудрявая",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 12,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 7.8,
+          "sum": 3205.8,
+          "acceptancePrice": 411,
+          "mix": null,
+          "produce": "fruit:виноград ред глоб",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 13,
+          "name": "Клубника свежая,кг. (00000002502)",
+          "unit": "кг.",
+          "qty": 1.8,
+          "sum": 4438.8,
+          "acceptancePrice": 2466,
+          "mix": null,
+          "produce": "berry:клубника",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 14,
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 8,
+          "sum": 2329.04,
+          "acceptancePrice": 291.13,
+          "mix": null,
+          "produce": "salad:салат листовой",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 15,
+          "name": "Сыр <Сиртаки> 35% 330 гр.,шт. (УТ000001021)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 5616,
+          "acceptancePrice": 468,
+          "mix": "feta",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "widgets": [
+            "mix"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 16,
+          "name": "Голубика свежая, кг,кг. (00000002448)",
+          "unit": "кг.",
+          "qty": 1.375,
+          "sum": 3767.5,
+          "acceptancePrice": 2740,
+          "mix": null,
+          "produce": "berry:голубика",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 17,
+          "name": "Спаржа зеленая 450 гр. ,шт. (УТ000000972)",
+          "unit": "шт.",
+          "qty": 1,
+          "sum": 2109.15,
+          "acceptancePrice": 2109.15,
+          "mix": null,
+          "produce": "veg:спаржа зеленая",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        },
+        {
+          "line": 18,
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 5.9,
+          "sum": 2829.05,
+          "acceptancePrice": 479.5,
+          "mix": null,
+          "produce": "fruit:ананас del monte",
+          "nonFood": false,
+          "scope": "produce",
+          "widgets": [
+            "produce"
+          ],
+          "exclusionReason": null
+        }
+      ],
+      "zeroRows": [],
+      "partial": [],
+      "readProof": {
+        "taskIds": [
+          "registry:84155467:1",
+          "registry:84155467:2"
+        ],
+        "identicalDetails": true,
+        "rawAcceptanceCellsVerified": true,
+        "surfaces": [
+          "registry"
+        ]
+      }
+    }
+  ],
+  "excludedNonFood": 15,
+  "excludedNonFoodAmount": 31893.1,
+  "excludedZero": 0,
+  "excludedAlcoholOnlyDocuments": [
+    {
+      "date": "25.12.2026",
+      "supplier": "ООО КОМПАНИЯ \"СИМПЛ\"",
+      "invoice": "SL11126751996",
+      "registryId": "84111679",
+      "identity": {
+        "id": "84111679",
+        "inner": "DX001958A"
+      },
+      "version": 1,
+      "items": [],
+      "originalCount": 1,
+      "excluded": [],
+      "partial": [],
+      "factSignature": null,
+      "alcoholOnly": true,
+      "excludedNames": [
+        {
+          "line": 1,
+          "name": "i Код вида алкогольной продукции: 440 Объём: 0.75 л Крепость: 0.6% Импортер: Общество с ограниченной ответственностью \"С-Импортс\" Вино игристое выдержанное брют белое \"Коллексьон\",бут (0.75 л) (0300004290750006338)",
+          "unit": "бут (0.75 л)"
+        }
+      ]
+    }
+  ],
+  "price": {
+    "key": "2026-12-25",
+    "supplier": "Айш Гарден",
+    "rows": 18,
+    "above": 2,
+    "below": 0,
+    "equal": 15,
+    "unmatched": 1,
+    "overpay": 274.0,
+    "priceDocumentDate": "22.12.2026"
+  },
+  "unmatched": [
+    {
+      "registryId": "84155467",
+      "invoice": "УТАГ0003766",
+      "line": 15,
+      "sku": "УТ000001021",
+      "name": "Сыр <Сиртаки> 35% 330 гр.,шт. (УТ000001021)",
+      "receiptName": "Сыр <Сиртаки> 35% 330 гр.,шт. (УТ000001021)",
+      "unit": "шт.",
+      "receiptUnit": "шт.",
+      "qty": 12,
+      "sum": 5616,
+      "actualPrice": 468,
+      "status": "UNMATCHED",
+      "reason": "В исходном прайсе Айш от 22.12.2026 отсутствует Сиртаки 35% 330 г. Не подменён Фетаксой/брынзой или прайсом другого поставщика.",
+      "expectedPrice": null,
+      "expectedAmount": null,
+      "overpay": null
+    }
+  ],
+  "receiptMergeIdempotent": true,
+  "mixBuildIdempotent": true,
+  "existingFactsThrough23Unchanged": true,
+  "pricePeriodsThrough23Unchanged": true,
+  "weeklyIndex": {
+    "method": "weekly_docs_equal_prices_v2",
+    "through": "2026-12-20",
+    "unchanged": true
+  },
+  "dailyMix": {
+    "method": "mix_daily_equal_prices_v2",
+    "previousPointsThrough23Unchanged": true,
+    "points": [
+      {
+        "date": "24.12.2026",
+        "dateIso": "2026-12-24",
+        "value": 110.84,
+        "coverage": 66,
+        "compared": 5,
+        "comparedProducts": 5,
+        "newProducts": 0,
+        "newSkus": 0,
+        "totalProducts": 67
+      },
+      {
+        "date": "25.12.2026",
+        "dateIso": "2026-12-25",
+        "value": 110.84,
+        "coverage": 66,
+        "compared": 0,
+        "comparedProducts": 0,
+        "newProducts": 0,
+        "newSkus": 1,
+        "totalProducts": 67
+      }
+    ]
+  }
+}

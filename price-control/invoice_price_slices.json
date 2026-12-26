@@ -8432,17 +8432,6 @@
           "factor": 1
         },
         {
-          "name": "Киви",
-          "unit": "кг.",
-          "price": 383.6,
-          "priceSourceName": "Киви",
-          "sourceRow": 107,
-          "sourceUnit": "кг",
-          "sourcePrice": 383.6,
-          "matchMethod": "exact_name_and_unit",
-          "factor": 1
-        },
-        {
           "name": "Кинза",
           "unit": "кг.",
           "price": 1164.5,
@@ -8679,6 +8668,209 @@
           "sourceUnit": "кг",
           "sourcePrice": 411.00000000000006,
           "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        }
+      ]
+    },
+    {
+      "invoice": "УТАГ0003766",
+      "supplyDate": "25.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+      "sourceValidDate": "22.12.2026",
+      "rows": [
+        {
+          "name": "Баклажаны (импорт)",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Баклажаны",
+          "sourceRow": 19,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 452.1,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "sourcePrice": 452.1,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Картофель",
+          "unit": "кг.",
+          "price": 45.21,
+          "priceSourceName": "Картофель ",
+          "sourceRow": 26,
+          "sourceUnit": "кг",
+          "sourcePrice": 45.21,
+          "matchMethod": "exact_name_and_unit",
+          "factor": 1
+        },
+        {
+          "name": "Картофель мини",
+          "unit": "кг.",
+          "price": 102.75,
+          "priceSourceName": "Картофель мини",
+          "sourceRow": 27,
+          "sourceUnit": "кг",
+          "sourcePrice": 102.75000000000001,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Кинза",
+          "unit": "кг.",
+          "price": 1164.5,
+          "priceSourceName": "Кинза",
+          "sourceRow": 13,
+          "sourceUnit": "кг",
+          "sourcePrice": 1164.5,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Молоко сгущенное <Рогачев> 380 гр.",
+          "unit": "шт.",
+          "price": 171.25,
+          "priceSourceName": "Молоко сгущенное Рогачев 380 г",
+          "sourceRow": 642,
+          "sourceUnit": "шт",
+          "sourcePrice": 171.25,
+          "matchMethod": "reviewed_explicit_exact_brand_product_and_380g_package",
+          "factor": 1
+        },
+        {
+          "name": "Петрушка листовая",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Петрушка листовая",
+          "sourceRow": 15,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Салат Романо (импорт)",
+          "unit": "кг.",
+          "price": 890.5,
+          "priceSourceName": "Салат романо",
+          "sourceRow": 72,
+          "sourceUnit": "кг",
+          "sourcePrice": 890.5000000000001,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 356.2,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 47,
+          "sourceUnit": "кг",
+          "sourcePrice": 356.20000000000005,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Петрушка кудрявая",
+          "unit": "кг.",
+          "price": 1800.0,
+          "priceSourceName": "Петрушка ",
+          "sourceRow": 16,
+          "sourceUnit": "кг",
+          "sourcePrice": 1800.0,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411.0,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 120,
+          "sourceUnit": "кг",
+          "sourcePrice": 411.00000000000006,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Клубника свежая",
+          "unit": "кг.",
+          "price": 2466.0,
+          "priceSourceName": "Клубника",
+          "sourceRow": 122,
+          "sourceUnit": "кг",
+          "sourcePrice": 2466.0,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 70,
+          "sourceUnit": "шт",
+          "sourcePrice": 256.88,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Сыр <Сиртаки> 35% 330 гр.",
+          "unit": "шт.",
+          "price": null,
+          "matchMethod": "UNMATCHED",
+          "reason": "В исходном прайсе Айш от 22.12.2026 отсутствует Сиртаки 35% 330 г. Не подменён Фетаксой/брынзой или прайсом другого поставщика."
+        },
+        {
+          "name": "Голубика свежая, кг",
+          "unit": "кг.",
+          "price": 2740.0,
+          "priceSourceName": "Голубика ",
+          "sourceRow": 121,
+          "sourceUnit": "кг",
+          "sourcePrice": 2740.0,
+          "matchMethod": "previously_verified_exact_supplier_sku_and_variant",
+          "factor": 1
+        },
+        {
+          "name": "Спаржа зеленая 450 гр.",
+          "unit": "шт.",
+          "price": 2109.15,
+          "priceSourceName": "            Спаржа зелёная",
+          "sourceRow": 61,
+          "sourceUnit": "кг",
+          "sourcePrice": 4687.0,
+          "matchMethod": "reviewed_explicit_green_asparagus_450g_pack_kg_to_piece",
+          "factor": 0.45
+        },
+        {
+          "name": "Ананас, сорт <Дель Монте>",
+          "unit": "кг.",
+          "price": 479.5,
+          "priceSourceName": "            Ананас <Дель Монте>",
+          "sourceRow": 101,
+          "sourceUnit": "кг",
+          "sourcePrice": 479.5,
+          "matchMethod": "reviewed_explicit_identical_del_monte_variety_and_kg",
           "factor": 1
         }
       ]
