@@ -1,5 +1,6 @@
 (function(){
   'use strict';
+  const ReceiptPresentation=typeof module==='object'&&module.exports?require('./receipt-presentation'):window.ReceiptPresentation;
 
   const DATA_URL='./full.json';
   const HISTORY_URL='./purchase_history.json';
@@ -175,6 +176,8 @@
         }
       }
     }
+    const pack=ReceiptPresentation.kgPackIdentity(name,unit,supplier);
+    if(pack){compareUnit=pack.unit;factor=pack.factor;}
     return {key:(alias?'alias:'+alias:'name:'+n)+'\u0000'+compareUnit,unit:compareUnit,factor};
   }
   function productKeyFromValues(name,unit,supplier){return productIdentity(name,unit,supplier).key;}
@@ -279,7 +282,7 @@
           <tbody id="purchaseHistoryBody"></tbody>
         </table>
       </div>
-      <div class="purchase-history-note">Фактические цены из сохранённых накладных DocsInBox, «Растительности», «Микса» и поставок дашборда. Для истории объединены подтверждённые варианты наименований; сорта, фасовки и свежие/замороженные продукты сохраняются отдельно. Горошек с/м — в ₽/кг по подтверждённому весу; яйца в одинаковой упаковке 20 шт. — за упаковку. Поставщик указан под каждой предыдущей ценой. Прочерк — нет подтверждённой сопоставимой закупки. На расчёт переплат и индексы это не влияет.</div>
+      <div class="purchase-history-note">Фактические цены из сохранённых накладных DocsInBox, «Растительности», «Микса» и поставок дашборда. Для истории объединены подтверждённые варианты наименований; сорта, фасовки и свежие/замороженные продукты сохраняются отдельно. Горошек с/м и подтверждённые упаковки кальмара, бри, сливок 33%, грецкого ореха, наггетсов, крыльев, прошутто и сладкого горошка — в ₽/кг по подтверждённому весу; яйца в одинаковой упаковке 20 шт. — за упаковку. Поставщик указан под каждой предыдущей ценой. Прочерк — нет подтверждённой сопоставимой закупки. На расчёт переплат и индексы это не влияет.</div>
     `;
     anchor.insertAdjacentElement('afterend',section);
     return true;

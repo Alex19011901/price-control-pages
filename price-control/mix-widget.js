@@ -1,5 +1,6 @@
 (function(){
 'use strict';
+const ReceiptPresentation=typeof module==='object'&&module.exports?require('./receipt-presentation'):window.ReceiptPresentation;
 const URL='./mix_data.json', NS='http://www.w3.org/2000/svg', MAX=5;
 let state=null;
 const id=k=>document.getElementById(k);
@@ -112,6 +113,10 @@ function metroPistachio150g(row){
 }
 function visiblePrice(row){
  const pistachio=metroPistachio150g(row);if(pistachio)return pistachio;
+ const pack=ReceiptPresentation.kgPackIdentity(row.name,row.unit,row.supplier);
+ if(pack&&Number.isFinite(Number(row.qty))&&Number(row.qty)>0&&row.sum!=null&&Number.isFinite(Number(row.sum))&&Number(row.sum)>=0)
+   return {fact:Number(row.sum)/(Number(row.qty)*pack.factor),unit:pack.unit,boxKg:null,
+     packFact:Number(row.sum)/Number(row.qty),packGrams:pack.packGrams};
  // Display all frozen-pea purchases per kg using the already verified index
  // weight; preserve the source receipt, confirmed packaging and index.
  if(row.productId==='frozen_peas'&&row.indexUnit==='кг'&&Number(row.indexQty)>0&&row.sum!=null&&Number.isFinite(Number(row.sum)))
@@ -172,7 +177,7 @@ function install(){
  '<div class="mix-table-scroll"><table class="mix-table"><thead><tr>'+
  '<th>Товар</th><th>Последняя закупка</th><th>Пред. 1</th><th>Пред. 2</th><th>Пред. 3</th><th>Пред. 4</th><th>Пред. 5</th>'+
  '</tr></thead><tbody id="mixRows"><tr><td colspan="7">Загрузка истории…</td></tr></tbody></table></div>'+
- '<div class="mix-note">История закупок DocsInBox по всем поставщикам. В каждом столбце дата, фактическая цена и поставщик; номер накладной и полное название видны при наведении. Несколько строк одного товара в одной накладной объединяются по сумме и количеству только для отображения истории; индекс использует отдельные фактические цены за единицу без взвешивания. Яйца показываются по цене за 1 шт; креветки и коробки с указанным весом — за 1 кг. Варианты филе утки на коже собраны в одну строку, а для остальных товаров сохраняется единица накладной. Сахар ARO кусковой и кристаллический показаны отдельно, цена за 1 кг. Кристаллический сахар, мёд, свиная шея и отдельная строка куриного бедра добавлены в историю закупок без изменения индекса. Цены по этим позициям показываются за кг, когда вес подтверждён накладной. Оливки 850 г и маслины 820 г показаны отдельно (цена за банку); оливки 300 г — за штуку. Фасовки другого веса здесь не показываются. Прочие продукты с 12.12.2026 показываются отдельно, по точной номенклатуре, поставщику и единице накладной, без включения в индекс.</div>';
+ '<div class="mix-note">История закупок DocsInBox по всем поставщикам. В каждом столбце дата, фактическая цена и поставщик; номер накладной и полное название видны при наведении. Несколько строк одного товара в одной накладной объединяются по сумме и количеству только для отображения истории; индекс использует отдельные фактические цены за единицу без взвешивания. Яйца показываются по цене за 1 шт; креветки и коробки с указанным весом — за 1 кг. Для подтверждённых упаковок кальмара, бри, сливок 33%, грецкого ореха, наггетсов, крыльев, прошутто и сладкого горошка показана цена за кг; рядом — цена и вес упаковки. Варианты филе утки на коже собраны в одну строку. В остальных случаях сохраняется единица накладной. Сахар ARO кусковой и кристаллический показаны отдельно, цена за 1 кг. Кристаллический сахар, мёд, свиная шея и отдельная строка куриного бедра добавлены в историю закупок без изменения индекса. Цены по этим позициям показываются за кг, когда вес подтверждён накладной. Оливки 850 г и маслины 820 г показаны отдельно (цена за банку); оливки 300 г — за штуку. Фасовки другого веса здесь не показываются. Прочие продукты с 12.12.2026 показываются отдельно, по точной номенклатуре, поставщику и единице накладной, без включения в индекс.</div>';
  const b=document.createElement('section');b.id='mixIndexCard';b.className='card mix-index-card';
  b.innerHTML=
  '<div class="mix-title"><h2>Индекс Микс</h2><span class="mix-muted">База 100</span></div>'+

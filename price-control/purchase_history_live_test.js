@@ -42,7 +42,25 @@ const base='https://alex19011901.github.io/price-control-pages/';
    return [...row.querySelectorAll('.mix-price')].map(e=>e.textContent);
   });
   assert.ok(pea.length>=5);assert.ok(pea.every(s=>s.includes('₽/кг')),JSON.stringify(pea));
-  assert.deepEqual(errors,[]);
   console.log('FROZEN_PEAS_LIVE_OK '+JSON.stringify(pea));
+  // Later purchases can legitimately move these records beyond the six
+  // visible columns, so the fixed receipt assertion is snapshot-specific.
+  if((await page.locator('#mixUpdated').textContent()).includes('2026-12-28')){
+   const checked=[];
+   for(const [query,sku,expected] of [['Кальмар','39525','1165,00'],['Бри','216771','1752,00'],['Сливки 33','387199','449,00'],['Орех грецкий','325479','999,00']]){
+    await page.fill('#mixSearch',query);
+    const result=await page.locator('#mixRows td[title]').evaluateAll((cells,sku)=>{
+     const cell=cells.find(c=>c.title.includes('('+sku+')'));
+     return cell?{price:cell.querySelector('.mix-price')?.textContent,title:cell.title,pack:cell.querySelector('.mix-pack')?.textContent}:null;
+    },sku);
+    assert.ok(result,'Visible confirmed pack missing: '+sku);
+    assert.equal(result.price.replace(/\s/g,''),expected+'₽/кг');
+    assert.ok(result.pack?.includes('₽/уп.'));
+    assert.ok(result.title.includes('В накладной:'));
+    checked.push({sku,price:result.price,pack:result.pack});
+   }
+   console.log('CONFIRMED_PACKS_LIVE_KG_OK '+JSON.stringify(checked));
+  }
+  assert.deepEqual(errors,[]);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

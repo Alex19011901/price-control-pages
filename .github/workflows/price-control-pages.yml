@@ -147,6 +147,7 @@ jobs:
           cp price-control/aish_price_aliases.json public-site/aish_price_aliases.json
           cp price-control/invoice_price_slices.json public-site/invoice_price_slices.json
           cp price-control/tracked-products-widget.js public-site/tracked-products-widget.js
+          cp price-control/receipt-presentation.js public-site/receipt-presentation.js
           cp price-control/purchase-history-widget.js public-site/purchase-history-widget.js
           cp price-control/mix-widget.js public-site/mix-widget.js
           cp price-control/produce-core.js public-site/produce-core.js
@@ -154,6 +155,7 @@ jobs:
           cp price-control/produce_receipts.json public-site/produce_receipts.json
           node price-control/produce_test.js
           node price-control/purchase_history_test.js
+          node price-control/receipt_presentation_test.js
           cp price-control/mix_data.json public-site/mix_data.json
           cp price-control/trigger.html public-site/price-control-trigger.html
           python - <<'PY'
@@ -166,6 +168,7 @@ jobs:
           workflow_url = "https://github.com/Alex19011901/price-control-pages/actions/workflows/price-control-public.yml"
           version = os.environ["PRICE_CONTROL_SOURCE_COMMIT"]
           widget_scripts = [
+              f'<script src="./receipt-presentation.js?v={version[:12]}"></script>',
               f'<script src="./purchase-history-widget.js?v={version[:12]}"></script>',
           ]
           if Path("public-site/mix_data.json").exists():
@@ -207,6 +210,12 @@ jobs:
                   raise SystemExit("Removed product price dynamics widget is still included")
               if path.name != "price-control-trigger.html" and "purchase-history-widget.js" not in html:
                   raise SystemExit("Purchase History widget missing")
+              if path.name != "price-control-trigger.html":
+                  presentation_pos = html.find('src="./receipt-presentation.js?')
+                  if presentation_pos < 0 or presentation_pos > html.find('src="./purchase-history-widget.js?'):
+                      raise SystemExit("Receipt presentation must load before price history")
+                  if "mix-widget.js" in html and presentation_pos > html.find('src="./mix-widget.js?'):
+                      raise SystemExit("Receipt presentation must load before Mix")
               if Path("public-site/mix_data.json").exists() and path.name != "price-control-trigger.html" and "mix-widget.js" not in html:
                   raise SystemExit("Mix widget missing")
               if path.name != "price-control-trigger.html" and ("produce-core.js" not in html or "produce-widget.js" not in html):
