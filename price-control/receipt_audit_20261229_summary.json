@@ -1,0 +1,665 @@
+{
+  "sourceRunId": 52465606957,
+  "sourceAttempt": 1,
+  "sourceArtifactId": 18122335264,
+  "sourceCommit": "cdd5b467cbaf94260961df5e98481c7f83f39847",
+  "sourceJsonSha256": "f31ed405f44ec5c764bcb047c8df2d914a98774b4689bdeb58d404261ba3db79",
+  "sourceWorkflowConclusion": "failure",
+  "sourceComplete": false,
+  "reviewed": true,
+  "unresolvedFoodConflicts": 0,
+  "generatedAt": "2026-12-29T06:38:27.071Z",
+  "sourceAuditSha256": "f31ed405f44ec5c764bcb047c8df2d914a98774b4689bdeb58d404261ba3db79",
+  "sourceConflictsReviewed": 3,
+  "reconciliationFile": "receipt_reconciliation_20261229.json",
+  "range": {
+    "from": "2026-12-25",
+    "to": "2026-12-29"
+  },
+  "publicationRange": {
+    "from": "2026-12-27",
+    "to": "2026-12-29"
+  },
+  "auditExecutedOn": "2026-12-29",
+  "registry": {
+    "inventoryFrom": "2026-01-01",
+    "inventoryThrough": "2026-12-29",
+    "inventoryRows": 1299,
+    "betaInventorySupplies": 1079,
+    "selectedReadTasks": 35,
+    "selectedReadTasksSuccessful": 35,
+    "selectedReadErrors": 0,
+    "actualFactsFrom": "2026-12-25",
+    "actualFactsThrough": "2026-12-29",
+    "sourceConflictsReviewed": 3,
+    "unresolvedFoodConflicts": 0,
+    "wholeYearAcceptanceVerified": false,
+    "olderFactsReread": false,
+    "olderNewOrVersionChangedCandidates": 0,
+    "historicalReadTasksAccounted": 0,
+    "daysWithoutSourceDocuments": [
+      "2026-12-27",
+      "2026-12-29"
+    ]
+  },
+  "dates": [
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003796",
+      "registryId": "84291997",
+      "version": 1,
+      "accepted": 14,
+      "amount": 21918.95
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД2812/0266",
+      "registryId": "84268784",
+      "version": 1,
+      "accepted": 1,
+      "amount": 48813.03
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611056880199",
+      "registryId": "84302335",
+      "version": 1,
+      "accepted": 16,
+      "amount": 27625.01
+    }
+  ],
+  "accepted": 31,
+  "amount": 98356.99,
+  "counts": {
+    "mix": 12,
+    "produce": 12,
+    "other": 7
+  },
+  "auditDocuments": [
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003796",
+      "registryId": "84291997",
+      "identity": {
+        "id": "84291997",
+        "inner": "DX001974A"
+      },
+      "version": 1,
+      "originalCount": 14,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 6.2,
+          "sum": 2548.2,
+          "acceptancePrice": 411,
+          "mix": null,
+          "produce": "fruit:виноград ред глоб",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "fruit:виноград ред глоб"
+        },
+        {
+          "line": 2,
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 3.35,
+          "sum": 1376.85,
+          "acceptancePrice": 411,
+          "mix": null,
+          "produce": "fruit:груша конференц",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "fruit:груша конференц"
+        },
+        {
+          "line": 3,
+          "name": "Кабачки,кг. (00000002477)",
+          "unit": "кг.",
+          "qty": 3.2,
+          "sum": 1446.72,
+          "acceptancePrice": 452.1,
+          "mix": null,
+          "produce": "veg:кабачки",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:кабачки"
+        },
+        {
+          "line": 4,
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 12.1,
+          "sum": 1243.28,
+          "acceptancePrice": 102.75,
+          "mix": null,
+          "produce": "veg:картофель мини",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:картофель мини"
+        },
+        {
+          "line": 5,
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 2281.05,
+          "acceptancePrice": 616.5,
+          "mix": null,
+          "produce": "veg:огурцы",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:огурцы"
+        },
+        {
+          "line": 6,
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 5.2,
+          "sum": 1211.08,
+          "acceptancePrice": 232.9,
+          "mix": null,
+          "produce": "veg:редис красный",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:редис красный"
+        },
+        {
+          "line": 7,
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8,
+          "acceptancePrice": 246.6,
+          "mix": null,
+          "produce": "veg:томаты на ветке",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:томаты на ветке"
+        },
+        {
+          "line": 8,
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.5,
+          "sum": 2315.3,
+          "acceptancePrice": 356.2,
+          "mix": null,
+          "produce": "veg:томаты розовые",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:томаты розовые"
+        },
+        {
+          "line": 9,
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 1972.8,
+          "acceptancePrice": 164.4,
+          "mix": null,
+          "produce": "veg:томаты черри красные",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "veg:томаты черри красные"
+        },
+        {
+          "line": 10,
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 0.42,
+          "sum": 161.11,
+          "acceptancePrice": 383.6,
+          "mix": null,
+          "produce": "green:укроп",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "green:укроп"
+        },
+        {
+          "line": 11,
+          "name": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+          "unit": "шт.",
+          "qty": 4,
+          "sum": 274,
+          "acceptancePrice": 68.5,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 12,
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2685.2,
+          "acceptancePrice": 479.5,
+          "mix": null,
+          "produce": "fruit:ананас del monte",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "fruit:ананас del monte"
+        },
+        {
+          "line": 13,
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 3493.56,
+          "acceptancePrice": 291.13,
+          "mix": null,
+          "produce": "salad:салат листовой",
+          "nonFood": false,
+          "scope": "produce",
+          "productId": "salad:салат листовой"
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 1,
+          "sum": 170,
+          "acceptancePrice": 170,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        }
+      ],
+      "zeroRows": [],
+      "partial": [],
+      "excludedNonFoodRows": [],
+      "readTaskIds": [
+        "registry:84291997:2",
+        "registry:84291997:1",
+        "beta:ba00876e-8436-40c2-acf1-e607384d3d8d:1",
+        "beta:ba00876e-8436-40c2-acf1-e607384d3d8d:2"
+      ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД2812/0266",
+      "registryId": "84268784",
+      "identity": {
+        "id": "84268784",
+        "inner": "DX001972A"
+      },
+      "version": 1,
+      "originalCount": 1,
+      "rows": [
+        {
+          "line": 1,
+          "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+          "unit": "кг",
+          "qty": 21.26,
+          "sum": 48813.03,
+          "acceptancePrice": 2296,
+          "mix": "beef_tenderloin",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "beef_tenderloin"
+        }
+      ],
+      "zeroRows": [],
+      "partial": [],
+      "excludedNonFoodRows": [],
+      "readTaskIds": [
+        "registry:84268784:1",
+        "beta:be30fc30-45ee-423f-a1be-9f59b1fc5c44:1"
+      ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611056880199",
+      "registryId": "84302335",
+      "identity": {
+        "id": "84302335",
+        "inner": "DX001975A"
+      },
+      "version": 1,
+      "originalCount": 21,
+      "rows": [
+        {
+          "line": 1,
+          "name": "600Г КАЛЬМАР ОКЕАНРЫБФЛОТ ФИЛЕ КОМАНДОРСК С/М,ШТ (39525)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1398,
+          "acceptancePrice": 699,
+          "mix": "squid_fillet",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "squid_fillet"
+        },
+        {
+          "line": 2,
+          "name": "1КГ МЕД METRO CHEF НАТУРАЛЬНЫЙ ЦВЕТОЧНЫЙ,шт (61022)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 1697,
+          "acceptancePrice": 339.4,
+          "mix": "honey",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "honey"
+        },
+        {
+          "line": 3,
+          "name": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ,ШТ (101247)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 731.6,
+          "acceptancePrice": 182.9,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 6,
+          "name": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS,ШТ (133196)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 2245,
+          "acceptancePrice": 449,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 7,
+          "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 147.03,
+          "acceptancePrice": 49.01,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 9,
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 712,
+          "acceptancePrice": 89,
+          "mix": "black_olives",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "black_olives"
+        },
+        {
+          "line": 10,
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 712,
+          "acceptancePrice": 89,
+          "mix": "green_olives",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "green_olives"
+        },
+        {
+          "line": 11,
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 730,
+          "acceptancePrice": 365,
+          "mix": "aro_crystal_sugar",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "aro_crystal_sugar"
+        },
+        {
+          "line": 12,
+          "name": "125Г СЫР БРИ 60% METRO CHEF БЗМЖ,шт (216771)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 1752,
+          "acceptancePrice": 219,
+          "mix": "brie_camembert",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "brie_camembert"
+        },
+        {
+          "line": 15,
+          "name": "20ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF ЭКСТРА,шт (254566)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1524,
+          "acceptancePrice": 254,
+          "mix": "chicken_egg",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "chicken_egg"
+        },
+        {
+          "line": 16,
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "unit": "КГ",
+          "qty": 3.767,
+          "sum": 1691.38,
+          "acceptancePrice": 449,
+          "mix": "pizza_sausages",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "pizza_sausages"
+        },
+        {
+          "line": 17,
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5628,
+          "acceptancePrice": 469,
+          "mix": "butter_450",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "butter_450"
+        },
+        {
+          "line": 18,
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5388,
+          "acceptancePrice": 449,
+          "mix": "cream_33",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "cream_33"
+        },
+        {
+          "line": 19,
+          "name": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО,ШТ (542381)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 956,
+          "acceptancePrice": 239,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 20,
+          "name": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ,ШТ (555829)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1794,
+          "acceptancePrice": 299,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "scope": "other"
+        },
+        {
+          "line": 21,
+          "name": "2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 519,
+          "acceptancePrice": 519,
+          "mix": "french_fries",
+          "produce": null,
+          "nonFood": false,
+          "scope": "mix",
+          "productId": "french_fries"
+        }
+      ],
+      "zeroRows": [
+        {
+          "line": 4,
+          "name": "250МЛ МАСЛО ОЛИВКОВОЕ METRO CHEF С ТРЮФЕЛЕМ,ШТ (127270)",
+          "ordered": 1,
+          "unit": "ШТ",
+          "orderedSum": 599.01,
+          "accepted": 0
+        },
+        {
+          "line": 5,
+          "name": "10Л МАСЛО ПОДСОЛНЕЧ PECHAGIN PROFESSIONAL Д/ФРИТЮРА,ШТ (132233)",
+          "ordered": 2,
+          "unit": "ШТ",
+          "orderedSum": 3058,
+          "accepted": 0
+        },
+        {
+          "line": 8,
+          "name": "1Л МАСЛО ПОДСОЛНЕЧНОЕ ОЛЕЙНА,ШТ (146992)",
+          "ordered": 15,
+          "unit": "ШТ",
+          "orderedSum": 1980,
+          "accepted": 0
+        }
+      ],
+      "partial": [],
+      "excludedNonFoodRows": [
+        {
+          "line": 13,
+          "name": "100ШТ ПИКА КОНТИНЕНТПАК ГОЛЬФ 18СМ БАМБУК,ШТ (247711)",
+          "unit": "ШТ",
+          "qty": 9,
+          "sum": 764.1,
+          "acceptancePrice": 84.9,
+          "mix": null,
+          "produce": null,
+          "nonFood": false,
+          "reviewedScope": "household",
+          "reviewedReason": "Explicit bamboo serving pick; non-food household item. Exact line exclusion; source facts and generic filter unchanged."
+        },
+        {
+          "line": 14,
+          "name": "100ШТ ПИКА КОНТИНЕНТПАК УЗЕЛОК 9СМ БАМБУК,шт (247713)",
+          "unit": "ШТ",
+          "qty": 9,
+          "sum": 1026,
+          "acceptancePrice": 114,
+          "mix": null,
+          "produce": null,
+          "nonFood": true,
+          "reviewedScope": "household",
+          "reviewedReason": "Explicit bamboo serving pick; non-food household item. Exact line exclusion; source facts and generic filter unchanged."
+        }
+      ],
+      "readTaskIds": [
+        "registry:84302335:1",
+        "beta:c4d85fb1-dbb9-4f95-b470-492a38129c89:1"
+      ]
+    }
+  ],
+  "excludedNonFood": 2,
+  "excludedNonFoodAmount": 1790.1,
+  "excludedZero": 3,
+  "daysWithoutSourceDocuments": [
+    "2026-12-27",
+    "2026-12-29"
+  ],
+  "price": {
+    "key": "2026-12-28",
+    "supplier": "Айш Гарден",
+    "rows": 14,
+    "above": 1,
+    "below": 1,
+    "equal": 11,
+    "unmatched": 1,
+    "overpay": 411.0
+  },
+  "unmatched": [
+    {
+      "registryId": "84291997",
+      "invoice": "УТАГ0003796",
+      "line": 11,
+      "sku": "00000003403",
+      "receiptName": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+      "receiptUnit": "шт.",
+      "qty": 4,
+      "sum": 274,
+      "actualPrice": 68.5,
+      "name": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+      "unit": "шт.",
+      "status": "UNMATCHED",
+      "reason": "В Приёмке «Хлеб <Бородинский> 700 гр.», в прайсе «Хлеб Бородинский черн. 700 гр» (строка 332). Точная ранее утверждённая привязка SKU 00000003403 не найдена; различающееся название не объединено. Фактический приход сохранён, ожидаемая цена и переплата не подставляются.",
+      "expectedPrice": null,
+      "expectedAmount": null,
+      "overpay": null,
+      "cleanReceiptNameForExactLookup": "Хлеб <Бородинский> 700 гр.",
+      "exactSourceCandidates": []
+    }
+  ],
+  "receiptMergeIdempotent": true,
+  "mixBuildIdempotent": true,
+  "existingFactsThrough26Unchanged": true,
+  "pricePeriodsThrough26Unchanged": true,
+  "weeklyIndex": {
+    "method": "weekly_docs_equal_prices_v2",
+    "through": "2026-12-27",
+    "current": 342.6,
+    "prevChange": 6.7,
+    "commonProducts": 45,
+    "priorPointsUnchanged": true
+  },
+  "dailyMix": {
+    "method": "mix_daily_equal_prices_v2",
+    "previousPointsThrough26Unchanged": true,
+    "points": [
+      {
+        "date": "28.12.2026",
+        "dateIso": "2026-12-28",
+        "value": 110.36,
+        "coverage": 66,
+        "compared": 6,
+        "comparedProducts": 6,
+        "newProducts": 0,
+        "newSkus": 2,
+        "totalProducts": 67
+      }
+    ]
+  },
+  "wholeYearAcceptanceVerified": false
+}

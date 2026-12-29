@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T09:54:22.351Z",
+  "generatedAt": "2026-12-29T06:38:27.071Z",
   "source": "DocsInBox",
   "start": "2026-01-01",
   "methodology": "Индекс Микс: база 100, ежедневный цепной расчёт, равный вес товарных групп. Цена одинаковой номенклатуры за день — простое арифметическое среднее фактических цен за единицу по строкам закупок, без веса по количеству и сумме закупки. Сравнение с последней доступной ценой той же номенклатуры у того же поставщика в сопоставимой единице. Разные сорта, бренды, упаковки и поставщики не сравниваются друг с другом. Внутри товарной группы — геометрическое среднее изменений сопоставимых номенклатур. При отсутствии повторной закупки вклад товарной группы равен нулю, новые позиции включаются без скачка. История показывает все найденные товары и поставщиков.",
@@ -3588,6 +3588,23 @@
       "deliveries": [
         {
           "productId": "beef_tenderloin",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+          "invoice": "ТД2812/0266",
+          "qty": 21.26,
+          "sum": 48813.03,
+          "unit": "кг",
+          "fact": 2296,
+          "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 21.26
+        },
+        {
+          "productId": "beef_tenderloin",
           "date": "26.12.2026",
           "dateIso": "2026-12-26",
           "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
@@ -4029,8 +4046,8 @@
           "indexQty": 17.602
         }
       ],
-      "count": 26,
-      "indexedDeliveries": 26
+      "count": 27,
+      "indexedDeliveries": 27
     },
     {
       "id": "veal_cheeks",
@@ -5611,6 +5628,23 @@
       "deliveries": [
         {
           "productId": "pizza_sausages",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 3.767,
+          "sum": 1691.38,
+          "unit": "кг",
+          "fact": 449,
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 3.767
+        },
+        {
+          "productId": "pizza_sausages",
           "date": "24.12.2026",
           "dateIso": "2026-12-24",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -5967,8 +6001,8 @@
           "indexQty": 4.73
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "tiger_shrimp",
@@ -8131,6 +8165,23 @@
       "deliveries": [
         {
           "productId": "brie_camembert",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 8,
+          "sum": 1752,
+          "unit": "шт",
+          "fact": 219,
+          "name": "125Г СЫР БРИ 60% METRO CHEF БЗМЖ,шт (216771)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1
+        },
+        {
+          "productId": "brie_camembert",
           "date": "24.12.2026",
           "dateIso": "2026-12-24",
           "supplier": "ООО \"КАРТАРИ\"",
@@ -8521,8 +8572,8 @@
           "indexQty": 5.964
         }
       ],
-      "count": 23,
-      "indexedDeliveries": 23
+      "count": 24,
+      "indexedDeliveries": 24
     },
     {
       "id": "cheese_knyaz_igor",
@@ -10744,6 +10795,23 @@
       "deliveries": [
         {
           "productId": "cream_33",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 12,
+          "sum": 5388,
+          "unit": "шт",
+          "fact": 449,
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 12
+        },
+        {
+          "productId": "cream_33",
           "date": "26.12.2026",
           "dateIso": "2026-12-26",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -11423,8 +11491,8 @@
           "indexQty": 12
         }
       ],
-      "count": 40,
-      "indexedDeliveries": 36
+      "count": 41,
+      "indexedDeliveries": 37
     },
     {
       "id": "cream_10",
@@ -13069,6 +13137,23 @@
       "deliveries": [
         {
           "productId": "butter_450",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 12,
+          "sum": 5628,
+          "unit": "шт",
+          "fact": 469,
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5.4
+        },
+        {
+          "productId": "butter_450",
           "date": "17.12.2026",
           "dateIso": "2026-12-17",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -13425,8 +13510,8 @@
           "indexQty": 5.4
         }
       ],
-      "count": 21,
-      "indexedDeliveries": 21
+      "count": 22,
+      "indexedDeliveries": 22
     },
     {
       "id": "butter_330",
@@ -15094,6 +15179,23 @@
       "deliveries": [
         {
           "productId": "chicken_egg",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 6,
+          "sum": 1524,
+          "unit": "шт",
+          "fact": 254,
+          "name": "20ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF ЭКСТРА,шт (254566)",
+          "displayFact": 12.7,
+          "displayUnit": "шт",
+          "displayPack": null,
+          "indexUnit": "шт",
+          "indexQty": 120
+        },
+        {
+          "productId": "chicken_egg",
           "date": "26.12.2026",
           "dateIso": "2026-12-26",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -16198,8 +16300,8 @@
           "indexQty": 180
         }
       ],
-      "count": 65,
-      "indexedDeliveries": 65
+      "count": 66,
+      "indexedDeliveries": 66
     },
     {
       "id": "quail_egg",
@@ -20182,6 +20284,23 @@
       "deliveries": [
         {
           "productId": "aro_crystal_sugar",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 2,
+          "sum": 730,
+          "unit": "шт",
+          "fact": 365,
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "displayFact": 73,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 10
+        },
+        {
+          "productId": "aro_crystal_sugar",
           "date": "24.12.2026",
           "dateIso": "2026-12-24",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -20725,7 +20844,7 @@
           "indexQty": 10
         }
       ],
-      "count": 32,
+      "count": 33,
       "indexedDeliveries": 0
     },
     {
@@ -20734,6 +20853,23 @@
       "group": "grocery",
       "indexUnit": null,
       "deliveries": [
+        {
+          "productId": "honey",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 5,
+          "sum": 1697,
+          "unit": "шт",
+          "fact": 339.4,
+          "name": "1КГ МЕД METRO CHEF НАТУРАЛЬНЫЙ ЦВЕТОЧНЫЙ,шт (61022)",
+          "displayFact": 339.4,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 5
+        },
         {
           "productId": "honey",
           "date": "23.11.2026",
@@ -21007,7 +21143,7 @@
           "indexQty": 5
         }
       ],
-      "count": 16,
+      "count": 17,
       "indexedDeliveries": 0
     },
     {
@@ -23594,6 +23730,23 @@
       "deliveries": [
         {
           "productId": "black_olives",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 8,
+          "sum": 712,
+          "unit": "шт",
+          "fact": 89,
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.4
+        },
+        {
+          "productId": "black_olives",
           "date": "23.12.2026",
           "dateIso": "2026-12-23",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -24222,8 +24375,8 @@
           "indexQty": 3
         }
       ],
-      "count": 37,
-      "indexedDeliveries": 22
+      "count": 38,
+      "indexedDeliveries": 23
     },
     {
       "id": "green_olives",
@@ -24231,6 +24384,23 @@
       "group": "olives_green",
       "indexUnit": "кг",
       "deliveries": [
+        {
+          "productId": "green_olives",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 8,
+          "sum": 712,
+          "unit": "шт",
+          "fact": 89,
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.4
+        },
         {
           "productId": "green_olives",
           "date": "26.12.2026",
@@ -24844,8 +25014,8 @@
           "indexQty": 1.9
         }
       ],
-      "count": 36,
-      "indexedDeliveries": 25
+      "count": 37,
+      "indexedDeliveries": 26
     },
     {
       "id": "buckwheat",
@@ -25956,6 +26126,23 @@
       "deliveries": [
         {
           "productId": "squid_fillet",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 2,
+          "sum": 1398,
+          "unit": "шт",
+          "fact": 699,
+          "name": "600Г КАЛЬМАР ОКЕАНРЫБФЛОТ ФИЛЕ КОМАНДОРСК С/М,ШТ (39525)",
+          "displayFact": null,
+          "displayUnit": null,
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 1.2
+        },
+        {
+          "productId": "squid_fillet",
           "date": "04.12.2026",
           "dateIso": "2026-12-04",
           "supplier": "ООО \"ПТК ЭКОР\"",
@@ -26074,7 +26261,7 @@
           "indexQty": 5.4
         }
       ],
-      "count": 7,
+      "count": 8,
       "indexedDeliveries": 0
     },
     {
@@ -28871,6 +29058,23 @@
       "deliveries": [
         {
           "productId": "french_fries",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "qty": 1,
+          "sum": 519,
+          "unit": "шт",
+          "fact": 519,
+          "name": "2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)",
+          "displayFact": 207.6,
+          "displayUnit": "кг",
+          "displayPack": null,
+          "indexUnit": "кг",
+          "indexQty": 2.5
+        },
+        {
+          "productId": "french_fries",
           "date": "02.12.2026",
           "dateIso": "2026-12-02",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -29159,7 +29363,7 @@
           "indexQty": 5
         }
       ],
-      "count": 17,
+      "count": 18,
       "indexedDeliveries": 0
     },
     {
@@ -31470,14 +31674,14 @@
     "productsWithData": 100,
     "indexedProducts": 66,
     "suppliers": 18,
-    "matchedDeliveries": 1788,
-    "matchedInvoices": 573,
-    "rawMatchedInvoices": 573,
+    "matchedDeliveries": 1800,
+    "matchedInvoices": 575,
+    "rawMatchedInvoices": 575,
     "duplicateDocumentsRemoved": 0,
-    "lastSupplyIso": "2026-12-26",
+    "lastSupplyIso": "2026-12-28",
     "scanStart": "2026-12-11",
-    "otherProducts": 42,
-    "otherReceiptRows": 52
+    "otherProducts": 47,
+    "otherReceiptRows": 59
   },
   "index": {
     "method": "mix_daily_equal_prices_v2",
@@ -34317,6 +34521,17 @@
         "newProducts": 0,
         "newSkus": 2,
         "totalProducts": 67
+      },
+      {
+        "date": "28.12.2026",
+        "dateIso": "2026-12-28",
+        "value": 110.36,
+        "coverage": 66,
+        "compared": 6,
+        "comparedProducts": 6,
+        "newProducts": 0,
+        "newSkus": 2,
+        "totalProducts": 67
       }
     ]
   },
@@ -34610,6 +34825,60 @@
       "count": 1
     },
     {
+      "id": "other_ea9ecc09b724cdc53584555b",
+      "label": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS,ШТ (133196)",
+      "deliveries": [
+        {
+          "productId": "other_ea9ecc09b724cdc53584555b",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "name": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS,ШТ (133196)",
+          "unit": "шт",
+          "qty": 5,
+          "sum": 2245,
+          "sourceLines": [
+            6
+          ],
+          "fact": 449
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_1d85c91dd76a4e1078e74b19",
+      "label": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО,ШТ (542381)",
+      "deliveries": [
+        {
+          "productId": "other_1d85c91dd76a4e1078e74b19",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "name": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО,ШТ (542381)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 956,
+          "sourceLines": [
+            19
+          ],
+          "fact": 239
+        }
+      ],
+      "count": 1
+    },
+    {
       "id": "other_8f6c11a37b16e9a7a9eea19e",
       "label": "1КГ ПАПРИКА ARO КРАСНАЯ МОЛОТАЯ",
       "group": "other_food",
@@ -34748,6 +35017,33 @@
       "count": 2
     },
     {
+      "id": "other_f7a431cdcd4038469cafd4a4",
+      "label": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ,ШТ (101247)",
+      "deliveries": [
+        {
+          "productId": "other_f7a431cdcd4038469cafd4a4",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "name": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ,ШТ (101247)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 731.6,
+          "sourceLines": [
+            3
+          ],
+          "fact": 182.9
+        }
+      ],
+      "count": 1
+    },
+    {
       "id": "other_aa66727a7a7ccaa2eb3c5a6d",
       "label": "1КГ СОЛЬ МОРСКАЯ METRO CHEF МЕЛКАЯ",
       "group": "other_food",
@@ -34800,6 +35096,21 @@
       "deliveries": [
         {
           "productId": "other_bf3502a46bb4f97836d93ae7",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+          "unit": "шт",
+          "qty": 3,
+          "sum": 147.03,
+          "sourceLines": [
+            7
+          ],
+          "fact": 49.01
+        },
+        {
+          "productId": "other_bf3502a46bb4f97836d93ae7",
           "date": "24.12.2026",
           "dateIso": "2026-12-24",
           "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
@@ -34829,7 +35140,7 @@
           "fact": 49.01
         }
       ],
-      "count": 2
+      "count": 3
     },
     {
       "id": "other_771434af459f91d767b5f41b",
@@ -35051,6 +35362,33 @@
       "count": 1
     },
     {
+      "id": "other_0b049baeccd8b6b44d441a43",
+      "label": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ,ШТ (555829)",
+      "deliveries": [
+        {
+          "productId": "other_0b049baeccd8b6b44d441a43",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+          "invoice": "9611056880199",
+          "name": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ,ШТ (555829)",
+          "unit": "шт",
+          "qty": 6,
+          "sum": 1794,
+          "sourceLines": [
+            20
+          ],
+          "fact": 299
+        }
+      ],
+      "count": 1
+    },
+    {
       "id": "other_73cc6b4659d51c1d2232ba73",
       "label": "Икра <Лососевая> имитированная 230 гр.",
       "group": "other_food",
@@ -35059,6 +35397,21 @@
       "indexedDeliveries": 0,
       "searchLabels": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
       "deliveries": [
+        {
+          "productId": "other_73cc6b4659d51c1d2232ba73",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003796",
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт",
+          "qty": 1,
+          "sum": 170,
+          "sourceLines": [
+            14
+          ],
+          "fact": 170
+        },
         {
           "productId": "other_73cc6b4659d51c1d2232ba73",
           "date": "20.12.2026",
@@ -35075,7 +35428,7 @@
           "fact": 170
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "id": "other_95e34bdf5280db1941816744",
@@ -35547,6 +35900,33 @@
             1
           ],
           "fact": 1358.8
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "other_6f37492d04993cd666f8f297",
+      "label": "Хлеб <Бородинский> 700 гр.",
+      "group": "other_food",
+      "displayOnly": true,
+      "indexUnit": null,
+      "indexedDeliveries": 0,
+      "searchLabels": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+      "deliveries": [
+        {
+          "productId": "other_6f37492d04993cd666f8f297",
+          "date": "28.12.2026",
+          "dateIso": "2026-12-28",
+          "supplier": "ООО \"АЙШ ГАРДЕН\"",
+          "invoice": "УТАГ0003796",
+          "name": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+          "unit": "шт",
+          "qty": 4,
+          "sum": 274,
+          "sourceLines": [
+            11
+          ],
+          "fact": 68.5
         }
       ],
       "count": 1

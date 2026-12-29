@@ -1,0 +1,323 @@
+{
+  "schema": "price-control-exact-household-scope-review-v1",
+  "sourceRunId": 52465606957,
+  "sourceAttempt": 1,
+  "sourceArtifactId": 18122335264,
+  "sourceCommit": "cdd5b467cbaf94260961df5e98481c7f83f39847",
+  "sourceJsonSha256": "f31ed405f44ec5c764bcb047c8df2d914a98774b4689bdeb58d404261ba3db79",
+  "sourceWorkflowConclusion": "failure",
+  "sourceComplete": false,
+  "reviewed": true,
+  "unresolvedFoodConflicts": 0,
+  "document": {
+    "date": "28.12.2026",
+    "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+    "invoice": "9611056880199",
+    "registryId": "84302335",
+    "identity": {
+      "id": "84302335",
+      "inner": "DX001975A"
+    },
+    "version": 1,
+    "items": [
+      {
+        "line": 1,
+        "name": "600Г КАЛЬМАР ОКЕАНРЫБФЛОТ ФИЛЕ КОМАНДОРСК С/М,ШТ (39525)",
+        "unit": "ШТ",
+        "qty": 2,
+        "sum": 1398,
+        "acceptancePrice": 699,
+        "mix": "squid_fillet",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 2,
+        "name": "1КГ МЕД METRO CHEF НАТУРАЛЬНЫЙ ЦВЕТОЧНЫЙ,шт (61022)",
+        "unit": "ШТ",
+        "qty": 5,
+        "sum": 1697,
+        "acceptancePrice": 339.4,
+        "mix": "honey",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 3,
+        "name": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ,ШТ (101247)",
+        "unit": "ШТ",
+        "qty": 4,
+        "sum": 731.6,
+        "acceptancePrice": 182.9,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 6,
+        "name": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS,ШТ (133196)",
+        "unit": "ШТ",
+        "qty": 5,
+        "sum": 2245,
+        "acceptancePrice": 449,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 7,
+        "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+        "unit": "ШТ",
+        "qty": 3,
+        "sum": 147.03,
+        "acceptancePrice": 49.01,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 9,
+        "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+        "unit": "ШТ",
+        "qty": 8,
+        "sum": 712,
+        "acceptancePrice": 89,
+        "mix": "black_olives",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 10,
+        "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+        "unit": "ШТ",
+        "qty": 8,
+        "sum": 712,
+        "acceptancePrice": 89,
+        "mix": "green_olives",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 11,
+        "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+        "unit": "ШТ",
+        "qty": 2,
+        "sum": 730,
+        "acceptancePrice": 365,
+        "mix": "aro_crystal_sugar",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 12,
+        "name": "125Г СЫР БРИ 60% METRO CHEF БЗМЖ,шт (216771)",
+        "unit": "ШТ",
+        "qty": 8,
+        "sum": 1752,
+        "acceptancePrice": 219,
+        "mix": "brie_camembert",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 13,
+        "name": "100ШТ ПИКА КОНТИНЕНТПАК ГОЛЬФ 18СМ БАМБУК,ШТ (247711)",
+        "unit": "ШТ",
+        "qty": 9,
+        "sum": 764.1,
+        "acceptancePrice": 84.9,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 14,
+        "name": "100ШТ ПИКА КОНТИНЕНТПАК УЗЕЛОК 9СМ БАМБУК,шт (247713)",
+        "unit": "ШТ",
+        "qty": 9,
+        "sum": 1026,
+        "acceptancePrice": 114,
+        "mix": null,
+        "produce": null,
+        "nonFood": true
+      },
+      {
+        "line": 15,
+        "name": "20ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF ЭКСТРА,шт (254566)",
+        "unit": "ШТ",
+        "qty": 6,
+        "sum": 1524,
+        "acceptancePrice": 254,
+        "mix": "chicken_egg",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 16,
+        "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+        "unit": "КГ",
+        "qty": 3.767,
+        "sum": 1691.38,
+        "acceptancePrice": 449,
+        "mix": "pizza_sausages",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 17,
+        "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+        "unit": "ШТ",
+        "qty": 12,
+        "sum": 5628,
+        "acceptancePrice": 469,
+        "mix": "butter_450",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 18,
+        "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+        "unit": "ШТ",
+        "qty": 12,
+        "sum": 5388,
+        "acceptancePrice": 449,
+        "mix": "cream_33",
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 19,
+        "name": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО,ШТ (542381)",
+        "unit": "ШТ",
+        "qty": 4,
+        "sum": 956,
+        "acceptancePrice": 239,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 20,
+        "name": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ,ШТ (555829)",
+        "unit": "ШТ",
+        "qty": 6,
+        "sum": 1794,
+        "acceptancePrice": 299,
+        "mix": null,
+        "produce": null,
+        "nonFood": false
+      },
+      {
+        "line": 21,
+        "name": "2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)",
+        "unit": "ШТ",
+        "qty": 1,
+        "sum": 519,
+        "acceptancePrice": 519,
+        "mix": "french_fries",
+        "produce": null,
+        "nonFood": false
+      }
+    ],
+    "originalCount": 21,
+    "excluded": [
+      {
+        "line": 4,
+        "name": "250МЛ МАСЛО ОЛИВКОВОЕ METRO CHEF С ТРЮФЕЛЕМ,ШТ (127270)",
+        "ordered": 1,
+        "unit": "ШТ",
+        "orderedSum": 599.01,
+        "accepted": 0
+      },
+      {
+        "line": 5,
+        "name": "10Л МАСЛО ПОДСОЛНЕЧ PECHAGIN PROFESSIONAL Д/ФРИТЮРА,ШТ (132233)",
+        "ordered": 2,
+        "unit": "ШТ",
+        "orderedSum": 3058,
+        "accepted": 0
+      },
+      {
+        "line": 8,
+        "name": "1Л МАСЛО ПОДСОЛНЕЧНОЕ ОЛЕЙНА,ШТ (146992)",
+        "ordered": 15,
+        "unit": "ШТ",
+        "orderedSum": 1980,
+        "accepted": 0
+      }
+    ],
+    "partial": [],
+    "factSignature": "[[1,\"39525\",\"шт\",2,1398],[2,\"61022\",\"шт\",5,1697],[3,\"101247\",\"шт\",4,731.6],[6,\"133196\",\"шт\",5,2245],[7,\"134545\",\"шт\",3,147.03],[9,\"200058\",\"шт\",8,712],[10,\"204455\",\"шт\",8,712],[11,\"210381\",\"шт\",2,730],[12,\"216771\",\"шт\",8,1752],[13,\"247711\",\"шт\",9,764.1],[15,\"254566\",\"шт\",6,1524],[16,\"261201\",\"кг\",3.767,1691.38],[17,\"347030\",\"шт\",12,5628],[18,\"387199\",\"шт\",12,5388],[19,\"542381\",\"шт\",4,956],[20,\"555829\",\"шт\",6,1794],[21,\"646847\",\"шт\",1,519]]",
+    "alcoholOnly": false
+  },
+  "excludedRows": [
+    {
+      "line": 13,
+      "name": "100ШТ ПИКА КОНТИНЕНТПАК ГОЛЬФ 18СМ БАМБУК,ШТ (247711)",
+      "unit": "ШТ",
+      "qty": 9,
+      "sum": 764.1,
+      "acceptancePrice": 84.9,
+      "mix": null,
+      "produce": null,
+      "nonFood": false,
+      "reviewedScope": "household",
+      "reviewedReason": "Explicit bamboo serving pick; non-food household item"
+    },
+    {
+      "line": 14,
+      "name": "100ШТ ПИКА КОНТИНЕНТПАК УЗЕЛОК 9СМ БАМБУК,шт (247713)",
+      "unit": "ШТ",
+      "qty": 9,
+      "sum": 1026,
+      "acceptancePrice": 114,
+      "mix": null,
+      "produce": null,
+      "nonFood": true,
+      "reviewedScope": "household",
+      "reviewedReason": "Explicit bamboo serving pick; non-food household item"
+    }
+  ],
+  "acceptedFoodRows": 16,
+  "acceptedFoodAmount": 27625.01,
+  "originalRows": 21,
+  "positiveActualRows": 18,
+  "originalPositiveAmount": 29415.11,
+  "excludedAmount": 1790.1,
+  "zeroRows": [
+    {
+      "line": 4,
+      "name": "250МЛ МАСЛО ОЛИВКОВОЕ METRO CHEF С ТРЮФЕЛЕМ,ШТ (127270)",
+      "ordered": 1,
+      "unit": "ШТ",
+      "orderedSum": 599.01,
+      "accepted": 0
+    },
+    {
+      "line": 5,
+      "name": "10Л МАСЛО ПОДСОЛНЕЧ PECHAGIN PROFESSIONAL Д/ФРИТЮРА,ШТ (132233)",
+      "ordered": 2,
+      "unit": "ШТ",
+      "orderedSum": 3058,
+      "accepted": 0
+    },
+    {
+      "line": 8,
+      "name": "1Л МАСЛО ПОДСОЛНЕЧНОЕ ОЛЕЙНА,ШТ (146992)",
+      "ordered": 15,
+      "unit": "ШТ",
+      "orderedSum": 1980,
+      "accepted": 0
+    }
+  ],
+  "generalFilterChanged": false,
+  "supplierWideExclusion": false,
+  "manualScopeLines": [
+    13
+  ],
+  "existingSharedFilterExcludedLines": [
+    14
+  ],
+  "quantitySource": "Приёмка: Кол. факт",
+  "numericToleranceAdded": false
+}

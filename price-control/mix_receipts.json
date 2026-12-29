@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 12,
-  "generatedAt": "2026-12-26T09:54:22.351Z",
+  "generatedAt": "2026-12-29T06:38:27.071Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-26",
+  "lastSupplyIso": "2026-12-28",
   "products": 101,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 573,
+  "matchedInvoices": 575,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -19105,6 +19105,118 @@
           "sum": 2985
         }
       ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"Торговый дом \"Глобал Фудс\" ***",
+      "invoice": "ТД2812/0266",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "beef_tenderloin",
+          "name": "Говядина вырезка зачищ 3/4 1,3-1,8кг в/у ~17кг/кор Offal Exp S.A. №4407 Аргентина (КОР) (КОД 39613) (-18°С),кг (39613)",
+          "unit": "кг",
+          "qty": 21.26,
+          "sum": 48813.03
+        }
+      ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611056880199",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "squid_fillet",
+          "name": "600Г КАЛЬМАР ОКЕАНРЫБФЛОТ ФИЛЕ КОМАНДОРСК С/М,ШТ (39525)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 1398
+        },
+        {
+          "line": 2,
+          "productId": "honey",
+          "name": "1КГ МЕД METRO CHEF НАТУРАЛЬНЫЙ ЦВЕТОЧНЫЙ,шт (61022)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 1697
+        },
+        {
+          "line": 9,
+          "productId": "black_olives",
+          "name": "300Г ОЛИВКИ ЧЕРНЫЕ ARO БЕЗ КОСТОЧКИ Ж/Б,ШТ (200058)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 712
+        },
+        {
+          "line": 10,
+          "productId": "green_olives",
+          "name": "300Г ОЛИВКИ ЗЕЛЕНЫЕ ARO БЕЗ КОСТОЧКИ,ШТ (204455)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 712
+        },
+        {
+          "line": 11,
+          "productId": "aro_crystal_sugar",
+          "name": "5КГ САХАР ARO БЕЛЫЙ КРИСТАЛЛИЧЕСКИЙ ТС2,ШТ (210381)",
+          "unit": "ШТ",
+          "qty": 2,
+          "sum": 730
+        },
+        {
+          "line": 12,
+          "productId": "brie_camembert",
+          "name": "125Г СЫР БРИ 60% METRO CHEF БЗМЖ,шт (216771)",
+          "unit": "ШТ",
+          "qty": 8,
+          "sum": 1752
+        },
+        {
+          "line": 15,
+          "productId": "chicken_egg",
+          "name": "20ШТ ЯЙЦО КУРИНОЕ С1 METRO CHEF ЭКСТРА,шт (254566)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1524
+        },
+        {
+          "line": 16,
+          "productId": "pizza_sausages",
+          "name": "~1,25КГ СОСИСКИ ЧЕРКИЗОВО ВЕНСКИЕ,КГ (261201)",
+          "unit": "КГ",
+          "qty": 3.767,
+          "sum": 1691.38
+        },
+        {
+          "line": 17,
+          "productId": "butter_450",
+          "name": "450Г МАСЛО СЛИВОЧНОЕ 82,5% METRO CHEF ТРАДИЦИОННОЕ ГОСТ БЗМЖ,ШТ (347030)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5628
+        },
+        {
+          "line": 18,
+          "productId": "cream_33",
+          "name": "1КГ СЛИВКИ У/ПАСТ 33% ПЕТМОЛ Д/ВЗБИВАНИЯ БЗМЖ,ШТ (387199)",
+          "unit": "ШТ",
+          "qty": 12,
+          "sum": 5388
+        },
+        {
+          "line": 21,
+          "productId": "french_fries",
+          "name": "2,5КГ КАРТОФЕЛЬ ФРИ METRO CHEF 9X9,ШТ (646847)",
+          "unit": "ШТ",
+          "qty": 1,
+          "sum": 519
+        }
+      ]
     }
   ],
   "otherReceipts": [
@@ -19639,32 +19751,83 @@
           "sum": 986.4
         }
       ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003796",
+      "version": 1,
+      "items": [
+        {
+          "line": 11,
+          "name": "Хлеб <Бородинский> 700 гр.,шт. (00000003403)",
+          "unit": "шт.",
+          "qty": 4,
+          "sum": 274
+        },
+        {
+          "line": 14,
+          "name": "Икра <Лососевая> имитированная 230 гр.,шт. (УТ000001327)",
+          "unit": "шт.",
+          "qty": 1,
+          "sum": 170
+        }
+      ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ТЦ№ 19, ООО \"МЕТРО КЭШ ЭНД КЕРРИ\"",
+      "invoice": "9611056880199",
+      "version": 1,
+      "items": [
+        {
+          "line": 3,
+          "name": "1КГ СМЕСЬ ПАНИРОВОЧНАЯ SPICEEXPERT КЛЯР ОРИГИНАЛЬНЫЙ ПАКЕТ,ШТ (101247)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 731.6
+        },
+        {
+          "line": 6,
+          "name": "1КГ КУКУРУЗНЫЙ КРАХМАЛ DR.BAKERS,ШТ (133196)",
+          "unit": "ШТ",
+          "qty": 5,
+          "sum": 2245
+        },
+        {
+          "line": 7,
+          "name": "1КГ СОЛЬ ARO ЭКСТРА,ШТ (134545)",
+          "unit": "ШТ",
+          "qty": 3,
+          "sum": 147.03
+        },
+        {
+          "line": 19,
+          "name": "1КГ ПАНИРОВОЧНЫЕ СУХАРИ TAKEMURA ПАНКО,ШТ (542381)",
+          "unit": "ШТ",
+          "qty": 4,
+          "sum": 956
+        },
+        {
+          "line": 20,
+          "name": "920Г СОУС AROY-D ЧИЛИ СЛАДКИЙ,ШТ (555829)",
+          "unit": "ШТ",
+          "qty": 6,
+          "sum": 1794
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "26.12.2026",
-    "generatedAt": "2026-12-26T09:54:22.351Z",
-    "sourceRunId": 51930778220,
-    "sourceAttempt": 1,
-    "sourceAuditSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
-    "registry": {
-      "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-26",
-      "inventoryRows": 1294,
-      "betaInventorySupplies": 1075,
-      "selectedReadTasks": 23,
-      "selectedReadTasksSuccessful": 23,
-      "selectedReadErrors": 0,
-      "actualFactsFrom": "2026-12-25",
-      "actualFactsThrough": "2026-12-26",
-      "sourceConflictsReviewed": 2,
-      "unresolvedFoodConflicts": 0,
-      "wholeYearAcceptanceVerified": false,
-      "olderFactsReread": false,
-      "olderNewOrVersionChangedCandidates": 0,
-      "historicalReadTasksAccounted": 0,
-      "excludedFrom": "2026-12-27"
-    },
-    "quantitySource": "Приёмка: Кол. факт"
+    "date": "29.12.2026",
+    "generatedAt": "2026-12-29T06:38:27.071Z",
+    "sourceRunId": 52465606957,
+    "sourceAuditSha256": "f31ed405f44ec5c764bcb047c8df2d914a98774b4689bdeb58d404261ba3db79",
+    "sourceCommit": "cdd5b467cbaf94260961df5e98481c7f83f39847",
+    "quantitySource": "Приёмка: Кол. факт",
+    "readRange": {
+      "from": "2026-12-25",
+      "to": "2026-12-29"
+    }
   }
 }

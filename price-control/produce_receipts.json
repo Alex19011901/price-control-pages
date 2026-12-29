@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "catalogRevision": 1,
-  "generatedAt": "2026-12-26T09:54:22.351Z",
+  "generatedAt": "2026-12-29T06:38:27.071Z",
   "from": "2026-01-01",
   "scanStart": "2026-12-11",
-  "lastSupplyIso": "2026-12-26",
+  "lastSupplyIso": "2026-12-28",
   "products": 96,
   "suppliesScanned": 32,
   "invoicesScanned": 36,
@@ -30,7 +30,7 @@
   "invoiceErrors": 0,
   "nonItemDocuments": 0,
   "nonItemSuppliers": [],
-  "matchedInvoices": 343,
+  "matchedInvoices": 344,
   "invoices": [
     {
       "date": "11.01.2026",
@@ -40079,32 +40079,122 @@
           "sum": 3493.56
         }
       ]
+    },
+    {
+      "date": "28.12.2026",
+      "supplier": "ООО \"АЙШ ГАРДЕН\"",
+      "invoice": "УТАГ0003796",
+      "version": 1,
+      "items": [
+        {
+          "line": 1,
+          "productId": "fruit:виноград ред глоб",
+          "name": "Виноград красный <Ред Глоб>,кг. (00000002443)",
+          "unit": "кг.",
+          "qty": 6.2,
+          "sum": 2548.2
+        },
+        {
+          "line": 2,
+          "productId": "fruit:груша конференц",
+          "name": "Груши <Конференц>,кг. (00000002464)",
+          "unit": "кг.",
+          "qty": 3.35,
+          "sum": 1376.85
+        },
+        {
+          "line": 3,
+          "productId": "veg:кабачки",
+          "name": "Кабачки,кг. (00000002477)",
+          "unit": "кг.",
+          "qty": 3.2,
+          "sum": 1446.72
+        },
+        {
+          "line": 4,
+          "productId": "veg:картофель мини",
+          "name": "Картофель мини,кг. (00000002493)",
+          "unit": "кг.",
+          "qty": 12.1,
+          "sum": 1243.28
+        },
+        {
+          "line": 5,
+          "productId": "veg:огурцы",
+          "name": "Огурцы миринда,кг. (00000002571)",
+          "unit": "кг.",
+          "qty": 3.7,
+          "sum": 2281.05
+        },
+        {
+          "line": 6,
+          "productId": "veg:редис красный",
+          "name": "Редис красный,кг. (00000002605)",
+          "unit": "кг.",
+          "qty": 5.2,
+          "sum": 1211.08
+        },
+        {
+          "line": 7,
+          "productId": "veg:томаты на ветке",
+          "name": "Томаты на ветке,кг. (00000002681)",
+          "unit": "кг.",
+          "qty": 3,
+          "sum": 739.8
+        },
+        {
+          "line": 8,
+          "productId": "veg:томаты розовые",
+          "name": "Томаты розовые,кг. (00000002682)",
+          "unit": "кг.",
+          "qty": 6.5,
+          "sum": 2315.3
+        },
+        {
+          "line": 9,
+          "productId": "veg:томаты черри красные",
+          "name": "Томаты черри (красные) 250 гр.,шт. (00000002689)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 1972.8
+        },
+        {
+          "line": 10,
+          "productId": "green:укроп",
+          "name": "Укроп свежий,кг. (00000002698)",
+          "unit": "кг.",
+          "qty": 0.42,
+          "sum": 161.11
+        },
+        {
+          "line": 12,
+          "productId": "fruit:ананас del monte",
+          "name": "Ананас, сорт <Дель Монте>,кг. (00000002419)",
+          "unit": "кг.",
+          "qty": 5.6,
+          "sum": 2685.2
+        },
+        {
+          "line": 13,
+          "productId": "salad:салат листовой",
+          "name": "Салат микс 125 гр.,шт. (00000002645)",
+          "unit": "шт.",
+          "qty": 12,
+          "sum": 3493.56
+        }
+      ]
     }
   ],
   "lastManualAudit": {
-    "date": "26.12.2026",
-    "generatedAt": "2026-12-26T09:54:22.351Z",
-    "sourceRunId": 51930778220,
-    "sourceAttempt": 1,
-    "sourceAuditSha256": "1e3f50d5027f537e770c3568fd90910ee5acf7bdb61b517fa3497ae15b3ed44e",
-    "registry": {
-      "inventoryFrom": "2026-01-01",
-      "inventoryThrough": "2026-12-26",
-      "inventoryRows": 1294,
-      "betaInventorySupplies": 1075,
-      "selectedReadTasks": 23,
-      "selectedReadTasksSuccessful": 23,
-      "selectedReadErrors": 0,
-      "actualFactsFrom": "2026-12-25",
-      "actualFactsThrough": "2026-12-26",
-      "sourceConflictsReviewed": 2,
-      "unresolvedFoodConflicts": 0,
-      "wholeYearAcceptanceVerified": false,
-      "olderFactsReread": false,
-      "olderNewOrVersionChangedCandidates": 0,
-      "historicalReadTasksAccounted": 0,
-      "excludedFrom": "2026-12-27"
-    },
-    "quantitySource": "Приёмка: Кол. факт"
+    "date": "29.12.2026",
+    "generatedAt": "2026-12-29T06:38:27.071Z",
+    "sourceRunId": 52465606957,
+    "sourceAuditSha256": "f31ed405f44ec5c764bcb047c8df2d914a98774b4689bdeb58d404261ba3db79",
+    "sourceCommit": "cdd5b467cbaf94260961df5e98481c7f83f39847",
+    "quantitySource": "Приёмка: Кол. факт",
+    "readRange": {
+      "from": "2026-12-25",
+      "to": "2026-12-29"
+    }
   }
 }

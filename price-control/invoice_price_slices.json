@@ -9077,6 +9077,165 @@
           "factor": 1
         }
       ]
+    },
+    {
+      "invoice": "УТАГ0003796",
+      "supplyDate": "28.12.2026",
+      "supplier": "Айш Гарден",
+      "source": "ПРАЙС-СВЕТЛЫЙ 21.12.2026.xlsx",
+      "sourceValidDate": "22.12.2026",
+      "rows": [
+        {
+          "name": "Виноград красный <Ред Глоб>",
+          "unit": "кг.",
+          "price": 411.0,
+          "priceSourceName": "Виноград Ред Глоб",
+          "sourceRow": 120,
+          "sourceUnit": "кг",
+          "sourcePrice": 411.00000000000006,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Груши <Конференц>",
+          "unit": "кг.",
+          "price": 435.0,
+          "priceSourceName": "Груша конференц",
+          "sourceRow": 106,
+          "sourceUnit": "кг",
+          "sourcePrice": 435.0,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Кабачки",
+          "unit": "кг.",
+          "price": 452.1,
+          "priceSourceName": "Кабачки",
+          "sourceRow": 21,
+          "sourceUnit": "кг",
+          "sourcePrice": 452.1,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Картофель мини",
+          "unit": "кг.",
+          "price": 102.75,
+          "priceSourceName": "Картофель мини",
+          "sourceRow": 27,
+          "sourceUnit": "кг",
+          "sourcePrice": 102.75000000000001,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Огурцы миринда",
+          "unit": "кг.",
+          "price": 616.5,
+          "priceSourceName": "Огурцы Миринда",
+          "sourceRow": 40,
+          "sourceUnit": "кг",
+          "sourcePrice": 616.5,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Редис красный",
+          "unit": "кг.",
+          "price": 232.9,
+          "priceSourceName": "Редис красный",
+          "sourceRow": 53,
+          "sourceUnit": "кг",
+          "sourcePrice": 232.9,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Томаты на ветке",
+          "unit": "кг.",
+          "price": 246.6,
+          "priceSourceName": "Помидоры",
+          "sourceRow": 46,
+          "sourceUnit": "кг",
+          "sourcePrice": 246.60000000000002,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Томаты розовые",
+          "unit": "кг.",
+          "price": 356.2,
+          "priceSourceName": "Помидоры Розовые",
+          "sourceRow": 47,
+          "sourceUnit": "кг",
+          "sourcePrice": 356.20000000000005,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Томаты черри (красные) 250 гр.",
+          "unit": "шт.",
+          "price": 164.4,
+          "priceSourceName": "Помидоры Черри красные 250 гр",
+          "sourceRow": 51,
+          "sourceUnit": "кг",
+          "sourcePrice": 657.6,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 0.25
+        },
+        {
+          "name": "Укроп свежий",
+          "unit": "кг.",
+          "price": 383.6,
+          "priceSourceName": "Укроп",
+          "sourceRow": 17,
+          "sourceUnit": "кг",
+          "sourcePrice": 383.6,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Хлеб <Бородинский> 700 гр.",
+          "unit": "шт.",
+          "price": null,
+          "matchMethod": "UNMATCHED",
+          "reason": "В Приёмке «Хлеб <Бородинский> 700 гр.», в прайсе «Хлеб Бородинский черн. 700 гр» (строка 332). Точная ранее утверждённая привязка SKU 00000003403 не найдена; различающееся название не объединено. Фактический приход сохранён, ожидаемая цена и переплата не подставляются."
+        },
+        {
+          "name": "Ананас, сорт <Дель Монте>",
+          "unit": "кг.",
+          "price": 479.5,
+          "priceSourceName": "            Ананас <Дель Монте>",
+          "sourceRow": 101,
+          "sourceUnit": "кг",
+          "sourcePrice": 479.5,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Салат микс 125 гр.",
+          "unit": "шт.",
+          "price": 256.88,
+          "priceSourceName": "Салат микс 125 гр",
+          "sourceRow": 70,
+          "sourceUnit": "шт",
+          "sourcePrice": 256.88,
+          "matchMethod": "previously_reviewed_exact_supplier_sku_receipt_name_unit_same_original_sha",
+          "factor": 1
+        },
+        {
+          "name": "Икра <Лососевая> имитированная 230 гр.",
+          "unit": "шт.",
+          "price": 170.0,
+          "priceSourceName": "            Икра <Лососевая> имитированная 230 гр.",
+          "sourceRow": 587,
+          "sourceUnit": "шт",
+          "sourcePrice": 170.0,
+          "matchMethod": "reviewed_exact_supplier_receipt_name_pack_and_unit",
+          "factor": 1
+        }
+      ]
     }
   ]
 }
